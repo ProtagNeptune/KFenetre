@@ -1,0 +1,677 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: appearance settings pages on Windows
+
+Goes on top of 0003, which builds none of plasma-workspace's settings pages on
+Windows, so that System Settings could not change the look of Plasma.
+
+Build these pages on Windows (kcms/CMakeLists.txt, WIN32 block):
+- Plasma Style (desktoptheme), with plasma-apply-desktoptheme;
+- Colors, with the colour scheme editor (kcolorschemeeditor);
+- Icons, with plasma-changeicons;
+- Global Theme (lookandfeel), with plasma-apply-lookandfeel;
+- Wallpaper.
+
+What had to change:
+- Plasma Style listed a single theme: the model built the path with
+  QDir::separator() and then looked for '/' to find the theme name.
+- Colors used KWaylandExtras, which the Windows KWindowSystem does not have.
+- Icons included unistd.h. icons.knsrc held the absolute build path of
+  plasma-changeicons, and the package is relocatable: the helper now goes to
+  bin and is called by name.
+- Global Theme: KLookAndFeelManager wrote the applied values to kdedefaults/
+  and removed them from the user's files. Only startplasma puts kdedefaults/ in
+  XDG_CONFIG_DIRS, so on Windows the applied colour scheme, icons, widget style
+  and Plasma style were lost. They are now written to the user's files.
+- Wallpaper finds no desktop when the activity manager is not running, and
+  aborts System Settings when there is no session bus. It now takes the
+  desktop of the selected screen, and only warns.
+- No blocking call to KWin (the colour blend effect) on Windows.
+- Qt headers that the sources used without including them.
+- Not built on Windows: the kded modules (accent colour from the wallpaper,
+  day and night global themes), plasma-apply-colorscheme, which is built from
+  one of them, and the lookandfeeltool symlink.
+
+Not built on Windows: Application Style (needs Union and kded), Cursors (X
+cursor themes), Fonts and the font installer (fontconfig, X11), Notifications
+and System Sounds (libcanberra), and the pages that belong to Windows Settings
+(users, region and language, autostart, night light, default applications).
+
+Other systems build as before. The only shared changes are added #include
+lines, a pointer that is now initialised (WallpaperModule::m_configLoader) and
+a string literal suffix (_qs to _s).
+
+Credits: the Plasma Style list fix, the KWaylandExtras and unistd.h guards, the
+lookandfeeltool guard and the kdedefaults fix follow patches 0019, 0033 and
+0034 for plasma-workspace 6.7.4 in the plasma-windows project by MKKrisz
+(github.com/MKKrisz/plasma-windows, GPL/LGPL as the files they change),
+adapted to 6.8.4.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 476eaca..7648edc 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -433,6 +433,7 @@ if(WIN32)
+     add_subdirectory(libdbusmenuqt)
+     add_subdirectory(runners/services)
+     add_subdirectory(applets/systemtray)
++    add_subdirectory(kcms) # only the pages listed in the WIN32 block of kcms/CMakeLists.txt
+     return()
+ endif()
+ add_subdirectory(login-sessions)
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index b5728c4..da874eb 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -1,3 +1,17 @@
++if(WIN32)
++    # KFenetre: the System Settings pages that make sense next to the Windows shell.
++    # Left out: style (needs Union and kded), cursortheme (X cursor themes), fonts and
++    # kfontinst (fontconfig, X11), notifications and soundtheme (libcanberra), and the
++    # pages that belong to Windows Settings (users, region, autostart, night light,
++    # default applications).
++    add_subdirectory(desktoptheme)
++    add_subdirectory(colors)
++    add_subdirectory(icons)
++    add_subdirectory(lookandfeel)
++    add_subdirectory(wallpaper)
++    return()
++endif()
++
+ add_subdirectory(desktoptheme)
+ add_subdirectory(icons)
+ 
+diff --git a/kcms/colors/CMakeLists.txt b/kcms/colors/CMakeLists.txt
+index 1348891..4e4f69d 100644
+--- a/kcms/colors/CMakeLists.txt
++++ b/kcms/colors/CMakeLists.txt
+@@ -37,6 +37,7 @@ target_sources(kcm_colors PRIVATE
+ )
+ 
+ 
++if(NOT WIN32) # the accent colour kded module needs KDED, and plasma-apply-colorscheme is built from it
+ qt_add_dbus_adaptor(plasma-accentcolor-service_DBUS_SRCS ${CMAKE_CURRENT_BINARY_DIR}/org.kde.plasmashell.accentColor.xml
+                      accentColorService/accentColorService.h AccentColorService
+                      accentcolor_service_adaptor AccentColorServiceAdaptor)
+@@ -97,9 +98,10 @@ target_link_libraries(plasma_accentcolor_service
+     PW::KWorkspace
+     X11::X11
+ )
++install(TARGETS plasma-apply-colorscheme DESTINATION ${KDE_INSTALL_BINDIR})
++endif()
+ 
+ install(FILES colorssettings.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+-install(TARGETS plasma-apply-colorscheme DESTINATION ${KDE_INSTALL_BINDIR})
+ install(FILES colorschemes.knsrc DESTINATION ${KDE_INSTALL_KNSRCDIR})
+ 
+ add_subdirectory(editor)
+diff --git a/kcms/colors/colors.cpp b/kcms/colors/colors.cpp
+index 9bd0fa8..ab1dd2d 100644
+--- a/kcms/colors/colors.cpp
++++ b/kcms/colors/colors.cpp
+@@ -13,8 +13,11 @@
+ #include <QDBusConnection>
+ #include <QDBusMessage>
+ #include <QDBusPendingCall>
++#include <QDBusPendingCallWatcher>
++#include <QDBusPendingReply>
+ #include <QDBusReply>
+ #include <QDir>
++#include <QFile>
+ #include <QFileInfo>
+ #include <QGuiApplication>
+ #include <QProcess>
+@@ -25,13 +28,17 @@
+ #include <QStandardItemModel>
+ #include <QStandardPaths>
+ #include <QTemporaryFile>
++#include <QUrl>
++#include <QWindow>
+ 
+ #include <KColorScheme>
+ #include <KColorUtils>
+ #include <KConfigGroup>
+ #include <KLocalizedString>
+ #include <KPluginFactory>
++#ifndef Q_OS_WIN // KWindowSystem has no Wayland part on Windows
+ #include <KWaylandExtras>
++#endif
+ #include <KWindowSystem>
+ 
+ #include <KIO/DeleteJob>
+@@ -95,7 +102,7 @@ KCMColors::KCMColors(QObject *parent, const KPluginMetaData &data)
+     qmlRegisterAnonymousType<ColorsModel>(uri, 1);
+     qmlRegisterAnonymousType<FilterProxyModel>(uri, 1);
+     qmlRegisterAnonymousType<ColorsSettings>(uri, 1);
+-    qmlRegisterExtendedUncreatableType<QPalette, QPaletteExtension>(uri, 1, 0, "paletteextension", u"palettes are read only"_qs);
++    qmlRegisterExtendedUncreatableType<QPalette, QPaletteExtension>(uri, 1, 0, "paletteextension", u"palettes are read only"_s);
+ 
+     connect(m_model, &ColorsModel::pendingDeletionsChanged, this, &KCMColors::settingsChanged);
+ 
+@@ -354,11 +361,15 @@ void KCMColors::editScheme(const QString &schemeName, QQuickItem *ctx)
+ 
+             m_model->setSelectedScheme(savedThemes.constLast());
+         }
++#ifndef Q_OS_WIN
+         if (ctx && ctx->window()) {
+             if (QWindow *actualWindow = QQuickRenderControl::renderWindowFor(ctx->window())) {
+                 KWaylandExtras::unexportToplevel(actualWindow);
+             }
+         }
++#else
++        Q_UNUSED(ctx)
++#endif
+ 
+         m_editDialogProcess->deleteLater();
+         m_editDialogProcess = nullptr;
+@@ -378,7 +389,9 @@ void KCMColors::editScheme(const QString &schemeName, QQuickItem *ctx)
+         if (QWindow *actualWindow = QQuickRenderControl::renderWindowFor(ctx->window())) {
+             if (KWindowSystem::isPlatformX11()) {
+                 args << QStringLiteral("--attach") << QString::number(actualWindow->winId());
+-            } else if (KWindowSystem::isPlatformWayland()) {
++            }
++#ifndef Q_OS_WIN
++            else if (KWindowSystem::isPlatformWayland()) {
+                 m_waitForXdgForeign = true;
+                 KWaylandExtras::exportToplevel(actualWindow).then(this, [this](const QString &handle) {
+                     QStringList args = m_editDialogProcess->arguments();
+@@ -406,6 +419,7 @@ void KCMColors::editScheme(const QString &schemeName, QQuickItem *ctx)
+                     }
+                 });
+             }
++#endif
+         }
+     }
+ 
+@@ -442,6 +456,7 @@ void KCMColors::load()
+ 
+ void KCMColors::save()
+ {
++#ifndef Q_OS_WIN // no KWin on Windows to blend the change
+     auto msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
+                                               QStringLiteral("/org/kde/KWin/BlendChanges"),
+                                               QStringLiteral("org.kde.KWin.BlendChanges"),
+@@ -450,6 +465,7 @@ void KCMColors::save()
+     // This is deliberately blocking so that we ensure Kwin has processed the
+     // animation start event before we potentially trigger client side changes
+     QDBusConnection::sessionBus().call(msg);
++#endif
+ 
+     // We need to save the colors change first, to avoid a situation,
+     // when we announced that the color scheme has changed, but
+diff --git a/kcms/colors/colorsmodel.cpp b/kcms/colors/colorsmodel.cpp
+index 0cb899e..4b10ba7 100644
+--- a/kcms/colors/colorsmodel.cpp
++++ b/kcms/colors/colorsmodel.cpp
+@@ -11,6 +11,7 @@
+ 
+ #include <QCollator>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QStandardPaths>
+ 
+ #include <KColorScheme>
+diff --git a/kcms/colors/editor/CMakeLists.txt b/kcms/colors/editor/CMakeLists.txt
+index a61a2f8..7b7dca7 100644
+--- a/kcms/colors/editor/CMakeLists.txt
++++ b/kcms/colors/editor/CMakeLists.txt
+@@ -29,6 +29,7 @@ target_link_libraries(kcolorschemeeditor
+     Qt6::Widgets
+     KF6::WidgetsAddons
+     KF6::ColorScheme
++    KF6::ConfigCore
+     KF6::GuiAddons
+     KF6::I18n
+     KF6::CoreAddons
+diff --git a/kcms/colors/editor/kcolorschemeeditor.cpp b/kcms/colors/editor/kcolorschemeeditor.cpp
+index fe93551..056cf87 100644
+--- a/kcms/colors/editor/kcolorschemeeditor.cpp
++++ b/kcms/colors/editor/kcolorschemeeditor.cpp
+@@ -7,10 +7,13 @@
+ #include "scmeditordialog.h"
+ 
+ #include <QApplication>
++#include <QCommandLineOption>
+ #include <QCommandLineParser>
++#include <QStandardPaths>
+ #include <QTextStream>
+ 
+ #include <KAboutData>
++#include <KLocalizedString>
+ #include <KWindowSystem>
+ 
+ using namespace Qt::StringLiterals;
+@@ -64,7 +67,12 @@ int main(int argc, char *argv[])
+         dialog.setAttribute(Qt::WA_NativeWindow, true);
+     }
+ 
+-    KWindowSystem::setMainWindow(dialog.windowHandle(), attachHandle);
++#ifdef Q_OS_WIN // the settings page passes no window handle on Windows, and the dialog has no native window yet
++    if (!attachHandle.isEmpty())
++#endif
++    {
++        KWindowSystem::setMainWindow(dialog.windowHandle(), attachHandle);
++    }
+     QObject::connect(&dialog, &QDialog::finished, &app, &QApplication::quit);
+ 
+     dialog.show();
+diff --git a/kcms/colors/editor/scmeditordialog.cpp b/kcms/colors/editor/scmeditordialog.cpp
+index c07311d..d50f07e 100644
+--- a/kcms/colors/editor/scmeditordialog.cpp
++++ b/kcms/colors/editor/scmeditordialog.cpp
+@@ -10,9 +10,15 @@
+ #include "scmeditoroptions.h"
+ 
+ #include <QDebug>
++#include <QDialogButtonBox>
+ #include <QDir>
++#include <QFile>
+ #include <QInputDialog>
+ #include <QLineEdit>
++#include <QPushButton>
++#include <QRegularExpression>
++#include <QStandardPaths>
++#include <QTextStream>
+ #include <QUrl>
+ 
+ #include <KConfigGroup>
+diff --git a/kcms/desktoptheme/CMakeLists.txt b/kcms/desktoptheme/CMakeLists.txt
+index dd0bfbf..ae97222 100644
+--- a/kcms/desktoptheme/CMakeLists.txt
++++ b/kcms/desktoptheme/CMakeLists.txt
+@@ -19,6 +19,7 @@ kcmutils_generate_module_data(kcm_desktoptheme
+ kconfig_add_kcfg_files(kcm_desktoptheme desktopthemesettings.kcfgc GENERATE_MOC)
+ 
+ target_link_libraries(kcm_desktoptheme PRIVATE
++  Qt::DBus
+   Qt::Quick
+   KF6::CoreAddons
+   KF6::KCMUtils
+@@ -37,6 +38,8 @@ target_sources(plasma-apply-desktoptheme PRIVATE
+     themesmodel.cpp
+ )
+ target_link_libraries(plasma-apply-desktoptheme
++    Qt::Widgets
++    KF6::ConfigCore
+     KF6::CoreAddons
+     KF6::KCMUtils
+     KF6::I18n
+diff --git a/kcms/desktoptheme/kcm.cpp b/kcms/desktoptheme/kcm.cpp
+index 7b2ea73..8231769 100644
+--- a/kcms/desktoptheme/kcm.cpp
++++ b/kcms/desktoptheme/kcm.cpp
+@@ -30,7 +30,9 @@
+ #include <QStandardItemModel>
+ #include <QStandardPaths>
+ #include <QTemporaryFile>
++#include <QUrl>
+ #include <algorithm>
++#include <iterator>
+ 
+ #include "desktopthemedata.h"
+ #include "filterproxymodel.h"
+@@ -190,6 +192,7 @@ void KCMDesktopTheme::load()
+ 
+ void KCMDesktopTheme::save()
+ {
++#ifndef Q_OS_WIN // no KWin on Windows to blend the change
+     auto msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
+                                               QStringLiteral("/org/kde/KWin/BlendChanges"),
+                                               QStringLiteral("org.kde.KWin.BlendChanges"),
+@@ -199,6 +202,7 @@ void KCMDesktopTheme::save()
+     // This is deliberately blocking so that we ensure Kwin has processed the
+     // animation start event before we potentially trigger client side changes
+     QDBusConnection::sessionBus().call(msg);
++#endif
+ 
+     KQuickManagedConfigModule::save();
+     KSvg::ImageSet().setImageSetName(desktopThemeSettings()->name());
+diff --git a/kcms/desktoptheme/plasma-apply-desktoptheme.cpp b/kcms/desktoptheme/plasma-apply-desktoptheme.cpp
+index cc58e74..1a8867a 100644
+--- a/kcms/desktoptheme/plasma-apply-desktoptheme.cpp
++++ b/kcms/desktoptheme/plasma-apply-desktoptheme.cpp
+@@ -11,8 +11,10 @@
+ #include <KLocalizedString>
+ 
+ #include <QApplication>
++#include <QCommandLineOption>
+ #include <QCommandLineParser>
+ #include <QDebug>
++#include <QTextStream>
+ #include <QTimer>
+ 
+ using namespace Qt::StringLiterals;
+diff --git a/kcms/desktoptheme/themesmodel.cpp b/kcms/desktoptheme/themesmodel.cpp
+index 80dab37..a15b62a 100644
+--- a/kcms/desktoptheme/themesmodel.cpp
++++ b/kcms/desktoptheme/themesmodel.cpp
+@@ -12,6 +12,8 @@
+ 
+ #include <QCollator>
+ #include <QDir>
++#include <QFile>
++#include <QFileInfo>
+ #include <QStandardPaths>
+ 
+ #include <KColorScheme>
+@@ -156,7 +158,10 @@ void ThemesModel::load()
+         const QDir cd(ppath);
+         const QStringList &entries = cd.entryList(QDir::Dirs | QDir::Hidden | QDir::NoDotAndDotDot);
+         for (const QString &pack : entries) {
+-            const QString prefix = QStringLiteral("%1%2%3%4metadata.").arg(ppath, QDir::separator(), pack, QDir::separator());
++            // Always '/': the code below takes the theme name out of this path by looking for
++            // slashes. With QDir::separator() every theme is called "plasma" on Windows, and
++            // only the first one gets into the list.
++            const QString prefix = QStringLiteral("%1/%2/metadata.").arg(ppath, pack);
+ 
+             QString _metadata = QStringLiteral("%1json").arg(prefix);
+             if (QFile::exists(_metadata)) {
+diff --git a/kcms/icons/CMakeLists.txt b/kcms/icons/CMakeLists.txt
+index e3ba195..b379845 100644
+--- a/kcms/icons/CMakeLists.txt
++++ b/kcms/icons/CMakeLists.txt
+@@ -28,7 +28,7 @@ file(GENERATE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/config.h CONTENT "#define CMAKE
+ 
+ add_executable(plasma-changeicons changeicons.cpp iconssettings.cpp)
+ kconfig_add_kcfg_files(plasma-changeicons iconssettingsbase.kcfgc GENERATE_MOC)
+-target_link_libraries(plasma-changeicons PRIVATE Qt::Core KF6::KIOWidgets KF6::KCMUtils KF6::IconThemes KF6::I18n)
++target_link_libraries(plasma-changeicons PRIVATE Qt::Core Qt::Widgets KF6::CoreAddons KF6::KIOWidgets KF6::KCMUtils KF6::IconThemes KF6::I18n)
+ 
+ ecm_qt_declare_logging_category(plasma-changeicons
+     HEADER plasma_changeicons_debug.h
+@@ -40,8 +40,20 @@ ecm_qt_declare_logging_category(plasma-changeicons
+ 
+ install(FILES iconssettingsbase.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+ 
+-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/icons.knsrc ${CMAKE_BINARY_DIR}/icons.knsrc)
++if(WIN32)
++    # The Windows package is relocatable: no absolute build path in the adoption command,
++    # and the helper goes next to the other executables, which are in PATH.
++    file(READ ${CMAKE_CURRENT_SOURCE_DIR}/icons.knsrc _icons_knsrc)
++    string(REPLACE "@CMAKE_INSTALL_FULL_LIBEXECDIR@/" "" _icons_knsrc "${_icons_knsrc}")
++    file(WRITE ${CMAKE_BINARY_DIR}/icons.knsrc "${_icons_knsrc}")
++else()
++    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/icons.knsrc ${CMAKE_BINARY_DIR}/icons.knsrc)
++endif()
+ install( FILES ${CMAKE_BINARY_DIR}/icons.knsrc DESTINATION ${KDE_INSTALL_KNSRCDIR} )
+ 
+-install(TARGETS plasma-changeicons DESTINATION ${KDE_INSTALL_LIBEXECDIR} )
++if(WIN32)
++    install(TARGETS plasma-changeicons DESTINATION ${KDE_INSTALL_BINDIR} )
++else()
++    install(TARGETS plasma-changeicons DESTINATION ${KDE_INSTALL_LIBEXECDIR} )
++endif()
+ 
+diff --git a/kcms/icons/iconsmodel.cpp b/kcms/icons/iconsmodel.cpp
+index c7b075c..3ee4930 100644
+--- a/kcms/icons/iconsmodel.cpp
++++ b/kcms/icons/iconsmodel.cpp
+@@ -13,6 +13,7 @@
+ #include "iconsmodel.h"
+ 
+ #include <QCollator>
++#include <QDebug>
+ #include <QFileIconProvider>
+ #include <QFileInfo>
+ 
+diff --git a/kcms/icons/iconssettings.cpp b/kcms/icons/iconssettings.cpp
+index ee471b0..0208ae9 100644
+--- a/kcms/icons/iconssettings.cpp
++++ b/kcms/icons/iconssettings.cpp
+@@ -8,6 +8,7 @@
+ #include <QDebug>
+ #include <QObject>
+ 
++#include <KIconLoader>
+ #include <KIconTheme>
+ #include <KSharedDataCache>
+ 
+diff --git a/kcms/icons/main.cpp b/kcms/icons/main.cpp
+index 84c99f9..1b3d01d 100644
+--- a/kcms/icons/main.cpp
++++ b/kcms/icons/main.cpp
+@@ -18,14 +18,18 @@
+ 
+ #include <QDBusConnection>
+ #include <QDBusMessage>
++#include <QEventLoop>
+ #include <QGuiApplication>
+ #include <QPainter>
++#include <QPixmap>
+ #include <QPixmapCache>
+ #include <QProcess>
+ #include <QQuickItem>
+ #include <QQuickWindow>
++#include <QStandardPaths>
+ #include <QStringList>
+ #include <QSvgRenderer>
++#include <QUrl>
+ 
+ #include <KConfigGroup>
+ #include <KIconLoader>
+@@ -40,7 +44,9 @@
+ #include <KIO/FileCopyJob>
+ 
+ #include <algorithm>
++#ifndef Q_OS_WIN
+ #include <unistd.h> // for unlink
++#endif
+ 
+ #include "iconsdata.h"
+ #include "iconsmodel.h"
+diff --git a/kcms/lookandfeel/CMakeLists.txt b/kcms/lookandfeel/CMakeLists.txt
+index 199ebe2..573d987 100644
+--- a/kcms/lookandfeel/CMakeLists.txt
++++ b/kcms/lookandfeel/CMakeLists.txt
+@@ -1,6 +1,8 @@
+ add_definitions(-DTRANSLATION_DOMAIN=\"kcm_lookandfeel\")
+ 
+-add_subdirectory(kded)
++if(NOT WIN32) # day/night switcher: a kded module, and KDED is not built on Windows
++    add_subdirectory(kded)
++endif()
+ add_subdirectory(tool)
+ 
+ kcmutils_add_qml_kcm(kcm_lookandfeel)
+@@ -18,6 +20,7 @@ target_link_libraries(kcm_lookandfeel PRIVATE
+     KF6::KCMUtils
+     KF6::KCMUtilsQuick
+     KF6::NewStuffCore
++    KF6::Package
+     PW::KLookAndFeel
+ )
+ 
+diff --git a/kcms/lookandfeel/kcm.cpp b/kcms/lookandfeel/kcm.cpp
+index e285bf2..e38ac9b 100644
+--- a/kcms/lookandfeel/kcm.cpp
++++ b/kcms/lookandfeel/kcm.cpp
+@@ -25,10 +25,15 @@
+ #include <QDBusConnection>
+ #include <QDBusMessage>
+ #include <QDBusPendingCall>
++#include <QDBusPendingCallWatcher>
+ #include <QDBusPendingReply>
+ #include <QDebug>
+ #include <QFileInfo>
++#include <QJSEngine>
++#include <QQmlEngine>
++#include <QStandardItem>
+ #include <QStandardPaths>
++#include <QUrl>
+ #include <algorithm>
+ 
+ using namespace Qt::StringLiterals;
+diff --git a/kcms/lookandfeel/tool/CMakeLists.txt b/kcms/lookandfeel/tool/CMakeLists.txt
+index 75528e9..de2fdfc 100644
+--- a/kcms/lookandfeel/tool/CMakeLists.txt
++++ b/kcms/lookandfeel/tool/CMakeLists.txt
+@@ -13,11 +13,15 @@ kconfig_target_kcfg_file(plasma-apply-lookandfeel
+ target_link_libraries(plasma-apply-lookandfeel PRIVATE
+     Qt::Widgets
+     KF6::ConfigGui
++    KF6::CoreAddons
+     KF6::I18n
++    KF6::Package
+     PW::KLookAndFeel
+ )
+ 
++if(NOT WIN32) # legacy lookandfeeltool symlink: Windows needs Developer Mode to create symlinks
+ ADD_CUSTOM_TARGET(plasma-apply-lookandfeel_link ALL
+                   COMMAND ${CMAKE_COMMAND} -E create_symlink ${KDE_INSTALL_FULL_BINDIR}/plasma-apply-lookandfeel ${CMAKE_CURRENT_BINARY_DIR}/lookandfeeltool)
+ install( FILES ${CMAKE_CURRENT_BINARY_DIR}/lookandfeeltool DESTINATION ${KDE_INSTALL_FULL_BINDIR}/ )
++endif()
+ install( TARGETS plasma-apply-lookandfeel ${KDE_INSTALL_TARGETS_DEFAULT_ARGS} )
+diff --git a/kcms/lookandfeel/tool/lnftool.cpp b/kcms/lookandfeel/tool/lnftool.cpp
+index 669466b..1b256bb 100644
+--- a/kcms/lookandfeel/tool/lnftool.cpp
++++ b/kcms/lookandfeel/tool/lnftool.cpp
+@@ -11,8 +11,11 @@
+ #include <iostream>
+ 
+ #include <QApplication>
++#include <QCommandLineOption>
+ #include <QCommandLineParser>
+ #include <QDebug>
++#include <QFile>
++#include <QFileInfo>
+ 
+ // Frameworks
+ #include <KAboutData>
+diff --git a/kcms/wallpaper/wallpapermodule.cpp b/kcms/wallpaper/wallpapermodule.cpp
+index 06ef4d1..09fc9c8 100644
+--- a/kcms/wallpaper/wallpapermodule.cpp
++++ b/kcms/wallpaper/wallpapermodule.cpp
+@@ -20,14 +20,18 @@
+ 
+ #include <QAbstractItemModel>
+ #include <QApplication>
++#include <QColor>
+ #include <QDBusArgument>
+ #include <QDBusConnection>
+ #include <QDBusMetaType>
+ #include <QFile>
++#include <QGuiApplication>
+ #include <QQmlEngine>
+ #include <QQuickItem>
+ #include <QQuickWindow>
+ #include <QScreen>
++#include <QStandardPaths>
++#include <QUuid>
+ #include <QWindow>
+ 
+ K_PLUGIN_CLASS_WITH_JSON(WallpaperModule, "kcm_wallpaper.json")
+@@ -119,7 +123,11 @@ void WallpaperModule::connectToPlasmaShell()
+                                                                  this,
+                                                                  SLOT(onWallpaperChanged(uint)));
+     if (!connected) {
++#ifdef Q_OS_WIN // System Settings can be started without a session bus: do not abort the whole application
++        qCWarning(KCM_WALLPAPER_DEBUG) << "Could not connect to dbus service org.kde.plasmashell";
++#else
+         qCFatal(KCM_WALLPAPER_DEBUG) << "Could not connect to dbus service org.kde.plasmashell";
++#endif
+     }
+ }
+ 
+@@ -135,9 +143,16 @@ void WallpaperModule::disconnectFromPlasmaShell()
+ 
+ void WallpaperModule::onScreenChanged()
+ {
++#ifdef Q_OS_WIN
++    // The activity manager may not be running on Windows. The desktop containments then
++    // belong to no activity: take the one of the selected screen whatever its activity.
++    const bool anyActivity = m_activityId.isEmpty() || m_activityId == QUuid().toString();
++#else
++    const bool anyActivity = false;
+     if (m_activityId.isEmpty() || m_activityId == QUuid().toString()) {
+         return;
+     }
++#endif
+ 
+     if (m_selectedScreen == nullptr) {
+         return;
+@@ -154,7 +169,12 @@ void WallpaperModule::onScreenChanged()
+ 
+     for (const auto &contIndex : containmentsGroup.groupList()) {
+         const auto contConfig = containmentsGroup.group(contIndex);
+-        if (m_activityId != contConfig.readEntry("activityId")) {
++        if (anyActivity) {
++            // Panels have a lastScreen too: keep the desktop containments (Plasma::Types::Planar)
++            if (contConfig.readEntry("formfactor", 0) != 0) {
++                continue;
++            }
++        } else if (m_activityId != contConfig.readEntry("activityId")) {
+             continue;
+         }
+ 
+@@ -169,6 +189,12 @@ void WallpaperModule::onScreenChanged()
+         }
+     }
+     Q_ASSERT(!m_containmentIdx.isEmpty());
++#ifdef Q_OS_WIN
++    if (m_containmentIdx.isEmpty()) {
++        // plasmashell has not written its layout yet
++        return;
++    }
++#endif
+ 
+     auto containmentConfigGroup = containmentsGroup.group(m_containmentIdx);
+     m_loadedWallpaperplugin = containmentConfigGroup.readEntry("wallpaperplugin");
+@@ -342,6 +368,13 @@ void WallpaperModule::save()
+         screenIds.append(uint(screenId));
+     }
+ 
++#ifdef Q_OS_WIN
++    if (!m_wallpaperConfiguration) {
++        // no desktop containment was found, so there is nothing to apply
++        return;
++    }
++#endif
++
+     QVariantMap params;
+     for (const auto &key : m_wallpaperConfiguration->keys()) {
+         const QVariant value = m_wallpaperConfiguration->value(key);
+@@ -384,6 +417,13 @@ void WallpaperModule::setAllScreens(const bool allScreens)
+ {
+     if (allScreens != m_allScreens) {
+         m_allScreens = allScreens;
++#ifdef Q_OS_WIN
++        if (!m_configLoader) {
++            // no desktop containment was found, so there is nothing to apply
++            Q_EMIT allScreensChanged();
++            return;
++        }
++#endif
+         setNeedsSave(m_allScreens || m_configLoader->isSaveNeeded() || m_loadedWallpaperplugin != m_currentWallpaperPlugin);
+         Q_EMIT allScreensChanged();
+     }
+diff --git a/kcms/wallpaper/wallpapermodule.h b/kcms/wallpaper/wallpapermodule.h
+index a1777fa..7fe4b73 100644
+--- a/kcms/wallpaper/wallpapermodule.h
++++ b/kcms/wallpaper/wallpapermodule.h
+@@ -79,7 +79,7 @@ private:
+     void disconnectFromPlasmaShell();
+ 
+     KSharedConfig::Ptr m_config;
+-    KConfigLoader *m_configLoader;
++    KConfigLoader *m_configLoader = nullptr;
+     KActivities::Consumer *const m_activityConsumer;
+     OutputOrderWatcher *m_outputOrderWatcher = nullptr;
+     WallpaperConfigModel *m_wallpaperConfigModel = nullptr;
+diff --git a/libklookandfeel/klookandfeelmanager.cpp b/libklookandfeel/klookandfeelmanager.cpp
+index da1d01e..360c27d 100644
+--- a/libklookandfeel/klookandfeelmanager.cpp
++++ b/libklookandfeel/klookandfeelmanager.cpp
+@@ -352,7 +352,14 @@ void KLookAndFeelManager::writeNewDefaults(KConfigGroup &group,
+     defaultGroup.sync();
+ 
+     if (m_mode == Mode::Apply) {
++#ifdef Q_OS_WIN
++        // startplasma puts kdedefaults/ in XDG_CONFIG_DIRS. Windows has neither, so nothing
++        // reads the values from there: reverting the key would lose the applied colour
++        // scheme, icons, widget style and Plasma style. Store them directly instead.
++        group.writeEntry(key, value, writeFlags);
++#else
+         group.revertToDefault(key, writeFlags);
++#endif
+         group.sync();
+     }
+ }

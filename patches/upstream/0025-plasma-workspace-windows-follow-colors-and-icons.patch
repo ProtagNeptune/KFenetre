@@ -1,0 +1,270 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: follow the chosen colors and icons on Windows
+
+plasmashell always used the Breeze icons and the light or dark colors of
+Windows: the KDE platform theme, which applies kdeglobals on Linux, does not
+exist on Windows. It now applies the icon theme and the color scheme chosen in
+System Settings, and follows changes while it runs. Until a color scheme is
+chosen, the colors keep following the light or dark mode of Windows.
+
+Adapted from plasma-windows by MKKrisz (plasma-workspace 0020 and 0031,
+https://github.com/MKKrisz/plasma-windows, a fork of ChPu437/plasma-windows).
+Left out: the widget style, which needs the Breeze style.
+
+diff --git a/shell/CMakeLists.txt b/shell/CMakeLists.txt
+index eebe8fb..a2c3103 100644
+--- a/shell/CMakeLists.txt
++++ b/shell/CMakeLists.txt
+@@ -142,6 +142,9 @@ if(WIN32)
+     target_include_directories(plasmashell PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/windows/layershell)
+     target_sources(plasmashell PRIVATE windows/layershell/LayerShellQt/window.h windows/layershell/LayerShellQt/zorder_win.cpp) # for AUTOMOC
+     target_link_libraries(plasmashell PRIVATE shell32 user32)
++    # colors and icon theme from kdeglobals (no KDE platform theme on Windows)
++    target_sources(plasmashell PRIVATE windowslook.cpp windowslook.h)
++    target_link_libraries(plasmashell PRIVATE KF6::ColorScheme)
+ else()
+     target_link_libraries(plasmashell PRIVATE LayerShellQt::Interface Plasma::KWaylandClient Qt::WaylandClient Wayland::Client)
+ endif()
+diff --git a/shell/main.cpp b/shell/main.cpp
+index 675eb97..f2dc97f 100644
+--- a/shell/main.cpp
++++ b/shell/main.cpp
+@@ -10,6 +10,9 @@
+ #include "debug.h"
+ #include "shellcorona.h"
+ #include "softwarerendernotifier.h"
++#ifdef Q_OS_WIN
++#include "windowslook.h"
++#endif
+ #ifdef WITH_KUSERFEEDBACKCORE
+ #include "userfeedback.h"
+ #endif
+@@ -133,10 +136,9 @@ int main(int argc, char *argv[])
+ 
+     app.setQuitOnLastWindowClosed(false);
+ #ifdef Q_OS_WIN
+-    // No KDE QPA platform theme on Windows: select the breeze icon theme installed next to the binaries.
+-    QIcon::setThemeSearchPaths(QIcon::themeSearchPaths() << QCoreApplication::applicationDirPath() + QStringLiteral("/data/icons"));
+-    QIcon::setThemeName(QStringLiteral("breeze"));
+-    QIcon::setFallbackThemeName(QStringLiteral("breeze"));
++    // No KDE QPA platform theme on Windows: apply the icon theme and the colors here, and follow System Settings.
++    WindowsLook::apply();
++    new WindowsLook(&app);
+ #endif
+ 
+     bool replace = false;
+diff --git a/shell/windowslook.cpp b/shell/windowslook.cpp
+new file mode 100644
+index 0000000..be1d66a
+--- /dev/null
++++ b/shell/windowslook.cpp
+@@ -0,0 +1,171 @@
++/*
++    SPDX-FileCopyrightText: 2026 Plasma Windows project
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#include "windowslook.h"
++
++#include <KColorScheme>
++#include <KConfigGroup>
++#include <KSharedConfig>
++
++#include <QApplication>
++#include <QDBusConnection>
++#include <QIcon>
++#include <QPalette>
++#include <QPixmapCache>
++#include <QQuickItem>
++#include <QQuickWindow>
++#include <QStandardPaths>
++#include <QStyleHints>
++
++namespace
++{
++// Same values as KGlobalSettings::ChangeType (see kcms/kcms-common_p.h)
++enum ChangeType {
++    PaletteChanged = 0,
++    StyleChanged = 2,
++    IconChanged = 4,
++};
++
++KSharedConfigPtr freshGlobals()
++{
++    KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
++    globals->reparseConfiguration();
++    // The application's own config includes kdeglobals, and other users of
++    // KColorScheme read the colors through it.
++    KSharedConfig::openConfig()->reparseConfiguration();
++    return globals;
++}
++
++// Without a KDE platform theme, KColorSchemeManager picks BreezeLight or
++// BreezeDark from the light or dark mode of Windows and names its file in the
++// KDE_COLOR_SCHEME_PATH property, which every KColorScheme without a config of
++// its own reads. Keep that until a color scheme was chosen in System Settings;
++// from then on point the property at kdeglobals.
++void applyColors(const KSharedConfigPtr &globals)
++{
++    const bool chosen = !KConfigGroup(globals, QStringLiteral("General")).readEntry("ColorScheme", QString()).isEmpty()
++        && globals->hasGroup(QStringLiteral("Colors:Window"));
++    if (chosen) {
++        qApp->setProperty("KDE_COLOR_SCHEME_PATH", QStringLiteral("kdeglobals"));
++        QApplication::setPalette(KColorScheme::createApplicationPalette(globals));
++    }
++    // Icons that a downloaded theme lacks come from Breeze, in the variant that suits the colors.
++    const bool dark = qGray(QApplication::palette().color(QPalette::Window).rgb()) < 128;
++    QIcon::setFallbackThemeName(dark ? QStringLiteral("breeze-dark") : QStringLiteral("breeze"));
++}
++
++// Qt does not look for icon themes where KDE keeps them on Windows: next to the
++// executable (bin/data) and, for downloaded ones, in %LOCALAPPDATA%/icons.
++void applyIconTheme(const KSharedConfigPtr &globals)
++{
++    const QStringList wanted{
++        QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/icons"),
++        QCoreApplication::applicationDirPath() + QStringLiteral("/data/icons"),
++    };
++    QStringList paths = QIcon::themeSearchPaths();
++    for (const QString &path : wanted) {
++        if (!paths.contains(path)) {
++            paths.append(path);
++        }
++    }
++    if (paths != QIcon::themeSearchPaths()) {
++        QIcon::setThemeSearchPaths(paths);
++    }
++
++    QString theme = KConfigGroup(globals, QStringLiteral("Icons")).readEntry("Theme", QString());
++    if (theme.isEmpty()) {
++        theme = QStringLiteral("breeze");
++    }
++    if (QIcon::themeName() != theme) {
++        QIcon::setThemeName(theme);
++        QPixmapCache::clear();
++    }
++}
++
++// Kirigami.Icon only loads its image again when the colors change. After a
++// change of the icon theme alone the panel would keep the old icons.
++void reloadIcons(QQuickItem *item)
++{
++    if (item->inherits("Icon")) {
++        item->polish();
++    }
++    const auto children = item->childItems();
++    for (QQuickItem *child : children) {
++        reloadIcons(child);
++    }
++}
++
++void reloadAllIcons()
++{
++    const auto windows = QGuiApplication::allWindows();
++    for (QWindow *window : windows) {
++        if (auto *quickWindow = qobject_cast<QQuickWindow *>(window)) {
++            reloadIcons(quickWindow->contentItem());
++        }
++    }
++}
++}
++
++WindowsLook::WindowsLook(QObject *parent)
++    : QObject(parent)
++{
++    // The signal comes once per icon group: wait for the last one.
++    m_reloadIconsTimer.setSingleShot(true);
++    m_reloadIconsTimer.setInterval(200);
++    connect(&m_reloadIconsTimer, &QTimer::timeout, this, []() {
++        reloadAllIcons();
++    });
++
++    QDBusConnection bus = QDBusConnection::sessionBus();
++    bus.connect(QString(),
++                QStringLiteral("/KGlobalSettings"),
++                QStringLiteral("org.kde.KGlobalSettings"),
++                QStringLiteral("notifyChange"),
++                this,
++                SLOT(notifyChange(int, int)));
++    bus.connect(QString(), QStringLiteral("/KIconLoader"), QStringLiteral("org.kde.KIconLoader"), QStringLiteral("iconChanged"), this, SLOT(iconChanged(int)));
++}
++
++void WindowsLook::apply()
++{
++    const auto applyAll = []() {
++        const KSharedConfigPtr globals = freshGlobals();
++        applyColors(globals);
++        applyIconTheme(globals);
++    };
++    applyAll();
++    // KIconThemes creates the KColorSchemeManager from a zero timer that was
++    // queued by the QApplication constructor: apply again after it.
++    QTimer::singleShot(0, qApp, applyAll);
++    // The manager also resets the colors when Windows switches between light and dark mode.
++    QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, qApp, applyAll, Qt::QueuedConnection);
++}
++
++void WindowsLook::notifyChange(int type, int arg)
++{
++    Q_UNUSED(arg)
++    switch (type) {
++    case PaletteChanged:
++    case StyleChanged:
++        applyColors(freshGlobals());
++        break;
++    case IconChanged:
++        iconChanged(0);
++        break;
++    default:
++        break;
++    }
++}
++
++void WindowsLook::iconChanged(int group)
++{
++    Q_UNUSED(group)
++    applyIconTheme(freshGlobals());
++    m_reloadIconsTimer.start();
++}
++
++#include "moc_windowslook.cpp"
+diff --git a/shell/windowslook.h b/shell/windowslook.h
+new file mode 100644
+index 0000000..75c7b34
+--- /dev/null
++++ b/shell/windowslook.h
+@@ -0,0 +1,32 @@
++/*
++    SPDX-FileCopyrightText: 2026 Plasma Windows project
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#pragma once
++
++#include <QObject>
++#include <QTimer>
++
++// On Linux the KDE platform theme applies the colors and the icon theme of
++// kdeglobals, and applies them again when System Settings changes them. Windows
++// has no such platform theme, so the shell does it itself: apply() sets the
++// current look, and an instance follows the D-Bus signals of the settings pages.
++class WindowsLook : public QObject
++{
++    Q_OBJECT
++public:
++    explicit WindowsLook(QObject *parent = nullptr);
++
++    // Call right after the QApplication is created, before any QML is loaded.
++    static void apply();
++
++private Q_SLOTS:
++    void notifyChange(int type, int arg);
++    void iconChanged(int group);
++
++private:
++    QTimer m_reloadIconsTimer;
++};

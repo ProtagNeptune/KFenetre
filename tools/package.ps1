@@ -49,7 +49,7 @@ $binFiles = @{}
 Get-ChildItem $bin -File | ForEach-Object { $binFiles[$_.Name.ToLowerInvariant()] = $_.FullName }
 
 # roots: runtime executables plus every plugin / QML module DLL
-$exeRoots = '^(plasmashell|dolphin|systemsettings|kfenetre-.*|dbus-.*|kioworker|kioexec|kiod6|kded6|kbuildsycoca6|kcmshell6|kquitapp6|kreadconfig6|kwriteconfig6|kpackagetool6|kglobalacceld|kactivitymanagerd|kmimetypefinder6|update-mime-database|qdbus|kdialog|kstart|ksvgtopng6|krunner|kdeinit.*|kf6-.*|kconf_update.*)\.exe$'
+$exeRoots = '^(plasmashell|dolphin|systemsettings|kfenetre-.*|dbus-.*|kioworker|kioexec|kiod6|kded6|kbuildsycoca6|kcmshell6|kquitapp6|kreadconfig6|kwriteconfig6|kpackagetool6|kglobalacceld|kactivitymanagerd|kmimetypefinder6|update-mime-database|qdbus|kdialog|kstart|ksvgtopng6|krunner|kdeinit.*|kf6-.*|kconf_update.*|plasma-apply-.*|plasma-changeicons|kcolorschemeeditor)\.exe$'
 $roots = @()
 $roots += Get-ChildItem $bin -File -Filter *.exe | Where-Object { $_.Name -match $exeRoots } | ForEach-Object FullName
 foreach ($d in "plugins", "qml") {
@@ -94,7 +94,7 @@ if (Test-Path "$CraftRoot\bin\kconf_update_bin") { Copy-Tree "bin\kconf_update_b
 
 Copy-Item "$repo\tools\*.cmd", "$repo\tools\*.ps1" "$stage\tools\" -Exclude probe-*.ps1, package.ps1, ci-build.ps1
 Copy-Item "$repo\installer\install.ps1", "$repo\installer\uninstall.ps1" $stage
-Copy-Item "$repo\README.md", "$repo\LICENSES" $stage -Recurse -ErrorAction SilentlyContinue
+Copy-Item "$repo\README.md", "$repo\CREDITS.md", "$repo\LICENSES" $stage -Recurse -ErrorAction SilentlyContinue
 $size = (Get-ChildItem $stage -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 Write-Host ("staged {0:N0} MB in {1}" -f $size, $stage)
 if (-not $NoZip) {

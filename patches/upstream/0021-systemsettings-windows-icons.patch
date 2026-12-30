@@ -1,0 +1,77 @@
+From: KFenetre
+Subject: [PATCH] systemsettings 6.8.4: icons on Windows
+
+System Settings showed no icons on Windows: no window icon, no sidebar icons,
+no search or menu icons. Dolphin, from the same package, showed them.
+
+Cause, from reading the code: Windows has no KDE platform theme, which is what
+selects the icon theme for Qt on a Plasma desktop. System Settings relies on
+it: its main() neither selects an icon theme nor calls KIconTheme::initTheme(),
+so QIcon::fromTheme() has no theme to look in. [Icons] Theme=breeze in
+kdeglobals is a KDE setting, which Qt does not read by itself. plasmashell
+selects Breeze itself since 0003, and Dolphin calls KIconTheme::initTheme(),
+which is how KDE applications get the Breeze icons (KF6BreezeIcons) and the KDE
+icon engine outside Plasma.
+
+Fix, on Windows only:
+- call KIconTheme::initTheme() before the application object is created, as
+  Dolphin does;
+- select the icon theme right after the application object exists: the one
+  from kdeglobals, Breeze by default, with bin/data/icons as an extra search
+  path, as plasmashell does in 0003. The window icon and the sidebar are
+  created before the event loop runs, so they must not depend on a theme that
+  is selected later.
+
+diff --git a/app/main.cpp b/app/main.cpp
+index 5b1834d..7f47c17 100644
+--- a/app/main.cpp
++++ b/app/main.cpp
+@@ -22,8 +22,24 @@
+ #include "SettingsBase.h"
+ #include "kcmmetadatahelpers.h"
+ 
++#ifdef Q_OS_WIN
++#include <KConfigGroup>
++#include <KIconTheme>
++#include <KSharedConfig>
++#include <QIcon>
++#include <QStringList>
++#endif
++
+ int main(int argc, char *argv[])
+ {
++#ifdef Q_OS_WIN
++    // Windows has no KDE platform theme, so nothing selects an icon theme for Qt: every
++    // QIcon::fromTheme() was empty (window icon, sidebar, search field, toolbar).
++    // Like Dolphin and Kate: load the Breeze icons and the KDE icon engine.
++    // Must be called before the application object is created.
++    KIconTheme::initTheme();
++#endif
++
+     auto format = QSurfaceFormat::defaultFormat();
+     format.setOption(QSurfaceFormat::ResetNotification);
+     QSurfaceFormat::setDefaultFormat(format);
+@@ -50,6 +66,23 @@ int main(int argc, char *argv[])
+     QCoreApplication::setApplicationName(binaryName);
+ 
+     QApplication application(argc, argv);
++#ifdef Q_OS_WIN
++    {
++        // The window icon and the QML sidebar are created before the event loop runs, so do
++        // not wait for initTheme() to select the theme: select it now, as plasmashell does.
++        // The theme from kdeglobals, Breeze by default, also found next to the executable.
++        const QString bundledIcons = QCoreApplication::applicationDirPath() + QStringLiteral("/data/icons");
++        QStringList iconPaths = QIcon::themeSearchPaths();
++        if (!iconPaths.contains(bundledIcons)) {
++            iconPaths.append(bundledIcons);
++            QIcon::setThemeSearchPaths(iconPaths);
++        }
++        const KConfigGroup iconsGroup(KSharedConfig::openConfig(QStringLiteral("kdeglobals")), QStringLiteral("Icons"));
++        const QString iconTheme = iconsGroup.readEntry("Theme", QStringLiteral("breeze"));
++        QIcon::setThemeName(iconTheme.isEmpty() ? QStringLiteral("breeze") : iconTheme);
++        QIcon::setFallbackThemeName(QStringLiteral("breeze"));
++    }
++#endif
+     // The ki18n application domain must be set before we make any i18n() calls.
+     KLocalizedString::setApplicationDomain(QByteArrayLiteral("systemsettings"));
+ 

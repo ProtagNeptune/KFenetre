@@ -95,7 +95,7 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0023") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0025") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
@@ -173,7 +173,12 @@ EndStep
 
 foreach ($b in $later) { Build-Patched $b }
 # Applications (their dependencies are all installed by now)
-Step "Dolphin and System Settings"; Invoke-Craft kde/frameworks/tier2/kauth; Invoke-Craft dolphin systemsettings; EndStep
+Step "Dolphin and System Settings"; Invoke-Craft kde/frameworks/tier2/kauth; Invoke-Craft dolphin; EndStep
+Build-Patched @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021") }
+# Breeze has the color schemes that the Colors and Global Theme pages offer. The rest works without them.
+Step "Breeze color schemes"
+try { Invoke-Craft kde/plasma/breeze } catch { Write-Host "::warning::Breeze was not built, the Colors page will be empty: $_" }
+EndStep
 # Not patched but built from the overlays
 foreach ($pkg in "kauth", "krunner", "breeze-icons", "knighttime") { Step "Build $pkg"; Invoke-Craft $pkg; EndStep }
 
