@@ -12,7 +12,12 @@ libtaskmanager:
   foreground window. This was in KFenetre's src/taskmanager copy of the model,
   but missing from patch 0003, so it was never built.
 - Clear "demands attention" on every activation, look up icons again shortly
-  after a window appears, and log when Windows refuses an activation.
+  after a window appears.
+- When Windows refuses to activate a window, try again attached to the input
+  of the foreground window, then after an unassigned key press, and log it if
+  that fails too.
+- No task is active while the launcher or an applet popup has the keyboard, or
+  once the active window is minimized: a click on its button brings it back.
 
 applets/systemtray:
 - Before passing a click to a StatusNotifierItem, let the app behind it take the
@@ -20,7 +25,7 @@ applets/systemtray:
 
 Credits: the AppUserModelID and AppsFolder lookups, the uncloak events and the
 tray foreground rights are adapted from the MKKrisz plasma-windows fork
-(plasma-workspace 0018 and 0027, kwindowsystem 0003), by the Plasma Windows
+(plasma-workspace 0018, 0026, 0027 and 0029, kwindowsystem 0003), by the Plasma Windows
 contributors.
 
 diff --git a/applets/systemtray/statusnotifieritemsource.cpp b/applets/systemtray/statusnotifieritemsource.cpp
@@ -82,10 +87,10 @@ index 85e727a..0111c1f 100644
  
  set_target_properties(taskmanager PROPERTIES
 diff --git a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
-index 3e1e8c4..a466eac 100644
+index 3e1e8c4..058c20f 100644
 --- a/libtaskmanager/windows/windowstasksmodel.cpp
 +++ b/libtaskmanager/windows/windowstasksmodel.cpp
-@@ -1,28 +1,46 @@
+@@ -1,28 +1,48 @@
  /*
      SPDX-FileCopyrightText: 2026 KFenetre contributors
 +    SPDX-FileCopyrightText: 2026 Plasma Windows contributors
@@ -114,15 +119,17 @@ index 3e1e8c4..a466eac 100644
  #include <QScreen>
 +#include <QTimer>
  #include <QUrl>
- 
++#include <QWindow>
++
 +#include <KApplicationTrader>
 +#include <KService>
 +#include <KSycoca>
-+
+ 
  #include <algorithm>
 +#include <cstring>
 +#include <cwchar>
 +#include <string>
++#include <utility>
 +
 +// last: these headers define macros such as "interface" and "small"
 +#ifndef WIN32_LEAN_AND_MEAN
@@ -138,7 +145,7 @@ index 3e1e8c4..a466eac 100644
  
  namespace
  {
-@@ -36,6 +54,79 @@ constexpr WPARAM kFlash = 0x8006;
+@@ -36,6 +56,79 @@ constexpr WPARAM kFlash = 0x8006;
  
  const wchar_t kHookClass[] = L"KFenetreTasksShellHook";
  
@@ -218,7 +225,7 @@ index 3e1e8c4..a466eac 100644
  QIcon windowIcon(HWND hwnd)
  {
      HICON hicon = nullptr;
-@@ -127,6 +218,153 @@ QString processPath(DWORD pid)
+@@ -127,6 +220,205 @@ QString processPath(DWORD pid)
      return path;
  }
  
@@ -369,10 +376,62 @@ index 3e1e8c4..a466eac 100644
 +    return id;
 +}
 +
++/// One of our own popups that take the keyboard (launcher, tray and other applet popups). They belong to a panel;
++/// menus and tooltips do not count. From the MKKrisz plasma-windows fork (plasma-workspace 0029).
++bool isFocusPopup(const QWindow *window)
++{
++    return window && window->transientParent() && window->type() != Qt::Popup && window->type() != Qt::ToolTip;
++}
++
++bool isOwnFocusPopup(HWND hwnd)
++{
++    const QWindowList all = QGuiApplication::allWindows();
++    for (const QWindow *window : all) {
++        if (window->handle() && reinterpret_cast<HWND>(window->winId()) == hwnd) {
++            return isFocusPopup(window);
++        }
++    }
++    return false;
++}
++
++/// Brings a window to the front because the user asked for it. A click on the panel gives us the right to do so; a
++/// global shortcut does not always (the key went to another process), nor does a click while another app holds the
++/// foreground. The two fallbacks come from the MKKrisz plasma-windows fork (plasma-workspace 0026).
++void bringToForeground(HWND hwnd)
++{
++    if (GetForegroundWindow() == hwnd || SetForegroundWindow(hwnd)) {
++        return;
++    }
++    const HWND foreground = GetForegroundWindow();
++    // Share the input queue of the foreground window meanwhile, so that we count as the foreground process. Not with
++    // a hung window: our own input would wait for it.
++    const DWORD ownThread = GetCurrentThreadId();
++    const DWORD otherThread = foreground ? GetWindowThreadProcessId(foreground, nullptr) : 0;
++    bool ok = false;
++    if (otherThread && otherThread != ownThread && !IsHungAppWindow(foreground) && AttachThreadInput(ownThread, otherThread, TRUE)) {
++        BringWindowToTop(hwnd);
++        ok = SetForegroundWindow(hwnd);
++        AttachThreadInput(ownThread, otherThread, FALSE);
++    }
++    if (!ok) {
++        // The process that sent the last input may change the foreground window. 0xE8 is an unassigned key.
++        INPUT input[2] = {};
++        input[0].type = INPUT_KEYBOARD;
++        input[0].ki.wVk = 0xE8;
++        input[1] = input[0];
++        input[1].ki.dwFlags = KEYEVENTF_KEYUP;
++        SendInput(2, input, sizeof(INPUT));
++        ok = SetForegroundWindow(hwnd);
++    }
++    if (!ok) {
++        qCWarning(TASKMANAGER_DEBUG) << "Windows refused to activate window" << hwnd << "- the foreground window is" << GetForegroundWindow();
++    }
++}
++
  bool isCloaked(HWND hwnd)
  {
      BOOL cloaked = FALSE;
-@@ -186,6 +424,32 @@ public:
+@@ -186,6 +478,32 @@ public:
          q->beginInsertRows(QModelIndex(), windows.size(), windows.size());
          windows.append(hwnd);
          q->endInsertRows();
@@ -405,7 +464,7 @@ index 3e1e8c4..a466eac 100644
      }
  
      void remove(HWND hwnd)
-@@ -198,6 +462,8 @@ public:
+@@ -198,6 +516,8 @@ public:
          windows.removeAt(row);
          q->endRemoveRows();
          flashing.removeAll(hwnd);
@@ -414,7 +473,7 @@ index 3e1e8c4..a466eac 100644
          if (active == hwnd) {
              active = nullptr;
          }
-@@ -219,7 +485,11 @@ public:
+@@ -219,7 +539,20 @@ public:
          if (old && old != hwnd) {
              changed(old, {AbstractTasksModel::IsActive});
          }
@@ -424,10 +483,19 @@ index 3e1e8c4..a466eac 100644
 +            roles.append(AbstractTasksModel::IsDemandingAttention);
 +        }
 +        changed(hwnd, roles);
++    }
++
++    /// No task is active: one of our popups has the keyboard, or the active window was minimized. Otherwise a click
++    /// on the button of the window used before would minimize it instead of bringing it back.
++    void clearActive()
++    {
++        if (const HWND old = std::exchange(active, nullptr)) {
++            changed(old, {AbstractTasksModel::IsActive});
++        }
      }
  
      void handleShellHook(WPARAM what, LPARAM lparam)
-@@ -237,8 +507,6 @@ public:
+@@ -237,8 +570,6 @@ public:
              // The activated window may only now become eligible (e.g. late title).
              add(hwnd);
              setActive(hwnd);
@@ -436,7 +504,7 @@ index 3e1e8c4..a466eac 100644
              break;
          case kRedraw:
              if (rowOf(hwnd) < 0) {
-@@ -247,6 +515,7 @@ public:
+@@ -247,6 +578,7 @@ public:
              changed(hwnd, {Qt::DisplayRole, AbstractTasksModel::IsMinimized, AbstractTasksModel::IsMaximized});
              break;
          case kFlash:
@@ -444,7 +512,7 @@ index 3e1e8c4..a466eac 100644
              if (!flashing.contains(hwnd)) {
                  flashing.append(hwnd);
              }
-@@ -267,8 +536,23 @@ public:
+@@ -267,8 +599,23 @@ public:
          return DefWindowProcW(hwnd, msg, wp, lp);
      }
  
@@ -468,7 +536,7 @@ index 3e1e8c4..a466eac 100644
          WNDCLASSW wc{};
          wc.lpfnWndProc = &Private::hookProc;
          wc.hInstance = GetModuleHandleW(nullptr);
-@@ -292,12 +576,49 @@ public:
+@@ -292,12 +639,61 @@ public:
                  return TRUE;
              },
              reinterpret_cast<LPARAM>(this));
@@ -495,15 +563,27 @@ index 3e1e8c4..a466eac 100644
 +            if (!fg) {
 +                return;
 +            }
++            if (isOwnFocusPopup(fg)) {
++                clearActive();
++                return;
++            }
 +            HWND root = GetAncestor(fg, GA_ROOTOWNER);
 +            if (root) {
 +                fg = root;
 +            }
 +            if (fg != active && rowOf(fg) >= 0) {
 +                setActive(fg);
++            } else if (active && IsIconic(active)) {
++                clearActive();
 +            }
 +        });
 +        poll->start();
++        // Do not wait for the next poll when the launcher or an applet opens.
++        QObject::connect(qGuiApp, &QGuiApplication::focusWindowChanged, q, [this](QWindow *window) {
++            if (isFocusPopup(window)) {
++                clearActive();
++            }
++        });
      }
  
      void stop()
@@ -518,7 +598,7 @@ index 3e1e8c4..a466eac 100644
          if (hookWindow) {
              DeregisterShellHookWindow(hookWindow);
              SetWindowLongPtrW(hookWindow, GWLP_USERDATA, 0);
-@@ -310,6 +631,9 @@ public:
+@@ -310,6 +706,9 @@ public:
      QList<HWND> windows;
      QList<HWND> flashing;
      QHash<HWND, QDateTime> lastActivated;
@@ -528,7 +608,7 @@ index 3e1e8c4..a466eac 100644
      HWND hookWindow = nullptr;
      HWND active = nullptr;
      UINT shellHookMessage = 0;
-@@ -353,19 +677,42 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
+@@ -353,19 +752,42 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
      switch (role) {
      case Qt::DisplayRole:
          return windowTitle(hwnd);
@@ -580,7 +660,7 @@ index 3e1e8c4..a466eac 100644
      }
      case WinIdList:
          return QVariantList{qulonglong(reinterpret_cast<quintptr>(hwnd))};
-@@ -399,9 +746,10 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
+@@ -399,11 +821,12 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
      case IsMaximizable:
      case IsMinimizable:
      case IsOnAllVirtualDesktops:
@@ -590,16 +670,17 @@ index 3e1e8c4..a466eac 100644
 +    case CanLaunchNewInstance:
 +        return !d->identity(hwnd).frame || d->identity(hwnd).service;
      case IsActive:
-         return hwnd == d->active;
+-        return hwnd == d->active;
++        return hwnd == d->active && !IsIconic(hwnd);
      case IsMaximized:
-@@ -447,7 +795,9 @@ void WindowsTasksModel::requestActivate(const QModelIndex &index)
+         return bool(IsZoomed(hwnd));
+     case IsMinimized:
+@@ -447,7 +870,7 @@ void WindowsTasksModel::requestActivate(const QModelIndex &index)
          if (IsIconic(hwnd)) {
              ShowWindow(hwnd, SW_RESTORE);
          }
 -        SetForegroundWindow(hwnd);
-+        if (!SetForegroundWindow(hwnd)) {
-+            qCWarning(TASKMANAGER_DEBUG) << "Windows refused to activate window" << hwnd << "- the foreground window is" << GetForegroundWindow();
-+        }
++        bringToForeground(hwnd);
      }
  }
  
