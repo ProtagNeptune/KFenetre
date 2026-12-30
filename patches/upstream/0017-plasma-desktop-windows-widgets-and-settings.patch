@@ -1,0 +1,554 @@
+From: KFenetre
+Subject: [PATCH] plasma-desktop 6.8.4: more widgets and settings pages on Windows
+
+Goes on top of 0007, which only built the launchers and the task managers.
+
+Widgets: build Trash, Window List, Pager, Activity Pager's engine, Activity
+Manager, Minimize All and Peek at Desktop. Without KWin, Peek at Desktop
+minimizes the windows through Win32 and brings them back on the next click.
+Explorer's own "show desktop" is not used, because it raises Explorer's desktop
+above Plasma's.
+
+Default panel: no pager (Plasma sees a single virtual desktop on Windows), no
+kimpanel, and no margins separator while plasma-workspace does not build it.
+The default launchers and favorites no longer name programs that are not
+shipped (Discover, Kontact, Info Center) or a browser placeholder in the task
+manager.
+
+System Settings: build the pages Quick Settings (landingpage), Shortcuts,
+Activities, Recent Files, Spell Check, General Behavior and, when KRunner is
+there, Plasma Search. Recent Files finds its QML file after the installation
+was moved. Also install the translations.
+
+Credits:
+- pager without the Wayland task model, and proof that the Quick Settings,
+  Shortcuts and General Behavior pages build with MSVC: MKKrisz, plasma-windows
+  (GPL-2.0)
+- default launchers and favorites without Linux-only programs:
+  xXKuroiKenshiXx, Plasma-in-Win11 (GPL-2.0)
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index fc77f4d..f19fb18 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -42,7 +42,7 @@ if(WIN32)
+     set(QT_MIN_VERSION_WIN "6.11.0")
+     find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS Quick QuickWidgets DBus Widgets Svg Concurrent Core5Compat ShaderTools Sql)
+     find_package(Qt6GuiPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
+-    find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS Crash Config I18n KCMUtils KIO Notifications CoreAddons GuiAddons DBusAddons WidgetsAddons Package IconThemes XmlGui Svg GlobalAccel Service WindowSystem ItemModels)
++    find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS Crash Config I18n KCMUtils KIO Notifications CoreAddons GuiAddons DBusAddons WidgetsAddons Package IconThemes XmlGui Svg GlobalAccel Service WindowSystem ItemModels Sonnet OPTIONAL_COMPONENTS Runner)
+     find_package(Plasma5Support ${PROJECT_DEP_VERSION} REQUIRED)
+     find_package(Plasma ${PROJECT_DEP_VERSION} REQUIRED)
+     find_package(PlasmaQuick ${PROJECT_DEP_VERSION} REQUIRED)
+@@ -62,6 +62,8 @@ if(WIN32)
+     add_subdirectory(toolboxes)
+     add_subdirectory(applets)
+     add_subdirectory(imports/activitymanager)
++    add_subdirectory(kcms)
++    ki18n_install(po)
+     feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
+     return()
+ endif()
+diff --git a/applets/CMakeLists.txt b/applets/CMakeLists.txt
+index 63732ac..3d08818 100644
+--- a/applets/CMakeLists.txt
++++ b/applets/CMakeLists.txt
+@@ -5,6 +5,13 @@ if(WIN32)
+     add_subdirectory(kickoff)
+     add_subdirectory(taskmanager)
+     plasma_install_package(icontasks org.kde.plasma.icontasks)
++    add_subdirectory(trash)
++    add_subdirectory(window-list)
++    add_subdirectory(pager)
++    add_subdirectory(showActivityManager)
++    add_subdirectory(minimizeall)
++    add_subdirectory(showdesktop)
++    # Left out: kimpanel (IBus/Fcitx), keyboardlayout and dwellclicker (KWin)
+     return()
+ endif()
+ add_subdirectory(kicker)
+diff --git a/applets/kicker/main.xml b/applets/kicker/main.xml
+index ef75337..21cc503 100644
+--- a/applets/kicker/main.xml
++++ b/applets/kicker/main.xml
+@@ -38,7 +38,7 @@
+     </entry>
+     <entry name="favoriteApps" type="StringList">
+       <label>List of general favorites. Supported values are menu id's (usually .desktop file names), special URLs that expand into default applications (e.g. preferred://browser), document URLs and KPeople contact URIs.</label>
+-      <default>preferred://browser,org.kde.kontact.desktop,systemsettings.desktop,org.kde.dolphin.desktop,org.kde.discover</default>
++      <default>preferred://browser,systemsettings.desktop,org.kde.dolphin.desktop</default>
+     </entry>
+     <entry name="favoriteSystemActions" type="StringList">
+       <label>List of system action favorites.</label>
+diff --git a/applets/kickoff/main.xml b/applets/kickoff/main.xml
+index 8f6a44e..a108851 100644
+--- a/applets/kickoff/main.xml
++++ b/applets/kickoff/main.xml
+@@ -19,7 +19,7 @@
+         </entry>
+         <entry name="favorites" type="StringList">
+             <label>List of general favorites. Supported values are menu id's (usually .desktop file names), special URLs that expand into default applications (e.g. preferred://browser), document URLs and KPeople contact URIs.</label>
+-            <default>preferred://browser,org.kde.kontact.desktop,systemsettings.desktop,org.kde.dolphin.desktop,org.kde.discover.desktop</default>
++            <default>preferred://browser,systemsettings.desktop,org.kde.dolphin.desktop</default>
+         </entry>
+         <entry name="systemFavorites" type="StringList">
+             <label>List of system action favorites.</label>
+@@ -35,7 +35,7 @@
+         </entry>
+         <entry name="systemApplications" type="StringList">
+             <label>List of applications at the top of the "Computer" tab.</label>
+-            <default>systemsettings.desktop,org.kde.kinfocenter.desktop,org.kde.discover.desktop</default>
++            <default>systemsettings.desktop</default>
+         </entry>
+         <entry name="paneSwap" type="Bool">
+             <label>Whether to swap the sidebar and content panes</label>
+diff --git a/applets/pager/pagermodel.cpp b/applets/pager/pagermodel.cpp
+index 6e476f3..d486bf9 100644
+--- a/applets/pager/pagermodel.cpp
++++ b/applets/pager/pagermodel.cpp
+@@ -9,9 +9,12 @@
+ #include "pagermodel.h"
+ #include "windowmodel.h"
+ 
++#include <abstracttasksmodel.h>
+ #include <activityinfo.h>
+ #include <virtualdesktopinfo.h>
++#ifndef Q_OS_WIN
+ #include <waylandtasksmodel.h>
++#endif
+ #include <windowtasksmodel.h>
+ 
+ #include <QDBusConnection>
+@@ -534,9 +537,13 @@ void PagerModel::drop(QMimeData *mimeData, int modifiers, const QVariant &itemId
+ 
+     bool ok = false;
+     QList<QModelIndex> indices;
++#ifndef Q_OS_WIN
+     if (KWindowSystem::isPlatformWayland()) {
+         indices = findWindows(TaskManager::WaylandTasksModel::winIdsFromMimeData(mimeData, &ok));
+     }
++#else
++    Q_UNUSED(findWindows)
++#endif
+     if (!ok) {
+         return;
+     }
+diff --git a/applets/showdesktop/CMakeLists.txt b/applets/showdesktop/CMakeLists.txt
+index c373a95..4a9b432 100644
+--- a/applets/showdesktop/CMakeLists.txt
++++ b/applets/showdesktop/CMakeLists.txt
+@@ -1,6 +1,8 @@
+ add_definitions(-DTRANSLATION_DOMAIN="plasma_applet_org.kde.plasma.showdesktop")
+ 
+-qt_add_dbus_interface(showdesktop_SRCS org.kde.KWin.xml kwin_interface)
++if(NOT WIN32)
++    qt_add_dbus_interface(showdesktop_SRCS org.kde.KWin.xml kwin_interface)
++endif()
+ 
+ plasma_add_applet(org.kde.plasma.showdesktop
+     QML_SOURCES
+@@ -23,3 +25,7 @@ target_link_libraries(org.kde.plasma.showdesktop PRIVATE
+      Qt::Quick
+      KF6::WindowSystem
+     )
++
++if(WIN32)
++    target_link_libraries(org.kde.plasma.showdesktop PRIVATE dwmapi user32)
++endif()
+diff --git a/applets/showdesktop/MinimizeAllController.qml b/applets/showdesktop/MinimizeAllController.qml
+index 1e35f0c..c8a6073 100644
+--- a/applets/showdesktop/MinimizeAllController.qml
++++ b/applets/showdesktop/MinimizeAllController.qml
+@@ -45,7 +45,11 @@ Controller {
+         enabled: controller.active
+ 
+         function onActiveTaskChanged() {
+-            
++            // Windows moves the focus between the windows while they are being minimized
++            if (Qt.platform.os === "windows" && tasksModel.activeTask.valid && controller.isMinimized(tasksModel.activeTask)) {
++                return;
++            }
++
+             /** QML bindings are not updated yet if the activity or desktop was 
+              * changed; we need to take the info from the TaskManager instead
+              * of reading activityDesktopId
+@@ -69,6 +73,12 @@ Controller {
+ 
+     property var activeClients: ({})
+ 
++    // The Windows backend of the task manager only reports IsMinimized
++    function isMinimized(idx): bool {
++        return tasksModel.data(idx, TaskManager.AbstractTasksModel.IsHidden)
++            || (Qt.platform.os === "windows" && tasksModel.data(idx, TaskManager.AbstractTasksModel.IsMinimized));
++    }
++
+     function activate() {
+         const clients = [];
+         activeClients[activityDesktopId] = tasksModel.activeTask.valid ? tasksModel.makePersistentModelIndex(tasksModel.activeTask.row) : null;
+@@ -78,7 +88,7 @@ Controller {
+             const desktops = tasksModel.data(idx, TaskManager.AbstractTasksModel.VirtualDesktops);
+ 
+             // When activities.length === 0 means on all activities. Same thing for desktops.length === 0 on wayland, wwhile on X11 [-1] means on all desktops
+-            if (!tasksModel.data(idx, TaskManager.AbstractTasksModel.IsHidden) &&
++            if (!isMinimized(idx) &&
+                 (activities.length === 0 || activities.includes(activityInfo.currentActivity)) &&
+                 (desktops.length === 0 || desktops[0] === -1 || desktops.includes(virtualDesktopInfo.currentDesktop))
+             ) {
+@@ -101,7 +111,7 @@ Controller {
+                 continue;
+             }
+             // if the user has restored it already, do nothing
+-            if (!tasksModel.data(idx, TaskManager.AbstractTasksModel.IsHidden)) {
++            if (!isMinimized(idx)) {
+                 continue;
+             }
+             tasksModel.requestToggleMinimized(idx);
+diff --git a/applets/showdesktop/showdesktop.cpp b/applets/showdesktop/showdesktop.cpp
+index 2539659..9a4d75e 100644
+--- a/applets/showdesktop/showdesktop.cpp
++++ b/applets/showdesktop/showdesktop.cpp
+@@ -6,6 +6,174 @@
+ 
+ #include "showdesktop.h"
+ 
++#ifdef Q_OS_WIN
++#include <QList>
++
++#include <utility>
++
++#include <qt_windows.h>
++
++#include <dwmapi.h>
++
++/*
++ * There is no KWin on Windows, so windows are minimized directly and remembered
++ * until they are brought back. Explorer's own "show desktop" is not usable: it
++ * raises Explorer's desktop above Plasma's desktop window.
++ *
++ * All the state is shared between the applets of the process, and only used from
++ * the GUI thread.
++ */
++namespace
++{
++QList<ShowDesktop *> s_instances;
++// Windows to bring back, topmost first
++QList<HWND> s_windows;
++bool s_showingDesktop = false;
++HWINEVENTHOOK s_foregroundHook = nullptr;
++HWINEVENTHOOK s_restoreHook = nullptr;
++
++// Same rules as the task manager
++bool isTaskbarWindow(HWND hwnd)
++{
++    if (!IsWindow(hwnd) || !IsWindowVisible(hwnd)) {
++        return false;
++    }
++    DWORD cloaked = 0;
++    if (SUCCEEDED(DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked) {
++        return false;
++    }
++    const LONG_PTR exStyle = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
++    if (exStyle & WS_EX_NOACTIVATE) {
++        return false;
++    }
++    if (!(exStyle & WS_EX_APPWINDOW) && ((exStyle & WS_EX_TOOLWINDOW) || GetWindow(hwnd, GW_OWNER))) {
++        return false;
++    }
++    return GetWindowTextLengthW(hwnd) > 0;
++}
++
++BOOL CALLBACK collectWindow(HWND hwnd, LPARAM)
++{
++    DWORD processId = 0;
++    GetWindowThreadProcessId(hwnd, &processId);
++    if (processId != GetCurrentProcessId() && !IsIconic(hwnd) && isTaskbarWindow(hwnd)) {
++        s_windows.append(hwnd);
++    }
++    return TRUE;
++}
++
++void stopWatching()
++{
++    if (s_foregroundHook) {
++        UnhookWinEvent(s_foregroundHook);
++        s_foregroundHook = nullptr;
++    }
++    if (s_restoreHook) {
++        UnhookWinEvent(s_restoreHook);
++        s_restoreHook = nullptr;
++    }
++}
++
++void setState(bool showingDesktop)
++{
++    if (s_showingDesktop == showingDesktop) {
++        return;
++    }
++    s_showingDesktop = showingDesktop;
++    const QList<ShowDesktop *> instances = s_instances;
++    for (ShowDesktop *instance : instances) {
++        Q_EMIT instance->showingDesktopChanged(showingDesktop);
++    }
++}
++
++// The desktop is no longer shown once a window was restored or opened
++void CALLBACK windowEvent(HWINEVENTHOOK hook, DWORD event, HWND hwnd, LONG object, LONG, DWORD, DWORD)
++{
++    if (!hook || (hook != s_foregroundHook && hook != s_restoreHook) || object != OBJID_WINDOW || !isTaskbarWindow(hwnd)) {
++        return;
++    }
++    // Minimizing the windows one by one moves the focus between them
++    if (event == EVENT_SYSTEM_FOREGROUND && (IsIconic(hwnd) || s_windows.contains(hwnd))) {
++        return;
++    }
++    stopWatching();
++    s_windows.clear();
++    setState(false);
++}
++
++void minimizeWindows()
++{
++    s_windows.clear();
++    EnumWindows(collectWindow, 0);
++    if (s_windows.isEmpty()) {
++        return;
++    }
++
++    constexpr DWORD flags = WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS;
++    s_foregroundHook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr, windowEvent, 0, 0, flags);
++    s_restoreHook = SetWinEventHook(EVENT_SYSTEM_MINIMIZEEND, EVENT_SYSTEM_MINIMIZEEND, nullptr, windowEvent, 0, 0, flags);
++
++    // Asynchronous, so that an application that hangs cannot block the shell
++    const HWND foreground = GetForegroundWindow();
++    for (HWND hwnd : std::as_const(s_windows)) {
++        if (hwnd != foreground) {
++            ShowWindowAsync(hwnd, SW_SHOWMINNOACTIVE);
++        }
++    }
++    if (s_windows.contains(foreground)) {
++        ShowWindowAsync(foreground, SW_MINIMIZE);
++    }
++    setState(true);
++}
++
++void restoreWindows()
++{
++    stopWatching();
++    const QList<HWND> windows = s_windows;
++    s_windows.clear();
++    // From bottom to top, to keep the stacking order
++    for (auto it = windows.crbegin(); it != windows.crend(); ++it) {
++        if (IsWindow(*it) && IsIconic(*it)) {
++            ShowWindowAsync(*it, SW_RESTORE);
++        }
++    }
++    setState(false);
++}
++} // namespace
++
++ShowDesktop::ShowDesktop(QObject *parent)
++    : QObject(parent)
++{
++    s_instances.append(this);
++}
++
++ShowDesktop::~ShowDesktop()
++{
++    s_instances.removeAll(this);
++    if (s_instances.isEmpty()) {
++        stopWatching();
++        s_windows.clear();
++        s_showingDesktop = false;
++    }
++}
++
++bool ShowDesktop::showingDesktop() const
++{
++    return s_showingDesktop;
++}
++
++void ShowDesktop::setShowingDesktop(bool showingDesktop)
++{
++    if (showingDesktop == s_showingDesktop) {
++        return;
++    }
++    if (showingDesktop) {
++        minimizeWindows();
++    } else {
++        restoreWindows();
++    }
++}
++#else
+ #include <KWindowSystem>
+ 
+ ShowDesktop::ShowDesktop(QObject *parent)
+@@ -38,6 +206,7 @@ void ShowDesktop::setShowingDesktop(bool showingDesktop)
+ 
+     Q_EMIT showingDesktopChanged(showingDesktop);
+ }
++#endif
+ 
+ void ShowDesktop::toggleDesktop()
+ {
+diff --git a/applets/showdesktop/showdesktop.h b/applets/showdesktop/showdesktop.h
+index e1d678b..090c664 100644
+--- a/applets/showdesktop/showdesktop.h
++++ b/applets/showdesktop/showdesktop.h
+@@ -9,7 +9,9 @@
+ #include <QObject>
+ #include <qqmlintegration.h>
+ 
++#ifndef Q_OS_WIN
+ #include "kwin_interface.h"
++#endif
+ 
+ class ShowDesktop : public QObject
+ {
+@@ -30,6 +32,8 @@ public:
+ Q_SIGNALS:
+     void showingDesktopChanged(bool showingDesktop);
+ 
++#ifndef Q_OS_WIN
+ private:
+     OrgKdeKWinInterface *m_interface;
++#endif
+ };
+diff --git a/applets/taskmanager/main.xml b/applets/taskmanager/main.xml
+index 8c3b687..fa1932d 100644
+--- a/applets/taskmanager/main.xml
++++ b/applets/taskmanager/main.xml
+@@ -104,7 +104,7 @@
+     </entry>
+     <entry name="launchers" type="StringList">
+       <label>The list of launcher tasks on the widget. Usually .desktop file or executable URLs. Special URLs such as preferred://browser that expand to default applications are supported.</label>
+-      <default>applications:systemsettings.desktop,applications:org.kde.discover.desktop,preferred://filemanager,preferred://browser</default>
++      <default>applications:systemsettings.desktop,preferred://filemanager</default>
+     </entry>
+     <entry name="middleClickAction" type="Enum">
+       <label>What to do on middle-mouse click on a task button.</label>
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index 9db9c83..e7ba794 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -1,5 +1,20 @@
+ remove_definitions(-DQT_NO_CAST_FROM_ASCII -DQT_STRICT_ITERATORS -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_KEYWORDS)
+ 
++if(WIN32)
++    # The other pages set up hardware or services that Windows controls, or
++    # programs that are not available there.
++    add_subdirectory(landingpage)
++    add_subdirectory(keys)
++    add_subdirectory(activities)
++    add_subdirectory(recentFiles)
++    add_subdirectory(spellchecking)
++    add_subdirectory(workspaceoptions)
++    if(TARGET KF6::Runner)
++        add_subdirectory(runners)
++    endif()
++    return()
++endif()
++
+ add_subdirectory(libkwindevices)
+ add_subdirectory( keyboard )
+ add_subdirectory( access )
+diff --git a/kcms/recentFiles/kcm_recentFiles.cpp b/kcms/recentFiles/kcm_recentFiles.cpp
+index 1db0985..f97eb50 100644
+--- a/kcms/recentFiles/kcm_recentFiles.cpp
++++ b/kcms/recentFiles/kcm_recentFiles.cpp
+@@ -17,6 +17,7 @@
+ #include <QQmlEngine>
+ 
+ #include <QQuickWidget>
++#include <QStandardPaths>
+ 
+ #include <KConfigDialogManager>
+ #include <KConfigGroup>
+@@ -95,7 +96,14 @@ RecentFilesKcm::RecentFilesKcm(QObject *parent, const KPluginMetaData &data)
+ 
+     d->viewExcludeddApplications->setClearColor(QGuiApplication::palette().window().color());
+     d->viewExcludeddApplications->rootContext()->setContextProperty(QStringLiteral("applicationModel"), d->excludedApplicationsModel);
++#ifdef Q_OS_WIN
++    // The installation can be moved, the path from the build is not valid then
++    const QString viewPath = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
++                                                    QStringLiteral("kcm_recentFiles/workspace/settings/qml/recentFiles/ExcludedApplicationView.qml"));
++    d->viewExcludeddApplications->setSource(QUrl::fromLocalFile(viewPath));
++#else
+     d->viewExcludeddApplications->setSource(QUrl::fromLocalFile(KAMD_KCM_DATADIR + QStringLiteral("/qml/recentFiles/ExcludedApplicationView.qml")));
++#endif
+ 
+     // React to changes
+ 
+diff --git a/kcms/runners/CMakeLists.txt b/kcms/runners/CMakeLists.txt
+index 3ed482d..c3a0e23 100644
+--- a/kcms/runners/CMakeLists.txt
++++ b/kcms/runners/CMakeLists.txt
+@@ -4,6 +4,12 @@
+ # KI18N Translation Domain for this library
+ add_definitions(-DTRANSLATION_DOMAIN=\"kcm_plasmasearch\")
+ 
++if(WIN32)
++    # Search plugins only: KRunner itself and its plugin installer are not available
++    add_subdirectory(plasmasearch)
++    return()
++endif()
++
+ add_subdirectory(krunner)
+ add_subdirectory(plasmasearch)
+ add_subdirectory(plugininstaller)
+diff --git a/kcms/runners/plasmasearch/ui/main.qml b/kcms/runners/plasmasearch/ui/main.qml
+index fcdf96c..88edb01 100644
+--- a/kcms/runners/plasmasearch/ui/main.qml
++++ b/kcms/runners/plasmasearch/ui/main.qml
+@@ -24,11 +24,12 @@ KCMUtils.ScrollViewKCM {
+             icon.name: "configure"
+             text: i18nc("@action:button in toolbar", "Configure KRunner…")
+             Accessible.name: text // https://bugreports.qt.io/browse/QTBUG-130360
++            visible: Qt.platform.os !== "windows"
+             onTriggered: kcm.showKRunnerKCM()
+         },
+         NewStuff.Action {
+             text: i18nc("@action:button in toolbar", "Get New Plugins…")
+-            visible: KAuthorized.authorize(KAuthorized.GHNS)
++            visible: Qt.platform.os !== "windows" && KAuthorized.authorize(KAuthorized.GHNS)
+             configFile: "krunner.knsrc"
+             onEntryEvent: (entry, event) => {
+                 if (event === NewStuff.Engine.StatusChangedEvent) {
+diff --git a/kcms/workspaceoptions/ui/main.qml b/kcms/workspaceoptions/ui/main.qml
+index 13c6b17..c654f9c 100644
+--- a/kcms/workspaceoptions/ui/main.qml
++++ b/kcms/workspaceoptions/ui/main.qml
+@@ -346,6 +346,7 @@ KCM.SimpleKCM {
+ 
+         Kirigami.FormGroup {
+             title: i18nc("@title:group", "Touch")
++            visible: Qt.platform.os !== "windows" // Implemented by KWin
+ 
+             Kirigami.FormEntry {
+                 title: i18nc("@title:group prefix radiobutton group", "Enable Tablet Mode:")
+diff --git a/layout-templates/CMakeLists.txt b/layout-templates/CMakeLists.txt
+index ff840bb..177e355 100644
+--- a/layout-templates/CMakeLists.txt
++++ b/layout-templates/CMakeLists.txt
+@@ -1,3 +1,22 @@
+ plasma_install_package(org.kde.plasma.desktop.defaultPanel org.kde.plasma.desktop.defaultPanel layout-templates layout-template)
+ plasma_install_package(org.kde.plasma.desktop.emptyPanel org.kde.plasma.desktop.emptyPanel layout-templates layout-template)
++
++if(WIN32)
++    # Windows has a single virtual desktop for Plasma and no IBus/Fcitx panel, so
++    # the default panel comes without the pager and kimpanel. The global menu bar
++    # template is not useful either.
++    set(_layout "org.kde.plasma.desktop.defaultPanel/contents/layout.js")
++    file(READ "${_layout}" _layout_js)
++    string(REPLACE "panel.addWidget(\"org.kde.plasma.pager\")" "" _layout_js "${_layout_js}")
++    string(REPLACE "panel.addWidget(\"org.kde.plasma.kimpanel\");" "" _layout_js "${_layout_js}")
++    # Built by plasma-workspace, but not yet on Windows
++    if(NOT EXISTS "${KDE_INSTALL_FULL_PLUGINDIR}/plasma/applets/org.kde.plasma.marginsseparator.dll")
++        string(REPLACE "panel.addWidget(\"org.kde.plasma.marginsseparator\")" "" _layout_js "${_layout_js}")
++    endif()
++    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/windows/layout.js" "${_layout_js}")
++    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/windows/layout.js"
++        DESTINATION ${KDE_INSTALL_DATADIR}/${PLASMA_RELATIVE_DATA_INSTALL_DIR}/layout-templates/org.kde.plasma.desktop.defaultPanel/contents)
++    return()
++endif()
++
+ plasma_install_package(org.kde.plasma.desktop.appmenubar org.kde.plasma.desktop.appmenubar layout-templates layout-template)
