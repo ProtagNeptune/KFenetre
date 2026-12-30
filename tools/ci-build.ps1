@@ -90,6 +90,7 @@ $builds = @(
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019") },
+    @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
     @{ pkg = "plasma-activities-stats"; target = $PlasmaTarget;     patches = @("0004") },
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },

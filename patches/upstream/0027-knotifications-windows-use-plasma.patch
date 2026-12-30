@@ -1,0 +1,276 @@
+From: KFenetre
+Subject: [PATCH] knotifications 6.33.0: use Plasma's notifications on Windows
+
+On Windows, KDE applications always showed Windows toasts, through SnoreToast.
+While a notification server is on the session bus, as when Plasma is running,
+they now send their notifications to it, like on Linux. Without one they still
+use toasts. The backend is chosen for each notification.
+
+Notification sounds are left out: they need libcanberra.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index a82bdb8..76271c4 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -72,6 +72,11 @@ if (WIN32)
+     cmake_dependent_option(WITH_SNORETOAST "for the Windows Toast Notifications" ON
+                            "Qt6Network_FOUND;LibSnoreToast_FOUND" OFF
+     )    
++    # Use the notification server of Plasma while it is running
++    find_package(Qt6 ${REQUIRED_QT_VERSION} CONFIG QUIET OPTIONAL_COMPONENTS DBus)
++    if (WITH_SNORETOAST AND TARGET Qt6::DBus)
++        set(WITH_WINDOWS_DBUS TRUE)
++    endif()
+ endif()
+ 
+ find_package(KF6Config ${KF_DEP_VERSION} REQUIRED)
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 783b19f..34291f7 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -40,6 +40,17 @@ if (WITH_SNORETOAST)
+     target_sources(KF6Notifications PRIVATE notifybysnore.cpp)
+ endif ()
+ 
++if (WITH_WINDOWS_DBUS)
++    target_sources(KF6Notifications PRIVATE
++        imageconverter.cpp
++        notifybypopup.cpp
++        notifybywindows.cpp
++    )
++    qt_add_dbus_interface(knotifications_windows_dbus_SRCS org.freedesktop.Notifications.xml notifications_interface)
++    target_sources(KF6Notifications PRIVATE ${knotifications_windows_dbus_SRCS})
++    target_link_libraries(KF6Notifications PRIVATE Qt6::DBus)
++endif()
++
+ if (APPLE)
+     target_sources(KF6Notifications PRIVATE notifybymacosnotificationcenter.mm)
+ endif()
+diff --git a/src/config-knotifications.h.cmake b/src/config-knotifications.h.cmake
+index 2a12930..c985c0a 100644
+--- a/src/config-knotifications.h.cmake
++++ b/src/config-knotifications.h.cmake
+@@ -1 +1,2 @@
+ #cmakedefine WITH_SNORETOAST
++#cmakedefine WITH_WINDOWS_DBUS
+diff --git a/src/knotificationmanager.cpp b/src/knotificationmanager.cpp
+index 3f2f16d..0f1d7d5 100644
+--- a/src/knotificationmanager.cpp
++++ b/src/knotificationmanager.cpp
+@@ -30,6 +30,8 @@
+ #include "notifybyandroid.h"
+ #elif defined(Q_OS_MACOS)
+ #include "notifybymacosnotificationcenter.h"
++#elif defined(WITH_WINDOWS_DBUS)
++#include "notifybywindows.h"
+ #elif defined(WITH_SNORETOAST)
+ #include "notifybysnore.h"
+ #elif defined(HAVE_DBUS)
+@@ -197,6 +199,8 @@ void KNotificationManager::notify(KNotification *n)
+     if (!plugin) {
+ #if defined(Q_OS_ANDROID)
+         plugin = new NotifyByAndroid(this);
++#elif defined(WITH_WINDOWS_DBUS)
++        plugin = new NotifyByWindows(this);
+ #elif defined(WITH_SNORETOAST)
+         plugin = new NotifyBySnore(this);
+ #elif defined(Q_OS_MACOS)
+diff --git a/src/notifybypopup.cpp b/src/notifybypopup.cpp
+index 64ba9c3..59496dd 100644
+--- a/src/notifybypopup.cpp
++++ b/src/notifybypopup.cpp
+@@ -61,6 +61,11 @@ void NotifyByPopup::notify(KNotification *notification, const KNotifyConfig &not
+             }
+         }
+ 
++#ifdef Q_OS_WIN
++        if (!notifyConfig.actions().testFlag(KNotifyConfig::Popup)) {
++            finish(notification); // nothing to show, and no sound without libcanberra
++        }
++#else
+         if (notifyConfig.actions().testFlag(KNotifyConfig::Sound)) {
+             if (!m_audio) {
+                 m_audio = std::make_unique<NotifyByAudio>();
+@@ -68,6 +73,7 @@ void NotifyByPopup::notify(KNotification *notification, const KNotifyConfig &not
+ 
+             m_audio->notify(notification, notifyConfig);
+         }
++#endif
+     }
+ }
+ 
+@@ -78,9 +84,11 @@ void NotifyByPopup::update(KNotification *notification, const KNotifyConfig &not
+ 
+ void NotifyByPopup::close(KNotification *notification)
+ {
++#ifndef Q_OS_WIN
+     if (m_audio) {
+         m_audio->close(notification);
+     }
++#endif
+ 
+     m_notificationQueue.removeIf([notification](const auto &n) {
+         return n.first == notification;
+diff --git a/src/notifybypopup.h b/src/notifybypopup.h
+index a995157..173ae41 100644
+--- a/src/notifybypopup.h
++++ b/src/notifybypopup.h
+@@ -16,7 +16,9 @@
+ 
+ #include "notifications_interface.h"
+ 
++#ifndef Q_OS_WIN // needs libcanberra
+ #include "notifybyaudio.h"
++#endif
+ 
+ #include <utility>
+ 
+@@ -91,7 +93,9 @@ private:
+ 
+     org::freedesktop::Notifications m_dbusInterface;
+ 
++#ifndef Q_OS_WIN
+     std::unique_ptr<NotifyByAudio> m_audio;
++#endif
+ 
+     Q_DISABLE_COPY_MOVE(NotifyByPopup)
+ };
+diff --git a/src/notifybywindows.cpp b/src/notifybywindows.cpp
+new file mode 100644
+index 0000000..dc544d2
+--- /dev/null
++++ b/src/notifybywindows.cpp
+@@ -0,0 +1,83 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#include "notifybywindows.h"
++
++#include "knotification.h"
++#include "knotifyconfig.h"
++#include "notifybypopup.h"
++#include "notifybysnore.h"
++
++#include <QDBusConnection>
++#include <QDBusConnectionInterface>
++#include <QDBusReply>
++
++NotifyByWindows::NotifyByWindows(QObject *parent)
++    : KNotificationPlugin(parent)
++{
++}
++
++NotifyByWindows::~NotifyByWindows() = default;
++
++void NotifyByWindows::forwardSignals(KNotificationPlugin *plugin)
++{
++    connect(plugin, &KNotificationPlugin::finished, this, &KNotificationPlugin::finished);
++    connect(plugin, &KNotificationPlugin::actionInvoked, this, &KNotificationPlugin::actionInvoked);
++    connect(plugin, &KNotificationPlugin::xdgActivationTokenReceived, this, &KNotificationPlugin::xdgActivationTokenReceived);
++    connect(plugin, &KNotificationPlugin::replied, this, &KNotificationPlugin::replied);
++}
++
++KNotificationPlugin *NotifyByWindows::backend()
++{
++    bool serverRunning = false;
++    const QDBusConnection bus = QDBusConnection::sessionBus();
++    if (bus.isConnected()) {
++        const QDBusReply<bool> reply = bus.interface()->isServiceRegistered(QStringLiteral("org.freedesktop.Notifications"));
++        serverRunning = reply.isValid() && reply.value();
++    }
++    if (serverRunning) {
++        if (!m_popup) {
++            m_popup = new NotifyByPopup(this);
++            forwardSignals(m_popup);
++        }
++        return m_popup;
++    }
++    if (!m_toast) {
++        m_toast = new NotifyBySnore(this);
++        forwardSignals(m_toast);
++    }
++    return m_toast;
++}
++
++void NotifyByWindows::notify(KNotification *notification, const KNotifyConfig &notifyConfig)
++{
++    if (!m_backends.contains(notification)) {
++        connect(notification, &QObject::destroyed, this, [this](QObject *object) {
++            m_backends.remove(object);
++        });
++    }
++    KNotificationPlugin *plugin = backend();
++    m_backends.insert(notification, plugin);
++    plugin->notify(notification, notifyConfig);
++}
++
++void NotifyByWindows::update(KNotification *notification, const KNotifyConfig &notifyConfig)
++{
++    if (KNotificationPlugin *plugin = m_backends.value(notification)) {
++        plugin->update(notification, notifyConfig);
++    }
++}
++
++void NotifyByWindows::close(KNotification *notification)
++{
++    if (KNotificationPlugin *plugin = m_backends.value(notification)) {
++        plugin->close(notification);
++    } else {
++        finish(notification);
++    }
++}
++
++#include "moc_notifybywindows.cpp"
+diff --git a/src/notifybywindows.h b/src/notifybywindows.h
+new file mode 100644
+index 0000000..859f40b
+--- /dev/null
++++ b/src/notifybywindows.h
+@@ -0,0 +1,44 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#ifndef NOTIFYBYWINDOWS_H
++#define NOTIFYBYWINDOWS_H
++
++#include "knotificationplugin.h"
++
++#include <QHash>
++
++/*
++ * Shows a notification with the notification server on the session bus while
++ * there is one (Plasma is running), and as a Windows toast otherwise. This is
++ * decided for each notification, as Plasma can start and stop at any time.
++ */
++class NotifyByWindows : public KNotificationPlugin
++{
++    Q_OBJECT
++public:
++    explicit NotifyByWindows(QObject *parent = nullptr);
++    ~NotifyByWindows() override;
++
++    QString optionName() override
++    {
++        return QStringLiteral("Popup");
++    }
++    void notify(KNotification *notification, const KNotifyConfig &notifyConfig) override;
++    void update(KNotification *notification, const KNotifyConfig &notifyConfig) override;
++    void close(KNotification *notification) override;
++
++private:
++    KNotificationPlugin *backend();
++    void forwardSignals(KNotificationPlugin *plugin);
++
++    KNotificationPlugin *m_popup = nullptr;
++    KNotificationPlugin *m_toast = nullptr;
++    // which one shows a notification
++    QHash<QObject *, KNotificationPlugin *> m_backends;
++};
++
++#endif
