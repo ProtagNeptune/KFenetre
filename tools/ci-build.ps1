@@ -57,7 +57,7 @@ function Invoke-Craft {
 Step "Blueprint overlays"
 $bp = "$CraftRoot\etc\blueprints\locations\craft-blueprints-kde"
 Copy-Item -Recurse -Force "$repo\craft\blueprints\kde\*" "$bp\kde"
-# small edits to upstream blueprints (Windows platform flags, dropped kwin/kauth deps, KUserFeedback off)
+# small edits to upstream blueprints (Windows platform flags, dropped kwin/kauth deps, KUserFeedback off, no nonfree FFmpeg)
 git -C $bp apply --whitespace=nowarn "$repo\craft\blueprints\blueprint-edits.patch"
 if ($LASTEXITCODE) { throw "blueprint-edits.patch does not apply to the current blueprints" }
 # Craft can lag behind a Plasma point release: register $PlasmaTarget and make it the default, so that the Plasma
@@ -124,6 +124,24 @@ $early = $builds | Select-Object -First 2
 $later = $builds | Select-Object -Skip 2
 foreach ($b in $early) { Build-Patched $b }
 
+# KDE's prebuilt FFmpeg is configured with --enable-nonfree, so its licence forbids redistribution. blueprint-edits.patch
+# drops that option (OpenSSL >= 3 only needs --enable-version3); build it here, before anything pulls in the cached binary.
+function Assert-FFmpegLicense {
+    $dlls = @(Get-ChildItem "$CraftRoot\bin" -Filter "avcodec-*.dll")
+    if (-not $dlls) { throw "FFmpeg (avcodec) not found in $CraftRoot\bin" }
+    foreach ($dll in $dlls) {
+        $text = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($dll.FullName))
+        if ($text.Contains("nonfree and unredistributable")) { throw "$($dll.Name) is a nonfree FFmpeg build and must not be packaged" }
+        if (-not $text.Contains("GPL version 3 or later")) { throw "$($dll.Name): unexpected FFmpeg licence" }
+        Write-Host "$($dll.Name): GPL version 3 or later"
+    }
+}
+Step "Build FFmpeg without nonfree code"
+Invoke-Craft --install-deps libs/ffmpeg
+Invoke-Craft --no-cache libs/ffmpeg
+Assert-FFmpegLicense
+EndStep
+
 # ---- 4. extra prebuilt dependencies that the (modified) blueprints do not pull in by themselves -------------------------
 Step "Extra dependencies from the binary cache"
 # craft/preinstall.txt = every Qt/KF6 package installed on the dev PC (minus the ones we build from patched source)
@@ -158,6 +176,7 @@ EndStep
 
 # ---- 6. packages -----------------------------------------------------------------------------------------------------
 Step "Package"
+Assert-FFmpegLicense
 $out = Join-Path $repo "dist"
 & "$PSScriptRoot\package.ps1" -CraftRoot $CraftRoot -Out $out -Version $Version
 $stage = Join-Path $out "KFenetre-$Version"
