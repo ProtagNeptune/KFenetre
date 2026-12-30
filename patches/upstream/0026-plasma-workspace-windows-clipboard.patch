@@ -1,0 +1,1167 @@
+plasma-workspace: clipboard history widget on Windows (klipper)
+
+Builds klipper and applets/clipboard in the WIN32 block of the top-level
+CMakeLists.txt, so that org.kde.plasma.clipboard works in the system tray:
+recent text (and images, if the user turns "Image data copied explicitly" on),
+choosing an entry puts it back on the clipboard, clear history.
+
+Build
+- klipper is a static library on Windows; only its QML module
+  (org.kde.plasma.private.clipboard) links it. No Wayland protocol, no
+  LayerShellQt, no X11, no kconf_update migrations, no autotests.
+- Wayland and X11 calls in klipper.cpp, klipperpopup.cpp, systemclipboard.cpp
+  and urlgrabber.cpp are guarded. Windows has no selection: every selection
+  path is masked out.
+
+Privacy
+- Before anything is read, the native clipboard formats are checked. Content
+  is skipped when "ExcludeClipboardContentFromMonitorProcessing" or "Clipboard
+  Viewer Ignore" is present, or when "CanIncludeInClipboardHistory" holds a
+  DWORD 0 (password managers set these; the Win+V history of Windows honours
+  the same markers). The same markers are checked again in the list of formats
+  that Qt reports for the data it is about to read. Skipped content is shown
+  like klipper's x-kde-passwordManagerHint case ("holds sensitive data"), and
+  that existing check stays in place.
+- The history is in memory only by default: KeepClipboardContents defaults to
+  false on Windows, the SQLite database is ":memory:" and the data of the items
+  is held in the new HistoryMemoryStore instead of files. A history left on
+  disk by an earlier session is deleted. If the user turns "Save history across
+  desktop sessions" on, the upstream database and data files are used from the
+  next start of plasmashell.
+- Clipboard content is never written to a log on Windows. File previews do not
+  use the thumbnail job (and its cache on disk). The org.kde.klipper D-Bus
+  interface is not registered.
+
+Behaviour towards Windows and other clipboard tools
+- klipper only writes to the clipboard when the user chooses or removes an
+  entry or clears the history. It ignores the change notification for data it
+  set itself, does not restore the last entry at start and does not empty the
+  clipboard when settings are loaded.
+- No default Meta+V shortcut: Win+V stays with Windows.
+
+Non-Windows builds: the in-memory code is compiled but never enabled;
+KeepClipboardContents keeps its default (true) through a compile definition.
+
+Credits: based on patches/plasma-workspace/0017-windows-klipper-clipboard.patch
+of MKKrisz/plasma-windows (https://github.com/MKKrisz/plasma-windows,
+GPL-2.0), original author MKKrisz, written for Plasma 6.7.4: the static
+library, the Wayland/X11 guards, the popup placement on Windows and the
+native check of the three clipboard formats come from it, adapted to 6.8.4.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e454928..eb0adc9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -438,6 +438,9 @@ if(WIN32)
+     add_subdirectory(applets/lock_logout)
+     add_subdirectory(applets/notifications)
+     add_subdirectory(applets/mediacontroller)
++    # KFenetre: clipboard history. klipper is a static library here, used only by its QML module.
++    add_subdirectory(klipper)
++    add_subdirectory(applets/clipboard)
+     add_subdirectory(libkmpris)
+     add_subdirectory(wallpapers)
+     add_subdirectory(libdbusmenuqt)
+diff --git a/klipper/CMakeLists.txt b/klipper/CMakeLists.txt
+index 508004f..e5bbeb2 100644
+--- a/klipper/CMakeLists.txt
++++ b/klipper/CMakeLists.txt
+@@ -8,6 +8,7 @@ set(libklipper_common_SRCS
+     historycycler.cpp historycycler.h
+     historyitem.cpp historyitem.h
+     historymodel.cpp
++    historymemorystore.cpp historymemorystore.h
+     klipperpopup.cpp
+     actionstreewidget.cpp
+     editactiondialog.cpp
+@@ -24,14 +25,27 @@ configure_file(config-klipper.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-klipper
+ 
+ kconfig_add_kcfg_files(libklipper_common_SRCS klippersettings.kcfgc)
+ 
+-add_library(klipper SHARED ${libklipper_common_SRCS})
++if(WIN32)
++    # Only the QML module links klipper on Windows. A static library avoids
++    # exporting every class (KlipperPopup, ConfigDialog, ...) for MSVC.
++    add_library(klipper STATIC ${libklipper_common_SRCS})
++    target_compile_definitions(klipper PUBLIC KLIPPER_STATIC_DEFINE)
++    # Default of KeepClipboardContents (klipper.kcfg): on Windows the history
++    # stays in memory unless the user asks to keep it.
++    target_compile_definitions(klipper PRIVATE KLIPPER_KEEP_CONTENTS_DEFAULT=false)
++else()
++    add_library(klipper SHARED ${libklipper_common_SRCS})
++    target_compile_definitions(klipper PRIVATE KLIPPER_KEEP_CONTENTS_DEFAULT=true)
++endif()
+ generate_export_header(klipper)
+ 
+-qt_generate_wayland_protocol_client_sources(klipper
+-    PRIVATE_CODE
+-    FILES
+-        "${PLASMA_WAYLAND_PROTOCOLS_DIR}/plasma-shell.xml"
+-)
++if(NOT WIN32)
++    qt_generate_wayland_protocol_client_sources(klipper
++        PRIVATE_CODE
++        FILES
++            "${PLASMA_WAYLAND_PROTOCOLS_DIR}/plasma-shell.xml"
++    )
++endif()
+ 
+ target_link_libraries(klipper
+     Qt::Concurrent
+@@ -53,10 +67,14 @@ target_link_libraries(klipper
+     KF6::WindowSystem
+     KF6::XmlGui
+     Plasma::PlasmaQuick
+-    Wayland::Client
+-    LayerShellQt::Interface
+     ZLIB::ZLIB
+ )
++if(NOT WIN32)
++    target_link_libraries(klipper
++        Wayland::Client
++        LayerShellQt::Interface
++    )
++endif()
+ 
+ if (HAVE_X11)
+     target_link_libraries(klipper XCB::XCB XCB::AUX)
+@@ -73,10 +91,13 @@ install(FILES org.kde.klipper.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+ 
+ install(FILES klipper.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+ 
+-if(BUILD_TESTING)
++if(BUILD_TESTING AND NOT WIN32)
+    add_subdirectory(autotests)
+ endif()
+ 
+ ecm_qt_install_logging_categories(EXPORT KLIPPER FILE klipper.categories DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR})
+ 
+-add_subdirectory(kconf_update)
++if(NOT WIN32)
++    # Migrations of a Linux history and of a Linux shortcut: nothing to migrate on Windows
++    add_subdirectory(kconf_update)
++endif()
+diff --git a/klipper/declarative/klipperplugin.cpp b/klipper/declarative/klipperplugin.cpp
+index c3529ba..c12f9f3 100644
+--- a/klipper/declarative/klipperplugin.cpp
++++ b/klipper/declarative/klipperplugin.cpp
+@@ -28,6 +28,7 @@ public:
+     void initializeEngine(QQmlEngine *engine, const char * /*uri*/) override
+     {
+         engine->addImageProvider(QStringLiteral("klipperpreview"), new PreviewImageProvider);
++        engine->addImageProvider(QStringLiteral("klipperhistory"), new HistoryImageProvider);
+     }
+ };
+ 
+diff --git a/klipper/declarative/previewimageprovider.cpp b/klipper/declarative/previewimageprovider.cpp
+index 17139a1..1b4e0ae 100644
+--- a/klipper/declarative/previewimageprovider.cpp
++++ b/klipper/declarative/previewimageprovider.cpp
+@@ -8,10 +8,13 @@
+ 
+ #include <QIcon>
+ #include <QImage>
++#include <QImageReader>
+ 
+ #include <KFileItem>
+ #include <KIO/PreviewJob>
+ 
++#include "historymemorystore.h"
++
+ using namespace Qt::StringLiterals;
+ 
+ class AsyncPreviewImageResponse : public QQuickImageResponse
+@@ -41,6 +44,25 @@ AsyncPreviewImageResponse::AsyncPreviewImageResponse(const QString &path, const
+         return;
+     }
+ 
++#ifdef Q_OS_WIN
++    // KFenetre: no thumbnail job on Windows (no thumbnail plugins, and it would write to a thumbnail
++    // cache on disk). Decode local image files directly, show the file type icon for anything else.
++    if (url.isLocalFile()) {
++        QImageReader reader(url.toLocalFile());
++        reader.setAutoTransform(true);
++        const QSize imageSize = reader.size();
++        if (imageSize.isValid()) {
++            const QSize boundingSize = requestedSize.isValid() ? requestedSize : QSize(128, 128);
++            reader.setScaledSize(imageSize.scaled(boundingSize, Qt::KeepAspectRatio));
++            const QImage image = reader.read();
++            if (!image.isNull()) {
++                saveImage(image);
++                return;
++            }
++        }
++    }
++    saveIcon(fileItem);
++#else
+     KIO::PreviewJob *job = KIO::filePreview(KFileItemList{fileItem}, requestedSize);
+     job->setIgnoreMaximumSize(true);
+     connect(job, &KIO::PreviewJob::generated, this, [this](const KFileItem &, const QImage &preview) {
+@@ -49,6 +71,7 @@ AsyncPreviewImageResponse::AsyncPreviewImageResponse(const QString &path, const
+     connect(job, &KIO::PreviewJob::failed, this, saveIcon);
+ 
+     job->start();
++#endif
+ }
+ 
+ void AsyncPreviewImageResponse::saveImage(const QImage &image)
+@@ -69,4 +92,31 @@ QQuickImageResponse *PreviewImageProvider::requestImageResponse(const QString &i
+     return new AsyncPreviewImageResponse(id, requestedSize);
+ }
+ 
++HistoryImageProvider::HistoryImageProvider()
++    : QQuickImageProvider(QQuickImageProvider::Image)
++{
++}
++
++QImage HistoryImageProvider::requestImage(const QString &id, QSize *size, const QSize &requestedSize)
++{
++    QImage image = QImage::fromData(HistoryMemoryStore::dataForKey(id), "PNG");
++    if (size) {
++        *size = image.size();
++    }
++    if (image.isNull()) {
++        return image;
++    }
++    // Like an Image with a file: sourceSize may give one dimension only, and never enlarges
++    if (requestedSize.width() > 0 && requestedSize.height() > 0) {
++        if (requestedSize.width() < image.width() || requestedSize.height() < image.height()) {
++            image = image.scaled(requestedSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
++        }
++    } else if (requestedSize.height() > 0 && requestedSize.height() < image.height()) {
++        image = image.scaledToHeight(requestedSize.height(), Qt::SmoothTransformation);
++    } else if (requestedSize.width() > 0 && requestedSize.width() < image.width()) {
++        image = image.scaledToWidth(requestedSize.width(), Qt::SmoothTransformation);
++    }
++    return image;
++}
++
+ #include "previewimageprovider.moc"
+diff --git a/klipper/declarative/previewimageprovider.h b/klipper/declarative/previewimageprovider.h
+index 06495f2..e17e499 100644
+--- a/klipper/declarative/previewimageprovider.h
++++ b/klipper/declarative/previewimageprovider.h
+@@ -15,3 +15,15 @@ public:
+ 
+     QQuickImageResponse *requestImageResponse(const QString &id, const QSize &requestedSize) override;
+ };
++
++/**
++ * image://klipperhistory/<item uuid>/<data uuid>: an image of a history that is
++ * kept in memory only (HistoryMemoryStore), where there is no file to load.
++ */
++class HistoryImageProvider : public QQuickImageProvider
++{
++public:
++    explicit HistoryImageProvider();
++
++    QImage requestImage(const QString &id, QSize *size, const QSize &requestedSize) override;
++};
+diff --git a/klipper/historymemorystore.cpp b/klipper/historymemorystore.cpp
+new file mode 100644
+index 0000000..29c9cc7
+--- /dev/null
++++ b/klipper/historymemorystore.cpp
+@@ -0,0 +1,81 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "historymemorystore.h"
++
++#include <QHash>
++#include <QMutex>
++#include <QMutexLocker>
++
++namespace
++{
++struct Store {
++    QMutex mutex;
++    bool enabled = false;
++    // item uuid -> (data uuid -> data)
++    QHash<QString, QHash<QString, QByteArray>> items;
++};
++
++Store &store()
++{
++    static Store s_store;
++    return s_store;
++}
++}
++
++bool HistoryMemoryStore::isEnabled()
++{
++    Store &s = store();
++    QMutexLocker locker(&s.mutex);
++    return s.enabled;
++}
++
++void HistoryMemoryStore::setEnabled(bool enabled)
++{
++    Store &s = store();
++    QMutexLocker locker(&s.mutex);
++    s.enabled = enabled;
++    if (!enabled) {
++        s.items.clear();
++    }
++}
++
++void HistoryMemoryStore::insert(const QString &itemUuid, const QString &dataUuid, const QByteArray &data)
++{
++    Store &s = store();
++    QMutexLocker locker(&s.mutex);
++    s.items[itemUuid].insert(dataUuid, data);
++}
++
++QByteArray HistoryMemoryStore::data(const QString &itemUuid, const QString &dataUuid)
++{
++    Store &s = store();
++    QMutexLocker locker(&s.mutex);
++    return s.items.value(itemUuid).value(dataUuid);
++}
++
++QByteArray HistoryMemoryStore::dataForKey(const QString &key)
++{
++    const qsizetype separator = key.indexOf(QLatin1Char('/'));
++    if (separator <= 0) {
++        return QByteArray();
++    }
++    return data(key.left(separator), key.mid(separator + 1));
++}
++
++void HistoryMemoryStore::removeItem(const QString &itemUuid)
++{
++    Store &s = store();
++    QMutexLocker locker(&s.mutex);
++    s.items.remove(itemUuid);
++}
++
++void HistoryMemoryStore::clear()
++{
++    Store &s = store();
++    QMutexLocker locker(&s.mutex);
++    s.items.clear();
++}
+diff --git a/klipper/historymemorystore.h b/klipper/historymemorystore.h
+new file mode 100644
+index 0000000..6e46fa1
+--- /dev/null
++++ b/klipper/historymemorystore.h
+@@ -0,0 +1,38 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++#pragma once
++
++#include <QByteArray>
++#include <QString>
++
++#include "klipper_export.h"
++
++/**
++ * Holds the data of the history items in memory, instead of in files below
++ * <data location>/klipper/data/.
++ *
++ * It is used when the history is not kept across sessions (Windows), so that
++ * clipboard content never reaches the disk. All functions are thread-safe:
++ * the image provider of the QML module reads from another thread.
++ */
++namespace HistoryMemoryStore
++{
++/**
++ * Whether the history lives in memory only. HistoryModel decides it each time
++ * it opens the history database.
++ */
++KLIPPER_EXPORT bool isEnabled();
++KLIPPER_EXPORT void setEnabled(bool enabled);
++
++KLIPPER_EXPORT void insert(const QString &itemUuid, const QString &dataUuid, const QByteArray &data);
++KLIPPER_EXPORT QByteArray data(const QString &itemUuid, const QString &dataUuid);
++/**
++ * @p key is "<itemUuid>/<dataUuid>", the form used in image://klipperhistory/ URLs
++ */
++KLIPPER_EXPORT QByteArray dataForKey(const QString &key);
++KLIPPER_EXPORT void removeItem(const QString &itemUuid);
++KLIPPER_EXPORT void clear();
++}
+diff --git a/klipper/historymodel.cpp b/klipper/historymodel.cpp
+index 00fd76e..1e4d62a 100644
+--- a/klipper/historymodel.cpp
++++ b/klipper/historymodel.cpp
+@@ -11,6 +11,7 @@
+ #include <chrono>
+ #include <zlib.h>
+ 
++#include <QBuffer>
+ #include <QCryptographicHash>
+ #include <QDir>
+ #include <QFile>
+@@ -29,6 +30,7 @@
+ 
+ #include "config-klipper.h"
+ #include "historyitem.h"
++#include "historymemorystore.h"
+ #include "klipper_debug.h"
+ #include "klippersettings.h"
+ #include "systemclipboard.h"
+@@ -131,6 +133,15 @@ QString computeUuid(const QMimeData *data)
+     }
+     return QString::fromLatin1(hash.result().toHex());
+ }
++
++// Size of an image kept in HistoryMemoryStore, read from its header only
++QSize memoryImageSize(const QString &uuid, const QString &dataUuid)
++{
++    QByteArray bytes = HistoryMemoryStore::data(uuid, dataUuid);
++    QBuffer buffer(&bytes);
++    buffer.open(QIODevice::ReadOnly);
++    return QImageReader(&buffer).size();
++}
+ }
+ 
+ std::shared_ptr<HistoryModel> HistoryModel::self()
+@@ -203,10 +214,24 @@ HistoryModel::HistoryModel()
+     });
+ 
+     connect(m_clip.get(), &SystemClipboard::newClipData, this, &HistoryModel::checkClipData);
++    // Content that its owner marked as not to be recorded (only emitted on Windows): treat it like a password hint
++    connect(m_clip.get(), &SystemClipboard::excludedFromHistory, this, [this](bool excluded) {
++        setHasPassword(excluded);
++    });
+ }
+ 
+ HistoryModel::~HistoryModel()
+ {
++    if (m_inMemory) {
++        // Nothing is on disk. Closing the connection drops the in-memory database.
++        m_db.close();
++        HistoryMemoryStore::clear();
++        if (QDir dataDir(m_dbFolder + u"/data"); dataDir.exists()) {
++            // Left by a job that was still writing when a history on disk was turned off
++            dataDir.removeRecursively();
++        }
++        return;
++    }
+     if (!m_bKeepContents) {
+         m_db.close();
+         QFile(m_db.databaseName()).remove();
+@@ -222,16 +247,20 @@ void HistoryModel::clear()
+     if (TransactionGuard transaction(&m_db); !transaction.exec(u"DELETE FROM main"_s) || !transaction.exec(u"DELETE FROM aux"_s)) {
+         return;
+     }
+-    QList<QUrl> deletedDataFolders;
+-    deletedDataFolders.reserve(m_items.size());
+-    std::ranges::transform(m_items, std::back_inserter(deletedDataFolders), [this](const auto &item) {
+-        return QUrl::fromLocalFile(m_dbFolder + u"/data/" + item->uuid() + u'/');
+-    });
+-    auto job = KIO::del(deletedDataFolders, KIO::HideProgressInfo);
+-    ++m_pendingJobs;
+-    connect(job, &KJob::finished, this, [this] {
+-        --m_pendingJobs;
+-    });
++    if (m_inMemory) {
++        HistoryMemoryStore::clear();
++    } else {
++        QList<QUrl> deletedDataFolders;
++        deletedDataFolders.reserve(m_items.size());
++        std::ranges::transform(m_items, std::back_inserter(deletedDataFolders), [this](const auto &item) {
++            return QUrl::fromLocalFile(m_dbFolder + u"/data/" + item->uuid() + u'/');
++        });
++        auto job = KIO::del(deletedDataFolders, KIO::HideProgressInfo);
++        ++m_pendingJobs;
++        connect(job, &KJob::finished, this, [this] {
++            --m_pendingJobs;
++        });
++    }
+     QSqlQuery(u"VACUUM"_s, m_db).exec();
+     if (!m_items.empty()) { // Is empty when m_bKeepContents is false
+         beginResetModel();
+@@ -278,16 +307,22 @@ void HistoryModel::clearNonStarredHistory()
+     }
+ 
+     // Delete associated data folders
+-    QList<QUrl> deletedDataFolders;
+-    deletedDataFolders.reserve(nonStarredUuids.size());
+-    for (const QString &uuid : std::as_const(nonStarredUuids)) {
+-        deletedDataFolders.append(QUrl::fromLocalFile(m_dbFolder + u"/data/" + uuid + u'/'));
++    if (m_inMemory) {
++        for (const QString &uuid : std::as_const(nonStarredUuids)) {
++            HistoryMemoryStore::removeItem(uuid);
++        }
++    } else {
++        QList<QUrl> deletedDataFolders;
++        deletedDataFolders.reserve(nonStarredUuids.size());
++        for (const QString &uuid : std::as_const(nonStarredUuids)) {
++            deletedDataFolders.append(QUrl::fromLocalFile(m_dbFolder + u"/data/" + uuid + u'/'));
++        }
++        auto job = KIO::del(deletedDataFolders, KIO::HideProgressInfo);
++        ++m_pendingJobs;
++        connect(job, &KJob::finished, this, [this] {
++            --m_pendingJobs;
++        });
+     }
+-    auto job = KIO::del(deletedDataFolders, KIO::HideProgressInfo);
+-    ++m_pendingJobs;
+-    connect(job, &KJob::finished, this, [this] {
+-        --m_pendingJobs;
+-    });
+ 
+     // Remove items from the model that were deleted
+     // We need to work backwards to maintain correct indices
+@@ -399,7 +434,8 @@ QVariant HistoryModel::data(const QModelIndex &index, int role) const
+         if (item->type() == HistoryItemType::Image) {
+             QSqlQuery query(u"SELECT data_uuid FROM aux WHERE uuid='%1' AND (mimetype='%2')"_s.arg(item->uuid(), s_imageFormat), m_db);
+             if (query.exec() && query.isSelect() && query.next()) {
+-                QSize size = QImageReader(QString(m_dbFolder + u"/data/" + item->uuid() + u'/' + query.value(0).toString())).size();
++                const QSize size = m_inMemory ? memoryImageSize(item->uuid(), query.value(0).toString())
++                                              : QImageReader(QString(m_dbFolder + u"/data/" + item->uuid() + u'/' + query.value(0).toString())).size();
+                 return QString(u"▨ " + i18nc("@info:tooltip width x height", "%1x%2", QString::number(size.width()), QString::number(size.height())));
+             }
+         }
+@@ -411,6 +447,10 @@ QVariant HistoryModel::data(const QModelIndex &index, int role) const
+         }
+         QSqlQuery query(u"SELECT data_uuid FROM aux WHERE uuid='%1' AND (mimetype='%2')"_s.arg(item->uuid(), s_imageFormat), m_db);
+         if (query.exec() && query.isSelect() && query.next()) {
++            if (m_inMemory) {
++                // Served by HistoryImageProvider of the QML module
++                return QUrl(QString(u"image://klipperhistory/"_s + item->uuid() + u'/' + query.value(0).toString()));
++            }
+             return QUrl::fromLocalFile(m_dbFolder + u"/data/" + item->uuid() + u'/' + query.value(0).toString());
+         }
+         return QUrl();
+@@ -421,6 +461,9 @@ QVariant HistoryModel::data(const QModelIndex &index, int role) const
+         }
+         QSqlQuery query(u"SELECT data_uuid FROM aux WHERE uuid='%1' AND (mimetype='%2')"_s.arg(item->uuid(), s_imageFormat), m_db);
+         if (query.exec() && query.isSelect() && query.next()) {
++            if (m_inMemory) {
++                return memoryImageSize(item->uuid(), query.value(0).toString());
++            }
+             return QImageReader(m_dbFolder + u"/data/" + item->uuid() + u'/' + query.value(0).toString()).size();
+         }
+         return QSize();
+@@ -485,8 +528,13 @@ bool HistoryModel::setData(const QModelIndex &index, const QVariant &value, int
+             }
+         }
+ 
+-        KIO::del(QUrl::fromLocalFile(m_dbFolder + u"/data/" + item->uuid() + u'/'), KIO::HideProgressInfo);
+-        saveToFile(m_dbFolder, text.toUtf8(), newUuid, newUuid); // Must be synchronous so the clipboard can be updated immediately
++        if (m_inMemory) {
++            HistoryMemoryStore::removeItem(item->uuid());
++            HistoryMemoryStore::insert(newUuid, newUuid, text.toUtf8());
++        } else {
++            KIO::del(QUrl::fromLocalFile(m_dbFolder + u"/data/" + item->uuid() + u'/'), KIO::HideProgressInfo);
++            saveToFile(m_dbFolder, text.toUtf8(), newUuid, newUuid); // Must be synchronous so the clipboard can be updated immediately
++        }
+ 
+         item = std::make_shared<HistoryItem>(std::move(newUuid), std::move(mimetypes), std::move(text));
+         Q_EMIT dataChanged(index, index, {Qt::DisplayRole, UuidRole});
+@@ -549,16 +597,22 @@ bool HistoryModel::removeRows(int row, int count, const QModelIndex &parent)
+         }
+     }
+ 
+-    QList<QUrl> deletedDataFolders;
+-    deletedDataFolders.reserve(count);
+-    for (int i = 0; i < count; ++i) {
+-        deletedDataFolders.append(QUrl::fromLocalFile(m_dbFolder + u"/data/" + m_items[row + i]->uuid() + u'/'));
++    if (m_inMemory) {
++        for (int i = 0; i < count; ++i) {
++            HistoryMemoryStore::removeItem(m_items[row + i]->uuid());
++        }
++    } else {
++        QList<QUrl> deletedDataFolders;
++        deletedDataFolders.reserve(count);
++        for (int i = 0; i < count; ++i) {
++            deletedDataFolders.append(QUrl::fromLocalFile(m_dbFolder + u"/data/" + m_items[row + i]->uuid() + u'/'));
++        }
++        auto job = KIO::del(deletedDataFolders, KIO::HideProgressInfo);
++        ++m_pendingJobs;
++        connect(job, &KJob::finished, this, [this] {
++            --m_pendingJobs;
++        });
+     }
+-    auto job = KIO::del(deletedDataFolders, KIO::HideProgressInfo);
+-    ++m_pendingJobs;
+-    connect(job, &KJob::finished, this, [this] {
+-        --m_pendingJobs;
+-    });
+ 
+     beginRemoveRows(QModelIndex(), row, row + count - 1);
+     m_items.erase(first, last);
+@@ -730,11 +784,19 @@ bool HistoryModel::loadHistory()
+     } else {
+         m_dbFolder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/klipper";
+     }
++#ifdef Q_OS_WIN
++    // KFenetre: unless the user asked to keep the history across sessions, it lives in memory only:
++    // an in-memory SQLite database, and HistoryMemoryStore instead of the data files.
++    m_inMemory = !m_bKeepContents && !qEnvironmentVariableIsSet("KLIPPER_DATABASE");
++    HistoryMemoryStore::setEnabled(m_inMemory);
++#endif
+     QDir dataDir(m_dbFolder + u"/data");
+-    dataDir.mkpath(dataDir.absolutePath());
++    if (!m_inMemory) {
++        dataDir.mkpath(dataDir.absolutePath());
++    }
+ 
+     // Try to reuse the previous connection
+-    m_db = QSqlDatabase::database(u"klipper"_s);
++    m_db = QSqlDatabase::database(u"klipper"_s, false);
+     if (!m_db.isValid()) [[likely]] {
+         m_db = QSqlDatabase::addDatabase(u"QSQLITE"_s, u"klipper"_s);
+         m_db.setHostName(u"localhost"_s);
+@@ -744,6 +806,24 @@ bool HistoryModel::loadHistory()
+             m_db.setDatabaseName(m_dbFolder + u"/history3.sqlite");
+         }
+     }
++#ifdef Q_OS_WIN
++    if (!qEnvironmentVariableIsSet("KLIPPER_DATABASE")) {
++        // A connection left by an earlier model may point to the other kind of database
++        const QString databaseName = m_inMemory ? u":memory:"_s : QString(m_dbFolder + u"/history3.sqlite");
++        if (m_db.databaseName() != databaseName) {
++            m_db.close();
++            m_db.setDatabaseName(databaseName);
++        }
++    }
++    if (m_inMemory) {
++        // BUG: 142882 If a history was kept earlier, it must not stay on disk.
++        // No connection has the file open any more at this point.
++        QFile::remove(QString(m_dbFolder + u"/history3.sqlite"));
++        QFile::remove(QString(m_dbFolder + u"/history3.sqlite-wal"));
++        QFile::remove(QString(m_dbFolder + u"/history3.sqlite-shm"));
++        QDir(m_dbFolder + u"/data").removeRecursively();
++    }
++#endif
+     if (!m_db.isOpen() && !m_db.open()) {
+         qCWarning(KLIPPER_LOG) << failedLoadWarning << m_db.lastError().text();
+         return false;
+@@ -806,7 +886,9 @@ bool HistoryModel::loadHistory()
+     m_starredCount = starredCount;
+     endResetModel();
+ 
++#ifndef Q_OS_WIN // KFenetre: the Windows clipboard outlives the session, do not replace what is on it
+     m_clip->setMimeData(m_items[0], SystemClipboard::SelectionMode(SystemClipboard::Clipboard | SystemClipboard::Selection));
++#endif
+ 
+     return true;
+ }
+@@ -834,9 +916,20 @@ void HistoryModel::loadSettings()
+ 
+     // BUG: 142882
+     // Security: If user has save clipboard turned off, old data should be deleted from disk
++#ifdef Q_OS_WIN
++    // KFenetre: an in-memory history has nothing on disk, and clear() would also empty the Windows
++    // clipboard every time the settings are loaded. Only act when a history on disk was just turned off:
++    // delete it, then go on in memory.
++    if (!m_bKeepContents && !m_inMemory && m_db.isOpen() && !qEnvironmentVariableIsSet("KLIPPER_DATABASE")) {
++        clear();
++        m_db.close();
++        loadHistory();
++    }
++#else
+     if (!m_bKeepContents) {
+         clear();
+     }
++#endif
+ }
+ 
+ int HistoryModel::pendingJobs() const
+diff --git a/klipper/historymodel.h b/klipper/historymodel.h
+index f50df66..68173a1 100644
+--- a/klipper/historymodel.h
++++ b/klipper/historymodel.h
+@@ -150,6 +150,8 @@ private:
+     bool m_bNoNullClipboard = true;
+     bool m_bSaveSelection = false;
+     bool m_bKeepContents = true;
++    // The history database and the data of its items are in memory only (see HistoryMemoryStore)
++    bool m_inMemory = false;
+     bool m_bSynchronize = false;
+     bool m_hasPassword = false;
+ 
+diff --git a/klipper/klipper.cpp b/klipper/klipper.cpp
+index 3033754..b91b6b9 100644
+--- a/klipper/klipper.cpp
++++ b/klipper/klipper.cpp
+@@ -22,7 +22,9 @@
+ #include <KToggleAction>
+ #include <KWindowSystem>
+ 
++#ifndef Q_OS_WIN
+ #include <PlasmaQuick/PlasmaShellWaylandIntegration>
++#endif
+ 
+ #include "configdialog.h"
+ #include "historycycler.h"
+@@ -33,7 +35,9 @@
+ #include "systemclipboard.h"
+ 
+ #include <config-X11.h>
++#ifndef Q_OS_WIN
+ #include <wayland-client-core.h>
++#endif
+ #if HAVE_X11
+ #include <xcb/xcb.h>
+ #include <xcb/xcb_aux.h>
+@@ -56,10 +60,14 @@ Klipper::Klipper(QObject *parent)
+     , m_clip(SystemClipboard::self())
+     , m_historyCycler(new HistoryCycler(this))
+ {
++#ifndef Q_OS_WIN
++    // KFenetre: not on Windows. Nothing there uses this interface, and it would let
++    // any program on the session bus read the clipboard history.
+     QDBusConnection::sessionBus().registerService(QStringLiteral("org.kde.klipper"));
+     QDBusConnection::sessionBus().registerObject(QStringLiteral("/klipper"),
+                                                  this,
+                                                  QDBusConnection::ExportScriptableSlots | QDBusConnection::ExportScriptableSignals);
++#endif
+ 
+     m_historyModel = HistoryModel::self();
+     connect(m_historyModel.get(), &HistoryModel::changed, this, &Klipper::slotHistoryChanged);
+@@ -134,7 +142,12 @@ Klipper::Klipper(QObject *parent)
+     m_showOnMousePos->setText(i18nc("@action:inmenu", "Show Clipboard Items at Mouse Position"));
+     m_showOnMousePos->setIcon(QIcon::fromTheme(QStringLiteral("view-list-text")));
+     m_showOnMousePos->setAutoRepeat(false);
++#ifdef Q_OS_WIN
++    // KFenetre: Win+V stays with the clipboard history of Windows. No default shortcut.
++    KGlobalAccel::setGlobalShortcut(m_showOnMousePos, QKeySequence());
++#else
+     KGlobalAccel::setGlobalShortcut(m_showOnMousePos, QKeySequence(Qt::META | Qt::Key_V));
++#endif
+     connect(m_showOnMousePos, &QAction::triggered, this, &Klipper::slotPopupMenu);
+ 
+     connect(this, &Klipper::passivePopup, this, [this](const QString &caption, const QString &text) {
+@@ -264,6 +277,7 @@ void Klipper::showPopupMenu(QMenu *menu)
+ bool Klipper::eventFilter(QObject *filtered, QEvent *event)
+ {
+     const bool ret = QObject::eventFilter(filtered, event);
++#ifndef Q_OS_WIN
+     auto menuWindow = qobject_cast<QWindow *>(filtered);
+     if (menuWindow && event->type() == QEvent::Expose && menuWindow->isVisible()) {
+         auto integration = PlasmaShellWaylandIntegration::get(menuWindow);
+@@ -272,6 +286,7 @@ bool Klipper::eventFilter(QObject *filtered, QEvent *event)
+ 
+         menuWindow->removeEventFilter(this);
+     }
++#endif
+     return ret;
+ }
+ 
+diff --git a/klipper/klipper.kcfg b/klipper/klipper.kcfg
+index 4f15ae7..d95fb06 100644
+--- a/klipper/klipper.kcfg
++++ b/klipper/klipper.kcfg
+@@ -11,7 +11,8 @@
+     </entry>
+     <entry name="KeepClipboardContents" type="Bool">
+       <label>Save history across desktop sessions</label>
+-      <default>true</default>
++      <!-- true, except on Windows: see KLIPPER_KEEP_CONTENTS_DEFAULT in CMakeLists.txt -->
++      <default code="true">KLIPPER_KEEP_CONTENTS_DEFAULT</default>
+       <tooltip>Retain the clipboard history, so it will be available the next time you log in.</tooltip>
+     </entry>
+     <entry name="PreventEmptyClipboard" key="NoEmptyClipboard" type="Bool">
+diff --git a/klipper/klipperpopup.cpp b/klipper/klipperpopup.cpp
+index 4fdc118..32540e7 100644
+--- a/klipper/klipperpopup.cpp
++++ b/klipper/klipperpopup.cpp
+@@ -16,11 +16,15 @@
+ 
+ #include <KLocalizedString>
+ #include <KWindowSystem>
++#ifndef Q_OS_WIN
+ #include <KX11Extras>
++#endif
+ 
+ #include <Plasma/Plasma>
+ #include <PlasmaQuick/PlasmaQuick>
++#ifndef Q_OS_WIN
+ #include <PlasmaQuick/PlasmaShellWaylandIntegration>
++#endif
+ 
+ #include <algorithm>
+ 
+@@ -29,6 +33,19 @@
+ 
+ using namespace Qt::StringLiterals;
+ 
++namespace
++{
++// Whether the popup places itself: on X11, and on Windows
++bool placesItself()
++{
++#ifdef Q_OS_WIN
++    return true;
++#else
++    return KWindowSystem::isPlatformX11();
++#endif
++}
++}
++
+ KlipperPopup::KlipperPopup()
+     : PlasmaQuick::PlasmaWindow()
+     , m_model(HistoryModel::self())
+@@ -93,7 +110,7 @@ void KlipperPopup::resizePopup()
+     // If the popup is off-screen, move it to the closest edge of the screen
+     const QSize popupSize = QSize(mainItem()->implicitWidth(), mainItem()->implicitHeight()).grownBy(padding()).boundedTo(screen()->availableSize());
+ 
+-    if (KWindowSystem::isPlatformX11()) {
++    if (placesItself()) {
+         const QRect screenGeometry = screen()->geometry();
+         QRect popupGeometry(position(), popupSize);
+         if (!screenGeometry.contains(popupGeometry)) {
+@@ -108,6 +125,13 @@ void KlipperPopup::resizePopup()
+ 
+ void KlipperPopup::showEvent(QShowEvent *event)
+ {
++#ifdef Q_OS_WIN
++    PlasmaWindow::showEvent(event);
++    requestActivate();
++    // Opened from a global shortcut while another program has the foreground:
++    // Windows refuses a plain requestActivate() then.
++    KWindowSystem::activateWindow(this);
++#else
+     if (KWindowSystem::isPlatformX11()) {
+         KX11Extras::setOnAllDesktops(winId(), true);
+     }
+@@ -116,18 +140,20 @@ void KlipperPopup::showEvent(QShowEvent *event)
+     if (KWindowSystem::isPlatformX11()) {
+         KX11Extras::forceActiveWindow(winId());
+     }
++#endif
+ }
+ 
+ void KlipperPopup::positionOnScreen()
+ {
+     const QList<QScreen *> screens = QGuiApplication::screens();
+-    if (KWindowSystem::isPlatformX11()) {
++    if (placesItself()) {
+         auto screenIt = std::ranges::find_if(screens, [](QScreen *screen) {
+             return screen->geometry().contains(QCursor::pos(screen));
+         });
+         QScreen *const shownOnScreen = screenIt != screens.cend() ? *screenIt : QGuiApplication::primaryScreen();
+         setPosition(QCursor::pos(shownOnScreen));
+         setScreen(shownOnScreen);
++#ifndef Q_OS_WIN
+         KX11Extras::setOnDesktop(winId(), KX11Extras::currentDesktop());
+     } else if (KWindowSystem::isPlatformWayland()) {
+         auto integration = PlasmaShellWaylandIntegration::get(this);
+@@ -145,6 +171,7 @@ void KlipperPopup::positionOnScreen()
+                 setScreen(screenIt != screens.cend() ? *screenIt : QGuiApplication::primaryScreen());
+             }
+         }
++#endif
+     }
+ }
+ 
+diff --git a/klipper/systemclipboard.cpp b/klipper/systemclipboard.cpp
+index ae89958..fb1eb2a 100644
+--- a/klipper/systemclipboard.cpp
++++ b/klipper/systemclipboard.cpp
+@@ -30,9 +30,22 @@
+ #include "../c_ptr.h"
+ #include "config-X11.h"
+ #include "historyitem.h"
++#include "historymemorystore.h"
+ #include "klipper_debug.h"
+ #include "updateclipboardjob.h"
++#ifndef Q_OS_WIN
+ #include <wayland-client-core.h>
++#endif
++
++#ifdef Q_OS_WIN
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#include <windows.h>
++#endif
+ 
+ #if HAVE_X11
+ #include <X11/Xlib.h>
+@@ -64,6 +77,71 @@ void x11RoundTrip()
+     }
+ #endif
+ }
++
++#ifdef Q_OS_WIN
++/*
++ * Password managers and other programs mark secrets so that clipboard history
++ * tools skip them (the same markers as the Win+V history of Windows honours):
++ *  - "ExcludeClipboardContentFromMonitorProcessing": present = do not record
++ *  - "Clipboard Viewer Ignore": older variant of the same
++ *  - "CanIncludeInClipboardHistory": DWORD 0 = do not record
++ *
++ * Asks Windows directly, before anything is read from the clipboard.
++ */
++bool windowsClipboardExcludedFromHistory()
++{
++    static const UINT excludeFormat = RegisterClipboardFormatW(L"ExcludeClipboardContentFromMonitorProcessing");
++    static const UINT viewerIgnoreFormat = RegisterClipboardFormatW(L"Clipboard Viewer Ignore");
++    static const UINT canIncludeFormat = RegisterClipboardFormatW(L"CanIncludeInClipboardHistory");
++
++    if ((excludeFormat && IsClipboardFormatAvailable(excludeFormat)) || (viewerIgnoreFormat && IsClipboardFormatAvailable(viewerIgnoreFormat))) {
++        return true;
++    }
++    if (!canIncludeFormat || !IsClipboardFormatAvailable(canIncludeFormat)) {
++        return false;
++    }
++
++    // The marker is there but its value must be read. If the clipboard stays
++    // busy, err on the side of not recording a possible secret.
++    for (int attempt = 0; attempt < 5; ++attempt) {
++        if (OpenClipboard(nullptr)) {
++            bool excluded = true;
++            if (HANDLE handle = GetClipboardData(canIncludeFormat)) {
++                if (GlobalSize(handle) >= sizeof(DWORD)) {
++                    if (auto value = static_cast<const DWORD *>(GlobalLock(handle))) {
++                        excluded = (*value == 0);
++                        GlobalUnlock(handle);
++                    }
++                }
++            }
++            CloseClipboard();
++            return excluded;
++        }
++        Sleep(10);
++    }
++    return true;
++}
++
++/*
++ * The same three markers, as Qt lists them for the data that is about to be read.
++ * Qt names a Windows format without a MIME type application/x-qt-windows-mime;value="<name>".
++ */
++bool mimeDataExcludedFromHistory(const QMimeData *data)
++{
++    const QStringList formats = data->formats();
++    if (formats.contains(u"application/x-qt-windows-mime;value=\"ExcludeClipboardContentFromMonitorProcessing\""_s, Qt::CaseInsensitive)
++        || formats.contains(u"application/x-qt-windows-mime;value=\"Clipboard Viewer Ignore\""_s, Qt::CaseInsensitive)) {
++        return true;
++    }
++    const QString canInclude = u"application/x-qt-windows-mime;value=\"CanIncludeInClipboardHistory\""_s;
++    if (formats.contains(canInclude, Qt::CaseInsensitive)) {
++        // DWORD 0 = do not record. A value that cannot be read is treated the same way.
++        const QByteArray value = data->data(canInclude);
++        return value.size() < 4 || (value.at(0) == 0 && value.at(1) == 0 && value.at(2) == 0 && value.at(3) == 0);
++    }
++    return false;
++}
++#endif
+ }
+ 
+ class DatabaseRecordToMimeDataJob : public KCompositeJob
+@@ -110,6 +188,11 @@ void DatabaseRecordToMimeDataJob::start()
+         if (mimeType.isEmpty() || dataUuid.isEmpty()) {
+             continue;
+         }
++        if (HistoryMemoryStore::isEnabled()) {
++            // The history is in memory only: there are no data files
++            m_mimeDataList.emplace_back(mimeType, HistoryMemoryStore::data(m_uuid, dataUuid));
++            continue;
++        }
+         const QString dataPath = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/klipper/data/" + m_uuid + u'/' + dataUuid;
+         auto job = KIO::open(QUrl::fromLocalFile(dataPath), QIODevice::ReadOnly);
+         connect(job, &KIO::FileJob::open, this, [this, job, mimeType] {
+@@ -179,6 +262,11 @@ SystemClipboard::~SystemClipboard() = default;
+ 
+ void SystemClipboard::checkClipData(QClipboard::Mode mode, const QMimeData *data)
+ {
++#ifdef Q_OS_WIN
++    if (mode != QClipboard::Clipboard) {
++        return; // Windows has no selection
++    }
++#endif
+     if ((mode == QClipboard::Clipboard && m_clipboardLocklevel) || (mode == QClipboard::Selection && m_selectionLocklevel)) {
+         return;
+     }
+@@ -191,6 +279,22 @@ void SystemClipboard::checkClipData(QClipboard::Mode mode, const QMimeData *data
+ 
+     qCDebug(KLIPPER_LOG) << "Checking clip data";
+ 
++#ifdef Q_OS_WIN
++    if (!data) {
++        // Windows reports every change, also the ones klipper made itself after the lock was released.
++        // That data is in the history already: do not read it back.
++        if (m_ownMimeData && m_clip->mimeData(mode) == m_ownMimeData.data()) {
++            return;
++        }
++        // Privacy: look at the native formats before anything is read
++        if (windowsClipboardExcludedFromHistory()) {
++            qCDebug(KLIPPER_LOG) << "Clipboard content is marked as excluded from history, ignoring";
++            Q_EMIT excludedFromHistory(true);
++            return;
++        }
++    }
++#endif
++
+     if (!data) {
+         data = m_clip->mimeData(mode);
+     }
+@@ -211,10 +315,21 @@ void SystemClipboard::checkClipData(QClipboard::Mode mode, const QMimeData *data
+         } else {
+             // The selection is valid but it has no data.
+             qCDebug(KLIPPER_LOG) << "Empty selection. Nothing to synchronize";
++#ifdef Q_OS_WIN
++            Q_EMIT excludedFromHistory(false); // a marked secret is not on the clipboard any more
++#endif
+             return;
+         }
+     }
+ 
++#ifdef Q_OS_WIN
++    if (mimeDataExcludedFromHistory(data)) {
++        qCDebug(KLIPPER_LOG) << "Clipboard content is marked as excluded from history, ignoring";
++        Q_EMIT excludedFromHistory(true);
++        return;
++    }
++#endif
++
+     if (!data->hasUrls() && !data->hasText() && !data->hasImage()) {
+         return; // unknown, ignore
+     }
+@@ -233,6 +348,9 @@ void SystemClipboard::clear(SelectionMode mode)
+ {
+     Q_ASSERT((mode & 1) == 0); // Warn if trying to pass a boolean as a mode.
+ 
++#ifdef Q_OS_WIN
++    mode = SelectionMode(mode & Clipboard); // Windows has no selection
++#endif
+     if (mode & Selection) {
+         Ignore lock(m_selectionLocklevel);
+         m_clip->clear(QClipboard::Selection);
+@@ -249,6 +367,9 @@ void SystemClipboard::setMimeData(const HistoryItemConstPtr &data, SelectionMode
+     if (!qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
+         return;
+     }
++#ifdef Q_OS_WIN
++    mode = SelectionMode(mode & Clipboard); // Windows has no selection
++#endif
+ 
+     auto job = new DatabaseRecordToMimeDataJob(this, data);
+     connect(job, &KJob::finished, this, [this, job, mode, updateReason] {
+@@ -263,6 +384,9 @@ void SystemClipboard::setMimeData(const QMimeData *data, SelectionMode mode, Cli
+     if (!qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
+         return;
+     }
++#ifdef Q_OS_WIN
++    mode = SelectionMode(mode & Clipboard); // Windows has no selection
++#endif
+ 
+     const QStringList formats = data->formats();
+     auto setData = [data, &formats]() {
+@@ -376,7 +500,9 @@ void SystemClipboard::setMimeDataInternal(QMimeData *selectionMimeData, QMimeDat
+             selectionMimeData->setData(QStringLiteral("application/x-kde-syncselection"), "1");
+         }
+ 
++#ifndef Q_OS_WIN // KFenetre: clipboard content is never written to a log
+         qCDebug(KLIPPER_LOG) << "Setting selection to <" << (selectionMimeData->hasImage() ? u"image"_s : selectionMimeData->text()) << ">";
++#endif
+         m_clip->setMimeData(selectionMimeData, QClipboard::Selection);
+     }
+     if (clipboardMimeData) {
+@@ -390,7 +516,13 @@ void SystemClipboard::setMimeDataInternal(QMimeData *selectionMimeData, QMimeDat
+             this,
+             [this, clipboardMimeData]() {
+                 Ignore lock(m_clipboardLocklevel);
++#ifdef Q_OS_WIN
++                // KFenetre: clipboard content is never written to a log
++                qCDebug(KLIPPER_LOG) << "Setting clipboard";
++                m_ownMimeData = clipboardMimeData;
++#else
+                 qCDebug(KLIPPER_LOG) << "Setting clipboard to <" << (clipboardMimeData->hasImage() ? u"image"_s : clipboardMimeData->text()) << ">";
++#endif
+                 m_clip->setMimeData(clipboardMimeData, QClipboard::Clipboard);
+             },
+             updateReason == ClipboardUpdateReason::SyncSelection ? Qt::QueuedConnection : Qt::DirectConnection);
+diff --git a/klipper/systemclipboard.h b/klipper/systemclipboard.h
+index 38cdcb5..ffa2bf0 100644
+--- a/klipper/systemclipboard.h
++++ b/klipper/systemclipboard.h
+@@ -9,7 +9,9 @@
+ #pragma once
+ 
+ #include <QClipboard>
++#include <QMimeData>
+ #include <QObject>
++#include <QPointer>
+ #include <QTimer>
+ 
+ #include <KSystemClipboard>
+@@ -97,6 +99,9 @@ Q_SIGNALS:
+     void newClipData(QClipboard::Mode mode, const QMimeData *data);
+     void ignored(QClipboard::Mode mode);
+     void receivedEmptyClipboard(QClipboard::Mode mode);
++    // Windows only. true: the owner of the new content marked it as not to be recorded by clipboard
++    // history tools, it was not read. false: the clipboard was emptied.
++    void excludedFromHistory(bool excluded);
+ 
+ private Q_SLOTS:
+     void slotClearOverflow();
+@@ -123,4 +128,6 @@ private:
+     QTimer m_pendingCheckTimer;
+     bool m_pendingContentsCheck = false;
+     int m_pendingJobs = 0;
++    // The data that klipper itself put on the clipboard last. Only compared, never read.
++    QPointer<QMimeData> m_ownMimeData;
+ };
+diff --git a/klipper/updateclipboardjob.cpp b/klipper/updateclipboardjob.cpp
+index 69a3d47..32fe7c1 100644
+--- a/klipper/updateclipboardjob.cpp
++++ b/klipper/updateclipboardjob.cpp
+@@ -20,6 +20,8 @@
+ #include <KIO/StoredTransferJob>
+ #include <algorithm>
+ 
++#include "historymemorystore.h"
++
+ using namespace Qt::StringLiterals;
+ 
+ namespace
+@@ -154,6 +156,27 @@ void UpdateDatabaseJob::start()
+         return;
+     }
+ 
++    if (HistoryMemoryStore::isEnabled()) {
++        // The history is in memory only: no folder, no files
++        QSet<QStringView> addedUuidList;
++        for (const MimeData &data : m_mimeDataList) {
++            QSqlQuery auxQuery(*m_db);
++            auxQuery.prepare(u"INSERT INTO aux (uuid, mimetype, data_uuid) VALUES (?, ?, ?)"_s);
++            auxQuery.addBindValue(m_uuid);
++            auxQuery.addBindValue(data.type);
++            auxQuery.addBindValue(data.uuid);
++            if (auxQuery.exec()) {
++                // As below: different mimetypes can refer to the same content, the first one holds the data
++                if (QStringView uuid(data.uuid); !addedUuidList.contains(uuid)) {
++                    addedUuidList.insert(uuid);
++                    HistoryMemoryStore::insert(m_uuid, data.uuid, data.data);
++                }
++            }
++        }
++        emitResult();
++        return;
++    }
++
+     auto mkdirJob = KIO::mkdir(QUrl::fromLocalFile(m_dataDir + m_uuid));
+     connect(mkdirJob, &KJob::finished, this, &UpdateDatabaseJob::onDataDirReady);
+ }
+diff --git a/klipper/urlgrabber.cpp b/klipper/urlgrabber.cpp
+index 6c51332..cc8b1f4 100644
+--- a/klipper/urlgrabber.cpp
++++ b/klipper/urlgrabber.cpp
+@@ -5,7 +5,9 @@
+ */
+ #include "urlgrabber.h"
+ 
++#ifndef Q_OS_WIN
+ #include <netwm.h>
++#endif
+ 
+ #include "klipper_debug.h"
+ #include <QFile>
