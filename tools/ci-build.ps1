@@ -97,6 +97,18 @@ $builds = @(
     @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007") }
 )
+# A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
+# can be compiled and list all errors, so that they can be fixed together.
+function Show-AllErrors($pkg) {
+    $ninja = Get-ChildItem "$CraftRoot\build" -Recurse -Directory -Depth 5 -Filter $pkg |
+        ForEach-Object { Get-ChildItem "$($_.FullName)\work" -Recurse -Depth 1 -Filter "build.ninja" -ErrorAction SilentlyContinue } | Select-Object -First 1
+    if (-not $ninja) { Write-Host "no build.ninja for ${pkg}: it failed before compiling"; return }
+    Write-Host "::endgroup::"
+    Write-Host "::group::All errors in $pkg"
+    $errors = @(ninja -C $ninja.DirectoryName -k 0 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -match '(error|fatal error) [A-Z]+\d+|: error|^FAILED|unresolved external' } | Select-Object -Unique)
+    $errors | ForEach-Object { Write-Host $_ }
+    if ($env:GITHUB_STEP_SUMMARY) { (@("## Errors in $pkg", '```') + ($errors | Select-Object -First 200) + '```') | Out-File -Append $env:GITHUB_STEP_SUMMARY }
+}
 function Build-Patched($b) {
     Step "Build $($b.pkg) $($b.target)"
     # dependencies first (from the cache, or from source for the patched packages built earlier in this list)
@@ -118,7 +130,14 @@ function Build-Patched($b) {
         & $patch -p1 --binary -N -d $work.FullName -i $tmp
         if ($LASTEXITCODE) { throw "patch $n failed for $($b.pkg)" }
     }
-    Invoke-Craft --target $b.target --configure --make --install --qmerge $b.pkg
+    try { Invoke-Craft --target $b.target --configure --make --install --qmerge $b.pkg }
+    catch {
+        $failure = $_
+        $lastOutput = $script:tail.ToArray()
+        try { Show-AllErrors $b.pkg } catch { Write-Host "could not list the errors: $_" }
+        $script:tail = New-Object System.Collections.Generic.Queue[string] (,[string[]]$lastOutput)
+        throw $failure
+    }
     EndStep}
 $early = $builds | Select-Object -First 2
 $later = $builds | Select-Object -Skip 2
