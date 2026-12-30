@@ -95,7 +95,7 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0025") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
@@ -190,6 +190,11 @@ foreach ($p in "globalaccel", "tray") {
     if ($LASTEXITCODE) { throw "build of kfenetre-$p failed" }
     Copy-Item "$repo\build\$p\kfenetre-$p.exe" "$CraftRoot\bin\" -Force
 }
+# Only the media widget needs this one: without it, the package is still usable
+cmake -S "$repo\src\mprisbridge" -B "$repo\build\mprisbridge" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
+cmake --build "$repo\build\mprisbridge"
+if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-mprisbridge was not built, the media widget will find no players" }
+else { Copy-Item "$repo\build\mprisbridge\kfenetre-mprisbridge.exe" "$CraftRoot\bin\" -Force }
 # kfenetre-session (watchdog / hide mode / recovery hotkey), kfenetre-ctl and kfenetre-appsync come from the repository's own CMake build
 cmake -S $repo -B "$repo\build\repo" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DKFENETRE_BUILD_TESTS=ON
 cmake --build "$repo\build\repo"

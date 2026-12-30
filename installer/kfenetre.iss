@@ -50,4 +50,4 @@ end;
 
 [UninstallRun]
 ; stop only processes that run from this installation (never another Plasma instance), then make sure Explorer is back
-Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-Process plasmashell,kfenetre-tray,kfenetre-globalaccel,dbus-daemon,dolphin,systemsettings -EA 0 | Where-Object {{ $_.Path -and $_.Path.StartsWith('{app}', [StringComparison]::OrdinalIgnoreCase) }} | Stop-Process -Force; if(-not (Get-Process explorer -EA 0)){{ Start-Process explorer }}"""; Flags: runhidden
+Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-Process plasmashell,kfenetre-tray,kfenetre-globalaccel,kfenetre-mprisbridge,dbus-daemon,dolphin,systemsettings -EA 0 | Where-Object {{ $_.Path -and $_.Path.StartsWith('{app}', [StringComparison]::OrdinalIgnoreCase) }} | Stop-Process -Force; if(-not (Get-Process explorer -EA 0)){{ Start-Process explorer }}"""; Flags: runhidden

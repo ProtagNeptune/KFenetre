@@ -1,0 +1,216 @@
+plasma-workspace: more Plasma widgets on Windows
+
+KFenetre's patch 0003 builds only the digital clock, the launchers and the
+system tray from this package. This adds, in the WIN32 block of the top-level
+CMakeLists.txt:
+
+- margins-separator, panelspacer, analog-clock, calendar and icon: unchanged
+  sources, they only need to be built.
+- lock_logout: SessionManagement now comes from libkworkspace's own QML module
+  (org.kde.kworkspace, same class), because org.kde.plasma.private.sessions is
+  not built on Windows. On Windows the widget offers Lock, Log out, Restart and
+  Shut down, which libkworkspace's Windows backend really does. Sleep,
+  Hibernate and Switch user have no backend there and stay hidden. There is no
+  Plasma logout screen, so that entry is shown as "Log out" and the duplicate
+  is dropped.
+- notifications: built without the Wayland protocol and the X11 calls. The
+  popups are tool windows that do not take the focus (no task bar button).
+  libnotificationmanager, which patch 0003 already builds, then owns
+  org.freedesktop.Notifications and the job tracker inside plasmashell.
+- mediacontroller: unchanged sources. It shows the MPRIS players on the session
+  bus; kfenetre-mprisbridge publishes the Windows media sessions there.
+
+Non-Windows builds change in one point only: lock_logout imports
+org.kde.kworkspace instead of org.kde.plasma.private.sessions, for the same
+SessionManagement class.
+
+Credits: the choice of widgets and the Wayland guard in
+applets/notifications/CMakeLists.txt follow plasma-windows by ChPu437
+(patches/plasma-workspace 0002 and 0003, GPL-2.0).
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 476eaca..382f29e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -428,6 +428,16 @@ if(WIN32)
+     add_subdirectory(themes)
+     add_subdirectory(applets/digital-clock)
+     add_subdirectory(applets/kicker)
++    # KFenetre: more widgets. The QML modules they import (libkmpris, libnotificationmanager, components/calendar,
++    # libkworkspace) are found at run time, so the order relative to those directories does not matter.
++    add_subdirectory(applets/margins-separator)
++    add_subdirectory(applets/panelspacer)
++    add_subdirectory(applets/analog-clock)
++    add_subdirectory(applets/calendar)
++    add_subdirectory(applets/icon)
++    add_subdirectory(applets/lock_logout)
++    add_subdirectory(applets/notifications)
++    add_subdirectory(applets/mediacontroller)
+     add_subdirectory(libkmpris)
+     add_subdirectory(wallpapers)
+     add_subdirectory(libdbusmenuqt)
+diff --git a/applets/lock_logout/ConfigGeneral.qml b/applets/lock_logout/ConfigGeneral.qml
+index 0fb90da..56d0de8 100644
+--- a/applets/lock_logout/ConfigGeneral.qml
++++ b/applets/lock_logout/ConfigGeneral.qml
+@@ -11,7 +11,7 @@ import QtQuick
+ import QtQuick.Layouts
+ import QtQuick.Controls as QQC2
+ import org.kde.kirigami as Kirigami
+-import org.kde.plasma.private.sessions
++import org.kde.kworkspace // SessionManagement; also built on Windows, unlike org.kde.plasma.private.sessions
+ import org.kde.kcmutils as KCM
+ import "data.js" as Data
+ 
+diff --git a/applets/lock_logout/data.js b/applets/lock_logout/data.js
+index 12424cf..deac64a 100644
+--- a/applets/lock_logout/data.js
++++ b/applets/lock_logout/data.js
+@@ -55,3 +55,19 @@ var data = [{
+     tooltip_subText: i18n("Hibernate (suspend to disk)"),
+     requires: "Hibernate"
+ }]
++
++// Windows: there is no Plasma logout screen, and SessionManagement::requestLogoutPrompt() signs out at once.
++// Present that entry as what it does and drop the duplicate. "Switch user" has no backend either: bind it
++// to canSwitchUser so that it is hidden.
++if (Qt.platform.os === "windows") {
++    data = data.filter(item => item.configKey !== "requestLogout");
++    for (const item of data) {
++        if (item.configKey === "requestLogoutScreen") {
++            item.operation = "requestLogout";
++            item.tooltip_mainText = i18n("Log out");
++            item.tooltip_subText = i18n("End the session");
++        } else if (item.configKey === "switchUser") {
++            item.requires = "SwitchUser";
++        }
++    }
++}
+diff --git a/applets/lock_logout/main.qml b/applets/lock_logout/main.qml
+index e6db325..aab9e24 100644
+--- a/applets/lock_logout/main.qml
++++ b/applets/lock_logout/main.qml
+@@ -11,7 +11,7 @@ import QtQuick.Layouts
+ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+ import "data.js" as Data
+-import org.kde.plasma.private.sessions
++import org.kde.kworkspace // SessionManagement; also built on Windows, unlike org.kde.plasma.private.sessions
+ import org.kde.kirigami as Kirigami
+ 
+ PlasmoidItem {
+@@ -155,7 +155,9 @@ PlasmoidItem {
+             delegate: LockLogoutDelegate {
+                 id: iconDelegate
+ 
+-                visible: Plasmoid.configuration["show_" + configKey] && (requires !== ""|| session["can" + requires])
++                // Windows: an action without a backend (sleep, hibernate, switch user) stays hidden even when it is enabled in the configuration
++                visible: Plasmoid.configuration["show_" + configKey]
++                    && (Qt.platform.os === "windows" ? session["can" + requires] === true : (requires !== ""|| session["can" + requires]))
+                 width: items.itemWidth
+                 height: items.itemHeight
+ 
+diff --git a/applets/notifications/CMakeLists.txt b/applets/notifications/CMakeLists.txt
+index 5eb78ab..7680cf3 100644
+--- a/applets/notifications/CMakeLists.txt
++++ b/applets/notifications/CMakeLists.txt
+@@ -67,12 +67,14 @@ ecm_target_qml_sources(org.kde.plasma.notifications SOURCES
+     NotificationPopup.qml
+ )
+ 
++if(NOT WIN32)
+ qt_generate_wayland_protocol_client_sources(org.kde.plasma.notifications
+     PRIVATE_CODE
+     FILES
+         "${PLASMA_WAYLAND_PROTOCOLS_DIR}/plasma-shell.xml"
+         "${Wayland_DATADIR}/wayland.xml"
+ )
++endif()
+ 
+ target_link_libraries(org.kde.plasma.notifications PRIVATE
+                       Qt::Gui
+@@ -88,8 +90,10 @@ target_link_libraries(org.kde.plasma.notifications PRIVATE
+                       KF6::Notifications # for KNotificationJobUiDelegate
+                       KF6::Service # KSycoca
+                       PW::LibNotificationManager
+-                      Wayland::Client
+                       )
++if(NOT WIN32)
++    target_link_libraries(org.kde.plasma.notifications PRIVATE Wayland::Client)
++endif()
+ 
+ ecm_qt_declare_logging_category(org.kde.plasma.notifications
+     HEADER notifications_debug.h
+diff --git a/applets/notifications/notificationapplet.cpp b/applets/notifications/notificationapplet.cpp
+index 1dffc64..ec5a69e 100644
+--- a/applets/notifications/notificationapplet.cpp
++++ b/applets/notifications/notificationapplet.cpp
+@@ -12,7 +12,9 @@
+ #include <QQuickWindow>
+ #include <QScreen>
+ 
++#ifndef Q_OS_WIN
+ #include <KX11Extras>
++#endif
+ 
+ #include <Plasma/Containment>
+ #include <PlasmaQuick/AppletQuickItem>
+@@ -96,7 +98,11 @@ bool NotificationApplet::isPrimaryScreen(const QRect &rect) const
+ void NotificationApplet::forceActivateWindow(QWindow *window)
+ {
+     if (window && window->winId()) {
++#ifdef Q_OS_WIN
++        window->requestActivate();
++#else
+         KX11Extras::forceActiveWindow(window->winId());
++#endif
+     }
+ }
+ 
+diff --git a/applets/notifications/notificationwindow.cpp b/applets/notifications/notificationwindow.cpp
+index 6126577..9d927cb 100644
+--- a/applets/notifications/notificationwindow.cpp
++++ b/applets/notifications/notificationwindow.cpp
+@@ -5,8 +5,13 @@
+ 
+ #include "notificationwindow.h"
+ 
++#include <QMoveEvent>
++#include <QPlatformSurfaceEvent>
++
++#ifndef Q_OS_WIN
+ #include <KWindowSystem>
+ #include <KX11Extras>
++#endif
+ #include <PlasmaQuick/PlasmaShellWaylandIntegration>
+ 
+ NotificationWindow::NotificationWindow()
+@@ -15,10 +20,16 @@ NotificationWindow::NotificationWindow()
+     PlasmaShellWaylandIntegration::get(this)->setRole(QtWayland::org_kde_plasma_surface::role_notification);
+     PlasmaShellWaylandIntegration::get(this)->setTakesFocus(false);
+ 
++#ifdef Q_OS_WIN
++    // No window types on Windows: a tool window has no task bar button, and a popup must not take the
++    // focus from the application the user is working in. setTakeFocus() lifts the latter for inline replies.
++    setFlags(flags() | Qt::Tool | Qt::WindowDoesNotAcceptFocus);
++#else
+     if (KWindowSystem::isPlatformX11()) {
+         KX11Extras::setOnAllDesktops(winId(), true);
+         KX11Extras::setType(winId(), NET::Notification);
+     }
++#endif
+ }
+ 
+ NotificationWindow::~NotificationWindow() = default;
+@@ -56,9 +67,11 @@ void NotificationWindow::setIsCritical(bool critical)
+     auto role = critical ? QtWayland::org_kde_plasma_surface::role_criticalnotification : QtWayland::org_kde_plasma_surface::role_notification;
+     PlasmaShellWaylandIntegration::get(this)->setRole(role);
+ 
++#ifndef Q_OS_WIN
+     if (KWindowSystem::isPlatformX11()) {
+         KX11Extras::setType(winId(), critical ? NET::CriticalNotification : NET::Notification);
+     }
++#endif
+ 
+     Q_EMIT isCriticalChanged();
+ }

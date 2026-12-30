@@ -1,5 +1,5 @@
 param([string]$Dest = $PSScriptRoot, [switch]$RemoveUserData)
-Get-Process plasmashell, kfenetre-tray, kfenetre-globalaccel, dbus-daemon -ErrorAction SilentlyContinue |
+Get-Process plasmashell, kfenetre-tray, kfenetre-globalaccel, kfenetre-mprisbridge, dbus-daemon -ErrorAction SilentlyContinue |
     Where-Object { $_.Path -and $_.Path.StartsWith($Dest, [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer }
 Remove-Item -Recurse -Force (Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\KFenetre") -ErrorAction SilentlyContinue

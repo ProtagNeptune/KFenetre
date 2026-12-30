@@ -15,6 +15,7 @@ int main()
     CHECK(kind("plasmashell.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-tray.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-globalaccel.exe") == SessionProcess::Shell);
+    CHECK(kind("kfenetre-mprisbridge.exe") == SessionProcess::Shell);
 
     // Shared services only stop when no KDE app needs them.
     CHECK(kind("dbus-daemon.exe") == SessionProcess::Support);

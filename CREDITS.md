@@ -15,6 +15,7 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | `patches/upstream/0019` | Blur behind windows | `patches/kwindowsystem` 0001, 0005 | ChPu437, MKKrisz |
 | `patches/upstream/0020`, `0022` | Live window previews | `patches/libplasma` 0004 to 0006 | ChPu437, NekyuuYa, MKKrisz |
 | `patches/upstream/0023`, `src/taskmanager` | Store app names and icons, window activation | `patches/plasma-workspace` 0018, 0026, 0027, 0029 and `patches/kwindowsystem` 0003 | MKKrisz |
+| `patches/upstream/0024` | Choice of widgets, notifications without Wayland | `patches/plasma-workspace` 0002, 0003 | ChPu437 |
 | `patches/upstream/0025` | Live colors and icon theme | `patches/plasma-workspace` 0020, 0031 | MKKrisz |
 | `src/apps/main_win.cpp` | App lookup by AppUserModelID | `patches/plasma-workspace` 0018 | MKKrisz |
 | `src/tray/main.cpp` | Position of tray icons | `src/trayhost` | ChPu437, MKKrisz |
@@ -26,3 +27,4 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | Here | What | From | Authors |
 | --- | --- | --- | --- |
 | `patches/upstream/0017` | Default launchers and favorites without Linux-only programs | `patches/plasma-desktop` 0003 | xXKuroiKenshiXx |
+| `src/mprisbridge` | Windows media sessions as MPRIS players | `src/trayhost/mprisbridge` | xXKuroiKenshiXx |

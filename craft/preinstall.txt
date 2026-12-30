@@ -12,6 +12,7 @@ kde/frameworks/tier1/kimageformats
 kde/frameworks/tier1/kirigami
 kde/frameworks/tier1/kitemmodels
 kde/frameworks/tier1/kitemviews
+kde/frameworks/tier1/kquickcharts
 kde/frameworks/tier1/kuserfeedback
 kde/frameworks/tier1/kwidgetsaddons
 kde/frameworks/tier1/prison
