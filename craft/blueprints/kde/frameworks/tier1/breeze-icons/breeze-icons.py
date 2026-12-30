@@ -22,6 +22,8 @@ class subinfo(info.infoclass):
         self.patchLevel["6.31.0"] = 1
         self.patchToApply["6.32.0"] = [("breeze-icons-6.23.0-symlink-fix.diff", 1)]
         self.patchLevel["6.32.0"] = 1
+        self.patchToApply["6.33.0"] = [("breeze-icons-6.23.0-symlink-fix.diff", 1)]
+        self.patchLevel["6.33.0"] = 1
 
         self.description = "Breeze icon theme."
 

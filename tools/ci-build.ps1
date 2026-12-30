@@ -8,7 +8,7 @@ param(
     [string]$Version = "0.1.0",
     [string]$Abi = "windows-cl-msvc2026-x86_64",
     [string]$PlasmaTarget = "6.8.4",
-    [string]$FrameworksTarget = "6.32.0"
+    [string]$FrameworksTarget = "6.33.0"
 )
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
@@ -73,6 +73,9 @@ $ini = Get-Content $plasmaIni | ForEach-Object {
 }
 if ($ini -notcontains "defaulttarget = $PlasmaTarget" -or -not ($ini -match '^tarballs = ')) { throw "version.ini layout changed: cannot select Plasma $PlasmaTarget" }
 Set-Content $plasmaIni $ini
+# The patched Frameworks must have Craft's default version, otherwise Craft replaces them with its unpatched binaries
+$kfDefault = (Select-String -Path "$bp\kde\frameworks\version.ini" -Pattern '^defaulttarget\s*=\s*(\S+)').Matches[0].Groups[1].Value
+if ($kfDefault -ne $FrameworksTarget) { throw "Craft now defaults to KDE Frameworks $kfDefault, not $FrameworksTarget`: update FrameworksTarget and the Frameworks patches" }
 # reconstructed KStatusNotifierItem D-Bus interface XMLs (not in the Windows cache)
 New-Item -ItemType Directory -Force "$CraftRoot\bin\data\dbus-1\interfaces" | Out-Null
 Copy-Item -Force "$repo\craft\overlay-files\dbus-interfaces\*.xml" "$CraftRoot\bin\data\dbus-1\interfaces\"

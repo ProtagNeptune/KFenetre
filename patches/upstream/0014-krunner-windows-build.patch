@@ -30,8 +30,8 @@
  #include <KWindowSystem>
  
  #include "dbusutils_p.h"
-@@ -288,7 +290,12 @@
-         QDBusConnection::sessionBus().call(runMethod, QDBus::NoBlock);
+@@ -309,7 +311,12 @@
+         }
      };
  
 +#ifdef Q_OS_WIN
@@ -40,10 +40,10 @@
      if (KWindowSystem::isPlatformWayland() && qGuiApp->focusWindow()) {
 +#endif
 +#ifndef Q_OS_WIN
+         m_waitingForXdgActivationToken = true;
          auto tokenFuture = KWaylandExtras::xdgActivationToken(qGuiApp->focusWindow(), {});
          tokenFuture.then(this, [this, service, matchId, actionId, run](const QString &token) {
-             if (!token.isEmpty()) {
-@@ -298,6 +305,7 @@
+@@ -321,6 +328,7 @@
              }
              run();
          });
