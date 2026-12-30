@@ -3,19 +3,21 @@
 // kfenetre-session: starts the Plasma shell, restarts it when it crashes, and gets Explorer back when
 // things go wrong. Plain Win32 (no Qt) so it keeps working when everything else is broken.
 //
-//   - launcher:   cmd /c launch-plasmashell.cmd, inside a job object (so tray, global-shortcut host and the
-//                 shell die together)
+//   - launcher:   cmd /c launch-plasmashell.cmd, inside a job object, which lists everything Plasma started.
+//                 Ending the session stops Plasma's own processes; apps opened from Plasma stay open
 //   - watchdog:   exit code != 0 counts as a crash (WatchdogPolicy); too many crashes => Explorer fallback
 //   - hide mode:  Explorer's taskbar is hidden/auto-hidden while Plasma runs, restored afterwards
 //   - recovery:   Ctrl+Alt+Shift+E (RegisterHotKey, works even if Plasma is frozen) or the flag file
 //                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
 #include "sessionoptions.h"
+#include "shellprocesses.h"
 #include "taskbar.h"
 #include "watchdogpolicy.h"
 
 #include <windows.h>
 #include <shellapi.h>
 
+#include <algorithm>
 #include <chrono>
 #include <cstdarg>
 #include <cstdio>
@@ -27,6 +29,7 @@
 namespace
 {
 using kfenetre::SessionOptions;
+using kfenetre::SessionProcess;
 using kfenetre::WatchdogPolicy;
 
 constexpr int kHotkeyId = 1;
@@ -114,9 +117,42 @@ std::wstring findLauncher(const SessionOptions &o)
     return {};
 }
 
+std::wstring processPath(HANDLE process)
+{
+    std::wstring path(32768, L'\0');
+    DWORD n = static_cast<DWORD>(path.size());
+    if (!QueryFullProcessImageNameW(process, 0, path.data(), &n)) {
+        return {};
+    }
+    path.resize(n);
+    return path;
+}
+
+std::vector<DWORD> jobProcessIds(HANDLE job)
+{
+    for (size_t capacity = 256; capacity <= 65536; capacity *= 4) {
+        // JOBOBJECT_BASIC_PROCESS_ID_LIST is a header followed by a variable number of ids.
+        const size_t bytes = sizeof(JOBOBJECT_BASIC_PROCESS_ID_LIST) + capacity * sizeof(ULONG_PTR);
+        std::vector<ULONG_PTR> buffer(bytes / sizeof(ULONG_PTR) + 1);
+        auto *list = reinterpret_cast<JOBOBJECT_BASIC_PROCESS_ID_LIST *>(buffer.data());
+        if (QueryInformationJobObject(job, JobObjectBasicProcessIdList, list, static_cast<DWORD>(bytes), nullptr)) {
+            std::vector<DWORD> ids;
+            for (DWORD i = 0; i < list->NumberOfProcessIdsInList; ++i) {
+                ids.push_back(static_cast<DWORD>(list->ProcessIdList[i]));
+            }
+            return ids;
+        }
+        if (GetLastError() != ERROR_MORE_DATA) {
+            break;
+        }
+    }
+    return {};
+}
+
 struct Shell {
     HANDLE job = nullptr;
     HANDLE process = nullptr;
+    std::string runtimeBin; ///< Directory of Plasma's own programs.
 
     bool start(const std::wstring &launcher)
     {
@@ -143,12 +179,21 @@ struct Shell {
         return true;
     }
 
-    /// Kills the launcher, plasmashell, tray and global-shortcut host (everything in the job).
-    void killAll()
+    /// Stops the launcher, plasmashell, tray and global-shortcut host. Apps opened from Plasma stay open, and so do
+    /// the services shared with KDE apps while one of those is running.
+    void stopShell()
     {
+        if (process) {
+            TerminateProcess(process, 1); // first, so that it cannot start anything else
+        }
         if (job) {
-            TerminateJobObject(job, 1);
-            CloseHandle(job);
+            // Twice: a process may have been starting while the first pass ran.
+            stopJobProcesses();
+            const size_t left = stopJobProcesses();
+            if (left > 0) {
+                logf("left %zu process(es) started from Plasma running", left);
+            }
+            CloseHandle(job); // no kill-on-close limit: the remaining apps are unaffected
             job = nullptr;
         }
         if (process) {
@@ -156,7 +201,59 @@ struct Shell {
             process = nullptr;
         }
     }
+
+private:
+    /// One pass over the job. Returns how many processes were left running.
+    size_t stopJobProcesses()
+    {
+        struct Entry {
+            HANDLE handle;
+            SessionProcess kind;
+        };
+        std::vector<Entry> entries;
+        for (const DWORD id : jobProcessIds(job)) {
+            HANDLE h = OpenProcess(PROCESS_TERMINATE | PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, id);
+            if (!h) {
+                continue; // already gone, or not ours to stop
+            }
+            // The id may have been reused since the job was listed.
+            BOOL inJob = FALSE;
+            if (!IsProcessInJob(h, job, &inJob) || !inJob || WaitForSingleObject(h, 0) == WAIT_OBJECT_0) {
+                CloseHandle(h);
+                continue;
+            }
+            entries.push_back({h, kfenetre::classifySessionProcess(narrow(processPath(h)), runtimeBin)});
+        }
+        const bool kdeAppOpen = std::any_of(entries.begin(), entries.end(), [](const Entry &e) {
+            return e.kind == SessionProcess::KdeApp;
+        });
+        size_t left = 0;
+        for (const Entry &e : entries) {
+            if (e.kind == SessionProcess::Shell || (e.kind == SessionProcess::Support && !kdeAppOpen)) {
+                TerminateProcess(e.handle, 1);
+                WaitForSingleObject(e.handle, 2000);
+            } else {
+                ++left;
+            }
+            CloseHandle(e.handle);
+        }
+        return left;
+    }
 };
+
+/// Directory of Plasma's programs: <install>\runtime\bin when packaged, otherwise %CRAFTROOT%\bin.
+/// Same rule as launch-plasmashell.cmd.
+std::string findRuntimeBin(const std::wstring &launcher)
+{
+    wchar_t full[MAX_PATH * 2] = {};
+    const std::wstring packaged = dirOf(launcher) + L"\\..\\runtime\\bin";
+    const DWORD n = GetFullPathNameW(packaged.c_str(), static_cast<DWORD>(std::size(full)), full, nullptr);
+    if (n > 0 && n < std::size(full) && fileExists(std::wstring(full) + L"\\plasmashell.exe")) {
+        return narrow(full);
+    }
+    const std::wstring craftRoot = envVar(L"CRAFTROOT");
+    return narrow((craftRoot.empty() ? std::wstring(L"C:\\CraftRoot") : craftRoot) + L"\\bin");
+}
 
 bool restoreRequested(const std::wstring &flag)
 {
@@ -221,6 +318,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 
     WatchdogPolicy policy(opts.maxCrashes, std::chrono::seconds(opts.windowSeconds));
     Shell shell;
+    shell.runtimeBin = findRuntimeBin(launcher);
     int exitCode = 0;
     bool stop = false;
     const char *reason = "shell exited";
@@ -263,10 +361,10 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             hider.tick();
         }
         if (stop) {
-            shell.killAll();
+            shell.stopShell();
             break;
         }
-        shell.killAll(); // clean up tray / global-shortcut host left behind by the launcher
+        shell.stopShell(); // clean up tray / global-shortcut host left behind by the launcher
         const auto upMs = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - startedAt).count();
         logf("shell exited with code 0x%lX after %lld ms", code, static_cast<long long>(upMs));
         if (code == 0) {

@@ -15,7 +15,7 @@ The Plasma 6 desktop runs on Windows 11 from a Craft-built tree (`C:\CraftRoot`)
 |-------|-------|
 | Companion mode (Explorer visible) | works |
 | "Hide mode" (`KFENETRE_MODE=replace`): Explorer keeps running, its taskbar is hidden and auto-hidden, restored on exit | works; no registry change |
-| Session watchdog (`kfenetre-session.exe`): restarts a crashed shell, falls back to Explorer after 3 crashes in 30 s, recovery hotkey **Ctrl+Alt+Shift+E** | works (tested with stand-in shells) |
+| Session watchdog (`kfenetre-session.exe`): restarts a crashed shell, falls back to Explorer after 3 crashes in 30 s, recovery hotkey **Ctrl+Alt+Shift+E**; apps opened from Plasma stay open | works; keeping the apps open is untested |
 | `kfenetre-appsync` (Start Menu + Store/UWP apps -> `.desktop`, icons, `applications.menu`) | works; 163 entries on the dev PC |
 | `kfenetre-ctl` (`status`, `start`, `stop`, `restore`, `dump`) | works; `restore` forces Explorer's taskbar back even without a session |
 | Winlogon shell replacement | not done (needs an explicit HKCU opt-in) |

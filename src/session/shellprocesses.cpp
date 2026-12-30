@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+#include "shellprocesses.h"
+
+#include <algorithm>
+#include <initializer_list>
+
+namespace kfenetre
+{
+
+namespace
+{
+std::string normalized(std::string s)
+{
+    for (char &c : s) {
+        if (c == '/') {
+            c = '\\';
+        } else if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c - 'A' + 'a');
+        }
+    }
+    return s;
+}
+
+bool isOneOf(const std::string &name, std::initializer_list<const char *> names)
+{
+    return std::any_of(names.begin(), names.end(), [&name](const char *n) {
+        return name == n;
+    });
+}
+} // namespace
+
+SessionProcess classifySessionProcess(const std::string &path, const std::string &runtimeBin)
+{
+    const std::string p = normalized(path);
+    std::string dir = normalized(runtimeBin);
+    const std::string name = p.substr(p.find_last_of('\\') + 1); // npos + 1 == 0: the whole string
+    if (isOneOf(name, {"plasmashell.exe", "krunner.exe", "kfenetre-tray.exe", "kfenetre-globalaccel.exe", "kfenetre-appsync.exe"})) {
+        return SessionProcess::Shell;
+    }
+    while (!dir.empty() && dir.back() == '\\') {
+        dir.pop_back();
+    }
+    if (dir.empty() || p.size() <= dir.size() + 1 || p.compare(0, dir.size(), dir) != 0 || p[dir.size()] != '\\') {
+        return SessionProcess::OtherApp;
+    }
+    if (isOneOf(name, {"dbus-daemon.exe", "dbus-launch.exe", "kactivitymanagerd.exe", "kded6.exe", "kiod6.exe", "kioworker.exe", "kbuildsycoca6.exe"})) {
+        return SessionProcess::Support;
+    }
+    return SessionProcess::KdeApp;
+}
+
+} // namespace kfenetre

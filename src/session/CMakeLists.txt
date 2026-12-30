@@ -2,6 +2,7 @@
 add_library(KFenetreSessionCore STATIC
     watchdogpolicy.cpp
     sessionoptions.cpp
+    shellprocesses.cpp
 )
 add_library(KFenetre::SessionCore ALIAS KFenetreSessionCore)
 target_include_directories(KFenetreSessionCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
