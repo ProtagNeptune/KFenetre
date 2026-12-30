@@ -1,34 +1,46 @@
 /*
     SPDX-FileCopyrightText: 2026 KFenetre contributors
+    SPDX-FileCopyrightText: 2026 Plasma Windows contributors
 
     SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 */
 
 #include "windowstasksmodel.h"
 
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <windows.h>
-
-#include <dwmapi.h>
+#include "libtaskmanager_debug.h"
 
 #include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QHash>
 #include <QIcon>
 #include <QImage>
 #include <QPixmap>
 #include <QScreen>
 #include <QTimer>
-#include <QHash>
 #include <QUrl>
 
 #include <KApplicationTrader>
 #include <KService>
+#include <KSycoca>
 
 #include <algorithm>
+#include <cstring>
+#include <cwchar>
+#include <string>
+
+// last: these headers define macros such as "interface" and "small"
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+
+#include <appmodel.h>
+#include <dwmapi.h>
+#include <propsys.h>
+#include <shellapi.h>
+#include <shobjidl.h>
 
 namespace
 {
@@ -42,40 +54,77 @@ constexpr WPARAM kFlash = 0x8006;
 
 const wchar_t kHookClass[] = L"KFenetreTasksShellHook";
 
-// Map an executable (by lower-case base name) to the .desktop entry whose Exec runs it, so that
-// windows match pinned launchers and show the application name. Rebuilt when the sycoca changes.
-KService::Ptr serviceForExe(const QString &exePath)
+/// Undoes the quoting of one Exec= argument ("..." with backslash escapes and doubled percent signs).
+QString unquoteExecArgument(const QString &text)
 {
-    static QHash<QString, KService::Ptr> cache;
-    static bool built = false;
-    const QString key = QFileInfo(exePath).completeBaseName().toLower();
-    if (key.isEmpty()) {
-        return {};
+    const QString arg = text.trimmed();
+    const bool quoted = arg.startsWith(QLatin1Char('"'));
+    QString out;
+    for (qsizetype i = quoted ? 1 : 0; i < arg.size(); ++i) {
+        const QChar c = arg.at(i);
+        if (quoted && c == QLatin1Char('"')) {
+            break;
+        }
+        if (!quoted && c.isSpace()) {
+            break;
+        }
+        const bool escape = (quoted && c == QLatin1Char('\\')) || (c == QLatin1Char('%') && i + 1 < arg.size() && arg.at(i + 1) == QLatin1Char('%'));
+        if (escape && i + 1 < arg.size()) {
+            ++i;
+        }
+        out += arg.at(i);
     }
-    auto build = [] {
-        cache.clear();
-        const auto services = KApplicationTrader::query([](const KService::Ptr &) {
+    return out;
+}
+
+/// The .desktop entries of the installed applications, so that windows match pinned launchers and show the
+/// application's name and icon.
+struct ServiceIndex {
+    QHash<QString, KService::Ptr> byExe; ///< lower-case base name of the program that Exec runs
+    QHash<QString, KService::Ptr> byAppId; ///< lower-case AppUserModelID (kfenetre-appsync entries of Store apps)
+    bool built = false;
+
+    void build()
+    {
+        byExe.clear();
+        byAppId.clear();
+        const KService::List services = KApplicationTrader::query([](const KService::Ptr &) {
             return true;
         });
+        const QString launchOption = QStringLiteral(" --launch ");
         for (const KService::Ptr &svc : services) {
-            QString exec = svc->exec().trimmed();
+            const QString exec = svc->exec().trimmed();
             QString first;
             if (exec.startsWith(QLatin1Char('"'))) {
-                first = exec.mid(1, qMax(0, exec.indexOf(QLatin1Char('"'), 1) - 1));
+                first = exec.mid(1, qMax(qsizetype(0), exec.indexOf(QLatin1Char('"'), 1) - 1));
             } else {
                 first = exec.section(QLatin1Char(' '), 0, 0);
             }
             const QString base = QFileInfo(first).completeBaseName().toLower();
-            if (!base.isEmpty() && !cache.contains(base)) {
-                cache.insert(base, svc);
+            if (base == QLatin1String("kfenetre-appsync")) {
+                // "<dir>/kfenetre-appsync.exe" --launch "<AppUserModelID>"
+                const qsizetype option = exec.indexOf(launchOption);
+                const QString appId = option < 0 ? QString() : unquoteExecArgument(exec.mid(option + launchOption.size())).toLower();
+                if (!appId.isEmpty() && !byAppId.contains(appId)) {
+                    byAppId.insert(appId, svc);
+                }
+                continue;
+            }
+            if (!base.isEmpty() && !byExe.contains(base)) {
+                byExe.insert(base, svc);
             }
         }
         built = true;
-    };
-    if (!built) {
-        build();
     }
-    return cache.value(key);
+};
+
+ServiceIndex &serviceIndex()
+{
+    static ServiceIndex index;
+    if (!index.built) {
+        index.build();
+    }
+    return index;
 }
 
 QIcon windowIcon(HWND hwnd)
@@ -169,6 +218,153 @@ QString processPath(DWORD pid)
     return path;
 }
 
+// Store (UWP) apps draw into a frame window that belongs to ApplicationFrameHost.exe: it has no icon of its own and
+// its process says nothing about the app. Like the Windows taskbar, identify these by their AppUserModelID.
+// The lookups below come from the MKKrisz plasma-windows fork (plasma-workspace 0018, Plasma Windows contributors).
+bool isAppFrame(HWND hwnd)
+{
+    wchar_t name[64] = {};
+    GetClassNameW(hwnd, name, static_cast<int>(std::size(name)));
+    return !std::wcscmp(name, L"ApplicationFrameWindow");
+}
+
+QString appIdOfProcess(DWORD pid)
+{
+    HANDLE process = pid ? OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid) : nullptr;
+    if (!process) {
+        return {};
+    }
+    wchar_t buffer[APPLICATION_USER_MODEL_ID_MAX_LENGTH] = {};
+    UINT32 length = APPLICATION_USER_MODEL_ID_MAX_LENGTH;
+    QString id;
+    // fails for programs that are not packaged
+    if (GetApplicationUserModelId(process, &length, buffer) == ERROR_SUCCESS) {
+        id = QString::fromWCharArray(buffer);
+    }
+    CloseHandle(process);
+    return id;
+}
+
+QString appIdOfWindow(HWND hwnd, DWORD pid, bool frame)
+{
+    // 1. the ID set on the window itself, as Store app frames have
+    static const PROPERTYKEY appIdKey = {{0x9F4C2855, 0x9F79, 0x4B39, {0xA8, 0xD0, 0xE1, 0xD4, 0x2D, 0xE1, 0xD5, 0xF3}}, 5};
+    QString id;
+    IPropertyStore *store = nullptr;
+    if (SUCCEEDED(SHGetPropertyStoreForWindow(hwnd, IID_PPV_ARGS(&store))) && store) {
+        PROPVARIANT value;
+        PropVariantInit(&value);
+        if (SUCCEEDED(store->GetValue(appIdKey, &value)) && value.vt == VT_LPWSTR && value.pwszVal) {
+            id = QString::fromWCharArray(value.pwszVal);
+        }
+        PropVariantClear(&value);
+        store->Release();
+    }
+    if (!id.isEmpty()) {
+        return id;
+    }
+    if (frame) {
+        // 2. the app's own window inside the frame
+        const HWND core = FindWindowExW(hwnd, nullptr, L"Windows.UI.Core.CoreWindow", nullptr);
+        DWORD corePid = 0;
+        if (core) {
+            GetWindowThreadProcessId(core, &corePid);
+        }
+        return corePid != pid ? appIdOfProcess(corePid) : QString();
+    }
+    // 3. packaged desktop apps (Terminal, Notepad) own their window
+    return appIdOfProcess(pid);
+}
+
+/// The shell gives out 32-bit premultiplied DIB sections, usually bottom-up. QImage::fromHBITMAP() drops their alpha.
+QImage imageFromShellBitmap(HBITMAP bitmap)
+{
+    DIBSECTION section{};
+    if (GetObjectW(bitmap, sizeof(section), &section) != sizeof(section) || !section.dsBm.bmBits || section.dsBm.bmBitsPixel != 32) {
+        return {};
+    }
+    const int w = section.dsBm.bmWidth;
+    const int h = section.dsBm.bmHeight;
+    const bool bottomUp = section.dsBmih.biHeight > 0;
+    QImage image(w, h, QImage::Format_ARGB32_Premultiplied);
+    for (int y = 0; y < h && !image.isNull(); ++y) {
+        const auto *line = static_cast<const uchar *>(section.dsBm.bmBits) + qsizetype(bottomUp ? h - 1 - y : y) * section.dsBm.bmWidthBytes;
+        std::memcpy(image.scanLine(y), line, size_t(w) * 4);
+    }
+    return image;
+}
+
+/// Name and icon from the Start menu's application list, for Store apps without a .desktop entry (just installed).
+void lookUpInAppsFolder(const QString &appId, QString &name, QIcon &icon)
+{
+    const std::wstring path = QString(QStringLiteral("shell:AppsFolder\\") + appId).toStdWString();
+    IShellItem *item = nullptr;
+    if (FAILED(SHCreateItemFromParsingName(path.c_str(), nullptr, IID_PPV_ARGS(&item))) || !item) {
+        return;
+    }
+    wchar_t *text = nullptr;
+    if (SUCCEEDED(item->GetDisplayName(SIGDN_NORMALDISPLAY, &text)) && text) {
+        name = QString::fromWCharArray(text);
+        CoTaskMemFree(text);
+    }
+    IShellItemImageFactory *factory = nullptr;
+    if (SUCCEEDED(item->QueryInterface(IID_PPV_ARGS(&factory))) && factory) {
+        HBITMAP bitmap = nullptr;
+        if (SUCCEEDED(factory->GetImage(SIZE{64, 64}, SIIGBF_ICONONLY | SIIGBF_BIGGERSIZEOK, &bitmap)) && bitmap) {
+            const QImage image = imageFromShellBitmap(bitmap);
+            if (!image.isNull()) {
+                icon = QIcon(QPixmap::fromImage(image));
+            }
+            DeleteObject(bitmap);
+        }
+        factory->Release();
+    }
+    item->Release();
+}
+
+/// What application a window belongs to.
+struct WindowIdentity {
+    QString path; ///< program that owns the window
+    QString appId; ///< AppUserModelID, may be empty
+    KService::Ptr service; ///< matching .desktop entry, may be null
+    QString name;
+    QIcon icon; ///< the application's icon; the window's own one is preferred except for frames
+    bool frame = false; ///< Store app inside an ApplicationFrameHost.exe window
+};
+
+WindowIdentity identify(HWND hwnd)
+{
+    WindowIdentity id;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(hwnd, &pid);
+    id.path = processPath(pid);
+    id.frame = isAppFrame(hwnd);
+    id.appId = appIdOfWindow(hwnd, pid, id.frame);
+
+    const ServiceIndex &services = serviceIndex();
+    if (!id.appId.isEmpty()) {
+        id.service = services.byAppId.value(id.appId.toLower());
+    }
+    const QString exe = QFileInfo(id.path).completeBaseName().toLower();
+    if (!id.service && !id.frame && !exe.isEmpty()) {
+        id.service = services.byExe.value(exe);
+    }
+
+    if (id.service) {
+        id.name = id.service->name();
+        const QString icon = id.service->icon();
+        if (!icon.isEmpty()) {
+            id.icon = QDir::isAbsolutePath(icon) ? QIcon(icon) : QIcon::fromTheme(icon);
+        }
+    } else if (id.frame && !id.appId.isEmpty()) {
+        lookUpInAppsFolder(id.appId, id.name, id.icon);
+    }
+    if (id.name.isEmpty()) {
+        id.name = id.frame ? windowTitle(hwnd) : exe;
+    }
+    return id;
+}
+
 bool isCloaked(HWND hwnd)
 {
     BOOL cloaked = FALSE;
@@ -228,6 +424,32 @@ public:
         q->beginInsertRows(QModelIndex(), windows.size(), windows.size());
         windows.append(hwnd);
         q->endInsertRows();
+        // Apps may set their ID and icon just after showing the window: look again once.
+        QTimer::singleShot(1500, q, [this, hwnd]() {
+            refreshIdentity(hwnd);
+        });
+    }
+
+    const WindowIdentity &identity(HWND hwnd)
+    {
+        auto it = identities.find(hwnd);
+        if (it == identities.end()) {
+            it = identities.insert(hwnd, identify(hwnd));
+        }
+        return *it;
+    }
+
+    void refreshIdentity(HWND hwnd)
+    {
+        identities.remove(hwnd);
+        changed(hwnd,
+                {Qt::DecorationRole,
+                 AbstractTasksModel::AppId,
+                 AbstractTasksModel::AppName,
+                 AbstractTasksModel::GenericName,
+                 AbstractTasksModel::LauncherUrl,
+                 AbstractTasksModel::LauncherUrlWithoutIcon,
+                 AbstractTasksModel::CanLaunchNewInstance});
     }
 
     void remove(HWND hwnd)
@@ -240,6 +462,8 @@ public:
         windows.removeAt(row);
         q->endRemoveRows();
         flashing.removeAll(hwnd);
+        identities.remove(hwnd);
+        lastActivated.remove(hwnd);
         if (active == hwnd) {
             active = nullptr;
         }
@@ -261,7 +485,11 @@ public:
         if (old && old != hwnd) {
             changed(old, {AbstractTasksModel::IsActive});
         }
-        changed(hwnd, {AbstractTasksModel::IsActive, AbstractTasksModel::LastActivated});
+        QList<int> roles{AbstractTasksModel::IsActive, AbstractTasksModel::LastActivated};
+        if (flashing.removeAll(hwnd)) {
+            roles.append(AbstractTasksModel::IsDemandingAttention);
+        }
+        changed(hwnd, roles);
     }
 
     void handleShellHook(WPARAM what, LPARAM lparam)
@@ -279,8 +507,6 @@ public:
             // The activated window may only now become eligible (e.g. late title).
             add(hwnd);
             setActive(hwnd);
-            flashing.removeAll(hwnd);
-            changed(hwnd, {AbstractTasksModel::IsDemandingAttention});
             break;
         case kRedraw:
             if (rowOf(hwnd) < 0) {
@@ -289,6 +515,7 @@ public:
             changed(hwnd, {Qt::DisplayRole, AbstractTasksModel::IsMinimized, AbstractTasksModel::IsMaximized});
             break;
         case kFlash:
+            add(hwnd);
             if (!flashing.contains(hwnd)) {
                 flashing.append(hwnd);
             }
@@ -309,8 +536,23 @@ public:
         return DefWindowProcW(hwnd, msg, wp, lp);
     }
 
+    // Store apps: the frame window is created cloaked and uncloaked once the app has drawn. The shell hook only
+    // reports the creation, when isTaskbarWindow() still says no. Out of context: nothing is loaded into other processes.
+    static void CALLBACK cloakProc(HWINEVENTHOOK, DWORD event, HWND hwnd, LONG object, LONG, DWORD, DWORD)
+    {
+        if (!self || object != OBJID_WINDOW || !hwnd) {
+            return;
+        }
+        if (event == EVENT_OBJECT_UNCLOAKED) {
+            self->add(hwnd);
+        } else if (event == EVENT_OBJECT_CLOAKED) {
+            self->remove(hwnd);
+        }
+    }
+
     void start()
     {
+        self = this;
         WNDCLASSW wc{};
         wc.lpfnWndProc = &Private::hookProc;
         wc.hInstance = GetModuleHandleW(nullptr);
@@ -334,6 +576,17 @@ public:
                 return TRUE;
             },
             reinterpret_cast<LPARAM>(this));
+        cloakHook = SetWinEventHook(EVENT_OBJECT_CLOAKED, EVENT_OBJECT_UNCLOAKED, nullptr, &Private::cloakProc, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
+
+        // New or changed .desktop entries (kfenetre-appsync finds newly installed apps while we run).
+        QObject::connect(KSycoca::self(), &KSycoca::databaseChanged, q, [this]() {
+            serviceIndex().built = false;
+            const QList<HWND> all = windows;
+            for (HWND hwnd : all) {
+                refreshIdentity(hwnd);
+            }
+        });
+
         // EnumWindows is top-to-bottom z-order; keep it for StackingOrder
         active = GetForegroundWindow();
 
@@ -359,6 +612,13 @@ public:
 
     void stop()
     {
+        if (cloakHook) {
+            UnhookWinEvent(cloakHook);
+            cloakHook = nullptr;
+        }
+        if (self == this) {
+            self = nullptr;
+        }
         if (hookWindow) {
             DeregisterShellHookWindow(hookWindow);
             SetWindowLongPtrW(hookWindow, GWLP_USERDATA, 0);
@@ -371,6 +631,9 @@ public:
     QList<HWND> windows;
     QList<HWND> flashing;
     QHash<HWND, QDateTime> lastActivated;
+    QHash<HWND, WindowIdentity> identities;
+    HWINEVENTHOOK cloakHook = nullptr;
+    static inline Private *self = nullptr; // for cloakProc
     HWND hookWindow = nullptr;
     HWND active = nullptr;
     UINT shellHookMessage = 0;
@@ -414,20 +677,29 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
     switch (role) {
     case Qt::DisplayRole:
         return windowTitle(hwnd);
-    case Qt::DecorationRole:
-        return windowIcon(hwnd);
+    case Qt::DecorationRole: {
+        const WindowIdentity &id = d->identity(hwnd);
+        if (id.frame && !id.icon.isNull()) {
+            return id.icon;
+        }
+        const QIcon icon = windowIcon(hwnd);
+        return icon.isNull() ? id.icon : icon;
+    }
     case AppId:
     case AppName:
     case GenericName:
     case LauncherUrl:
     case LauncherUrlWithoutIcon: {
-        const QString path = processPath(pid);
-        const KService::Ptr svc = serviceForExe(path);
+        const WindowIdentity &id = d->identity(hwnd);
+        const KService::Ptr svc = id.service;
         if (role == AppId) {
-            return svc ? svc->desktopEntryName() : QFileInfo(path).completeBaseName().toLower();
+            if (svc) {
+                return svc->desktopEntryName();
+            }
+            return id.frame && !id.appId.isEmpty() ? id.appId : QFileInfo(id.path).completeBaseName().toLower();
         }
         if (role == AppName) {
-            return svc ? svc->name() : QFileInfo(path).completeBaseName().toLower();
+            return id.name;
         }
         if (role == GenericName) {
             return svc ? svc->genericName() : QString();
@@ -439,7 +711,8 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
             }
             return QUrl(QStringLiteral("applications:") + svc->storageId());
         }
-        return path.isEmpty() ? QUrl() : QUrl::fromLocalFile(path);
+        // Starting ApplicationFrameHost.exe would open nothing.
+        return id.path.isEmpty() || id.frame ? QUrl() : QUrl::fromLocalFile(id.path);
     }
     case WinIdList:
         return QVariantList{qulonglong(reinterpret_cast<quintptr>(hwnd))};
@@ -473,9 +746,10 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
     case IsMaximizable:
     case IsMinimizable:
     case IsOnAllVirtualDesktops:
-    case CanLaunchNewInstance:
     case IsMapped:
         return true;
+    case CanLaunchNewInstance:
+        return !d->identity(hwnd).frame || d->identity(hwnd).service;
     case IsActive:
         return hwnd == d->active;
     case IsMaximized:
@@ -521,7 +795,9 @@ void WindowsTasksModel::requestActivate(const QModelIndex &index)
         if (IsIconic(hwnd)) {
             ShowWindow(hwnd, SW_RESTORE);
         }
-        SetForegroundWindow(hwnd);
+        if (!SetForegroundWindow(hwnd)) {
+            qCWarning(TASKMANAGER_DEBUG) << "Windows refused to activate window" << hwnd << "- the foreground window is" << GetForegroundWindow();
+        }
     }
 }
 

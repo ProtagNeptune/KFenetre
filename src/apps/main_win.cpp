@@ -9,8 +9,12 @@
 #include "watch_core.h"
 
 #include <windows.h>
+#include <appmodel.h>
+#include <dwmapi.h>
 #include <objbase.h>
 #include <propkey.h>
+#include <propsys.h>
+#include <shellapi.h>
 #include <shlobj.h>
 #include <shobjidl.h>
 #include <shlwapi.h>
@@ -29,6 +33,8 @@
 #include <set>
 #include <string>
 #include <vector>
+
+#pragma comment(lib, "dwmapi.lib")
 
 namespace fs = std::filesystem;
 using Microsoft::WRL::ComPtr;
@@ -212,16 +218,111 @@ void scanAppsFolder(std::vector<Found> &out)
 }
 
 // ---- launch -----------------------------------------------------------------------------------------------------
+// The two AppUserModelID lookups are adapted from the MKKrisz plasma-windows fork (plasma-workspace 0018,
+// Plasma Windows contributors, LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL).
+/// The AppUserModelID set on a window, lower case. Store apps have it on their ApplicationFrameHost.exe frame.
+std::wstring windowAppId(HWND hwnd)
+{
+    static const PROPERTYKEY appIdKey = {{0x9F4C2855, 0x9F79, 0x4B39, {0xA8, 0xD0, 0xE1, 0xD4, 0x2D, 0xE1, 0xD5, 0xF3}}, 5}; // System.AppUserModel.ID
+    ComPtr<IPropertyStore> store;
+    if (FAILED(SHGetPropertyStoreForWindow(hwnd, IID_PPV_ARGS(&store)))) {
+        return {};
+    }
+    PROPVARIANT value;
+    PropVariantInit(&value);
+    std::wstring id;
+    if (SUCCEEDED(store->GetValue(appIdKey, &value)) && value.vt == VT_LPWSTR && value.pwszVal) {
+        id = lowerW(value.pwszVal);
+    }
+    PropVariantClear(&value);
+    return id;
+}
+
+/// The AppUserModelID of a packaged process, lower case; empty for ordinary programs.
+std::wstring processAppId(DWORD pid)
+{
+    const HANDLE process = pid ? OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid) : nullptr;
+    if (!process) {
+        return {};
+    }
+    wchar_t buf[APPLICATION_USER_MODEL_ID_MAX_LENGTH] = {};
+    UINT32 length = APPLICATION_USER_MODEL_ID_MAX_LENGTH;
+    const bool ok = GetApplicationUserModelId(process, &length, buf) == ERROR_SUCCESS;
+    CloseHandle(process);
+    return ok ? lowerW(buf) : std::wstring();
+}
+
+struct AppWindowSearch {
+    DWORD pid = 0;
+    std::wstring appId;
+    HWND found = nullptr;
+};
+
+bool isWindowOf(HWND hwnd, const AppWindowSearch &app)
+{
+    DWORD pid = 0;
+    GetWindowThreadProcessId(hwnd, &pid);
+    return (app.pid && pid == app.pid) || windowAppId(hwnd) == app.appId || processAppId(pid) == app.appId;
+}
+
+/// Topmost window of the app that the user can see.
+BOOL CALLBACK findAppWindow(HWND hwnd, LPARAM param)
+{
+    auto *search = reinterpret_cast<AppWindowSearch *>(param);
+    if (!IsWindowVisible(hwnd) || GetWindow(hwnd, GW_OWNER) || (GetWindowLongPtrW(hwnd, GWL_EXSTYLE) & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE))) {
+        return TRUE;
+    }
+    // A Store app's frame exists, cloaked, before the app has drawn anything.
+    DWORD cloaked = 0;
+    if (SUCCEEDED(DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked) {
+        return TRUE;
+    }
+    if (!isWindowOf(hwnd, *search)) {
+        return TRUE;
+    }
+    search->found = hwnd;
+    return FALSE;
+}
+
+/// Waits for the window of the app just started and brings it to the front if Windows left it behind. Being started
+/// by the click in Plasma gives this process the right to do so, until the user clicks or types somewhere else: then
+/// SetForegroundWindow() is refused, as it should be.
+void bringAppToFront(DWORD pid, const std::wstring &id)
+{
+    AppWindowSearch search;
+    search.pid = pid;
+    search.appId = lowerW(id);
+    int seen = 0;
+    for (int i = 0; i < 100; ++i) { // up to 10 s, the first start of a Store app can be slow
+        const HWND foreground = GetForegroundWindow();
+        if (foreground && isWindowOf(foreground, search)) {
+            return;
+        }
+        search.found = nullptr;
+        EnumWindows(findAppWindow, reinterpret_cast<LPARAM>(&search));
+        if (search.found && ++seen > 3) { // it had 0.3 s to come to the front by itself
+            SetForegroundWindow(search.found);
+            return;
+        }
+        Sleep(100);
+    }
+}
+
 int launch(const std::wstring &id)
 {
     ComPtr<IApplicationActivationManager> mgr;
     if (SUCCEEDED(CoCreateInstance(CLSID_ApplicationActivationManager, nullptr, CLSCTX_LOCAL_SERVER, IID_PPV_ARGS(&mgr)))) {
+        // The app is started by another process (the activation manager), which may only put it in the foreground if
+        // we hand it our own right to do so. Without this the app opens behind and its taskbar button flashes.
+        CoAllowSetForegroundWindow(mgr.Get(), nullptr);
         DWORD pid = 0;
         if (SUCCEEDED(mgr->ActivateApplication(id.c_str(), nullptr, AO_NONE, &pid))) {
+            bringAppToFront(pid, id);
             return 0;
         }
     }
     // desktop apps listed in AppsFolder have no activatable AppUserModelID: let the shell open the item
+    AllowSetForegroundWindow(ASFW_ANY); // the running Explorer does it, not the process started here
     const std::wstring target = L"shell:AppsFolder\\" + id;
     const auto r = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", L"explorer.exe", target.c_str(), nullptr, SW_SHOWNORMAL));
     return r > 32 ? 0 : 1;

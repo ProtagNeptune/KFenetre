@@ -1,5 +1,6 @@
 /*
     SPDX-FileCopyrightText: 2026 KFenetre contributors
+    SPDX-FileCopyrightText: 2026 Plasma Windows contributors
     SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 */
 
@@ -8,8 +9,12 @@
 //    WM_COPYDATA, dwData == 1) reach us instead of Explorer's hidden taskbar;
 //  * mirrors every notification icon as a StatusNotifierItem (KStatusNotifierItem) that Plasma's
 //    system tray applet displays; clicks are sent back to the owning app's callback window;
+//  * answers Shell_NotifyIconGetRect() (WM_COPYDATA, dwData == 3), which apps use to place their flyouts;
 //  * hosts a minimal org.kde.StatusNotifierWatcher;
 //  * forwards everything else (AppBar messages, dwData == 0) to Explorer's real taskbar window.
+//
+// The icon position reply, the GUID lookup and the hidden host window follow src/trayhost of the MKKrisz
+// plasma-windows fork (Plasma Windows contributors, same licence).
 
 #include <QApplication>
 #include <QDBusConnection>
@@ -17,9 +22,9 @@
 #include <QDBusContext>
 #include <QDBusMessage>
 #include <QDBusServiceWatcher>
-#include <QHash>
 #include <QIcon>
 #include <QImage>
+#include <QList>
 #include <QMenu>
 #include <QPixmap>
 #include <QPointer>
@@ -124,6 +129,7 @@ private:
 // Explorer's WM_COPYDATA payload uses 32-bit handle values even on 64-bit Windows.
 constexpr DWORD kTraySignature = 0x34753423;
 constexpr ULONG_PTR kCopyDataTray = 1;
+constexpr ULONG_PTR kCopyDataIconRect = 3;
 
 #pragma pack(push, 4)
 struct Nid32 {
@@ -148,11 +154,85 @@ struct TrayData {
     DWORD message;
     Nid32 nid;
 };
+// Payload of a Shell_NotifyIconGetRect() call.
+struct IconIdentifier {
+    DWORD signature;
+    DWORD message; // 1: wants left/top, 2: wants right/bottom
+    DWORD cbSize;
+    DWORD padding;
+    DWORD hWnd;
+    DWORD uID;
+    GUID guidItem;
+};
 #pragma pack(pop)
+static_assert(sizeof(IconIdentifier) == 40);
 
 HWND hwndFrom32(DWORD v)
 {
     return reinterpret_cast<HWND>(static_cast<LONG_PTR>(static_cast<INT32>(v)));
+}
+
+bool isNullGuid(const GUID &guid)
+{
+    static const GUID null{};
+    return IsEqualGUID(guid, null);
+}
+
+/// Strip of the primary monitor that the panel reserves (what is left outside the work area), in physical pixels.
+RECT panelStrip()
+{
+    MONITORINFO mi{};
+    mi.cbSize = sizeof(mi);
+    if (!GetMonitorInfoW(MonitorFromPoint(POINT{0, 0}, MONITOR_DEFAULTTOPRIMARY), &mi)) {
+        return RECT{};
+    }
+    const RECT m = mi.rcMonitor;
+    const RECT w = mi.rcWork;
+    if (w.bottom < m.bottom) {
+        return RECT{m.left, w.bottom, m.right, m.bottom};
+    }
+    if (w.top > m.top) {
+        return RECT{m.left, m.top, m.right, w.top};
+    }
+    if (w.right < m.right) {
+        return RECT{w.right, m.top, m.right, m.bottom};
+    }
+    if (w.left > m.left) {
+        return RECT{m.left, m.top, w.left, m.bottom};
+    }
+    // Nothing reserved (auto-hide panel): assume the bottom edge.
+    const LONG height = MulDiv(48, int(GetDpiForSystem()), 96);
+    return RECT{m.left, m.bottom - height, m.right, m.bottom};
+}
+
+/// The end of the panel where the tray normally is, for icons whose real position is not known yet.
+RECT defaultIconRect()
+{
+    const RECT strip = panelStrip();
+    const LONG size = qMin(qMin(strip.right - strip.left, strip.bottom - strip.top), LONG(MulDiv(48, int(GetDpiForSystem()), 96)));
+    return RECT{strip.right - size, strip.bottom - size, strip.right, strip.bottom};
+}
+
+/// Icon-sized rectangle around the clicked point, kept inside the monitor it is on.
+RECT iconRectAround(POINT pt)
+{
+    MONITORINFO mi{};
+    mi.cbSize = sizeof(mi);
+    if (!GetMonitorInfoW(MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST), &mi)) {
+        return RECT{};
+    }
+    // The window under the pointer (the panel) knows the DPI of its monitor.
+    const HWND under = WindowFromPoint(pt);
+    UINT dpi = under ? GetDpiForWindow(under) : 0;
+    if (!dpi) {
+        dpi = GetDpiForSystem();
+    }
+    const LONG half = qMax(8, GetSystemMetricsForDpi(SM_CXSMICON, dpi) / 2);
+    RECT rect{pt.x - half, pt.y - half, pt.x + half, pt.y + half};
+    const LONG dx = qMax(mi.rcMonitor.left - rect.left, 0L) - qMax(rect.right - mi.rcMonitor.right, 0L);
+    const LONG dy = qMax(mi.rcMonitor.top - rect.top, 0L) - qMax(rect.bottom - mi.rcMonitor.bottom, 0L);
+    OffsetRect(&rect, dx, dy);
+    return rect;
 }
 
 QImage imageFromHicon(HICON icon)
@@ -219,12 +299,16 @@ class TrayItem : public QObject
 {
     Q_OBJECT
 public:
-    TrayItem(HWND owner, UINT uid, QObject *parent)
+    TrayItem(HWND owner, UINT uid, const GUID &guid, QObject *parent)
         : QObject(parent)
         , m_owner(owner)
         , m_uid(uid)
+        , m_guid(guid)
     {
-        const QString id = QStringLiteral("kfenetre-%1-%2").arg(quintptr(owner), 0, 16).arg(uid);
+        QString id = QStringLiteral("kfenetre-%1-%2").arg(quintptr(owner), 0, 16).arg(uid);
+        if (!isNullGuid(guid)) {
+            id += QStringLiteral("-%1").arg(uint(guid.Data1), 0, 16);
+        }
         m_item = new KStatusNotifierItem(id, this);
         m_item->setCategory(KStatusNotifierItem::ApplicationStatus);
         m_item->setStandardActionsEnabled(false);
@@ -243,6 +327,7 @@ public:
             sendMouse(false);
         });
         connect(m_item, &KStatusNotifierItem::secondaryActivateRequested, this, [this](const QPoint &) {
+            beginClick();
             send(WM_MBUTTONDOWN);
             send(WM_MBUTTONUP);
         });
@@ -260,6 +345,31 @@ public:
     HWND owner() const
     {
         return m_owner;
+    }
+
+    /// Same rule as the Windows taskbar: the GUID is the identity when both sides have one.
+    bool matches(HWND owner, UINT uid, const GUID &guid) const
+    {
+        if (!isNullGuid(guid) && !isNullGuid(m_guid)) {
+            return IsEqualGUID(guid, m_guid);
+        }
+        return owner == m_owner && uid == m_uid;
+    }
+
+    /// An icon with a GUID can move to another window (the app was restarted).
+    void moveTo(HWND owner, UINT uid)
+    {
+        m_owner = owner;
+        m_uid = uid;
+    }
+
+    /// Where the icon is on the screen, in physical pixels: known once it was clicked, else the end of the panel.
+    RECT rect() const
+    {
+        if (!IsRectEmpty(&m_rect) && MonitorFromRect(&m_rect, MONITOR_DEFAULTTONULL)) {
+            return m_rect;
+        }
+        return defaultIconRect();
     }
 
     void update(const Nid32 &nid, bool add)
@@ -301,11 +411,9 @@ private:
         WPARAM wp;
         LPARAM lp;
         if (m_version >= 4) {
-            POINT pt;
-            GetCursorPos(&pt);
-            wp = MAKEWPARAM(pt.x, pt.y);
+            wp = MAKEWPARAM(m_anchor.x, m_anchor.y);
             lp = MAKELPARAM(event, m_uid);
-            qInfo("kfenetre-tray: v4 callback event=0x%x pos=%ld,%ld", event, pt.x, pt.y);
+            qInfo("kfenetre-tray: v4 callback event=0x%x pos=%ld,%ld", event, m_anchor.x, m_anchor.y);
         } else {
             wp = m_uid;
             lp = event;
@@ -313,13 +421,25 @@ private:
         PostMessageW(m_owner, m_callback, wp, lp);
     }
 
+    /// Takes the pointer position once, so that all messages of a click and Shell_NotifyIconGetRect() agree.
+    void beginClick()
+    {
+        // The Activate(x, y) coordinates are of no use: Plasma sends 0,0 outside Wayland.
+        if (GetCursorPos(&m_anchor)) {
+            m_rect = iconRectAround(m_anchor);
+        }
+        // The app may come to the foreground: its flyout needs that to close again, its TrackPopupMenu() menu to work
+        // at all. plasmashell got the click and gives us this right (statusnotifieritemsource.cpp), we pass it on.
+        // The app activates the window it wants: activating m_owner here would bring a hidden window to the front.
+        DWORD pid = 0;
+        if (GetWindowThreadProcessId(m_owner, &pid) && !AllowSetForegroundWindow(pid)) {
+            qInfo("kfenetre-tray: no foreground right to pass on (error %lu)", (unsigned long)GetLastError());
+        }
+    }
+
     void sendMouse(bool right)
     {
-        // Menus created with TrackPopupMenu only work for the foreground window.
-        DWORD pid = 0;
-        GetWindowThreadProcessId(m_owner, &pid);
-        AllowSetForegroundWindow(pid);
-        SetForegroundWindow(m_owner);
+        beginClick();
         if (right) {
             send(WM_RBUTTONDOWN);
             send(WM_RBUTTONUP);
@@ -337,6 +457,9 @@ private:
 
     HWND m_owner;
     UINT m_uid;
+    GUID m_guid;
+    POINT m_anchor{};
+    RECT m_rect{};
     UINT m_callback = 0;
     UINT m_version = 0;
     QString m_tip;
@@ -365,24 +488,35 @@ public:
         nc.lpszClassName = L"TrayNotifyWnd";
         RegisterClassW(&nc);
 
-        // Small, off-screen, topmost: FindWindow("Shell_TrayWnd") walks the z-order top-down and must
-        // find us before Explorer's (hidden) taskbar.
-        m_hwnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"Shell_TrayWnd", L"KFenetreTray", WS_POPUP, -32000, -32000, 40, 40, nullptr, nullptr, wc.hInstance, nullptr);
+        // Topmost: FindWindow("Shell_TrayWnd") walks the z-order top-down and must find us before Explorer's
+        // (hidden) taskbar. Never shown, but placed where the panel is: some apps look up this window to learn
+        // where the taskbar is and open their flyout next to it.
+        m_hwnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"Shell_TrayWnd", L"KFenetreTray", WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, wc.hInstance, nullptr);
         if (!m_hwnd) {
             return false;
         }
-        CreateWindowExW(0, L"TrayNotifyWnd", nullptr, WS_CHILD, 0, 0, 40, 40, m_hwnd, nullptr, wc.hInstance, nullptr);
-        ShowWindow(m_hwnd, SW_SHOWNOACTIVATE);
+        m_notifyHwnd = CreateWindowExW(0, L"TrayNotifyWnd", nullptr, WS_CHILD, 0, 0, 0, 0, m_hwnd, nullptr, wc.hInstance, nullptr);
+        followPanel();
         SetWindowPos(m_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 
-        // Keep above Explorer's taskbar in the z-order, and re-announce ourselves so apps re-add icons.
+        // Keep above Explorer's taskbar in the z-order. Only when it is needed: raising our window makes the panel
+        // raise itself too (kfenetreKeepOnTop), over any flyout that is open.
+        auto *zorder = new QTimer(this);
+        zorder->setInterval(250);
+        connect(zorder, &QTimer::timeout, this, [this]() {
+            if (FindWindowW(L"Shell_TrayWnd", nullptr) != m_hwnd) {
+                SetWindowPos(m_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+            }
+        });
+        zorder->start();
         auto *timer = new QTimer(this);
         timer->setInterval(2000);
         connect(timer, &QTimer::timeout, this, [this]() {
-            SetWindowPos(m_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+            followPanel();
             cleanDead();
         });
         timer->start();
+        // Re-announce ourselves so apps re-add icons.
         QTimer::singleShot(500, this, [this]() {
             m_taskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
             PostMessageW(HWND_BROADCAST, m_taskbarCreated, 0, 0);
@@ -400,23 +534,43 @@ public:
     }
 
 private:
-    struct Key {
-        HWND hwnd;
-        UINT uid;
-        bool operator==(const Key &o) const
-        {
-            return hwnd == o.hwnd && uid == o.uid;
-        }
-    };
-    friend size_t qHash(const Key &k, size_t seed)
+    TrayItem *find(HWND hwnd, UINT uid, const GUID &guid) const
     {
-        return qHashMulti(seed, quintptr(k.hwnd), k.uid);
+        for (TrayItem *item : m_items) {
+            if (item->matches(hwnd, uid, guid)) {
+                return item;
+            }
+        }
+        return nullptr;
+    }
+
+    /// Places the (invisible) host window over the panel, with TrayNotifyWnd at its tray end.
+    void followPanel()
+    {
+        const RECT strip = panelStrip();
+        if (IsRectEmpty(&strip) || EqualRect(&strip, &m_strip)) {
+            return;
+        }
+        m_strip = strip;
+        const int width = strip.right - strip.left;
+        const int height = strip.bottom - strip.top;
+        SetWindowPos(m_hwnd, nullptr, strip.left, strip.top, width, height, SWP_NOACTIVATE | SWP_NOZORDER);
+        if (m_notifyHwnd) {
+            const bool horizontal = width >= height;
+            const int notifyWidth = horizontal ? width / 5 : width;
+            const int notifyHeight = horizontal ? height : height / 5;
+            SetWindowPos(m_notifyHwnd, nullptr, width - notifyWidth, height - notifyHeight, notifyWidth, notifyHeight, SWP_NOACTIVATE | SWP_NOZORDER);
+        }
     }
 
     static LRESULT CALLBACK wndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     {
         if (msg == WM_COPYDATA && instance) {
             return instance->copyData(hwnd, wp, lp);
+        }
+        if (msg == WM_WINDOWPOSCHANGING && instance && hwnd == instance->m_hwnd) {
+            reinterpret_cast<WINDOWPOS *>(lp)->flags &= ~UINT(SWP_SHOWWINDOW); // never visible
+            return 0;
         }
         return DefWindowProcW(hwnd, msg, wp, lp);
     }
@@ -440,6 +594,14 @@ private:
     {
         const auto *cds = reinterpret_cast<const COPYDATASTRUCT *>(lp);
         qInfo("kfenetre-tray: WM_COPYDATA dwData=%llu cbData=%lu", cds ? (unsigned long long)cds->dwData : 0ULL, cds ? (unsigned long)cds->cbData : 0UL);
+        if (cds && cds->dwData == kCopyDataIconRect && cds->lpData && cds->cbData >= sizeof(IconIdentifier)) {
+            IconIdentifier identifier{};
+            memcpy(&identifier, cds->lpData, sizeof(identifier));
+            if (const LRESULT position = iconPosition(identifier)) {
+                return position;
+            }
+            return forwardToExplorer(wp, lp); // an icon we do not have
+        }
         if (!cds || cds->dwData != kCopyDataTray || !cds->lpData || cds->cbData < sizeof(DWORD) * 2) {
             return forwardToExplorer(wp, lp); // AppBar messages etc.
         }
@@ -452,34 +614,60 @@ private:
         return TRUE;
     }
 
+    /// Shell_NotifyIconGetRect(): asked twice, for the top left and for the bottom right corner. Both are packed like
+    /// a mouse message, as signed 16-bit values: monitors left of or above the primary one have negative coordinates.
+    LRESULT iconPosition(const IconIdentifier &identifier) const
+    {
+        const HWND hwnd = hwndFrom32(identifier.hWnd);
+        const TrayItem *item = find(hwnd, identifier.uID, identifier.guidItem);
+        if (!item) {
+            qInfo("kfenetre-tray: position of an unknown icon asked, hwnd=%p uid=%u", (void *)hwnd, (unsigned)identifier.uID);
+            return 0;
+        }
+        const RECT rect = item->rect();
+        qInfo("kfenetre-tray: icon position %lu asked: %ld,%ld - %ld,%ld", (unsigned long)identifier.message, rect.left, rect.top, rect.right, rect.bottom);
+        switch (identifier.message) {
+        case 1:
+            return MAKELRESULT(rect.left, rect.top);
+        case 2:
+            return MAKELRESULT(rect.right, rect.bottom);
+        default:
+            return 0;
+        }
+    }
+
     void handle(DWORD message, const Nid32 &nid)
     {
-        const Key key{hwndFrom32(nid.hWnd), nid.uID};
-        qInfo("kfenetre-tray: NIM %lu hwnd=%p uid=%u flags=0x%x", (unsigned long)message, (void *)key.hwnd, key.uid, nid.uFlags);
+        const HWND hwnd = hwndFrom32(nid.hWnd);
+        const GUID guid = (nid.uFlags & 0x20 /* NIF_GUID */) ? nid.guidItem : GUID{};
+        qInfo("kfenetre-tray: NIM %lu hwnd=%p uid=%u flags=0x%x", (unsigned long)message, (void *)hwnd, nid.uID, nid.uFlags);
         DWORD ownerPid = 0;
-        GetWindowThreadProcessId(key.hwnd, &ownerPid);
+        GetWindowThreadProcessId(hwnd, &ownerPid);
         if (ownerPid == GetCurrentProcessId()) {
             return; // never mirror our own icons (would recurse)
         }
+        TrayItem *item = find(hwnd, nid.uID, guid);
         switch (message) {
         case 0: // NIM_ADD
         case 1: { // NIM_MODIFY
-            TrayItem *item = m_items.value(key);
             const bool add = !item;
             if (!item) {
-                item = new TrayItem(key.hwnd, key.uid, this);
-                m_items.insert(key, item);
+                item = new TrayItem(hwnd, nid.uID, guid, this);
+                m_items.append(item);
+            } else if (IsWindow(hwnd)) {
+                item->moveTo(hwnd, nid.uID);
             }
             item->update(nid, add);
             break;
         }
         case 2: // NIM_DELETE
-            if (TrayItem *gone = m_items.take(key)) {
-                gone->deleteLater(); // never destroy inside the WM_COPYDATA handler
+            if (item) {
+                m_items.removeAll(item);
+                item->deleteLater(); // never destroy inside the WM_COPYDATA handler
             }
             break;
         case 4: // NIM_SETVERSION
-            if (TrayItem *item = m_items.value(key)) {
+            if (item) {
                 item->setVersion(nid.uVersion);
             }
             break;
@@ -491,8 +679,8 @@ private:
     void cleanDead()
     {
         for (auto it = m_items.begin(); it != m_items.end();) {
-            if (!IsWindow(it.key().hwnd)) {
-                it.value()->deleteLater();
+            if (!IsWindow((*it)->owner())) {
+                (*it)->deleteLater();
                 it = m_items.erase(it);
             } else {
                 ++it;
@@ -501,8 +689,10 @@ private:
     }
 
     HWND m_hwnd = nullptr;
+    HWND m_notifyHwnd = nullptr;
+    RECT m_strip{};
     UINT m_taskbarCreated = 0;
-    QHash<Key, TrayItem *> m_items;
+    QList<TrayItem *> m_items;
 };
 
 TrayHost *TrayHost::instance = nullptr;
