@@ -14,7 +14,6 @@ kde/frameworks/tier1/kitemmodels
 kde/frameworks/tier1/kitemviews
 kde/frameworks/tier1/kuserfeedback
 kde/frameworks/tier1/kwidgetsaddons
-kde/frameworks/tier1/kwindowsystem
 kde/frameworks/tier1/prison
 kde/frameworks/tier1/solid
 kde/frameworks/tier1/sonnet

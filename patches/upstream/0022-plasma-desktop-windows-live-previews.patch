@@ -1,0 +1,76 @@
+From: KFenetre
+Subject: [PATCH] plasma-desktop 6.8.4: live window previews in the task manager on Windows
+
+The previews in the task manager's tooltips were empty on Windows: they come
+from PipeWireThumbnail.qml, and org.kde.pipewire only exists on Linux.
+
+On Windows the tooltip now loads WindowsThumbnail.qml, which shows the window
+with WindowThumbnail of org.kde.plasma.core (libplasma patch 0020, needed at
+run time). Other systems still load PipeWireThumbnail.qml. The drop shadow
+below the preview stays off on Windows: DWM draws the preview, not the scene.
+
+The approach is the one of plasma-windows (MKKrisz/plasma-windows, building on
+ChPu437/plasma-windows).
+
+diff --git a/applets/taskmanager/CMakeLists.txt b/applets/taskmanager/CMakeLists.txt
+index f71ff9a..ee6dde6 100644
+--- a/applets/taskmanager/CMakeLists.txt
++++ b/applets/taskmanager/CMakeLists.txt
+@@ -1,5 +1,11 @@
+ add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.plasma.taskmanager\")
+ 
++# Live window previews on Windows (needs WindowThumbnail of org.kde.plasma.core)
++set(taskmanager_windows_qml)
++if(WIN32)
++    set(taskmanager_windows_qml qml/WindowsThumbnail.qml)
++endif()
++
+ plasma_add_applet(org.kde.plasma.taskmanager
+     QML_SOURCES
+         qml/AudioStream.qml
+@@ -22,6 +28,7 @@ plasma_add_applet(org.kde.plasma.taskmanager
+         qml/ToolTipDelegate.qml
+         qml/ToolTipInstance.qml
+         qml/ToolTipWindowMouseArea.qml
++        ${taskmanager_windows_qml}
+         qml/code/LayoutMetrics.js
+         qml/code/TaskTools.js
+     CPP_SOURCES
+diff --git a/applets/taskmanager/qml/ToolTipInstance.qml b/applets/taskmanager/qml/ToolTipInstance.qml
+index 7c5f245..79af75f 100644
+--- a/applets/taskmanager/qml/ToolTipInstance.qml
++++ b/applets/taskmanager/qml/ToolTipInstance.qml
+@@ -276,7 +276,8 @@ ColumnLayout {
+                 && root.index !== -1
+             asynchronous: true
+             //In a loader since we might not have PipeWire available yet (WITH_PIPEWIRE could be undefined in plasma-workspace/libtaskmanager/declarative/taskmanagerplugin.cpp)
+-            source: "PipeWireThumbnail.qml"
++            // Windows has no PipeWire: DWM draws the preview there
++            source: Qt.platform.os === "windows" ? "WindowsThumbnail.qml" : "PipeWireThumbnail.qml"
+         }
+ 
+         Loader {
+diff --git a/applets/taskmanager/qml/WindowsThumbnail.qml b/applets/taskmanager/qml/WindowsThumbnail.qml
+new file mode 100644
+index 0000000..ad7e45c
+--- /dev/null
++++ b/applets/taskmanager/qml/WindowsThumbnail.qml
+@@ -0,0 +1,18 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++import QtQuick
++import org.kde.plasma.core as PlasmaCore
++
++// Live window preview on Windows, drawn by DWM (see WindowThumbnail in libplasma).
++PlasmaCore.WindowThumbnail {
++    id: windowsThumbnail
++
++    readonly property bool hasThumbnail: windowsThumbnail.thumbnailAvailable
++
++    anchors.fill: parent
++    winId: thumbnailSourceItem.winId
++}

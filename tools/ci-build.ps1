@@ -88,14 +88,15 @@ $builds = @(
     @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010") },
     @{ pkg = "kglobalaccel";            target = $FrameworksTarget; patches = @("0001") },
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
-    @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009") },
+    @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020") },
+    @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
     @{ pkg = "plasma-activities-stats"; target = $PlasmaTarget;     patches = @("0004") },
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008") },
     @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0023") },
-    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017") }
+    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
 # can be compiled and list all errors, so that they can be fixed together.

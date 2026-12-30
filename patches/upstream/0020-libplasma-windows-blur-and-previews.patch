@@ -1,0 +1,387 @@
+From: KFenetre
+Subject: [PATCH] libplasma 6.8.4: blur state and live window previews on Windows
+
+Goes on top of 0002 and 0009. Needs the kwindowsystem patch 0019 for the blur.
+
+Blur: the theme asks KWindowEffects whether windows can be blurred (0002 always
+said no). With blur it keeps the default images, as there is no contrast effect
+on Windows. Without blur (before Windows 11 22H2, "Transparency effects" off,
+battery saver, or no KWindowSystem plugin) it selects the theme's opaque
+images, so that nothing shows through panels and popups. The state is checked
+again every five seconds, because Windows does not announce changes.
+
+Previews: org.kde.plasma.core gets WindowThumbnail again, on Windows only. DWM
+draws the previewed window into the item's rectangle (DwmRegisterThumbnail),
+fitted and centered, always with the current frame. Properties: winId (HWND as
+number or string) and thumbnailAvailable. PLASMA_NO_DWM_THUMBNAILS=1 switches
+it off. The task manager uses it in place of PipeWire (plasma-desktop 0022).
+
+The preview follows the DWM live thumbnail of plasma-windows
+(patches/libplasma 0004 to 0006 in MKKrisz/plasma-windows, by the Plasma
+Windows contributors, building on ChPu437/plasma-windows). Those patches extend
+the X11 WindowThumbnail class, which libplasma 6.8 no longer has, so the item
+is written anew. Left out: the PrintWindow capture and the icon fallback.
+
+diff --git a/src/declarativeimports/core/CMakeLists.txt b/src/declarativeimports/core/CMakeLists.txt
+index 24791f0..94a3ded 100644
+--- a/src/declarativeimports/core/CMakeLists.txt
++++ b/src/declarativeimports/core/CMakeLists.txt
+@@ -34,6 +34,15 @@ if(WITH_WAYLAND)
+     target_link_libraries(corebindingsplugin PRIVATE Wayland::Client)
+ endif()
+ 
++if(WIN32)
++    # WindowThumbnail: live window previews drawn by DWM
++    target_sources(corebindingsplugin PRIVATE
++        windowthumbnail_win.cpp
++        windowthumbnail_win.h
++    )
++    target_link_libraries(corebindingsplugin PRIVATE dwmapi)
++endif()
++
+ ecm_finalize_qml_module(corebindingsplugin DESTINATION ${KDE_INSTALL_QMLDIR})
+ 
+ ecm_generate_qdoc(corebindingsplugin plasmacore.qdocconf)
+diff --git a/src/declarativeimports/core/windowthumbnail_win.cpp b/src/declarativeimports/core/windowthumbnail_win.cpp
+new file mode 100644
+index 0000000..667d796
+--- /dev/null
++++ b/src/declarativeimports/core/windowthumbnail_win.cpp
+@@ -0,0 +1,188 @@
++/*
++    SPDX-FileCopyrightText: 2026 Plasma Windows contributors
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#include "windowthumbnail_win.h"
++
++#include <QEvent>
++#include <QMetaObject>
++
++#include <windows.h>
++
++#include <dwmapi.h>
++
++WindowThumbnail::WindowThumbnail(QQuickItem *parent)
++    : QQuickItem(parent)
++{
++    // Catches what no event tells: the previewed window being minimized,
++    // restored or closed, and this item being moved along with its parents.
++    m_audit.setInterval(250);
++    connect(&m_audit, &QTimer::timeout, this, &WindowThumbnail::audit);
++}
++
++WindowThumbnail::~WindowThumbnail()
++{
++    if (m_thumbnail) {
++        DwmUnregisterThumbnail(static_cast<HTHUMBNAIL>(m_thumbnail));
++    }
++}
++
++QVariant WindowThumbnail::winId() const
++{
++    return m_winId;
++}
++
++void WindowThumbnail::setWinId(const QVariant &winId)
++{
++    if (m_winId == winId) {
++        return;
++    }
++    m_winId = winId;
++    m_source = quintptr(winId.toULongLong());
++    detach();
++    Q_EMIT winIdChanged();
++    audit();
++}
++
++bool WindowThumbnail::thumbnailAvailable() const
++{
++    return m_thumbnail != nullptr;
++}
++
++void WindowThumbnail::itemChange(ItemChange change, const ItemChangeData &data)
++{
++    if (change == ItemSceneChange) {
++        // The registration belongs to the window this item was in.
++        detach();
++    }
++    QQuickItem::itemChange(change, data);
++    if (change == ItemSceneChange || change == ItemVisibleHasChanged) {
++        // Not right now: window() and isVisible() may still be the old ones.
++        QMetaObject::invokeMethod(this, &WindowThumbnail::audit, Qt::QueuedConnection);
++    }
++}
++
++void WindowThumbnail::geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry)
++{
++    QQuickItem::geometryChange(newGeometry, oldGeometry);
++    syncDestination();
++}
++
++bool WindowThumbnail::eventFilter(QObject *watched, QEvent *event)
++{
++    if (m_thumbnail && watched == m_destination.data()) {
++        switch (event->type()) {
++        case QEvent::Resize:
++        case QEvent::DevicePixelRatioChange:
++            syncDestination();
++            break;
++        case QEvent::Hide:
++        case QEvent::PlatformSurface:
++            // The native window goes away, or may do so.
++            detach();
++            break;
++        default:
++            break;
++        }
++    }
++    return QQuickItem::eventFilter(watched, event);
++}
++
++void WindowThumbnail::audit()
++{
++    QQuickWindow *destination = window();
++    const HWND source = reinterpret_cast<HWND>(m_source);
++    const bool shown = isVisible() && source != nullptr && destination != nullptr;
++
++    // PLASMA_NO_DWM_THUMBNAILS=1 switches the previews off.
++    const bool wanted = shown && destination->isVisible() && destination->handle() != nullptr && IsWindow(source) && !IsIconic(source)
++        && !qEnvironmentVariableIsSet("PLASMA_NO_DWM_THUMBNAILS");
++
++    if (!wanted) {
++        detach();
++    } else if (m_thumbnail && m_destination.data() == destination) {
++        syncDestination();
++    } else {
++        detach();
++        attach(destination);
++    }
++
++    if (shown) {
++        if (!m_audit.isActive()) {
++            m_audit.start();
++        }
++    } else {
++        m_audit.stop();
++    }
++}
++
++void WindowThumbnail::attach(QQuickWindow *destination)
++{
++    const HWND source = reinterpret_cast<HWND>(m_source);
++    const HWND target = reinterpret_cast<HWND>(destination->winId());
++    HTHUMBNAIL thumbnail = nullptr;
++    if (!target || target == source || FAILED(DwmRegisterThumbnail(target, source, &thumbnail)) || !thumbnail) {
++        return;
++    }
++    m_thumbnail = thumbnail;
++    m_destination = destination;
++    destination->installEventFilter(this);
++    syncDestination();
++    Q_EMIT thumbnailAvailableChanged();
++}
++
++void WindowThumbnail::detach()
++{
++    if (!m_thumbnail) {
++        return;
++    }
++    DwmUnregisterThumbnail(static_cast<HTHUMBNAIL>(m_thumbnail));
++    m_thumbnail = nullptr;
++    if (m_destination) {
++        m_destination->removeEventFilter(this);
++    }
++    m_destination.clear();
++    Q_EMIT thumbnailAvailableChanged();
++}
++
++void WindowThumbnail::syncDestination()
++{
++    if (!m_thumbnail || !m_destination) {
++        return;
++    }
++    const HTHUMBNAIL thumbnail = static_cast<HTHUMBNAIL>(m_thumbnail);
++
++    DWM_THUMBNAIL_PROPERTIES properties = {};
++    properties.dwFlags = DWM_TNP_VISIBLE;
++    properties.fVisible = FALSE;
++
++    const QRectF bounds = boundingRect();
++    SIZE sourceSize = {0, 0};
++    if (!bounds.isEmpty() && SUCCEEDED(DwmQueryThumbnailSourceSize(thumbnail, &sourceSize)) && sourceSize.cx > 0 && sourceSize.cy > 0) {
++        // In physical pixels of the window this item is in. Fitted into the
++        // item with the proportions of the previewed window, centered, and
++        // never enlarged.
++        const QRectF scene = mapRectToScene(bounds);
++        const qreal ratio = m_destination->devicePixelRatio();
++        const qreal width = scene.width() * ratio;
++        const qreal height = scene.height() * ratio;
++        const qreal scale = qMin(qreal(1.0), qMin(width / qreal(sourceSize.cx), height / qreal(sourceSize.cy)));
++        const qreal fitWidth = qreal(sourceSize.cx) * scale;
++        const qreal fitHeight = qreal(sourceSize.cy) * scale;
++        const qreal left = scene.x() * ratio + (width - fitWidth) / 2;
++        const qreal top = scene.y() * ratio + (height - fitHeight) / 2;
++
++        properties.dwFlags |= DWM_TNP_RECTDESTINATION;
++        properties.rcDestination.left = LONG(qRound(left));
++        properties.rcDestination.top = LONG(qRound(top));
++        properties.rcDestination.right = LONG(qRound(left + fitWidth));
++        properties.rcDestination.bottom = LONG(qRound(top + fitHeight));
++        properties.fVisible = TRUE;
++    }
++    DwmUpdateThumbnailProperties(thumbnail, &properties);
++}
++
++#include "moc_windowthumbnail_win.cpp"
+diff --git a/src/declarativeimports/core/windowthumbnail_win.h b/src/declarativeimports/core/windowthumbnail_win.h
+new file mode 100644
+index 0000000..7772f94
+--- /dev/null
++++ b/src/declarativeimports/core/windowthumbnail_win.h
+@@ -0,0 +1,67 @@
++/*
++    SPDX-FileCopyrightText: 2026 Plasma Windows contributors
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#ifndef WINDOWTHUMBNAIL_WIN_H
++#define WINDOWTHUMBNAIL_WIN_H
++
++#include <QPointer>
++#include <QQuickItem>
++#include <QQuickWindow>
++#include <QTimer>
++#include <QVariant>
++#include <qqmlintegration.h>
++
++/*
++ * Live preview of another window, on Windows only.
++ *
++ * DWM itself draws the window, scaled, into the rectangle this item takes in
++ * its own top-level window (DwmRegisterThumbnail): always the current frame,
++ * with no capture and no copy. The item has no content of its own, and the
++ * preview is drawn over whatever else the scene has in that rectangle.
++ */
++class WindowThumbnail : public QQuickItem
++{
++    Q_OBJECT
++    QML_ELEMENT
++
++    // The window to show (HWND), as a number or a string.
++    Q_PROPERTY(QVariant winId READ winId WRITE setWinId NOTIFY winIdChanged FINAL)
++    // Whether the preview is being shown.
++    Q_PROPERTY(bool thumbnailAvailable READ thumbnailAvailable NOTIFY thumbnailAvailableChanged FINAL)
++
++public:
++    explicit WindowThumbnail(QQuickItem *parent = nullptr);
++    ~WindowThumbnail() override;
++
++    QVariant winId() const;
++    void setWinId(const QVariant &winId);
++
++    bool thumbnailAvailable() const;
++
++Q_SIGNALS:
++    void winIdChanged();
++    void thumbnailAvailableChanged();
++
++protected:
++    void itemChange(ItemChange change, const ItemChangeData &data) override;
++    void geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) override;
++    bool eventFilter(QObject *watched, QEvent *event) override;
++
++private:
++    void audit();
++    void attach(QQuickWindow *destination);
++    void detach();
++    void syncDestination();
++
++    QVariant m_winId;
++    quintptr m_source = 0;
++    QPointer<QQuickWindow> m_destination;
++    void *m_thumbnail = nullptr; // HTHUMBNAIL
++    QTimer m_audit;
++};
++
++#endif
+diff --git a/src/plasma/private/blureffectwatcher.cpp b/src/plasma/private/blureffectwatcher.cpp
+index 6c7609b..a8973b5 100644
+--- a/src/plasma/private/blureffectwatcher.cpp
++++ b/src/plasma/private/blureffectwatcher.cpp
+@@ -7,7 +7,13 @@
+ #include "blureffectwatcher_p.h"
+ 
+ #ifndef PLASMA_WITH_WAYLAND
+-// No Wayland (e.g. Windows): background blur is never reported as active.
++// No Wayland: background blur is not reported as active, except on Windows,
++// where KWindowSystem's platform plugin says whether it can blur.
++#ifdef Q_OS_WIN
++#include <KWindowEffects>
++#include <QTimer>
++#endif
++
+ namespace Plasma
+ {
+ class BackgroundEffectManager
+@@ -17,13 +23,28 @@ class BackgroundEffectManager
+ BlurEffectWatcher::BlurEffectWatcher(QObject *parent)
+     : QObject(parent)
+ {
++#ifdef Q_OS_WIN
++    m_effectActive = KWindowEffects::isEffectAvailable(KWindowEffects::BlurBehind);
++    // Windows does not tell when transparency effects are switched on or off,
++    // or when battery saver stops them.
++    auto *poll = new QTimer(this);
++    poll->setInterval(5000);
++    connect(poll, &QTimer::timeout, this, [this]() {
++        const bool active = KWindowEffects::isEffectAvailable(KWindowEffects::BlurBehind);
++        if (active != m_effectActive) {
++            m_effectActive = active;
++            Q_EMIT effectChanged(active);
++        }
++    });
++    poll->start();
++#endif
+ }
+ 
+ BlurEffectWatcher::~BlurEffectWatcher() = default;
+ 
+ bool BlurEffectWatcher::isEffectActive() const
+ {
+-    return false;
++    return m_effectActive;
+ }
+ }
+ #else
+diff --git a/src/plasma/private/theme_p.cpp b/src/plasma/private/theme_p.cpp
+index fcba0a2..cf54ccd 100644
+--- a/src/plasma/private/theme_p.cpp
++++ b/src/plasma/private/theme_p.cpp
+@@ -155,11 +155,22 @@ void ThemePrivate::updateKSvgSelectors()
+ {
+     backgroundContrastActive = s_blurEffectWatcher->isEffectActive();
+ 
++#ifdef Q_OS_WIN
++    // Windows blurs behind the windows, but has no contrast effect: the default
++    // images are right for that. Without blur, whatever is behind a panel or a
++    // popup would stay readable through them, so use the opaque images then.
++    if (backgroundContrastActive) {
++        kSvgImageSet->setSelectors({});
++    } else {
++        kSvgImageSet->setSelectors({QStringLiteral("opaque")});
++    }
++#else
+         if (backgroundContrastActive) {
+             kSvgImageSet->setSelectors({QStringLiteral("translucent")});
+         } else {
+             kSvgImageSet->setSelectors({});
+         }
++#endif
+ }
+ 
+ void ThemePrivate::colorsChanged()
