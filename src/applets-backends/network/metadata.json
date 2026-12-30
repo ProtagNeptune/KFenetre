@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KFenetre contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Wi-Fi and Ethernet connections",
+        "Description[fr]": "Connexions Wi-Fi et Ethernet",
+        "EnabledByDefault": true,
+        "Icon": "network-wired",
+        "Id": "org.kfenetre.network",
+        "License": "GPL-2.0+",
+        "Name": "Networks",
+        "Name[fr]": "Réseaux"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

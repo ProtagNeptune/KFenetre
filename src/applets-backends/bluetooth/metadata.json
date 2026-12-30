@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KFenetre contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Bluetooth switch and paired devices",
+        "Description[fr]": "Activation du Bluetooth et appareils jumelés",
+        "EnabledByDefault": true,
+        "Icon": "preferences-system-bluetooth",
+        "Id": "org.kfenetre.bluetooth",
+        "License": "GPL-2.0+",
+        "Name": "Bluetooth",
+        "Name[fr]": "Bluetooth"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

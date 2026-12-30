@@ -200,6 +200,14 @@ if ($LASTEXITCODE) { throw "build of the wallpaper type failed" }
 foreach ($f in "qml\org\kfenetre\wallpaper\qmldir", "bin\data\plasma\wallpapers\org.kfenetre.windowswallpaper\metadata.json") {
     if (-not (Test-Path "$CraftRoot\$f")) { throw "the wallpaper type did not install $f" }
 }
+# Tray widgets: each one is a separate plugin, so build them one by one. A widget that fails is left out of the package.
+foreach ($a in "volume", "battery", "network", "bluetooth", "brightness") {
+    $build = "$repo\build\applets-$a"
+    cmake -S "$repo\src\applets-backends" -B $build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot" -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF "-DKFENETRE_APPLETS=$a"
+    if (-not $LASTEXITCODE) { cmake --build $build -- -k 0 }
+    if (-not $LASTEXITCODE) { cmake --install $build }
+    if ($LASTEXITCODE) { Write-Host "::warning::tray widget $a was not built" }
+}
 # Only the media widget needs this one: without it, the package is still usable
 cmake -S "$repo\src\mprisbridge" -B "$repo\build\mprisbridge" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
 cmake --build "$repo\build\mprisbridge"

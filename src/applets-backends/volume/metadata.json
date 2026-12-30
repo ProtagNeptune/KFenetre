@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KFenetre contributors"
+            }
+        ],
+        "Category": "Multimedia",
+        "Description": "Adjust the volume of devices and applications",
+        "Description[fr]": "Régler le volume des périphériques et des applications",
+        "EnabledByDefault": true,
+        "Icon": "audio-volume-high",
+        "Id": "org.kfenetre.volume",
+        "License": "GPL-2.0+",
+        "Name": "Audio Volume",
+        "Name[fr]": "Volume audio"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

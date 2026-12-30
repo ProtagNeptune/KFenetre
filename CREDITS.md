@@ -19,6 +19,7 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | `patches/upstream/0025` | Live colors and icon theme | `patches/plasma-workspace` 0020, 0031 | MKKrisz |
 | `src/apps/main_win.cpp` | App lookup by AppUserModelID | `patches/plasma-workspace` 0018 | MKKrisz |
 | `src/tray/main.cpp` | Position of tray icons | `src/trayhost` | ChPu437, MKKrisz |
+| `src/applets-backends` | Audio, battery, radio and Bluetooth calls | `src/applets/windowsplugin`, `src/applets/windowsnetplugin` | MKKrisz |
 
 ## Plasma-in-Win11 (GPL-2.0)
 
@@ -28,3 +29,4 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | --- | --- | --- | --- |
 | `patches/upstream/0017` | Default launchers and favorites without Linux-only programs | `patches/plasma-desktop` 0003 | xXKuroiKenshiXx |
 | `src/mprisbridge` | Windows media sessions as MPRIS players | `src/trayhost/mprisbridge` | xXKuroiKenshiXx |
+| `src/applets-backends/brightness` | Brightness through WMI and DDC/CI | `src/qml-compat/native/backend.cpp` | xXKuroiKenshiXx |

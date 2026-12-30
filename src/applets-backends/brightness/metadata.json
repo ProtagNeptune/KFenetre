@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KFenetre contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Brightness of the built-in and external screens",
+        "Description[fr]": "Luminosité des écrans intégrés et externes",
+        "EnabledByDefault": true,
+        "Icon": "brightness-high",
+        "Id": "org.kfenetre.brightness",
+        "License": "GPL-2.0+",
+        "Name": "Brightness",
+        "Name[fr]": "Luminosité"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

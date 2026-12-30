@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KFenetre contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Battery charge, power mode and sleep",
+        "Description[fr]": "Charge de la batterie, mode d'alimentation et veille",
+        "EnabledByDefault": true,
+        "Icon": "battery-full",
+        "Id": "org.kfenetre.battery",
+        "License": "GPL-2.0+",
+        "Name": "Power and Battery",
+        "Name[fr]": "Alimentation et batterie"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}
