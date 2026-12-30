@@ -7,7 +7,7 @@ param(
     [string]$CraftRoot = "C:\CraftRoot",
     [string]$Version = "0.1.0",
     [string]$Abi = "windows-cl-msvc2026-x86_64",
-    [string]$PlasmaTarget = "6.8.3",
+    [string]$PlasmaTarget = "6.8.4",
     [string]$FrameworksTarget = "6.32.0"
 )
 $ErrorActionPreference = "Stop"
@@ -60,6 +60,19 @@ Copy-Item -Recurse -Force "$repo\craft\blueprints\kde\*" "$bp\kde"
 # small edits to upstream blueprints (Windows platform flags, dropped kwin/kauth deps, KUserFeedback off)
 git -C $bp apply --whitespace=nowarn "$repo\craft\blueprints\blueprint-edits.patch"
 if ($LASTEXITCODE) { throw "blueprint-edits.patch does not apply to the current blueprints" }
+# Craft can lag behind a Plasma point release: register $PlasmaTarget and make it the default, so that the Plasma
+# packages built without --target (plasma-activities, knighttime, systemsettings ...) use the same version
+$plasmaIni = "$bp\kde\plasma\version.ini"
+$ini = Get-Content $plasmaIni | ForEach-Object {
+    if ($_ -match '^tarballs\s*=\s*(.*)$') {
+        $versions = @($Matches[1] -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        if ($versions -notcontains $PlasmaTarget) { $versions += $PlasmaTarget }
+        "tarballs = $($versions -join ';')"
+    } elseif ($_ -match '^defaulttarget\s*=') { "defaulttarget = $PlasmaTarget" }
+    else { $_ }
+}
+if ($ini -notcontains "defaulttarget = $PlasmaTarget" -or -not ($ini -match '^tarballs = ')) { throw "version.ini layout changed: cannot select Plasma $PlasmaTarget" }
+Set-Content $plasmaIni $ini
 # reconstructed KStatusNotifierItem D-Bus interface XMLs (not in the Windows cache)
 New-Item -ItemType Directory -Force "$CraftRoot\bin\data\dbus-1\interfaces" | Out-Null
 Copy-Item -Force "$repo\craft\overlay-files\dbus-interfaces\*.xml" "$CraftRoot\bin\data\dbus-1\interfaces\"
