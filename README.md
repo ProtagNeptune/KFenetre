@@ -54,6 +54,10 @@ Win32/Qt modules are gated by `KFENETRE_BUILD_*` options and only enabled on Win
 
 Every feature must work with Explorer running. Replacement-only code paths are gated behind `KFENETRE_MODE=replace`. The session watchdog restores Explorer after repeated Plasma crashes.
 
+## Credits
+
+KFenetre was started by [Inokinoki](https://github.com/Inokinoki/KFenetre). This fork also uses code from other Plasma ports for Windows: see [CREDITS.md](CREDITS.md).
+
 ## License
 
 GPL-2.0-or-later (application code) / LGPL-2.1-or-later (libraries), REUSE-compliant. See [LICENSES/](LICENSES/README.md).

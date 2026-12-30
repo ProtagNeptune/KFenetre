@@ -21,9 +21,9 @@ there, Plasma Search. Recent Files finds its QML file after the installation
 was moved. Also install the translations.
 
 Credits:
-- pager without the Wayland task model, and proof that the Quick Settings,
-  Shortcuts and General Behavior pages build with MSVC: MKKrisz, plasma-windows
-  (GPL-2.0)
+- pager without the Wayland task model: ChPu437, plasma-windows (GPL-2.0)
+- proof that the Quick Settings, Shortcuts and General Behavior pages build
+  with MSVC: MKKrisz, fork of plasma-windows (GPL-2.0)
 - default launchers and favorites without Linux-only programs:
   xXKuroiKenshiXx, Plasma-in-Win11 (GPL-2.0)
 ---
