@@ -1,0 +1,17 @@
+From: KFenetre
+Subject: [PATCH] plasma-desktop 6.8.4: keep the default wallpaper type in new layouts
+
+The layout scripts asked for org.kde.image, which is already the default of
+libplasma, except on Windows, where the default follows the system wallpaper.
+
+diff --git a/desktoppackage/contents/main.js b/desktoppackage/contents/main.js
+--- a/desktoppackage/contents/main.js
++++ b/desktoppackage/contents/main.js
+@@ -3,7 +3,6 @@
+ 
+ var desktopsArray = desktopsForActivity(currentActivity());
+ for( var j = 0; j < desktopsArray.length; j++) {
+-    desktopsArray[j].wallpaperPlugin = 'org.kde.image';
+     //var clock = desktopsArray[j].addWidget("org.kde.plasma.analogclock");
+ }
+ 

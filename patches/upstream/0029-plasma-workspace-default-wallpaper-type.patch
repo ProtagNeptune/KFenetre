@@ -1,0 +1,36 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: keep the default wallpaper type in new layouts
+
+The layout scripts asked for org.kde.image, which is already the default of
+libplasma, except on Windows, where the default follows the system wallpaper.
+
+diff --git a/lookandfeel/org.kde.breeze/contents/layouts/org.kde.plasma.desktop-layout.js b/lookandfeel/org.kde.breeze/contents/layouts/org.kde.plasma.desktop-layout.js
+--- a/lookandfeel/org.kde.breeze/contents/layouts/org.kde.plasma.desktop-layout.js
++++ b/lookandfeel/org.kde.breeze/contents/layouts/org.kde.plasma.desktop-layout.js
+@@ -1,6 +1,2 @@
+ loadTemplate("org.kde.plasma.desktop.defaultPanel")
+ 
+-var desktopsArray = desktopsForActivity(currentActivity());
+-for( var j = 0; j < desktopsArray.length; j++) {
+-    desktopsArray[j].wallpaperPlugin = 'org.kde.image';
+-}
+diff --git a/lookandfeel/org.kde.breezedark/contents/layouts/org.kde.plasma.desktop-layout.js b/lookandfeel/org.kde.breezedark/contents/layouts/org.kde.plasma.desktop-layout.js
+--- a/lookandfeel/org.kde.breezedark/contents/layouts/org.kde.plasma.desktop-layout.js
++++ b/lookandfeel/org.kde.breezedark/contents/layouts/org.kde.plasma.desktop-layout.js
+@@ -1,6 +1,2 @@
+ loadTemplate("org.kde.plasma.desktop.defaultPanel")
+ 
+-var desktopsArray = desktopsForActivity(currentActivity());
+-for( var j = 0; j < desktopsArray.length; j++) {
+-    desktopsArray[j].wallpaperPlugin = 'org.kde.image';
+-}
+diff --git a/lookandfeel/org.kde.breezetwilight/contents/layouts/org.kde.plasma.desktop-layout.js b/lookandfeel/org.kde.breezetwilight/contents/layouts/org.kde.plasma.desktop-layout.js
+--- a/lookandfeel/org.kde.breezetwilight/contents/layouts/org.kde.plasma.desktop-layout.js
++++ b/lookandfeel/org.kde.breezetwilight/contents/layouts/org.kde.plasma.desktop-layout.js
+@@ -1,6 +1,2 @@
+ loadTemplate("org.kde.plasma.desktop.defaultPanel")
+ 
+-var desktopsArray = desktopsForActivity(currentActivity());
+-for( var j = 0; j < desktopsArray.length; j++) {
+-    desktopsArray[j].wallpaperPlugin = 'org.kde.image';
+-}

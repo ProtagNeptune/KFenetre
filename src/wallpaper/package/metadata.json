@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KFenetre contributors"
+            }
+        ],
+        "Description": "Shows the wallpaper chosen in the Windows settings",
+        "Description[fr]": "Affiche le fond d'écran choisi dans les paramètres de Windows",
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "org.kfenetre.windowswallpaper",
+        "License": "GPL-2.0-or-later",
+        "Name": "Same as Windows",
+        "Name[fr]": "Identique à Windows",
+        "Website": "https://github.com/ProtagNeptune/KFenetre"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell"
+}

@@ -21,9 +21,10 @@ The Plasma 6 desktop runs on Windows 11 from a Craft-built tree (`C:\CraftRoot`)
 | Winlogon shell replacement | not done (needs an explicit HKCU opt-in) |
 | Panel as AppBar (work area, maximized windows stop at the panel) | works |
 | Tray bridge (`src/tray`, `Shell_NotifyIcon` -> StatusNotifierItem, with its own watcher) | works; left-click and icon removal on app quit still being verified |
+| Desktop wallpaper: the one set in Windows, per screen or spanned, followed live (`src/wallpaper`) | written, untested |
 | Launcher search, window shadows, Plasma KCMs in System Settings | missing |
 
-Upstream changes live in [patches/upstream/](patches/upstream/) (0001-0027); Craft blueprint overlays in `craft/blueprints/`. See [docs/m1-port-log.md](docs/m1-port-log.md) for what was ported and why, [docs/known-issues.md](docs/known-issues.md), and [docs/architecture.md](docs/architecture.md) for module boundaries and milestones.
+Upstream changes live in [patches/upstream/](patches/upstream/) (0001-0030); Craft blueprint overlays in `craft/blueprints/`. See [docs/m1-port-log.md](docs/m1-port-log.md) for what was ported and why, [docs/known-issues.md](docs/known-issues.md), and [docs/architecture.md](docs/architecture.md) for module boundaries and milestones.
 
 ## Building and running it (Windows)
 

@@ -1,0 +1,21 @@
+From: KFenetre
+Subject: [PATCH] libplasma 6.8.4: show the wallpaper of Windows by default
+
+New desktops on Windows use the wallpaper type org.kfenetre.windowswallpaper,
+which follows the wallpaper chosen in Windows.
+
+diff --git a/src/plasma/private/containment_p.cpp b/src/plasma/private/containment_p.cpp
+--- a/src/plasma/private/containment_p.cpp
++++ b/src/plasma/private/containment_p.cpp
+@@ -25,7 +25,11 @@
+ 
+ namespace Plasma
+ {
++#ifdef Q_OS_WIN
++const char ContainmentPrivate::defaultWallpaperPlugin[] = "org.kfenetre.windowswallpaper";
++#else
+ const char ContainmentPrivate::defaultWallpaperPlugin[] = "org.kde.image";
++#endif
+ 
+ ContainmentPrivate::ContainmentPrivate(Containment *c)
+     : q(c)

@@ -88,7 +88,7 @@ $builds = @(
     @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010") },
     @{ pkg = "kglobalaccel";            target = $FrameworksTarget; patches = @("0001") },
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
-    @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020") },
+    @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
@@ -96,8 +96,8 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025") },
-    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022") }
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0029") },
+    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
 # can be compiled and list all errors, so that they can be fixed together.
@@ -190,6 +190,15 @@ foreach ($p in "globalaccel", "tray") {
     cmake --build "$repo\build\$p"
     if ($LASTEXITCODE) { throw "build of kfenetre-$p failed" }
     Copy-Item "$repo\build\$p\kfenetre-$p.exe" "$CraftRoot\bin\" -Force
+}
+# The default wallpaper type of our libplasma, so it has to be there
+$build = "$repo\build\wallpaper"
+cmake -S "$repo\src\wallpaper" -B $build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot" -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
+if (-not $LASTEXITCODE) { cmake --build $build -- -k 0 }
+if (-not $LASTEXITCODE) { cmake --install $build }
+if ($LASTEXITCODE) { throw "build of the wallpaper type failed" }
+foreach ($f in "qml\org\kfenetre\wallpaper\qmldir", "bin\data\plasma\wallpapers\org.kfenetre.windowswallpaper\metadata.json") {
+    if (-not (Test-Path "$CraftRoot\$f")) { throw "the wallpaper type did not install $f" }
 }
 # Only the media widget needs this one: without it, the package is still usable
 cmake -S "$repo\src\mprisbridge" -B "$repo\build\mprisbridge" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"

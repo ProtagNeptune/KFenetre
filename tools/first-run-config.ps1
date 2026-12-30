@@ -3,7 +3,8 @@
  Writes into %LOCALAPPDATA%: kdeglobals (icon theme), plasma-org.kde.plasma.desktop-appletsrc (wallpaper, desktop folder),
  kglobalshortcutsrc (activates the default shortcuts Plasma registered). Run with plasmashell and kfenetre-globalaccel stopped.
 #>
-param([string]$Wallpaper = "C:/Windows/Web/Wallpaper/Windows/img0.jpg")
+# Without -Wallpaper, the desktop shows the wallpaper of Windows.
+param([string]$Wallpaper = "")
 $ErrorActionPreference = "Stop"
 $dir = $env:LOCALAPPDATA
 $bak = Join-Path $dir ("kfenetre-config-backup-" + (Get-Date -Format yyyyMMdd-HHmmss))
@@ -36,7 +37,10 @@ $applets = "$dir\plasma-org.kde.plasma.desktop-appletsrc"
 if (Test-Path $applets) {
     $id = ([System.IO.File]::ReadAllLines($applets) | Select-String -Pattern '^\[Containments\]\[(\d+)\]$' | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -First 1)
     $desk = "file:///" + ($env:USERPROFILE -replace '\\','/') + "/Desktop"
-    Set-IniValue $applets "Containments][$id][Wallpaper][org.kde.image][General" "Image" "file:///$Wallpaper"
+    if ($Wallpaper) {
+        Set-IniValue $applets "Containments][$id" "wallpaperplugin" "org.kde.image"
+        Set-IniValue $applets "Containments][$id][Wallpaper][org.kde.image][General" "Image" "file:///$($Wallpaper -replace '\\','/')"
+    }
     Set-IniValue $applets "Containments][$id][General" "url" $desk
     $craftRoot = if ($env:CRAFTROOT) { $env:CRAFTROOT } elseif (Test-Path "$PSScriptRoot\..\runtime\bin") { (Resolve-Path "$PSScriptRoot\..\runtime").Path } else { "C:\CraftRoot" }
     $craftApps = ($craftRoot -replace '\\','/') + "/bin/data/applications"
