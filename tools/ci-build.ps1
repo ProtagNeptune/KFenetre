@@ -91,13 +91,14 @@ $builds = @(
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027") },
+    @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
     @{ pkg = "plasma-activities-stats"; target = $PlasmaTarget;     patches = @("0004") },
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008") },
     @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0046") },
-    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037") }
+    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
 # can be compiled and list all errors, so that they can be fixed together.
@@ -174,7 +175,8 @@ EndStep
 
 foreach ($b in $later) { Build-Patched $b }
 # Applications (their dependencies are all installed by now)
-Step "Dolphin and System Settings"; Invoke-Craft kde/frameworks/tier2/kauth; Invoke-Craft dolphin; EndStep
+Step "KAuth"; Invoke-Craft kde/frameworks/tier2/kauth; EndStep
+Build-Patched @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040") }
 Build-Patched @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021") }
 # Breeze has the color schemes that the Colors and Global Theme pages offer. The rest works without them.
 Step "Breeze color schemes"

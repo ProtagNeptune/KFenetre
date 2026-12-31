@@ -34,13 +34,15 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `libplasma` | 0002, 0009, 0020, 0028 |
 | `kwindowsystem` | 0019 |
 | `knotifications` | 0027 |
+| `kio` | 0041 |
 | `krunner` | 0014 |
 | `plasma-activities-stats` | 0004 |
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
 | `kglobalacceld` | 0008 |
 | `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0046 |
-| `plasma-desktop` | 0007, 0017, 0022, 0030, 0037 |
+| `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042 |
+| `dolphin` | 0040 |
 | `systemsettings` | 0021 |
 
 The list in `tools/ci-build.ps1` is the reference. Patches are applied to the unpacked sources with `patch -p1 --binary -N`. Parts that would create dotfiles are dropped.

@@ -1,0 +1,34 @@
+Dolphin 26.12.0: follow folder shortcuts on Windows.
+
+Opening a .lnk shortcut to a folder shows the folder in the view. Without this, Windows opens it in Explorer. Goes with
+0041, which makes KIO treat a shortcut as a file of its own.
+
+diff --git a/src/views/dolphinview.cpp b/src/views/dolphinview.cpp
+index a034adf..5b72936 100644
+--- a/src/views/dolphinview.cpp
++++ b/src/views/dolphinview.cpp
+@@ -72,6 +72,7 @@
+ #include <QDropEvent>
+ #if KIO_VERSION < QT_VERSION_CHECK(6, 31, 0)
+ #include <QFile>
+ #endif
++#include <QFileInfo>
+ #include <QGraphicsOpacityEffect>
+ #include <QGraphicsSceneDragDropEvent>
+@@ -1969,6 +1970,16 @@ QUrl DolphinView::openItemAsFolderUrl(const KFileItem &item, const bool browseTh
+         return url;
+     }
+ 
++#ifdef Q_OS_WIN
++    // Follow a shortcut to a folder in the view. Windows would open the folder in Explorer.
++    if (url.isLocalFile()) {
++        const QFileInfo shortcut(url.toLocalFile());
++        if (shortcut.isShortcut() && shortcut.isDir()) {
++            return QUrl::fromLocalFile(shortcut.symLinkTarget());
++        }
++    }
++#endif
++
+     if (item.isMimeTypeKnown()) {
+         const QString &mimetype = item.mimetype();
+ 

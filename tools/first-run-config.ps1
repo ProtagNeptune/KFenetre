@@ -36,12 +36,13 @@ Set-IniValue "$dir\kdeglobals" "Icons" "Theme" "breeze"
 $applets = "$dir\plasma-org.kde.plasma.desktop-appletsrc"
 if (Test-Path $applets) {
     $id = ([System.IO.File]::ReadAllLines($applets) | Select-String -Pattern '^\[Containments\]\[(\d+)\]$' | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -First 1)
-    $desk = "file:///" + ($env:USERPROFILE -replace '\\','/') + "/Desktop"
     if ($Wallpaper) {
         Set-IniValue $applets "Containments][$id" "wallpaperplugin" "org.kde.image"
         Set-IniValue $applets "Containments][$id][Wallpaper][org.kde.image][General" "Image" "file:///$($Wallpaper -replace '\\','/')"
     }
-    Set-IniValue $applets "Containments][$id][General" "url" $desk
+    # The default of Plasma: the desktop of the user, wherever it is, and the one all users share.
+    # Earlier versions of this script wrote a fixed path here, which is wrong when OneDrive holds the desktop.
+    Set-IniValue $applets "Containments][$id][General" "url" "desktop:/"
     $craftRoot = if ($env:CRAFTROOT) { $env:CRAFTROOT } elseif (Test-Path "$PSScriptRoot\..\runtime\bin") { (Resolve-Path "$PSScriptRoot\..\runtime").Path } else { "C:\CraftRoot" }
     $craftApps = ($craftRoot -replace '\\','/') + "/bin/data/applications"
     # pin Dolphin and System Settings (Craft-built) in the task manager

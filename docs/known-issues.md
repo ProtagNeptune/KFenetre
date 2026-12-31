@@ -42,6 +42,10 @@ State as of 31 December 2026.
 - Content that apps mark as private is not recorded. An app that does not mark passwords is recorded.
 - No Meta+V shortcut by default. "Clear History" also empties the Windows clipboard.
 
+**Files (Dolphin and the desktop)**
+- Moving a folder to another drive fails with a message and leaves the folder where it is. Copy it, then delete the original.
+- Folders opened from the desktop open in Explorer.
+
 **Windows and desktop**
 - Peek at Desktop and Minimize All cannot minimize programs run as administrator.
 - Screens are numbered by their Windows device name. Moving a cable to another port, or choosing another main screen, renumbers them, and with them their wallpapers and widgets.

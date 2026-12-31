@@ -1,0 +1,1029 @@
+KIO 6.33.0: safe deletion and other fixes for Windows.
+
+- Move to Trash: SHFileOperationW deleted files for good, without a question, on a drive without a Recycle Bin, when the
+  bin was turned off or when a file was too large for it. Use QFile::moveToTrash(), which stops instead. On network and
+  removable drives, KIO then asks whether to delete the file. In the other cases the file is kept and an error is shown.
+- Delete and Empty Trash: remove a junction or directory link itself. Before, a junction inside a deleted folder was
+  followed and the files in its target were deleted.
+- Trash: only show and empty the items of the current user, never replace a file when restoring, restore to the place an
+  item is dropped on, and support undo.
+- Downloads that replace a file: replace it in one step, so that a failure keeps the old file.
+- .lnk shortcuts are files of their own: they open with their arguments, can be copied and deleted, and are listed when
+  their target is gone. Long paths work for copy, move and delete.
+- OneDrive files that are only online are not downloaded to find their type or to make a preview.
+- "Open With" uses SHOpenWithDialog(). The old call read a result from a function that returns none.
+- Places: add OneDrive, leave out the Network entry (remote:/), which only works on Linux.
+
+Only code for Windows changes, and no exported function.
+
+diff --git a/src/core/kiowindowsfiles_p.h b/src/core/kiowindowsfiles_p.h
+new file mode 100644
+index 0000000..1458e50
+--- /dev/null
++++ b/src/core/kiowindowsfiles_p.h
+@@ -0,0 +1,141 @@
++/*
++    This file is part of the KDE libraries
++    SPDX-FileCopyrightText: 2026 ProtagNeptune
++
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#ifndef KIO_KIOWINDOWSFILES_P_H
++#define KIO_KIOWINDOWSFILES_P_H
++
++#include <QDir>
++#include <QDirIterator>
++#include <QString>
++
++#include <qt_windows.h>
++
++// Helpers for the file and trash workers on Windows. They look at a path itself, while QFileInfo
++// looks at the target of a .lnk shortcut and does not report a junction as a link.
++namespace KIOPrivate
++{
++/*!
++ * The path in the form for the Win32 functions. A long path gets the \\?\ prefix, as the functions
++ * refuse a path of more than 260 characters otherwise.
++ */
++inline QString windowsPath(const QString &path)
++{
++    const QString native = QDir::toNativeSeparators(QDir::cleanPath(path));
++    if (native.size() < 240 || native.startsWith(QLatin1String("\\\\?\\")) || native.startsWith(QLatin1String("\\\\.\\"))) {
++        return native;
++    }
++    if (native.startsWith(QLatin1String("\\\\"))) {
++        return QLatin1String("\\\\?\\UNC\\") + native.mid(2);
++    }
++    if (native.at(1) == QLatin1Char(':') && native.at(2) == QLatin1Char('\\')) {
++        return QLatin1String("\\\\?\\") + native;
++    }
++    return native;
++}
++
++/*!
++ * The attributes of the path itself, or INVALID_FILE_ATTRIBUTES.
++ */
++inline DWORD windowsAttributes(const QString &path)
++{
++    const QString native = windowsPath(path);
++    return GetFileAttributesW(reinterpret_cast<LPCWSTR>(native.utf16()));
++}
++
++/*!
++ * True for a directory, and for a junction or a symbolic link to a directory. False for a shortcut.
++ */
++inline bool isWindowsDirectory(DWORD attributes)
++{
++    return attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_DIRECTORY);
++}
++
++/*!
++ * True when reading the file would download it, such as a OneDrive file that is only online.
++ */
++inline bool isWindowsOnlineOnly(DWORD attributes)
++{
++    // FILE_ATTRIBUTE_RECALL_ON_OPEN and FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS, which old SDKs lack
++    constexpr DWORD recall = 0x00040000 | 0x00400000;
++    return attributes != INVALID_FILE_ATTRIBUTES && (attributes & (FILE_ATTRIBUTE_OFFLINE | recall));
++}
++
++/*!
++ * True when the directory is a junction, a mounted volume or a symbolic link, so that what is under
++ * it belongs to another place. The folders of OneDrive are reparse points too, but not links.
++ *
++ * Also true when the directory cannot be examined: nothing under it may be deleted then.
++ */
++inline bool isWindowsDirectoryLink(const QString &path)
++{
++    const QString native = windowsPath(path);
++    WIN32_FIND_DATAW data;
++    const HANDLE handle = FindFirstFileW(reinterpret_cast<LPCWSTR>(native.utf16()), &data);
++    if (handle == INVALID_HANDLE_VALUE) {
++        return true;
++    }
++    FindClose(handle);
++    return (data.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) && IsReparseTagNameSurrogate(data.dwReserved0);
++}
++
++/*!
++ * Removes an empty directory, or a junction or link to a directory without touching its target.
++ */
++inline bool removeWindowsDirectory(const QString &path)
++{
++    const QString native = windowsPath(path);
++    return RemoveDirectoryW(reinterpret_cast<LPCWSTR>(native.utf16()));
++}
++
++/*!
++ * Removes a file, a shortcut or a symbolic link to a file. A read-only file is removed as well.
++ */
++inline bool removeWindowsFile(const QString &path)
++{
++    const QString native = windowsPath(path);
++    const LPCWSTR name = reinterpret_cast<LPCWSTR>(native.utf16());
++    if (DeleteFileW(name)) {
++        return true;
++    }
++    const DWORD attributes = GetFileAttributesW(name);
++    if (attributes == INVALID_FILE_ATTRIBUTES || !(attributes & FILE_ATTRIBUTE_READONLY)) {
++        return false;
++    }
++    if (!SetFileAttributesW(name, attributes & ~DWORD(FILE_ATTRIBUTE_READONLY))) {
++        return false;
++    }
++    if (DeleteFileW(name)) {
++        return true;
++    }
++    SetFileAttributesW(name, attributes);
++    return false;
++}
++
++/*!
++ * Removes the file or directory and all that is in it. Unlike QDir::removeRecursively(), this
++ * removes a junction and leaves the files of its target alone.
++ */
++inline bool removeWindowsTree(const QString &path)
++{
++    if (!isWindowsDirectory(windowsAttributes(path))) {
++        return removeWindowsFile(path);
++    }
++    if (isWindowsDirectoryLink(path)) {
++        return removeWindowsDirectory(path);
++    }
++    bool removed = true;
++    {
++        QDirIterator it(path, QDir::AllEntries | QDir::NoDotAndDotDot | QDir::System | QDir::Hidden);
++        while (it.hasNext()) {
++            removed = removeWindowsTree(it.next()) && removed;
++        }
++    } // The iterator keeps the directory open.
++    return removeWindowsDirectory(path) && removed;
++}
++} // namespace KIOPrivate
++
++#endif
+diff --git a/src/filewidgets/kfileplacesmodel.cpp b/src/filewidgets/kfileplacesmodel.cpp
+index 30b974a..d892140 100644
+--- a/src/filewidgets/kfileplacesmodel.cpp
++++ b/src/filewidgets/kfileplacesmodel.cpp
+@@ -283,10 +283,19 @@ KFilePlacesModel::KFilePlacesModel(QObject *parent)
+                                      QStringLiteral("folder-downloads"),
+                                      KBookmark());
+             }
++#ifdef Q_OS_WIN
++            // Set for each user that has OneDrive. The folders above follow a redirection to OneDrive already.
++            const QString oneDriveFolder = QDir::cleanPath(QDir::fromNativeSeparators(qEnvironmentVariable("OneDrive")));
++            if (QDir::isAbsolutePath(oneDriveFolder) && QDir(oneDriveFolder).exists()) {
++                createSystemBookmark("OneDrive", QUrl::fromLocalFile(oneDriveFolder), QStringLiteral("folder-cloud"), KBookmark());
++            }
++            // No "Network" entry: remote:/ only lists services that are set up with tools of Linux.
++#else
+             createSystemBookmark(kli18nc("KFile System Bookmarks", "Network").untranslatedText(),
+                                  QUrl(QStringLiteral("remote:/")),
+                                  QStringLiteral("folder-network"),
+                                  KBookmark());
++#endif
+ 
+             createSystemBookmark(kli18nc("KFile System Bookmarks", "Trash").untranslatedText(),
+                                  QUrl(QStringLiteral("trash:/")),
+diff --git a/src/gui/filepreviewjob.cpp b/src/gui/filepreviewjob.cpp
+index 1cb4a28..e58ad78 100644
+--- a/src/gui/filepreviewjob.cpp
++++ b/src/gui/filepreviewjob.cpp
+@@ -54,6 +54,10 @@
+ #include <QTimer>
+ #include <QtConcurrentRun>
+ 
++#ifdef Q_OS_WIN
++#include "../core/kiowindowsfiles_p.h" // includes windows.h, so it comes last
++#endif
++
+ using namespace KIO;
+ using namespace Qt::Literals;
+ using namespace std::chrono_literals;
+@@ -77,6 +81,34 @@ static void removeLocalCopiesOfEndedProcesses(const QString &localCopiesRoot)
+ #endif
+ }
+ 
++#ifdef Q_OS_WIN
++// True when a preview of the local path would download files, such as OneDrive files that are only
++// online. The preview of a folder shows some of its files, so look at those too.
++static bool previewWouldDownload(const QString &path)
++{
++    const DWORD attributes = KIOPrivate::windowsAttributes(path);
++    if (KIOPrivate::isWindowsOnlineOnly(attributes)) {
++        return true;
++    }
++    if (!KIOPrivate::isWindowsDirectory(attributes)) {
++        return false;
++    }
++    const QString pattern = KIOPrivate::windowsPath(path) + QLatin1String("\\*");
++    WIN32_FIND_DATAW data;
++    const HANDLE handle = FindFirstFileW(reinterpret_cast<LPCWSTR>(pattern.utf16()), &data);
++    if (handle == INVALID_HANDLE_VALUE) {
++        return false;
++    }
++    bool onlineOnly = false;
++    int remaining = 2000; // a limit for huge folders
++    do {
++        onlineOnly = KIOPrivate::isWindowsOnlineOnly(data.dwFileAttributes);
++    } while (!onlineOnly && --remaining > 0 && FindNextFileW(handle, &data));
++    FindClose(handle);
++    return onlineOnly;
++}
++#endif
++
+ // Removes the local copy at path. The worker that wrote it can keep the file open for a moment after
+ // its job ended. Windows does not remove an open file, so there a failed removal is tried again.
+ static void removeLocalCopy(const QString &path, [[maybe_unused]] int attemptsLeft = 50)
+@@ -169,6 +201,13 @@ void FilePreviewJob::start()
+         emitResult();
+         return;
+     }
++#ifdef Q_OS_WIN
++    if (targetUrl.isLocalFile() && previewWouldDownload(targetUrl.toLocalFile())) {
++        setError(ERR_NO_CONTENT);
++        emitResult();
++        return;
++    }
++#endif
+     // We need to first check the device id's so we can find out if the images can be cached
+     QFlags<KIO::StatDetail> details = KIO::StatDefaultDetails | KIO::StatInode | KIO::StatResolveSymlink | KIO::StatMountId;
+ 
+diff --git a/src/kioworkers/file/file.cpp b/src/kioworkers/file/file.cpp
+index 3603b23..95cc65f 100644
+--- a/src/kioworkers/file/file.cpp
++++ b/src/kioworkers/file/file.cpp
+@@ -785,14 +785,9 @@ KIO::WorkerResult FileProtocol::put(const QUrl &_url, int _mode, KIO::JobFlags _
+     // after full download rename the file back to original name
+     if (bMarkPartial) {
+ #ifdef Q_OS_WIN
+-        // QFile::rename() never overwrites the destination file unlike ::remove,
+-        // so we must remove it manually first
+-        if (_flags & KIO::Overwrite) {
+-            if (!QFile::remove(dest_orig)) {
+-                // qCWarning(KIO_FILE) << " Couldn't overwrite " << dest;
+-            }
+-        }
+-        const bool renamed = QFile::rename(dest, dest_orig);
++        // QFile::rename() never overwrites the destination. Removing the destination first loses it
++        // when the rename fails, so replace it in one step.
++        const bool renamed = renameWindowsFile(dest, dest_orig, _flags.testFlag(KIO::Overwrite));
+ #else
+         // rename(2) replaces the destination in one step, so the destination stays in place until
+         // the new content takes its name, and is kept when the rename fails.
+diff --git a/src/kioworkers/file/file.h b/src/kioworkers/file/file.h
+index 4700404..d3c5bb9 100644
+--- a/src/kioworkers/file/file.h
++++ b/src/kioworkers/file/file.h
+@@ -142,6 +142,9 @@ private:
+     // Set the modification time of path, leaving the creation and access times
+     // unchanged. Returns false on failure.
+     static bool setWindowsModificationTime(const QString &path, const QDateTime &mtime);
++
++    // Rename a file, replacing the destination in one step when overwrite is true.
++    static bool renameWindowsFile(const QString &from, const QString &to, bool overwrite);
+ #endif
+ 
+     KIO::WorkerResult redirect(const QUrl &url);
+diff --git a/src/kioworkers/file/file_win.cpp b/src/kioworkers/file/file_win.cpp
+index 8dfa6cc..9b569e4 100644
+--- a/src/kioworkers/file/file_win.cpp
++++ b/src/kioworkers/file/file_win.cpp
+@@ -16,12 +16,14 @@
+ #include <QDir>
+ #include <QDirIterator>
+ #include <QFileInfo>
++#include <QMimeDatabase>
+ #include <QUrl>
+ 
+ #include <KConfigGroup>
+ #include <QDebug>
+ 
+ #include "kioglobal_p.h"
++#include "kiowindowsfiles_p.h"
+ 
+ using namespace KIO;
+ 
+@@ -40,27 +42,70 @@ static DWORD CALLBACK CopyProgressRoutine(LARGE_INTEGER TotalFileSize,
+     return PROGRESS_CONTINUE;
+ }
+ 
+-static UDSEntry createUDSEntryWin(const QFileInfo &fileInfo)
++// QFileInfo describes the target of a .lnk shortcut. For KIO a shortcut is a file of its own, as
++// otherwise copying a shortcut to a folder copies the folder, and opening one loses its arguments.
++static bool existsOnDisk(const QFileInfo &fileInfo)
+ {
+-    UDSEntry entry;
++    return fileInfo.exists() || fileInfo.isShortcut();
++}
++
++static bool isDirOnDisk(const QFileInfo &fileInfo)
++{
++    return fileInfo.isDir() && !fileInfo.isShortcut();
++}
++
++// QFileInfo::operator== compares the targets of shortcuts.
++static bool isSameOnDisk(const QFileInfo &first, const QFileInfo &second)
++{
++    if (first.isShortcut() || second.isShortcut()) {
++        return first.absoluteFilePath().compare(second.absoluteFilePath(), Qt::CaseInsensitive) == 0;
++    }
++    return first == second;
++}
+ 
++static void insertFileTime(UDSEntry &entry, uint secondsField, uint nanosecondsField, const FILETIME &time)
++{
++    // A FILETIME counts 100-nanosecond intervals since 1601-01-01, 11644473600 seconds before 1970.
++    const qint64 intervals = (qint64(time.dwHighDateTime) << 32) | qint64(time.dwLowDateTime);
++    entry.fastInsert(secondsField, intervals / 10000000LL - 11644473600LL);
++    entry.fastInsert(nanosecondsField, (intervals % 10000000LL) * 100LL);
++}
++
++static UDSEntry createShortcutEntryWin(const QFileInfo &fileInfo)
++{
++    UDSEntry entry;
+     entry.fastInsert(KIO::UDSEntry::UDS_NAME, fileInfo.fileName());
+-    if (fileInfo.isSymLink()) {
+-        entry.fastInsert(KIO::UDSEntry::UDS_TARGET_URL, fileInfo.symLinkTarget());
+-        /* TODO - or not useful on windows?
+-                if ( details > 1 ) {
+-                    // It is a link pointing to nowhere
+-                    type = S_IFMT - 1;
+-                    access = S_IRWXU | S_IRWXG | S_IRWXO;
+-
+-                    entry.insert( KIO::UDSEntry::UDS_FILE_TYPE, type );
+-                    entry.insert( KIO::UDSEntry::UDS_ACCESS, access );
+-                    entry.insert( KIO::UDSEntry::UDS_SIZE, 0LL );
+-                    goto notype;
++    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFREG);
++    entry.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, QStringLiteral("application/x-ms-shortcut"));
++
++    int access = S_IRUSR | S_IWUSR;
++    const QString path = KIOPrivate::windowsPath(fileInfo.absoluteFilePath());
++    WIN32_FILE_ATTRIBUTE_DATA data;
++    if (GetFileAttributesExW(reinterpret_cast<LPCWSTR>(path.utf16()), GetFileExInfoStandard, &data)) {
++        if (data.dwFileAttributes & FILE_ATTRIBUTE_READONLY) {
++            access = S_IRUSR;
++        }
++        if (data.dwFileAttributes & FILE_ATTRIBUTE_HIDDEN) {
++            entry.fastInsert(KIO::UDSEntry::UDS_HIDDEN, true);
++        }
++        entry.fastInsert(KIO::UDSEntry::UDS_SIZE, (qint64(data.nFileSizeHigh) << 32) | qint64(data.nFileSizeLow));
++        insertFileTime(entry, KIO::UDSEntry::UDS_MODIFICATION_TIME, KIO::UDSEntry::UDS_MODIFICATION_TIME_NS_OFFSET, data.ftLastWriteTime);
++        insertFileTime(entry, KIO::UDSEntry::UDS_ACCESS_TIME, KIO::UDSEntry::UDS_ACCESS_TIME_NS_OFFSET, data.ftLastAccessTime);
++        insertFileTime(entry, KIO::UDSEntry::UDS_CREATION_TIME, KIO::UDSEntry::UDS_CREATION_TIME_NS_OFFSET, data.ftCreationTime);
++    }
++    entry.fastInsert(KIO::UDSEntry::UDS_ACCESS, access);
++    return entry;
++}
+ 
+-                }
+-        */
++static UDSEntry createUDSEntryWin(const QFileInfo &fileInfo)
++{
++    if (fileInfo.isShortcut()) {
++        return createShortcutEntryWin(fileInfo);
+     }
++
++    UDSEntry entry;
++
++    entry.fastInsert(KIO::UDSEntry::UDS_NAME, fileInfo.fileName());
+     int type = S_IFREG;
+     int access = 0;
+     if (fileInfo.isDir()) {
+@@ -84,6 +129,10 @@ static UDSEntry createUDSEntryWin(const QFileInfo &fileInfo)
+     if (fileInfo.isHidden()) {
+         entry.fastInsert(KIO::UDSEntry::UDS_HIDDEN, true);
+     }
++    if (type == S_IFREG && KIOPrivate::isWindowsOnlineOnly(KIOPrivate::windowsAttributes(fileInfo.absoluteFilePath()))) {
++        // Finding the type from the content would download the file, so the name has to do.
++        entry.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, QMimeDatabase().mimeTypeForFile(fileInfo.fileName(), QMimeDatabase::MatchExtension).name());
++    }
+ 
+     entry.fastInsert(KIO::UDSEntry::UDS_USER, fileInfo.owner());
+     entry.fastInsert(KIO::UDSEntry::UDS_GROUP, fileInfo.group());
+@@ -108,6 +157,13 @@ static UDSEntry createUDSEntryWin(const QFileInfo &fileInfo)
+     return entry;
+ }
+ 
++bool FileProtocol::renameWindowsFile(const QString &from, const QString &to, bool overwrite)
++{
++    const QString source = KIOPrivate::windowsPath(from);
++    const QString target = KIOPrivate::windowsPath(to);
++    return MoveFileExW(reinterpret_cast<LPCWSTR>(source.utf16()), reinterpret_cast<LPCWSTR>(target.utf16()), overwrite ? MOVEFILE_REPLACE_EXISTING : 0);
++}
++
+ bool FileProtocol::setWindowsModificationTime(const QString &path, const QDateTime &mtime)
+ {
+     HANDLE handle = CreateFileW(reinterpret_cast<const wchar_t *>(path.utf16()),
+@@ -142,20 +198,20 @@ WorkerResult FileProtocol::copy(const QUrl &src, const QUrl &dest, int _mode, Jo
+     QFileInfo _dest(dest.toLocalFile());
+     DWORD dwFlags = COPY_FILE_FAIL_IF_EXISTS;
+ 
+-    if (_src == _dest) {
++    if (isSameOnDisk(_src, _dest)) {
+         return WorkerResult::fail(KIO::ERR_IDENTICAL_FILES, _dest.filePath());
+     }
+ 
+-    if (!_src.exists()) {
++    if (!existsOnDisk(_src)) {
+         return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _src.filePath());
+     }
+ 
+-    if (_src.isDir()) {
++    if (isDirOnDisk(_src)) {
+         return WorkerResult::fail(KIO::ERR_IS_DIRECTORY, _src.filePath());
+     }
+ 
+-    if (_dest.exists()) {
+-        if (_dest.isDir()) {
++    if (existsOnDisk(_dest)) {
++        if (isDirOnDisk(_dest)) {
+             return WorkerResult::fail(KIO::ERR_DIR_ALREADY_EXIST, _dest.filePath());
+         }
+ 
+@@ -170,7 +226,9 @@ WorkerResult FileProtocol::copy(const QUrl &src, const QUrl &dest, int _mode, Jo
+         _dest.dir().mkdir(_dest.dir().absolutePath());
+     }
+ 
+-    if (CopyFileExW((LPCWSTR)_src.filePath().utf16(), (LPCWSTR)_dest.filePath().utf16(), CopyProgressRoutine, (LPVOID)this, FALSE, dwFlags) == 0) {
++    const QString srcPath = KIOPrivate::windowsPath(_src.absoluteFilePath());
++    const QString destPath = KIOPrivate::windowsPath(_dest.absoluteFilePath());
++    if (CopyFileExW((LPCWSTR)srcPath.utf16(), (LPCWSTR)destPath.utf16(), CopyProgressRoutine, (LPVOID)this, FALSE, dwFlags) == 0) {
+         DWORD dwLastErr = GetLastError();
+         if (dwLastErr == ERROR_FILE_NOT_FOUND) {
+             return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _src.filePath());
+@@ -208,12 +266,12 @@ WorkerResult FileProtocol::listDir(const QUrl &url)
+     if (path.length() == 2 && path.at(1) == QLatin1Char(':'))
+         path += QLatin1Char('/');
+     const QFileInfo info(path);
+-    if (info.isFile()) {
++    if (info.isFile() || info.isShortcut()) {
+         return WorkerResult::fail(KIO::ERR_IS_FILE, path);
+     }
+ 
+     QDir dir(path);
+-    dir.setFilter(QDir::AllEntries | QDir::Hidden);
++    dir.setFilter(QDir::AllEntries | QDir::Hidden | QDir::System); // System: also list shortcuts and links without a target
+ 
+     if (!dir.exists()) {
+         // qDebug() << "========= ERR_DOES_NOT_EXIST  =========";
+@@ -247,16 +305,16 @@ WorkerResult FileProtocol::rename(const QUrl &src, const QUrl &dest, KIO::JobFla
+     QFileInfo _dest(dest.toLocalFile());
+     DWORD dwFlags = 0;
+ 
+-    if (_src == _dest) {
++    if (isSameOnDisk(_src, _dest)) {
+         return WorkerResult::fail(KIO::ERR_IDENTICAL_FILES, _dest.filePath());
+     }
+ 
+-    if (!_src.exists()) {
++    if (!existsOnDisk(_src)) {
+         return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _src.filePath());
+     }
+ 
+-    if (_dest.exists()) {
+-        if (_dest.isDir()) {
++    if (existsOnDisk(_dest)) {
++        if (isDirOnDisk(_dest)) {
+             return WorkerResult::fail(KIO::ERR_DIR_ALREADY_EXIST, _dest.filePath());
+         }
+ 
+@@ -269,7 +327,9 @@ WorkerResult FileProtocol::rename(const QUrl &src, const QUrl &dest, KIO::JobFla
+     // To avoid error 17 - The system cannot move the file to a different disk drive.
+     dwFlags |= MOVEFILE_COPY_ALLOWED;
+ 
+-    if (MoveFileExW((LPCWSTR)_src.filePath().utf16(), (LPCWSTR)_dest.filePath().utf16(), dwFlags) == 0) {
++    const QString srcPath = KIOPrivate::windowsPath(_src.absoluteFilePath());
++    const QString destPath = KIOPrivate::windowsPath(_dest.absoluteFilePath());
++    if (MoveFileExW((LPCWSTR)srcPath.utf16(), (LPCWSTR)destPath.utf16(), dwFlags) == 0) {
+         DWORD dwLastErr = GetLastError();
+         if (dwLastErr == ERROR_FILE_NOT_FOUND) {
+             return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _src.filePath());
+@@ -309,8 +369,14 @@ WorkerResult FileProtocol::deleteUnder(const QString &path, KIO::filesize_t &rem
+             return WorkerResult::pass();
+         }
+         const QString itemPath = it.next();
+-        const QFileInfo info = it.fileInfo();
+-        if (info.isDir() && !info.isSymLink()) {
++        if (KIOPrivate::isWindowsDirectory(KIOPrivate::windowsAttributes(itemPath))) {
++            if (KIOPrivate::isWindowsDirectoryLink(itemPath)) {
++                // A junction or a link to a directory: remove it, and keep the files it points to.
++                if (!KIOPrivate::removeWindowsDirectory(itemPath)) {
++                    return WorkerResult::fail(KIO::ERR_CANNOT_DELETE, itemPath);
++                }
++                continue;
++            }
+             auto result = deleteUnder(itemPath, removed);
+             if (!result.success()) {
+                 return result;
+@@ -324,6 +390,7 @@ WorkerResult FileProtocol::deleteUnder(const QString &path, KIO::filesize_t &rem
+             continue;
+         }
+ 
++        const QFileInfo info = it.fileInfo();
+         const KIO::filesize_t size = info.isSymLink() ? 0 : KIO::filesize_t(info.size());
+         if (!QFile::remove(itemPath)) {
+             return WorkerResult::fail(KIO::ERR_CANNOT_DELETE, itemPath);
+@@ -340,6 +407,15 @@ WorkerResult FileProtocol::deleteUnder(const QString &path, KIO::filesize_t &rem
+ WorkerResult FileProtocol::del(const QUrl &url, bool isfile)
+ {
+     QString _path(url.toLocalFile());
++    const QString nativePath = KIOPrivate::windowsPath(_path);
++    const DWORD attributes = KIOPrivate::windowsAttributes(_path);
++    if (attributes == INVALID_FILE_ATTRIBUTES) {
++        const DWORD lastError = GetLastError();
++        const bool missing = lastError == ERROR_FILE_NOT_FOUND || lastError == ERROR_PATH_NOT_FOUND;
++        return WorkerResult::fail(missing ? KIO::ERR_DOES_NOT_EXIST : KIO::ERR_CANNOT_DELETE, _path);
++    }
++    // The caller can take a shortcut to a directory for a directory, so look at the path itself.
++    isfile = !KIOPrivate::isWindowsDirectory(attributes);
+     /*!***
+      * Delete files
+      *****/
+@@ -347,7 +423,7 @@ WorkerResult FileProtocol::del(const QUrl &url, bool isfile)
+     if (isfile) {
+         // qDebug() << "Deleting file " << _path;
+ 
+-        if (DeleteFileW((LPCWSTR)_path.utf16()) == 0) {
++        if (DeleteFileW((LPCWSTR)nativePath.utf16()) == 0) {
+             DWORD dwLastErr = GetLastError();
+             if (dwLastErr == ERROR_PATH_NOT_FOUND) {
+                 return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _path);
+@@ -360,15 +436,18 @@ WorkerResult FileProtocol::del(const QUrl &url, bool isfile)
+         }
+     } else {
+         // qDebug() << "Deleting directory " << _path;
+-        auto deleteResult = deleteRecursive(_path);
+-        if (!deleteResult.success()) {
+-            return deleteResult;
++        // Only the junction or link itself is removed, never the files in the directory it points to.
++        if (!KIOPrivate::isWindowsDirectoryLink(_path)) {
++            auto deleteResult = deleteRecursive(_path);
++            if (!deleteResult.success()) {
++                return deleteResult;
++            }
+         }
+         // A cancelled deletion leaves the directory partly emptied, as on unix.
+         if (wasKilled()) {
+             return WorkerResult::pass();
+         }
+-        if (RemoveDirectoryW((LPCWSTR)_path.utf16()) == 0) {
++        if (RemoveDirectoryW((LPCWSTR)nativePath.utf16()) == 0) {
+             DWORD dwLastErr = GetLastError();
+             if (dwLastErr == ERROR_FILE_NOT_FOUND) {
+                 return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _path);
+@@ -396,7 +475,7 @@ WorkerResult FileProtocol::stat(const QUrl &url)
+ 
+     const QString localFile = url.toLocalFile();
+     QFileInfo fileInfo(localFile);
+-    if (!fileInfo.exists()) {
++    if (!existsOnDisk(fileInfo)) {
+         return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, localFile);
+     }
+ 
+diff --git a/src/kioworkers/trash/CMakeLists.txt b/src/kioworkers/trash/CMakeLists.txt
+index 05f0a91..4084076 100644
+--- a/src/kioworkers/trash/CMakeLists.txt
++++ b/src/kioworkers/trash/CMakeLists.txt
+@@ -29,6 +29,7 @@ if(WIN32)
+         kio_trash_win.cpp
+         ${kio_trash_PART_DEBUG_SRCS}
+     )
++    target_link_libraries(kio_trash advapi32)
+ else()
+     # Files that the worker shares with the KDED module and the tests. Unix specific.
+     add_library(trash_common_unix STATIC)
+diff --git a/src/kioworkers/trash/kio_trash_win.cpp b/src/kioworkers/trash/kio_trash_win.cpp
+index 407d149..9f6f1ab 100644
+--- a/src/kioworkers/trash/kio_trash_win.cpp
++++ b/src/kioworkers/trash/kio_trash_win.cpp
+@@ -9,6 +9,7 @@
+ #include "kio_trash_win.h"
+ #include "kio/job.h"
+ #include "kioglobal_p.h"
++#include "kiowindowsfiles_p.h"
+ #include "kiotrashdebug.h"
+ 
+ #include <QCoreApplication>
+@@ -23,6 +24,8 @@
+ #include <KConfigGroup>
+ #include <KLocalizedString>
+ 
++#include <sddl.h>
++
+ #include <optional>
+ 
+ // Pseudo plugin class to embed meta data
+@@ -116,20 +119,45 @@ QString payloadPathFor(const QString &iPath)
+     return info.absolutePath() + QLatin1String("/$R") + info.fileName().mid(2);
+ }
+ 
+-// All recycle-bin items found under the given drive roots. Reads the filesystem directly
++// The name of the folder of the current user in a recycle bin: the SID of the user.
++QString currentUserSid()
++{
++    static const QString sid = [] {
++        QString result;
++        HANDLE token = nullptr;
++        if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
++            return result;
++        }
++        // A TOKEN_USER with the longest SID
++        alignas(TOKEN_USER) char buffer[sizeof(TOKEN_USER) + SECURITY_MAX_SID_SIZE];
++        DWORD size = 0;
++        LPWSTR text = nullptr;
++        if (GetTokenInformation(token, TokenUser, buffer, sizeof(buffer), &size)
++            && ConvertSidToStringSidW(reinterpret_cast<const TOKEN_USER *>(buffer)->User.Sid, &text)) {
++            result = QString::fromWCharArray(text);
++            LocalFree(text);
++        }
++        CloseHandle(token);
++        return result;
++    }();
++    return sid;
++}
++
++// All recycle-bin items of the current user found under the given drive roots. Reads the filesystem directly
+ // so it never enumerates the aggregate shell folder, which can stall on a drive that is
+ // not a ready local disk.
+ QList<RecycledItem> recycledItems(const QStringList &drives)
+ {
+     QList<RecycledItem> items;
++    // The bin holds one subfolder per user, named after the user's SID. Leave the items of the other
++    // users alone: an administrator can read them, and emptying the bin would delete them too.
++    const QString sid = currentUserSid();
++    if (sid.isEmpty()) {
++        return items;
++    }
+     for (const QString &drive : drives) {
+-        QDir bin(drive + QLatin1String("$Recycle.Bin"));
+-        if (!bin.exists()) {
+-            continue;
+-        }
+-        // The bin holds one subfolder per user, named after the user's SID.
+-        const QFileInfoList userBins = bin.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System);
+-        for (const QFileInfo &userBin : userBins) {
++        const QFileInfo userBin(drive + QLatin1String("$Recycle.Bin/") + sid);
++        if (userBin.isDir()) {
+             QDir dir(userBin.absoluteFilePath());
+             const QFileInfoList infoFiles = dir.entryInfoList({QStringLiteral("$I*")}, QDir::Files | QDir::Hidden | QDir::System);
+             for (const QFileInfo &infoFile : infoFiles) {
+@@ -137,10 +165,12 @@ QList<RecycledItem> recycledItems(const QStringList &drives)
+                 item.iPath = infoFile.absoluteFilePath();
+                 item.rPath = payloadPathFor(item.iPath);
+                 const QFileInfo payload(item.rPath);
+-                if (!payload.exists()) {
++                // QFileInfo looks at the target of a shortcut or a link, and this is about the item itself.
++                const DWORD attributes = KIOPrivate::windowsAttributes(item.rPath);
++                if (attributes == INVALID_FILE_ATTRIBUTES) {
+                     continue; // a $I metadata file with no $R payload, skip it
+                 }
+-                item.isDir = payload.isDir();
++                item.isDir = KIOPrivate::isWindowsDirectory(attributes);
+                 if (!readInfoFile(item.iPath, item.originalPath, item.size, item.deletedAt)) {
+                     // Unreadable metadata: fall back to what the payload itself reports.
+                     item.originalPath = payload.fileName();
+@@ -203,34 +233,52 @@ TrashProtocol::TrashProtocol(const QByteArray &protocol, const QByteArray &pool,
+ 
+ TrashProtocol::~TrashProtocol() = default;
+ 
+-KIO::WorkerResult TrashProtocol::restore(const QUrl &trashURL, const QUrl & /*destURL*/)
++KIO::WorkerResult TrashProtocol::restore(const QUrl &trashURL, const QUrl &destURL)
+ {
+-    // An item is restored to the original location recorded in its $I metadata, so the
+-    // requested destination is ignored. Move the $R payload back to that location and
+-    // drop the $I metadata.
++    // An item is restored to the requested destination, or without one to the original location
++    // recorded in its $I metadata. Move the $R payload there and drop the $I metadata.
+     const std::optional<RecycledItem> item = findRecycledItem(localRecycleBinDrives(), trashURL.path().mid(1));
+     if (!item) {
+         return KIO::WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, trashURL.toDisplayString());
+     }
+-    if (item->originalPath.isEmpty()) {
++    const QString originalPath = QDir::fromNativeSeparators(item->originalPath);
++    QString targetPath = originalPath;
++    if (destURL.isLocalFile()) {
++        targetPath = destURL.toLocalFile();
++        // A job names the destination after the URL, which has the name of the payload. The user
++        // expects the original name.
++        const QFileInfo targetInfo(targetPath);
++        if (targetInfo.fileName() == QFileInfo(item->rPath).fileName()) {
++            targetPath = targetInfo.absolutePath() + QLatin1Char('/') + QFileInfo(originalPath).fileName();
++        }
++    }
++    // Without readable metadata the original path is only a file name.
++    if (!QDir::isAbsolutePath(targetPath)) {
+         return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED, i18n("The trash item %1 cannot be restored.", trashURL.toDisplayString()));
+     }
++    // Never replace what is there now.
++    const DWORD targetAttributes = KIOPrivate::windowsAttributes(targetPath);
++    if (targetAttributes != INVALID_FILE_ATTRIBUTES) {
++        return KIO::WorkerResult::fail(KIOPrivate::isWindowsDirectory(targetAttributes) ? KIO::ERR_DIR_ALREADY_EXIST : KIO::ERR_FILE_ALREADY_EXIST, targetPath);
++    }
+ 
+-    const QString target = QDir::toNativeSeparators(item->originalPath);
++    const QString target = KIOPrivate::windowsPath(targetPath);
+     // Recreate the original parent folder if it is gone, so the move has somewhere to land.
+-    const QString parent = QFileInfo(target).absolutePath();
++    const QString parent = QFileInfo(targetPath).absolutePath();
+     if (!parent.isEmpty()) {
+         QDir().mkpath(parent);
+     }
+ 
+     // MoveFileExW moves a file or a whole directory in a single call when source and
+     // destination are on the same volume, which a recycle-bin item and its origin always
+-    // are (the bin lives on the item's own drive).
+-    const QString source = QDir::toNativeSeparators(item->rPath);
+-    if (!MoveFileExW(reinterpret_cast<LPCWSTR>(source.utf16()), reinterpret_cast<LPCWSTR>(target.utf16()), 0)) {
++    // are (the bin lives on the item's own drive). A file can also go to another volume. A
++    // directory cannot, and stays in the bin then.
++    const QString source = KIOPrivate::windowsPath(item->rPath);
++    if (!MoveFileExW(reinterpret_cast<LPCWSTR>(source.utf16()), reinterpret_cast<LPCWSTR>(target.utf16()), MOVEFILE_COPY_ALLOWED)) {
+         return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED, i18n("The trash item %1 cannot be restored.", trashURL.toDisplayString()));
+     }
+     QFile::remove(item->iPath);
++    updateRecycleBin();
+     return KIO::WorkerResult::pass();
+ }
+ 
+@@ -268,9 +316,10 @@ KIO::WorkerResult TrashProtocol::copy(const QUrl &src, const QUrl &dest, int /*p
+         return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION, i18n("not supported"));
+     }
+ 
+-    // Copying a local file into the trash sends it to the recycle bin.
++    // The recycle bin only takes the file itself, and whoever asks for a copy expects to keep the file.
+     if (src.isLocalFile() && dest.scheme() == QLatin1String("trash")) {
+-        return trashLocalFile(src);
++        return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED,
++                                       i18n("A file can only be moved to the trash, not copied to it."));
+     }
+ 
+     return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION, i18n("Internal error in copy, should never happen"));
+@@ -278,22 +327,53 @@ KIO::WorkerResult TrashProtocol::copy(const QUrl &src, const QUrl &dest, int /*p
+ 
+ KIO::WorkerResult TrashProtocol::trashLocalFile(const QUrl &url)
+ {
+-    // QUrl::toLocalFile() gives the drive-letter path the shell accepts (QUrl::path()
+-    // would prefix a slash).
+-    const QString winPath = QDir::toNativeSeparators(url.toLocalFile());
+-    // SHFileOperationW's pFrom must be double-null terminated.
+-    QByteArray buffer((winPath.length() + 2) * 2, 0);
+-    memcpy(buffer.data(), winPath.utf16(), winPath.length() * 2);
+-
+-    SHFILEOPSTRUCTW op;
+-    memset(&op, 0, sizeof(op));
+-    op.wFunc = FO_DELETE;
+-    op.pFrom = (LPCWSTR)buffer.constData();
+-    // FOF_ALLOWUNDO recycles the file instead of deleting it for good, with no
+-    // confirmation, error or progress dialogs. SHFileOperationW is synchronous and
+-    // apartment independent, unlike IFileOperation.
+-    op.fFlags = FOF_NOCONFIRMATION | FOF_NOERRORUI | FOF_SILENT | FOF_ALLOWUNDO;
+-    return translateError(SHFileOperationW(&op));
++    const QString path = QDir::cleanPath(url.toLocalFile());
++    const QString nativePath = KIOPrivate::windowsPath(path);
++
++    if (KIOPrivate::windowsAttributes(path) == INVALID_FILE_ATTRIBUTES) {
++        return KIO::WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, path);
++    }
++
++    // Only a local disk has a recycle bin. For the other drives, the calling job offers to delete the
++    // files instead, and always asks first.
++    wchar_t volume[MAX_PATH + 1] = {0};
++    if (!GetVolumePathNameW(reinterpret_cast<LPCWSTR>(nativePath.utf16()), volume, MAX_PATH + 1)) {
++        return KIO::WorkerResult::fail(KIO::ERR_CANNOT_DELETE, path);
++    }
++    // The volume of a long path comes with the \\?\ prefix
++    const wchar_t *root = wcsncmp(volume, L"\\\\?\\", 4) == 0 && volume[5] == L':' ? volume + 4 : volume;
++    const UINT driveType = GetDriveTypeW(root);
++    if (driveType != DRIVE_FIXED && driveType != DRIVE_REMOVABLE) {
++        return KIO::WorkerResult::fail(KIO::ERR_TRASH_NOT_AVAILABLE, path);
++    }
++
++    // SHFileOperationW deletes a file for good, without a word, when the recycle bin is turned off,
++    // is too small or does not exist on the drive. QFile::moveToTrash() uses IFileOperation, and
++    // stops before the deletion when Windows does not intend to recycle the file.
++    QString pathInTrash;
++    if (!QFile::moveToTrash(path, &pathInTrash)) {
++        if (driveType == DRIVE_REMOVABLE) {
++            return KIO::WorkerResult::fail(KIO::ERR_TRASH_NOT_AVAILABLE, path);
++        }
++        return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED,
++                                       i18n("Windows could not move %1 to the Recycle Bin, so it was kept. "
++                                            "It may be in use, protected, or too large for the Recycle Bin.",
++                                            QDir::toNativeSeparators(path)));
++    }
++    if (KIOPrivate::windowsAttributes(path) != INVALID_FILE_ATTRIBUTES) {
++        return KIO::WorkerResult::fail(KIO::ERR_CANNOT_DELETE, path);
++    }
++
++    // Tell the caller the URL of the item in the trash, so that the user can undo this.
++    const QString payloadName = QFileInfo(pathInTrash).fileName();
++    if (payloadName.startsWith(QLatin1String("$R"))) {
++        QUrl trashUrl;
++        trashUrl.setScheme(QStringLiteral("trash"));
++        trashUrl.setPath(QLatin1Char('/') + payloadName);
++        setMetaData(QLatin1String("trashURL-") + url.path(), trashUrl.url());
++    }
++    writeStatus(false);
++    return KIO::WorkerResult::pass();
+ }
+ 
+ KIO::WorkerResult TrashProtocol::stat(const QUrl &url)
+@@ -340,11 +420,13 @@ KIO::WorkerResult TrashProtocol::del(const QUrl &url, bool /*isfile*/)
+         return KIO::WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, url.toDisplayString());
+     }
+ 
+-    const bool removed = item->isDir ? QDir(item->rPath).removeRecursively() : QFile::remove(item->rPath);
+-    QFile::remove(item->iPath);
+-    if (!removed) {
++    // Not with QDir::removeRecursively(), which follows a junction and deletes the files of its target.
++    if (!KIOPrivate::removeWindowsTree(item->rPath)) {
++        // Keep the metadata: what is left can still be restored.
+         return KIO::WorkerResult::fail(KIO::ERR_CANNOT_DELETE, url.toDisplayString());
+     }
++    QFile::remove(item->iPath);
++    updateRecycleBin();
+     return KIO::WorkerResult::pass();
+ }
+ 
+@@ -352,6 +434,12 @@ KIO::WorkerResult TrashProtocol::listDir(const QUrl &url)
+ {
+     qCDebug(KIO_TRASH) << "TrashProtocol::listDir(): " << url;
+ 
++    // Only the trash itself can be listed. A deleted folder has to be restored first: listing the
++    // trash again in its place would show the wrong files as its content.
++    if (url.path().size() > 1) {
++        return KIO::WorkerResult::fail(KIO::ERR_CANNOT_ENTER_DIRECTORY, url.toDisplayString());
++    }
++
+     // A directory listing is expected to describe the directory itself with a "." entry.
+     // The trash root is virtual and has no shell item, so describe it directly.
+     KIO::UDSEntry self;
+@@ -385,13 +473,17 @@ KIO::WorkerResult TrashProtocol::special(const QByteArray &data)
+         // local drive. A global SHEmptyRecycleBin would walk every volume and can stall on
+         // a drive that is not a ready local disk.
+         const QList<RecycledItem> items = recycledItems(localRecycleBinDrives());
++        bool emptied = true;
+         for (const RecycledItem &item : items) {
+-            if (item.isDir) {
+-                QDir(item.rPath).removeRecursively();
++            if (KIOPrivate::removeWindowsTree(item.rPath)) {
++                QFile::remove(item.iPath);
+             } else {
+-                QFile::remove(item.rPath);
++                emptied = false;
+             }
+-            QFile::remove(item.iPath);
++        }
++        updateRecycleBin();
++        if (!emptied) {
++            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_DELETE, QStringLiteral("trash:/"));
+         }
+         return KIO::WorkerResult::pass();
+     }
+@@ -443,9 +535,13 @@ void TrashProtocol::updateRecycleBin()
+ {
+     // The bin is empty when no local drive holds a recycled item. Reading the items from
+     // the filesystem keeps the worker off the shell recycle-bin APIs entirely.
+-    const bool bEmpty = recycledItems(localRecycleBinDrives()).isEmpty();
++    writeStatus(recycledItems(localRecycleBinDrives()).isEmpty());
++}
++
++void TrashProtocol::writeStatus(bool empty)
++{
+     KConfigGroup group = m_config.group(QStringLiteral("Status"));
+-    group.writeEntry("Empty", bEmpty);
++    group.writeEntry("Empty", empty);
+     m_config.sync();
+ }
+ 
+@@ -499,19 +595,6 @@ KIO::WorkerResult TrashProtocol::get(const QUrl &url)
+     return KIO::WorkerResult::pass();
+ }
+ 
+-KIO::WorkerResult TrashProtocol::translateError(HRESULT hRes)
+-{
+-    // Both the shell file operations (SHFileOperation, SHEmptyRecycleBin) and the COM
+-    // calls used here return 0 on success, so any non-zero value is a failure. A plain
+-    // comparison is needed because SHFileOperation reports its errors as small positive
+-    // codes that the FAILED() macro does not recognise.
+-    if (hRes == 0) {
+-        return KIO::WorkerResult::pass();
+-    }
+-    return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED,
+-                                   i18n("Trash operation failed with error code 0x%1.", QString::number(static_cast<quint32>(hRes), 16)));
+-}
+-
+ #include "kio_trash_win.moc"
+ 
+ #include "moc_kio_trash_win.cpp"
+diff --git a/src/kioworkers/trash/kio_trash_win.h b/src/kioworkers/trash/kio_trash_win.h
+index 95c44f6..39119de 100644
+--- a/src/kioworkers/trash/kio_trash_win.h
++++ b/src/kioworkers/trash/kio_trash_win.h
+@@ -58,14 +58,13 @@ private:
+     [[nodiscard]] QStringList localRecycleBinDrives() const;
+     // Refreshes the cached empty/full state of the recycle bin in trashrc.
+     void updateRecycleBin();
+-    // Restores a recycle-bin item to its original location, shared by rename() (moving
++    void writeStatus(bool empty);
++    // Restores a recycle-bin item to destURL or to its original location, shared by rename() (moving
+     // an item out of the trash) and special() (the restore command).
+     [[nodiscard]] KIO::WorkerResult restore(const QUrl &trashURL, const QUrl &destURL);
+-    // Sends a local file to the recycle bin, shared by copy() and rename().
++    // Sends a local file to the recycle bin, or fails and keeps the file.
+     [[nodiscard]] KIO::WorkerResult trashLocalFile(const QUrl &url);
+ 
+-    [[nodiscard]] KIO::WorkerResult translateError(HRESULT retValue);
+-
+     KConfig m_config;
+ };
+ 
+diff --git a/src/widgets/widgetsopenwithhandler_win.cpp b/src/widgets/widgetsopenwithhandler_win.cpp
+index 63d5995..349fd93 100644
+--- a/src/widgets/widgetsopenwithhandler_win.cpp
++++ b/src/widgets/widgetsopenwithhandler_win.cpp
+@@ -10,56 +10,35 @@
+ 
+ #include <qt_windows.h>
+ 
+-// TODO move to a shared lib
+-static int runDll(WId windowId, const QString &libraryName, const QByteArray &functionName, const QString &arguments)
+-{
+-    HMODULE libHandle = LoadLibraryW((LPCWSTR)libraryName.utf16());
+-    if (!libHandle) {
+-        return 0;
+-    }
+-    typedef int(WINAPI * FunctionType)(HWND, HMODULE, LPCWSTR, int);
+-
+-    FunctionType function = (FunctionType)GetProcAddress(libHandle, functionName.constData());
+-
+-    if (!function) {
+-        return 0;
+-    }
+-    int result = function((HWND)windowId, libHandle, (LPCWSTR)arguments.utf16(), SW_SHOW);
+-    FreeLibrary(libHandle);
+-    return result;
+-}
++#include <shlobj.h>
+ 
+-static int runDll(WId windowId, const QString &libraryName, const QByteArray &functionName, const QByteArray &arguments)
++// Shows the "Open with" dialog of Windows. Returns false when it could not be shown.
++static bool displayNativeOpenWithDialog(const QList<QUrl> &lst, QWidget *window)
+ {
+-    HMODULE libHandle = LoadLibraryW((LPCWSTR)libraryName.utf16());
+-    if (!libHandle) {
+-        return 0;
++    if (lst.isEmpty()) {
++        return false;
+     }
+-    typedef int(WINAPI * FunctionType)(HWND, HMODULE, LPCSTR, int);
+-
+-    FunctionType function = (FunctionType)GetProcAddress(libHandle, functionName.constData());
+-
+-    if (!function) {
+-        return 0;
++    for (const QUrl &url : lst) {
++        if (!url.isLocalFile()) {
++            return false;
++        }
+     }
+-    int result = function((HWND)windowId, libHandle, (LPCSTR)arguments.constData(), SW_SHOW);
+-    FreeLibrary(libHandle);
+-    return result;
+-}
+-
+-// TODO move to a shared lib
+-static int runDll(QWidget *parent, const QString &libraryName, const QByteArray &functionName, const QString &arguments)
+-{
+-    return runDll(parent ? parent->winId() : 0, libraryName, functionName, arguments);
+-}
+ 
+-// Windows implementation using "OpenAs_RunDLL" entry
+-static bool displayNativeOpenWithDialog(const QList<QUrl> &lst, QWidget *window)
+-{
+-    QStringList fnames;
++    const HWND parent = window ? reinterpret_cast<HWND>(window->winId()) : nullptr;
++    // The dialog takes one file
+     for (const QUrl &url : lst) {
+-        fnames += url.isLocalFile() ? QDir::toNativeSeparators(url.toLocalFile()) : url.toString();
++        const QString path = QDir::toNativeSeparators(url.toLocalFile());
++        OPENASINFO info = {};
++        info.pcszFile = reinterpret_cast<LPCWSTR>(path.utf16());
++        info.oaifInFlags = OAIF_ALLOW_REGISTRATION | OAIF_EXEC;
++        const HRESULT result = SHOpenWithDialog(parent, &info);
++        if (result == HRESULT_FROM_WIN32(ERROR_CANCELLED)) {
++            return true;
++        }
++        if (FAILED(result)) {
++            // After the first file, a second dialog would open the files again that are already open
++            return url != lst.first();
++        }
+     }
+-    int result = runDll(window, QLatin1String("shell32.dll"), "OpenAs_RunDLLW", fnames.join(QLatin1Char(' ')));
+-    return result == 0;
++    return true;
+ }

@@ -1,0 +1,353 @@
+plasma-desktop 6.8.4: make the desktop icons right by default on Windows.
+
+- desktop:/, the default folder of the desktop, now stands for the real desktop folder of the user, also when it was moved
+  to OneDrive. Changes show up without kded.
+- The icons of the desktop that all users share are shown too.
+- Shortcuts and programs have their own icon, and the label leaves out .lnk and .url.
+
+diff --git a/containments/desktop/plugins/folder/CMakeLists.txt b/containments/desktop/plugins/folder/CMakeLists.txt
+index ea8fe21..f5b84a8 100644
+--- a/containments/desktop/plugins/folder/CMakeLists.txt
++++ b/containments/desktop/plugins/folder/CMakeLists.txt
+@@ -26,6 +26,10 @@ target_sources(folderplugin PRIVATE
+     types.h
+ )
+ 
++if(WIN32)
++    target_sources(folderplugin PRIVATE windowsdesktop.cpp)
++endif()
++
+ target_link_libraries(folderplugin PUBLIC
+                       Qt::Core
+                       Qt::DBus
+diff --git a/containments/desktop/plugins/folder/foldermodel.cpp b/containments/desktop/plugins/folder/foldermodel.cpp
+index 9f358d1..11fdb83 100644
+--- a/containments/desktop/plugins/folder/foldermodel.cpp
++++ b/containments/desktop/plugins/folder/foldermodel.cpp
+@@ -15,6 +15,9 @@
+ #include "positioner.h"
+ #include "removeaction.h"
+ #include "screenmapper.h"
++#ifdef Q_OS_WIN
++#include "windowsdesktop.h"
++#endif
+ 
+ #include <QApplication>
+ #include <QClipboard>
+@@ -228,6 +231,12 @@ FolderModel::FolderModel(QObject *parent)
+     connect(dirLister, &KCoreDirLister::started, this, std::bind(&FolderModel::setStatus, this, Status::Listing));
+ 
+     QObject::connect(dirLister, &KCoreDirLister::completed, this, [this] {
++#ifdef Q_OS_WIN
++        // The saved positions are applied when the listing is complete, so wait for the other desktop.
++        if (m_publicDesktopLister && !m_publicDesktopLister->isFinished()) {
++            return;
++        }
++#endif
+         setStatus(Status::Ready);
+         Q_EMIT listingCompleted();
+     });
+@@ -435,7 +444,15 @@ void FolderModel::setUrl(const QString &url)
+     beginResetModel();
+     m_url = url;
+     m_isDirCache.clear();
++#ifdef Q_OS_WIN
++    closePublicDesktop();
++#endif
+     m_dirModel->dirLister()->openUrl(resolvedNewUrl);
++#ifdef Q_OS_WIN
++    if (m_url == QLatin1String("desktop:/")) {
++        openPublicDesktop();
++    }
++#endif
+     clearDragImages();
+     m_dragIndexes.clear();
+     endResetModel();
+@@ -475,10 +492,82 @@ QUrl FolderModel::resolvedUrl() const
+     return m_dirModel->dirLister()->url();
+ }
+ 
++#ifdef Q_OS_WIN
++void FolderModel::openPublicDesktop()
++{
++    const QString path = WindowsDesktop::publicDesktopPath();
++    if (path.isEmpty() || !QFileInfo(path).isDir()) {
++        return;
++    }
++    m_publicDesktopUrl = QUrl::fromLocalFile(path);
++
++    m_publicDesktopLister = new DirLister(this);
++    m_publicDesktopLister->setDelayedMimeTypes(true);
++    m_publicDesktopLister->setAutoErrorHandlingEnabled(false);
++    m_publicDesktopLister->setAutoUpdate(true);
++    m_publicDesktopLister->setShowHiddenFiles(m_showHiddenFiles);
++
++    // KDirModel only knows the directory of its own lister, so pass the items on as items of that one.
++    connect(m_publicDesktopLister, &KCoreDirLister::itemsAdded, this, [this](const QUrl &, const KFileItemList &items) {
++        KDirLister *lister = m_dirModel->dirLister();
++        Q_EMIT lister->itemsAdded(lister->url(), items);
++    });
++    connect(m_publicDesktopLister, &KCoreDirLister::itemsDeleted, this, [this](const KFileItemList &items) {
++        Q_EMIT m_dirModel->dirLister()->itemsDeleted(items);
++    });
++    connect(m_publicDesktopLister, &KCoreDirLister::refreshItems, this, [this](const QList<std::pair<KFileItem, KFileItem>> &items) {
++        Q_EMIT m_dirModel->dirLister()->refreshItems(items);
++    });
++
++    auto finished = [this] {
++        if (m_dirModel->dirLister()->isFinished() && m_status != Status::Canceled) {
++            setStatus(Status::Ready);
++            Q_EMIT listingCompleted();
++        }
++    };
++    connect(m_publicDesktopLister, &KCoreDirLister::completed, this, finished);
++    connect(m_publicDesktopLister, &KCoreDirLister::canceled, this, finished);
++
++    m_publicDesktopLister->openUrl(m_publicDesktopUrl);
++}
++
++void FolderModel::closePublicDesktop()
++{
++    if (m_publicDesktopLister) {
++        // It can report a canceled listing while it is deleted
++        disconnect(m_publicDesktopLister, nullptr, this, nullptr);
++        delete m_publicDesktopLister;
++        m_publicDesktopLister = nullptr;
++    }
++    m_publicDesktopUrl.clear();
++}
++
++bool FolderModel::isOnPublicDesktop(const QUrl &url) const
++{
++    return m_publicDesktopLister && m_publicDesktopUrl.isParentOf(url);
++}
++#endif
++
+ QUrl FolderModel::resolve(const QString &url)
+ {
+     QUrl resolvedUrl;
+ 
++#ifdef Q_OS_WIN
++    // Use the folder itself: desktop:/ needs kded to follow changes. Windows knows where it is, also
++    // when it was moved to OneDrive or to another drive.
++    if (url.startsWith(QLatin1String("desktop:"))) {
++        QString relativePath = QUrl(url).path();
++        while (relativePath.startsWith(QLatin1Char('/'))) {
++            relativePath.remove(0, 1);
++        }
++        QString path = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
++        if (!relativePath.isEmpty()) {
++            path += QLatin1Char('/') + relativePath;
++        }
++        return QUrl::fromLocalFile(path);
++    }
++#endif
++
+     if (url.startsWith(QLatin1Char('~'))) {
+         resolvedUrl = QUrl::fromLocalFile(KShell::tildeExpand(url));
+     } else {
+@@ -924,7 +1013,14 @@ void FolderModel::rename(int row, const QString &name)
+ 
+     QModelIndex idx = index(row, 0);
+     const QString filename = data(idx, UrlRole).toString();
++#ifdef Q_OS_WIN
++    // The items have file: URLs here, see resolve()
++    QUrl newUrl = itemForIndex(idx).url().adjusted(QUrl::RemoveFilename);
++    newUrl.setPath(newUrl.path() + name);
++    const QString newFilename = newUrl.toString();
++#else
+     const QString newFilename = QStringLiteral("desktop:/%1").arg(name);
++#endif
+     connect(
+         this,
+         &QAbstractItemModel::dataChanged,
+@@ -1518,7 +1614,23 @@ QVariant FolderModel::data(const QModelIndex &index, int role) const
+     } else if (role == FileNameRole) {
+         return itemForIndex(index).url().fileName();
+     } else if (role == FileNameWrappedRole) {
++#ifdef Q_OS_WIN
++        // Windows never shows the extension of a shortcut. It stays in the name to edit.
++        const KFileItem item = itemForIndex(index);
++        const QString text = item.text();
++        if (item.isFile() && text.size() > 4
++            && (text.endsWith(QLatin1String(".lnk"), Qt::CaseInsensitive) || text.endsWith(QLatin1String(".url"), Qt::CaseInsensitive))) {
++            return KStringHandler::preProcessWrap(text.chopped(4));
++        }
++#endif
+         return KStringHandler::preProcessWrap(itemForIndex(index).text());
++#ifdef Q_OS_WIN
++    } else if (role == Qt::DecorationRole) {
++        const QIcon icon = WindowsDesktop::fileIcon(itemForIndex(index).localPath());
++        if (!icon.isNull()) {
++            return icon;
++        }
++#endif
+     }
+ 
+     return QSortFilterProxyModel::data(index, role);
+@@ -1743,8 +1855,20 @@ bool FolderModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParen
+     if (m_usedByContainment && !m_screenMapper->sharedDesktops()) {
+         const QUrl url = item.url();
+         const int screen = m_screenMapper->screenForItem(url, m_currentActivity);
++#ifdef Q_OS_WIN
++        // The mapper forgets the items of a screen that is gone by their folder, so an item of another
++        // folder would stay hidden. Always show the items of the public desktop on the first screen.
++        const bool onPublicDesktop = isOnPublicDesktop(url);
++        if (onPublicDesktop && m_screen != m_screenMapper->firstAvailableScreen(resolvedUrl(), m_currentActivity)) {
++            return false;
++        }
++#else
++        constexpr bool onPublicDesktop = false;
++#endif
+         // don't do anything if the folderview is not associated with a screen
+-        if (m_screenUsed && screen == -1) {
++        if (onPublicDesktop) {
++            // decided above
++        } else if (m_screenUsed && screen == -1) {
+             // The item is not associated with a screen, probably because this is the first
+             // time we see it or the folderview was previously used as a regular applet.
+             // Associated with this folderview if the view is on the first available screen
+@@ -2233,6 +2357,11 @@ void FolderModel::refresh()
+     Q_EMIT errorStringChanged();
+ 
+     m_dirModel->dirLister()->updateDirectory(m_dirModel->dirLister()->url());
++#ifdef Q_OS_WIN
++    if (m_publicDesktopLister) {
++        m_publicDesktopLister->updateDirectory(m_publicDesktopUrl);
++    }
++#endif
+ }
+ 
+ Plasma::Applet *FolderModel::applet() const
+@@ -2330,6 +2459,12 @@ void FolderModel::setShowHiddenFiles(bool enable)
+         m_showHiddenFiles = enable;
+         m_dirModel->dirLister()->setShowHiddenFiles(enable);
+         m_dirModel->dirLister()->emitChanges();
++#ifdef Q_OS_WIN
++        if (m_publicDesktopLister) {
++            m_publicDesktopLister->setShowHiddenFiles(enable);
++            m_publicDesktopLister->emitChanges();
++        }
++#endif
+ 
+         Q_EMIT showHiddenFilesChanged();
+     }
+diff --git a/containments/desktop/plugins/folder/foldermodel.h b/containments/desktop/plugins/folder/foldermodel.h
+index 96c8bfc..7fde199 100644
+--- a/containments/desktop/plugins/folder/foldermodel.h
++++ b/containments/desktop/plugins/folder/foldermodel.h
+@@ -367,6 +367,14 @@ private:
+     static bool isTrashEmpty();
+     static bool isDeleteCommandShown();
+     QList<QUrl> selectedUrls() const;
++#ifdef Q_OS_WIN
++    // Lists the desktop that all users share, and adds its items to those of the desktop of the user.
++    void openPublicDesktop();
++    void closePublicDesktop();
++    bool isOnPublicDesktop(const QUrl &url) const;
++    DirLister *m_publicDesktopLister = nullptr;
++    QUrl m_publicDesktopUrl;
++#endif
+     KDirModel *m_dirModel;
+     KDirWatch *m_dirWatch;
+     QString m_url;
+diff --git a/containments/desktop/plugins/folder/windowsdesktop.cpp b/containments/desktop/plugins/folder/windowsdesktop.cpp
+new file mode 100644
+index 0000000..2f00744
+--- /dev/null
++++ b/containments/desktop/plugins/folder/windowsdesktop.cpp
+@@ -0,0 +1,67 @@
++/*
++    SPDX-FileCopyrightText: 2026 ProtagNeptune
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowsdesktop.h"
++
++#include <QDir>
++#include <QFileIconProvider>
++#include <QFileInfo>
++#include <QHash>
++
++#include <qt_windows.h>
++
++#include <knownfolders.h>
++#include <objbase.h>
++#include <shlobj.h>
++
++QString WindowsDesktop::publicDesktopPath()
++{
++    PWSTR folder = nullptr;
++    QString path;
++    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_PublicDesktop, KF_FLAG_DEFAULT, nullptr, &folder))) {
++        path = QDir::fromNativeSeparators(QString::fromWCharArray(folder));
++    }
++    CoTaskMemFree(folder);
++    return path;
++}
++
++QIcon WindowsDesktop::fileIcon(const QString &path)
++{
++    const bool hasOwnIcon = path.endsWith(QLatin1String(".lnk"), Qt::CaseInsensitive) || path.endsWith(QLatin1String(".url"), Qt::CaseInsensitive)
++        || path.endsWith(QLatin1String(".exe"), Qt::CaseInsensitive);
++    if (!hasOwnIcon) {
++        return {};
++    }
++
++    const QString nativePath = QDir::toNativeSeparators(path);
++    WIN32_FILE_ATTRIBUTE_DATA data;
++    if (!GetFileAttributesExW(reinterpret_cast<LPCWSTR>(nativePath.utf16()), GetFileExInfoStandard, &data)) {
++        return {};
++    }
++    // Reading the icon would download a OneDrive file that is only online. The two values are
++    // FILE_ATTRIBUTE_RECALL_ON_OPEN and FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS.
++    if (data.dwFileAttributes & (FILE_ATTRIBUTE_OFFLINE | FILE_ATTRIBUTE_DIRECTORY | 0x00040000 | 0x00400000)) {
++        return {};
++    }
++
++    // The model asks for the icon again each time an item is drawn
++    struct CachedIcon {
++        quint64 modified = 0;
++        QIcon icon;
++    };
++    static QHash<QString, CachedIcon> cache;
++    const quint64 modified = (quint64(data.ftLastWriteTime.dwHighDateTime) << 32) | data.ftLastWriteTime.dwLowDateTime;
++    const auto it = cache.constFind(path);
++    if (it != cache.constEnd() && it->modified == modified) {
++        return it->icon;
++    }
++    if (cache.size() > 500) {
++        cache.clear();
++    }
++    const QIcon icon = QFileIconProvider().icon(QFileInfo(path));
++    cache.insert(path, {modified, icon});
++    return icon;
++}
+diff --git a/containments/desktop/plugins/folder/windowsdesktop.h b/containments/desktop/plugins/folder/windowsdesktop.h
+new file mode 100644
+index 0000000..d0ad4b5
+--- /dev/null
++++ b/containments/desktop/plugins/folder/windowsdesktop.h
+@@ -0,0 +1,21 @@
++/*
++    SPDX-FileCopyrightText: 2026 ProtagNeptune
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QIcon>
++#include <QString>
++
++// The parts of the desktop of Windows that Qt and KIO do not know. In a file of its own, so that
++// windows.h stays out of the model.
++namespace WindowsDesktop
++{
++// The desktop that all users share. Installers put shortcuts there. Empty when there is none.
++QString publicDesktopPath();
++
++// The icon that Windows shows for a shortcut or a program, or a null icon for the other files.
++QIcon fileIcon(const QString &path);
++}

@@ -35,7 +35,6 @@ kde/frameworks/tier3/kcmutils
 kde/frameworks/tier3/kconfigwidgets
 kde/frameworks/tier3/kdeclarative
 kde/frameworks/tier3/kiconthemes
-kde/frameworks/tier3/kio
 kde/frameworks/tier3/knewstuff
 kde/frameworks/tier3/kparts
 kde/frameworks/tier3/kservice
