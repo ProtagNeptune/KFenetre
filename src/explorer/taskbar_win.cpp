@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <shellapi.h>
 
+#include <algorithm>
 #include <cstring>
 #include <cwchar>
 #include <initializer_list>
@@ -129,7 +130,9 @@ void moveMaximizedWindows(HMONITOR monitor, const RECT &before, const RECT &afte
 /// maximized windows leave a gap. Without SPIF_SENDCHANGE, because Explorer answers that message by taking the strip
 /// back. It also does so when a panel changes, so this is checked again on every tick. Explorer corrects the free area
 /// when the taskbar is restored.
-void releaseStrip(HWND taskbar)
+/// `visibleThickness`: of this taskbar before it was hidden. Plasma's panel can come first and is then placed next to the
+/// taskbar. A taskbar at the bottom leaves its strip when it hides itself, but the panel's own strip stays where it was.
+void releaseStrip(HWND taskbar, int visibleThickness)
 {
     HMONITOR monitor = MonitorFromWindow(taskbar, MONITOR_DEFAULTTONULL);
     MONITORINFO mi{};
@@ -143,14 +146,14 @@ void releaseStrip(HWND taskbar)
     const RECT before = mi.rcWork;
     RECT after = before;
     if (shown.right - shown.left >= shown.bottom - shown.top) {
-        const int thickness = shown.bottom - shown.top;
+        const int thickness = std::max<int>(shown.bottom - shown.top, visibleThickness);
         if (shown.top == screen.top) {
             after.top = screen.top + freeAreaInset(before.top - screen.top, thickness, panelThickness(monitor, 1));
         } else if (shown.bottom == screen.bottom) {
             after.bottom = screen.bottom - freeAreaInset(screen.bottom - before.bottom, thickness, panelThickness(monitor, 2));
         }
     } else {
-        const int thickness = shown.right - shown.left;
+        const int thickness = std::max<int>(shown.right - shown.left, visibleThickness);
         if (shown.left == screen.left) {
             after.left = screen.left + freeAreaInset(before.left - screen.left, thickness, panelThickness(monitor, 4));
         } else if (shown.right == screen.right) {
@@ -163,14 +166,18 @@ void releaseStrip(HWND taskbar)
 }
 } // namespace
 
-void TaskbarHider::applyAppBarState(unsigned state)
+bool TaskbarHider::applyAppBarState(unsigned state)
 {
     // Hiding only ever adds auto-hide. If it is off now, the taskbar was already put back (or the user
     // changed the setting since): a state saved earlier is out of date and must not overwrite that.
-    if (!primaryExplorerTaskbar() || !(appBarState() & ABS_AUTOHIDE)) {
-        return;
+    if (!primaryExplorerTaskbar()) {
+        return false;
+    }
+    if (!(appBarState() & ABS_AUTOHIDE)) {
+        return true;
     }
     setAppBarState(state);
+    return (appBarState() & ABS_AUTOHIDE) == (state & ABS_AUTOHIDE);
 }
 
 bool TaskbarHider::writeAppBarState(unsigned state)
@@ -220,8 +227,25 @@ void TaskbarHider::applyAutoHide()
     m_pendingTicks = 0;
 }
 
+void TaskbarHider::rememberThickness()
+{
+    const DPI_AWARENESS_CONTEXT dpi = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    eachExplorerTaskbar([this](HWND h) {
+        RECT bar{};
+        if (IsWindowVisible(h) && GetWindowRect(h, &bar)) {
+            m_thickness[h] = std::min<int>(bar.right - bar.left, bar.bottom - bar.top);
+        }
+    });
+    if (dpi) {
+        SetThreadDpiAwarenessContext(dpi);
+    }
+}
+
 void TaskbarHider::hide()
 {
+    if (!m_hidden) {
+        rememberThickness();
+    }
     m_hidden = true;
     applyAutoHide();
     tick();
@@ -253,7 +277,10 @@ void TaskbarHider::tick()
     });
     // In real pixels: this program does not scale, and rounded values would not fit.
     const DPI_AWARENESS_CONTEXT dpi = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-    eachExplorerTaskbar(releaseStrip);
+    eachExplorerTaskbar([this](HWND h) {
+        const auto known = m_thickness.find(h);
+        releaseStrip(h, known == m_thickness.end() ? 0 : known->second);
+    });
     if (dpi) {
         SetThreadDpiAwarenessContext(dpi);
     }
@@ -286,6 +313,26 @@ void TaskbarHider::forceRestore()
     m_stateKnown = false; // m_originalState stays readable for the caller
     m_appliedTo = nullptr;
     m_pendingTicks = 0;
+    m_thickness.clear();
+}
+
+PlasmaWindows plasmaWindows(unsigned long processId)
+{
+    struct Search {
+        DWORD processId;
+        PlasmaWindows found;
+    } search{processId, {}};
+    EnumWindows([](HWND h, LPARAM lp) -> BOOL {
+        auto &s = *reinterpret_cast<Search *>(lp);
+        DWORD owner = 0;
+        RECT r{};
+        if (IsWindowVisible(h) && GetWindowThreadProcessId(h, &owner) && owner == s.processId && GetWindowRect(h, &r) && !IsRectEmpty(&r)) {
+            s.found.any = true;
+            s.found.panel = s.found.panel || GetPropW(h, L"KFenetrePanel");
+        }
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(&search));
+    return search.found;
 }
 
 bool explorerRunning()

@@ -3,6 +3,8 @@
 
 #ifdef _WIN32
 
+#include <map>
+
 namespace kfenetre::explorer
 {
 
@@ -43,7 +45,8 @@ public:
     }
     /// For a separate process (kfenetre-ctl) that only knows the state the session saved on disk.
     /// Does nothing unless auto-hide is on now: hiding only adds auto-hide, so there is nothing else to undo.
-    static void applyAppBarState(unsigned state);
+    /// Returns true if Explorer now has the auto-hide setting of the given state, or had auto-hide off already.
+    static bool applyAppBarState(unsigned state);
     /// For the end of the Windows session, when Explorer is already gone: writes auto-hide to the settings that Explorer
     /// reads when it starts. Explorer must not be running. Returns true if the settings now have the given state.
     static bool writeAppBarState(unsigned state);
@@ -51,13 +54,22 @@ public:
     static void showAll();
 private:
     void applyAutoHide();
+    void rememberThickness();
 
     unsigned m_originalState = 0;
     bool m_hidden = false;
     bool m_stateKnown = false;
     void *m_appliedTo = nullptr; ///< Primary taskbar window (HWND) that last received the auto-hide state.
     int m_pendingTicks = 0;
+    std::map<void *, int> m_thickness; ///< Of each taskbar window (HWND) while it was visible, in physical pixels.
 };
+
+/// The windows that Plasma shows now
+struct PlasmaWindows {
+    bool panel = false; ///< a panel that keeps its own space
+    bool any = false;
+};
+PlasmaWindows plasmaWindows(unsigned long processId);
 
 bool explorerRunning();
 /// Starts explorer.exe if no Explorer process owns a taskbar window. Returns true if one is (now) present.

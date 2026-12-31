@@ -62,7 +62,7 @@
 
 ## Modes
 
-`kfenetre-session [--mode hybrid|hidden]`. Without `--mode`, it reads `Mode` from `%LOCALAPPDATA%\kfenetre\session.ini`, which the installer and `kfenetre-options` write. In Hidden Mode Explorer keeps running; its taskbar is set to auto-hide and its windows are hidden, then restored at the end. `KFENETRE_MODE` is `hybrid` by default.
+`kfenetre-session [--mode hybrid|hidden]`. Without `--mode`, it reads `Mode` from `%LOCALAPPDATA%\kfenetre\session.ini`, which the installer and `kfenetre-options` write. In Hidden Mode Explorer keeps running. As soon as Plasma has a visible panel that keeps its own space, or 20 seconds after its first window if there is none, the taskbar is set to auto-hide and its windows are hidden. They are restored at the end. A slow start therefore never leaves the user without a taskbar (not tested). `KFENETRE_MODE` is `hybrid` by default.
 
 Explorer stays the Windows shell in both modes. Registering Plasma as the shell is not a goal: the user would see the same desktop, and Windows notifications, startup programs, virtual desktops and parts of Store apps would have to be replaced.
 

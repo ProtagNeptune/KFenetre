@@ -6,7 +6,7 @@
 //   - launcher:   cmd /c launch-plasmashell.cmd, inside a job object, which lists everything Plasma started.
 //                 Ending the session stops Plasma's own processes; apps opened from Plasma stay open
 //   - watchdog:   exit code != 0 counts as a crash (WatchdogPolicy); too many crashes => Explorer fallback
-//   - Hidden Mode:  Explorer's taskbar is hidden/auto-hidden while Plasma runs, restored afterwards
+//   - Hidden Mode:  Explorer's taskbar is hidden/auto-hidden from the moment Plasma has a panel, restored afterwards
 //   - sign-in:    with --autostart, Plasma does not start if the last three starts failed (StartGuard)
 //   - recovery:   Ctrl+Alt+Shift+E (RegisterHotKey, works even if Plasma is frozen) or the flag file
 //                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
@@ -14,6 +14,7 @@
 //                 auto-hide setting for the next session. Nothing is touched while the shutdown can still be cancelled
 #include "launchershell_win.h"
 #include "launchpolicy.h"
+#include "panelwait.h"
 #include "sessionconfig_win.h"
 #include "sessionmessages.h"
 #include "sessionoptions.h"
@@ -684,19 +685,21 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     unsigned leftState = 0;
     const bool haveLeftState = readTaskbarState(stateFile, &leftState);
     bool stateSaved = false;
-    bool restorePending = !hide && haveLeftState;
-    const auto restoreHybridTaskbar = [&]() {
-        if (restorePending && kfenetre::explorer::explorerRunning()) {
-            logf("restoring the taskbar state (%u) that an earlier Hidden Mode session left behind", leftState);
-            kfenetre::explorer::TaskbarHider::applyAppBarState(leftState);
+    bool restorePending = haveLeftState;
+    const auto restoreLeftTaskbar = [&]() {
+        if (restorePending && kfenetre::explorer::TaskbarHider::applyAppBarState(leftState)) {
+            logf("restored the taskbar state (%u) that an earlier Hidden Mode session left behind", leftState);
             kfenetre::explorer::TaskbarHider::showAll();
             DeleteFileW(stateFile.c_str());
             restorePending = false;
         }
     };
-    if (hide) {
-        if (haveLeftState) {
+    restoreLeftTaskbar();
+    const auto hideTaskbar = [&]() {
+        logf("hiding the Windows taskbar");
+        if (restorePending) {
             logf("taking the user's taskbar state (%u) from an earlier session that did not restore it", leftState);
+            restorePending = false;
             hider.hide(leftState);
         } else {
             hider.hide();
@@ -704,9 +707,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         if (hider.stateKnown()) {
             stateSaved = writeNumber(stateFile, hider.originalState());
         }
-    } else {
-        restoreHybridTaskbar();
-    }
+    };
 
     WatchdogPolicy policy(opts.maxCrashes, std::chrono::seconds(opts.windowSeconds));
     Shell shell;
@@ -758,6 +759,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         bool shellExited = false;
         bool endingSeen = false;
         bool checkAfterCancel = false;
+        kfenetre::PanelWait panelWait;
         std::vector<std::string> lasting; // what ran before Windows started to end the session
         auto nextLook = startedAt + std::chrono::seconds(15);
         for (;;) {
@@ -771,12 +773,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                 shellExited = true;
                 break;
             }
+            const auto now = std::chrono::steady_clock::now();
+            if (opts.launcher.empty() && !plasma && !windowsSessionEnding()) {
+                plasma = shell.plasmaProcess();
+                goodStart = now;
+            }
             if (!g_endSession.failuresFile.empty() && !windowsSessionEnding()) {
-                const auto now = std::chrono::steady_clock::now();
-                if (opts.launcher.empty() && !plasma) {
-                    plasma = shell.plasmaProcess();
-                    goodStart = now;
-                }
                 // A custom launcher can stand in for Plasma, for example in the start-guard test.
                 const bool running = !opts.launcher.empty() || (plasma && WaitForSingleObject(plasma, 0) == WAIT_TIMEOUT);
                 if (running && StartGuard::isGood(now - goodStart)
@@ -785,7 +787,14 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                 }
             }
             if (!windowsSessionEnding()) {
-                restoreHybridTaskbar();
+                restoreLeftTaskbar();
+                if (hide && !hider.hidden()) {
+                    const auto windows = kfenetre::explorer::plasmaWindows(plasma ? GetProcessId(plasma) : 0);
+                    // Nothing is known about the windows of a custom launcher.
+                    if (!opts.launcher.empty() || panelWait.ready(now, windows.panel, windows.any)) {
+                        hideTaskbar();
+                    }
+                }
                 hider.tick(); // also hides the taskbar of a screen that was added meanwhile
                 if (hide && !stateSaved && hider.stateKnown()) {
                     stateSaved = writeNumber(stateFile, hider.originalState()); // Explorer started after us
@@ -793,7 +802,6 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             }
 
             // A shutdown that is cancelled halfway may have ended a part of Plasma, such as D-Bus or the tray.
-            const auto now = std::chrono::steady_clock::now();
             if (windowsSessionEnding()) {
                 endingSeen = true;
             } else if (endingSeen || g_endSession.cancelled) {
@@ -881,6 +889,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     }
     const bool explorerOk = kfenetre::explorer::ensureExplorerRunning();
     logf("explorer %s", explorerOk ? "running" : "NOT running");
+    restoreLeftTaskbar(); // Hidden Mode ended before Plasma had a panel, or Explorer was not running
     if (hide && explorerOk && !explorerWasRunning) {
         // Explorer had to be started: it read "auto-hide" from its settings, and the restore above had no
         // taskbar to talk to. Its taskbars, one per screen, are new windows too.
@@ -892,7 +901,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     DeleteFileW(flag.c_str());
     DeleteFileW(stopFlag.c_str());
     if (hide) {
-        if (explorerOk) {
+        if (explorerOk && !restorePending) {
             DeleteFileW(stateFile.c_str());
         } else if (userStateKnown) {
             logf("keeping taskbar-state.txt: the user's taskbar state could not be given back to Explorer");
