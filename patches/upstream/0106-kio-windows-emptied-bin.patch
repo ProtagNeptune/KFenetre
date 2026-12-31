@@ -1,25 +1,28 @@
 From: KFenetre
-Subject: [PATCH] Windows: show that the Recycle Bin was emptied
+Subject: [PATCH] Show that the trash was emptied when KIO is built without D-Bus
 
-Dolphin still listed the old items after "Empty Trash", and its bin still looked full, until the next visit.
+Dolphin still listed the old items after "Empty Trash", and its bin still looked full, until the next visit. This is the
+case on Windows. RestoreJob already has the same code.
 
-diff -ruN a/src/kioworkers/trash/kio_trash_win.cpp b/src/kioworkers/trash/kio_trash_win.cpp
---- a/src/kioworkers/trash/kio_trash_win.cpp	2026-12-31 23:42:48.205910400 +0100
-+++ b/src/kioworkers/trash/kio_trash_win.cpp	2026-12-31 23:42:48.614621200 +0100
-@@ -22,6 +22,7 @@
- #include <QTimeZone>
+diff -ruN a/src/core/emptytrashjob.cpp b/src/core/emptytrashjob.cpp
+--- a/src/core/emptytrashjob.cpp
++++ b/src/core/emptytrashjob.cpp
+@@ -7,6 +7,7 @@
  
- #include <KConfigGroup>
-+#include <KDirNotify>
- #include <KLocalizedString>
+ #include "emptytrashjob.h"
+ #include "job_p.h"
++#include "kcoredirlister.h"
+ // #include <KNotification>
  
- #include <sddl.h>
-@@ -482,6 +483,8 @@
-             }
-         }
-         updateRecycleBin();
-+        // Nothing watches the bin here, so programs that show it have to be told to read it again.
-+        org::kde::KDirNotify::emitFilesAdded(QUrl(QStringLiteral("trash:/")));
-         if (!emptied) {
-             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_DELETE, QStringLiteral("trash:/"));
-         }
+ using namespace KIO;
+@@ -41,6 +42,10 @@
+ // TODO KF6: remove this
+ void EmptyTrashJob::slotFinished()
+ {
++#ifndef WITH_QTDBUS
++    // Without D-Bus the worker cannot tell the views of the trash to read it again. RestoreJob does the same.
++    KCoreDirLister().updateDirectory(QUrl(QStringLiteral("trash:/")));
++#endif
+     SimpleJob::slotFinished();
+ }
+ 
