@@ -153,7 +153,7 @@ index 2f7108e..618c26c 100644
 -        if (IsIconic(hwnd)) {
 -            ShowWindow(hwnd, SW_RESTORE);
 +    const HWND hwnd = d->hwndAt(index);
-+    if (!IsWindow(hwnd)) {
++    if (!::IsWindow(hwnd)) {
 +        qCDebug(WINDOWS_TASK_ACTIVATION) << "Activate request has no live window" << hwnd;
 +        return;
 +    }
@@ -167,7 +167,7 @@ index 2f7108e..618c26c 100644
 +        qCDebug(WINDOWS_TASK_ACTIVATION) << "Restore queued for" << hwnd << queued;
 +        if (WINDOWS_TASK_ACTIVATION().isDebugEnabled()) {
 +            QTimer::singleShot(500, this, [hwnd]() {
-+                qCDebug(WINDOWS_TASK_ACTIVATION) << "Restore sample for" << hwnd << "exists" << bool(IsWindow(hwnd)) << "iconic" << bool(IsIconic(hwnd))
++                qCDebug(WINDOWS_TASK_ACTIVATION) << "Restore sample for" << hwnd << "exists" << bool(::IsWindow(hwnd)) << "iconic" << bool(IsIconic(hwnd))
 +                                                << "foreground" << GetForegroundWindow() << "cloaked" << isCloaked(hwnd)
 +                                                << "hung" << bool(IsHungAppWindow(hwnd));
 +            });
@@ -186,7 +186,7 @@ index 2f7108e..618c26c 100644
 -    if (const HWND hwnd = d->hwndAt(index)) {
 -        ShowWindow(hwnd, IsIconic(hwnd) ? SW_RESTORE : SW_MINIMIZE);
 +    const HWND hwnd = d->hwndAt(index);
-+    if (!IsWindow(hwnd)) {
++    if (!::IsWindow(hwnd)) {
 +        qCDebug(WINDOWS_TASK_ACTIVATION) << "Toggle minimise request has no live window" << hwnd;
 +        return;
 +    }

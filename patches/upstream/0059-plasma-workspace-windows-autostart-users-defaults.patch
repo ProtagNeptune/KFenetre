@@ -1630,7 +1630,7 @@ new file mode 100644
 index 0000000..2ecd261
 --- /dev/null
 +++ b/kcms/users/windows/kcmusers_win.cpp
-@@ -0,0 +1,400 @@
+@@ -0,0 +1,404 @@
 +/*
 +    SPDX-FileCopyrightText: 2026 KFenetre contributors
 +    SPDX-License-Identifier: GPL-2.0-or-later
@@ -1782,7 +1782,11 @@ index 0000000..2ecd261
 +        };
 +        result.displayName = property(KnownUserProperties::DisplayName());
 +        result.provider = property(KnownUserProperties::ProviderName());
-+        const auto picture = user.GetPictureAsync(UserPictureSize::Size64x64).get();
++        const auto reference = user.GetPictureAsync(UserPictureSize::Size64x64).get();
++        if (!reference) {
++            return result;
++        }
++        const auto picture = reference.OpenReadAsync().get();
 +        if (picture && picture.Size() > 0 && picture.Size() <= 1024 * 1024) {
 +            const DataReader reader(picture.GetInputStreamAt(0));
 +            const auto size = uint32_t(picture.Size());

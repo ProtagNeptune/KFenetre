@@ -53,6 +53,19 @@ index 564fd15..612be48 100644
      add_subdirectory( autotests )
  endif()
  
+diff --git a/faces/CMakeLists.txt b/faces/CMakeLists.txt
+index 180b4be..aa5033e 100644
+--- a/faces/CMakeLists.txt
++++ b/faces/CMakeLists.txt
+@@ -97,4 +97,8 @@ install(FILES
+     COMPONENT Devel
+ )
+ 
++if(WIN32 AND NOT DEFINED KDE_INSTALL_KNSRCDIR)
++    # KFenetre: normally set by KNewStuff, which is not needed to build on Windows
++    set(KDE_INSTALL_KNSRCDIR ${KDE_INSTALL_DATADIR}/knsrcfiles)
++endif()
+ install(FILES systemmonitor-faces.knsrc systemmonitor-presets.knsrc DESTINATION ${KDE_INSTALL_KNSRCDIR})
 diff --git a/formatter/Formatter.cpp b/formatter/Formatter.cpp
 index e42210b..31edb54 100644
 --- a/formatter/Formatter.cpp

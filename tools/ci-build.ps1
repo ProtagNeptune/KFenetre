@@ -160,6 +160,16 @@ function Build-Patched($b) {
     EndStep
     Write-Host ("$($b.pkg) done, {0:n1} GB free on the disk" -f ((Get-Item $CraftRoot).PSDrive.Free / 1GB))
 }
+# Later packages: note the failure and go on, so that one run finds the errors of all packages. Nothing is packaged after a failure.
+$script:failed = @()
+function Build-OrNote($b) {
+    try { Build-Patched $b }
+    catch {
+        EndStep
+        Write-Host "::error::$($b.pkg) was not built: $_"
+        $script:failed += $b.pkg
+    }
+}
 $early = $builds | Select-Object -First 2
 $later = $builds | Select-Object -Skip 2
 foreach ($b in $early) { Build-Patched $b }
@@ -197,12 +207,13 @@ foreach ($b in $later) {
         try { Build-Patched @{ pkg = "libksysguard"; target = $PlasmaTarget; patches = @("0044") } }
         catch { EndStep; Write-Host "::warning::libksysguard was not built, the system monitor widgets are left out: $_" }
     }
-    Build-Patched $b
+    if ($b.pkg -eq "plasma-desktop" -and $script:failed) { Write-Host "::warning::plasma-desktop needs plasma-workspace: skipped"; continue }
+    if ($b.pkg -in "plasma-workspace", "plasma-desktop") { Build-OrNote $b } else { Build-Patched $b }
 }
 # Applications (their dependencies are all installed by now)
 Step "KAuth"; Invoke-Craft kde/frameworks/tier2/kauth; EndStep
-Build-Patched @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050"); platformTheme = $true }
-Build-Patched @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021", "0052"); platformTheme = $true }
+Build-OrNote @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050"); platformTheme = $true }
+Build-OrNote @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021", "0052"); platformTheme = $true }
 # Breeze has the widget style and the color schemes that the Colors and Global Theme pages offer. The rest works without them.
 try { Build-Patched @{ pkg = "breeze"; target = $PlasmaTarget; patches = @("0051") } }
 catch { EndStep; Write-Host "::warning::Breeze was not built, its style is missing and the Colors page will be empty: $_" }
@@ -295,6 +306,8 @@ Copy-Item "$repo\build\repo\src\session\kfenetre-session.exe", "$repo\build\repo
 New-Item -ItemType Directory -Force "$CraftRoot\bin\data\kfenetre" | Out-Null
 Copy-Item "$repo\po\session-messages.txt" "$CraftRoot\bin\data\kfenetre\" -Force
 EndStep
+
+if ($script:failed) { throw "not built: $($script:failed -join ', '). The errors are above" }
 
 # ---- 5b. notification sounds -----------------------------------------------------------------------------------------
 # KNotifications plays its sounds with PlaySound, which cannot play Ogg Vorbis. Convert the Ocean sound theme of Plasma
