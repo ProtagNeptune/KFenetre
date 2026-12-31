@@ -52,7 +52,8 @@ Source: the upstream tarball plus the patches in `patches/upstream/`.
 | kglobalacceld | 6.8.4 | 0008, 0045 | LGPL | same |
 | systemsettings | 6.8.4 | 0021 | GPL | same |
 | Dolphin | 26.12.0 | 0040 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
-| KConfig, KGlobalAccel, KStatusNotifierItem, KWindowSystem, KNotifications, KIO, KRunner | 6.33.0 | 0010, 0001, 0012, 0019, 0027, 0041, 0014 | mostly LGPL | <https://download.kde.org/stable/frameworks/6.33/> |
+| KConfig, KGlobalAccel, KStatusNotifierItem, KWindowSystem, KNotifications, KIO, KRunner | 6.33.0 | 0010, 0001, 0012, 0019, 0027 and 0049, 0041, 0014 | mostly LGPL | <https://download.kde.org/stable/frameworks/6.33/> |
+| Ocean sound theme (`bin/data/sounds/ocean`) | 6.8.4 | none; converted from `.oga` to `.wav` by `tools/ci-build.ps1` | CC-BY-SA-4.0 | <https://download.kde.org/stable/plasma/6.8.4/> |
 | FFmpeg | 9.1 | build options changed by `craft/blueprints/blueprint-edits.patch` | GPL-3.0-or-later | <https://ffmpeg.org/releases/> |
 
 FFmpeg is configured with `--enable-gpl --enable-version3 --enable-openssl`, without `--enable-nonfree`. `tools/ci-build.ps1` checks the license string in `avcodec` and stops on a nonfree build. KDE's cached FFmpeg is nonfree and must never be packaged.

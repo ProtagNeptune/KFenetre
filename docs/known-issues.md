@@ -22,7 +22,7 @@ State as of 31 December 2026.
 - Settings pages for fonts and the widget style. Night light, sounds, users, default applications, autostart and pointers have a page that opens the Windows settings. The notifications page has no sounds.
 - Window shadows from Plasma, sliding popup animations.
 - Previews of minimized windows.
-- Notification sounds. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
+- Sounds of notifications: changed (patch 0049), not tested. The volume widget makes no sound. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
 
 ## Limits of the new features (from reading the code, none tested)
 

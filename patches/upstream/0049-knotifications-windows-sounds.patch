@@ -1,0 +1,379 @@
+From: KFenetre
+Subject: [PATCH] knotifications 6.33.0: play notification sounds on Windows
+
+KNotifications plays the sound of a notification with libcanberra, which does not
+exist on Windows. Patch 0027 therefore left the sounds out. This patch plays them
+again, with PlaySound (winmm, always present, no new dependency). It applies on
+top of 0027.
+
+- New src/notifybyaudio_win.{h,cpp}: the same class as notifybyaudio.cpp, with
+  the same interface (notify, close), for Windows. The file is looked up as
+  <data dir>/sounds/<theme>/stereo/<name>.wav, in the theme of kdeglobals
+  [Sounds] Theme (default "ocean"), then in "ocean". The package build converts
+  the .oga files of the Ocean sound theme to .wav (PlaySound plays no Ogg Vorbis).
+  The links of the theme (for example "bell") are known to the code. A notifyrc
+  entry that is a file name is played when it is a .wav file.
+- It does nothing when [Sounds] Enable=false, when the event has no Sound entry
+  or when the file is missing. It never blocks (PlaySound with SND_ASYNC), never
+  shows the default beep (SND_NODEFAULT), and PlaySound only plays one sound at
+  a time in a process, so the same sound never plays over itself. The same sound
+  is also not started again within 250 ms. Without a sound device PlaySound
+  returns FALSE and nothing else happens. LoopSound uses SND_LOOP until the
+  notification is closed.
+- notifybypopup.{h,cpp}: undo the Windows guards of 0027 that removed the sound.
+  A notification with neither a popup nor a sound is still finished at once.
+- src/CMakeLists.txt: build the new file for the Windows backend and link winmm.
+
+Sound files: Ocean sound theme of KDE Plasma 6.8.4 (CC-BY-SA-4.0). See
+tools/ci-build.ps1 for the conversion.
+
+Based on notifybyaudio.cpp of KNotifications by Martin Klapetek, Kai Uwe Broulik
+and Ismael Asensio (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL).
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 34291f7..e8f2f22 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -43,12 +43,13 @@ endif ()
+ if (WITH_WINDOWS_DBUS)
+     target_sources(KF6Notifications PRIVATE
+         imageconverter.cpp
++        notifybyaudio_win.cpp
+         notifybypopup.cpp
+         notifybywindows.cpp
+     )
+     qt_add_dbus_interface(knotifications_windows_dbus_SRCS org.freedesktop.Notifications.xml notifications_interface)
+     target_sources(KF6Notifications PRIVATE ${knotifications_windows_dbus_SRCS})
+-    target_link_libraries(KF6Notifications PRIVATE Qt6::DBus)
++    target_link_libraries(KF6Notifications PRIVATE Qt6::DBus winmm)
+ endif()
+ 
+ if (APPLE)
+diff --git a/src/notifybyaudio_win.cpp b/src/notifybyaudio_win.cpp
+new file mode 100644
+index 0000000..3673f58
+--- /dev/null
++++ b/src/notifybyaudio_win.cpp
+@@ -0,0 +1,206 @@
++/*
++    SPDX-FileCopyrightText: 2014-2015 Martin Klapetek <mklapetek@kde.org>
++    SPDX-FileCopyrightText: 2018 Kai Uwe Broulik <kde@privat.broulik.de>
++    SPDX-FileCopyrightText: 2023 Ismael Asensio <isma.af@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    Based on notifybyaudio.cpp (libcanberra), which this file replaces on Windows.
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#include "notifybyaudio_win.h"
++
++#include "debug_p.h"
++#include "knotification.h"
++#include "knotifyconfig.h"
++
++#include <QDir>
++#include <QFileInfo>
++#include <QStandardPaths>
++#include <QStringList>
++
++#include <KConfigGroup>
++#include <KSharedConfig>
++
++#include <utility>
++
++#include <windows.h>
++
++#include <mmsystem.h>
++
++#ifdef _MSC_VER
++#pragma comment(lib, "winmm.lib")
++#endif
++
++namespace
++{
++// The same sound is not started again within this time (many notifications at once, held-down volume keys)
++const int MinRepeatMs = 250;
++
++// Sounds that the Ocean theme only has as links to another sound
++struct Alias {
++    const char *name;
++    const char *target;
++};
++const Alias aliases[] = {
++    {"battery-full", "outcome-success"},
++    {"bell", "bell-window-system"},
++    {"complete-media-burn", "outcome-success"},
++    {"complete-media-error", "completion-partial"},
++    {"dialog-error-critical", "dialog-error-serious"},
++    {"game-over-loser", "outcome-failure"},
++    {"game-over-winner", "service-login"},
++    {"media-insert-request", "completion-rotation"},
++    {"message-attention", "outcome-success"},
++    {"message-contact-in", "completion-success"},
++    {"message-contact-out", "completion-fail"},
++    {"message-highlight", "completion-partial"},
++    {"message-sent-instant", "service-login"},
++    {"theme-demo", "desktop-login"},
++};
++
++bool isPlainName(const QString &name)
++{
++    return !name.isEmpty() //
++        && !name.contains(QLatin1Char('/')) //
++        && !name.contains(QLatin1Char('\\')) //
++        && !name.contains(QLatin1Char(':')) //
++        && !name.contains(QLatin1String(".."));
++}
++
++QString findInTheme(const QStringList &dataDirs, const QString &theme, const QString &name)
++{
++    for (const QString &dir : dataDirs) {
++        const QString path = dir + QStringLiteral("/sounds/") + theme + QStringLiteral("/stereo/") + name + QStringLiteral(".wav");
++        if (QFileInfo::exists(path)) {
++            return path;
++        }
++    }
++    return QString();
++}
++}
++
++NotifyByAudio::NotifyByAudio() = default;
++
++NotifyByAudio::~NotifyByAudio()
++{
++    // A sound that has no end must not outlive us. A short one may finish.
++    if (m_looping) {
++        stop();
++    }
++}
++
++QString NotifyByAudio::findSound(const QString &theme, const QString &soundName)
++{
++    const QStringList dataDirs = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
++
++    // A file name (legacy notifyrc files): absolute, or inside the sounds folder of a data directory. Only .wav is played.
++    if (soundName.endsWith(QLatin1String(".wav"), Qt::CaseInsensitive)) {
++        if (QFileInfo(soundName).isAbsolute()) {
++            return QFileInfo::exists(soundName) ? soundName : QString();
++        }
++        if (soundName.contains(QLatin1String(".."))) {
++            return QString();
++        }
++        for (const QString &dir : dataDirs) {
++            const QString path = dir + QStringLiteral("/sounds/") + soundName;
++            if (QFileInfo::exists(path)) {
++                return path;
++            }
++        }
++        return QString();
++    }
++
++    // An event name from the sound theme
++    if (!isPlainName(soundName)) {
++        return QString();
++    }
++    QString target;
++    for (const Alias &alias : aliases) {
++        if (soundName == QLatin1String(alias.name)) {
++            target = QString::fromLatin1(alias.target);
++            break;
++        }
++    }
++    QStringList themes;
++    if (isPlainName(theme)) {
++        themes << theme;
++    }
++    if (!themes.contains(QLatin1String("ocean"))) {
++        themes << QStringLiteral("ocean");
++    }
++    for (const QString &t : std::as_const(themes)) {
++        QString path = findInTheme(dataDirs, t, soundName);
++        if (path.isEmpty() && !target.isEmpty()) {
++            path = findInTheme(dataDirs, t, target);
++        }
++        if (!path.isEmpty()) {
++            return path;
++        }
++    }
++    return QString();
++}
++
++void NotifyByAudio::notify(KNotification *notification, const KNotifyConfig &notifyConfig)
++{
++    // Read it every time: the file is small, and another program (the settings) may have changed it
++    const KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
++    config->reparseConfiguration();
++    const KConfigGroup group = config->group(QStringLiteral("Sounds"));
++    if (!group.readEntry("Enable", true)) {
++        qCDebug(LOG_KNOTIFICATIONS) << "Notification sounds are globally disabled";
++        return;
++    }
++    const QString theme = group.readEntry("Theme", QStringLiteral("ocean"));
++
++    const QString soundName = notifyConfig.readEntry(QStringLiteral("Sound"));
++    if (soundName.isEmpty()) {
++        qCDebug(LOG_KNOTIFICATIONS) << "Audio notification requested, but no sound name in the notifyrc file";
++        return;
++    }
++
++    const QString path = findSound(theme, soundName);
++    if (path.isEmpty()) {
++        qCDebug(LOG_KNOTIFICATIONS) << "No sound file for" << soundName << "(theme" << theme << ")";
++        return;
++    }
++
++    const bool loop = notification->flags().testFlag(KNotification::LoopSound);
++    if (!loop && path == m_lastPath && m_lastStart.isValid() && m_lastStart.elapsed() < MinRepeatMs) {
++        return;
++    }
++
++    DWORD flags = SND_FILENAME | SND_ASYNC | SND_NODEFAULT;
++    if (loop) {
++        flags |= SND_LOOP;
++    }
++    const QString nativePath = QDir::toNativeSeparators(path);
++    if (!PlaySoundW(reinterpret_cast<LPCWSTR>(nativePath.utf16()), nullptr, flags)) {
++        // No sound device, or the file cannot be played
++        qCDebug(LOG_KNOTIFICATIONS) << "Cannot play" << path;
++        m_playingFor = nullptr;
++        m_looping = false;
++        return;
++    }
++
++    m_playingFor = notification;
++    m_looping = loop;
++    m_lastPath = path;
++    m_lastStart.start();
++}
++
++void NotifyByAudio::close(KNotification *notification)
++{
++    if (!m_playingFor || m_playingFor != notification) {
++        return;
++    }
++    stop();
++}
++
++void NotifyByAudio::stop()
++{
++    m_playingFor = nullptr;
++    m_looping = false;
++    PlaySoundW(nullptr, nullptr, 0);
++}
+diff --git a/src/notifybyaudio_win.h b/src/notifybyaudio_win.h
+new file mode 100644
+index 0000000..e64e9a9
+--- /dev/null
++++ b/src/notifybyaudio_win.h
+@@ -0,0 +1,44 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    Replaces notifybyaudio.h (libcanberra) on Windows. The interface is the same, so that NotifyByPopup does not change.
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#ifndef NOTIFYBYAUDIO_WIN_H
++#define NOTIFYBYAUDIO_WIN_H
++
++#include <QElapsedTimer>
++#include <QString>
++
++class KNotification;
++class KNotifyConfig;
++
++/*
++ * Plays the sound of a notification with PlaySound (winmm). It finds the file in the sound theme
++ * (<data dir>/sounds/<theme>/stereo/<name>.wav, the Ocean theme converted from .oga when the package is built).
++ * PlaySound only plays one sound at a time for a process, so the same sound never plays over itself, and it
++ * returns at once. A missing file, a missing sound device or a missing theme means silence, never an error.
++ */
++class NotifyByAudio
++{
++public:
++    NotifyByAudio();
++    ~NotifyByAudio();
++
++    void notify(KNotification *notification, const KNotifyConfig &notifyConfig);
++    void close(KNotification *notification);
++
++private:
++    static QString findSound(const QString &theme, const QString &soundName);
++    void stop();
++
++    // Only compared, never used: the notification may be gone
++    const KNotification *m_playingFor = nullptr;
++    bool m_looping = false;
++    QString m_lastPath;
++    QElapsedTimer m_lastStart;
++};
++
++#endif
+diff --git a/src/notifybypopup.cpp b/src/notifybypopup.cpp
+index 59496dd..71bac6f 100644
+--- a/src/notifybypopup.cpp
++++ b/src/notifybypopup.cpp
+@@ -62,10 +62,10 @@ void NotifyByPopup::notify(KNotification *notification, const KNotifyConfig &not
+         }
+ 
+ #ifdef Q_OS_WIN
+-        if (!notifyConfig.actions().testFlag(KNotifyConfig::Popup)) {
+-            finish(notification); // nothing to show, and no sound without libcanberra
++        if (!notifyConfig.actions().testFlag(KNotifyConfig::Popup) && !notifyConfig.actions().testFlag(KNotifyConfig::Sound)) {
++            finish(notification); // nothing to show or play
+         }
+-#else
++#endif
+         if (notifyConfig.actions().testFlag(KNotifyConfig::Sound)) {
+             if (!m_audio) {
+                 m_audio = std::make_unique<NotifyByAudio>();
+@@ -73,7 +73,6 @@ void NotifyByPopup::notify(KNotification *notification, const KNotifyConfig &not
+ 
+             m_audio->notify(notification, notifyConfig);
+         }
+-#endif
+     }
+ }
+ 
+@@ -84,11 +83,9 @@ void NotifyByPopup::update(KNotification *notification, const KNotifyConfig &not
+ 
+ void NotifyByPopup::close(KNotification *notification)
+ {
+-#ifndef Q_OS_WIN
+     if (m_audio) {
+         m_audio->close(notification);
+     }
+-#endif
+ 
+     m_notificationQueue.removeIf([notification](const auto &n) {
+         return n.first == notification;
+diff --git a/src/notifybypopup.h b/src/notifybypopup.h
+index 173ae41..db50df7 100644
+--- a/src/notifybypopup.h
++++ b/src/notifybypopup.h
+@@ -16,10 +16,13 @@
+ 
+ #include "notifications_interface.h"
+ 
+-#ifndef Q_OS_WIN // needs libcanberra
++#ifdef Q_OS_WIN // PlaySound instead of libcanberra
++#include "notifybyaudio_win.h"
++#else
+ #include "notifybyaudio.h"
+ #endif
+ 
++#include <memory>
+ #include <utility>
+ 
+ class KNotification;
+@@ -93,9 +96,7 @@ private:
+ 
+     org::freedesktop::Notifications m_dbusInterface;
+ 
+-#ifndef Q_OS_WIN
+     std::unique_ptr<NotifyByAudio> m_audio;
+-#endif
+ 
+     Q_DISABLE_COPY_MOVE(NotifyByPopup)
+ };

@@ -101,7 +101,7 @@ $builds = @(
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019") },
-    @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027") },
+    @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027", "0049") },
     @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
     @{ pkg = "plasma-activities-stats"; target = $PlasmaTarget;     patches = @("0004") },
@@ -278,6 +278,48 @@ if ($LASTEXITCODE) { throw "build of kfenetre-session / kfenetre-ctl failed" }
 ctest --test-dir "$repo\build\repo" --output-on-failure
 if ($LASTEXITCODE) { throw "unit tests failed" }
 Copy-Item "$repo\build\repo\src\session\kfenetre-session.exe", "$repo\build\repo\src\tools\kfenetre-ctl\kfenetre-ctl.exe", "$repo\build\repo\src\apps\kfenetre-appsync.exe" "$CraftRoot\bin\" -Force
+EndStep
+
+# ---- 5b. notification sounds -----------------------------------------------------------------------------------------
+# KNotifications plays its sounds with PlaySound, which cannot play Ogg Vorbis. Convert the Ocean sound theme of Plasma
+# (CC-BY-SA-4.0) to .wav with the ffmpeg that Craft built (only the .wav files are packaged, not ffmpeg.exe).
+# A failure here only costs the sounds: the package works without them.
+Step "Notification sounds"
+$eap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+try {
+    $ffmpeg = @("$CraftRoot\bin\ffmpeg.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $ffmpeg) { $ffmpeg = (Get-Command ffmpeg -ErrorAction SilentlyContinue).Source }
+    if (-not $ffmpeg) { throw "ffmpeg.exe was not found" }
+    $snd = Join-Path $env:TEMP "kf-ocean-sounds"
+    Remove-Item -Recurse -Force $snd -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force $snd | Out-Null
+    Invoke-WebRequest "https://download.kde.org/stable/plasma/$PlasmaTarget/ocean-sound-theme-$PlasmaTarget.tar.xz" -OutFile "$snd\theme.tar.xz"
+    # The theme has some links (bell.oga ...). Without the right to make links tar reports an error: only the real files are used.
+    tar -xf "$snd\theme.tar.xz" -C $snd *> $null
+    $theme = "$snd\ocean-sound-theme-$PlasmaTarget"
+    $dst = "$CraftRoot\bin\data\sounds\ocean"
+    New-Item -ItemType Directory -Force "$dst\stereo" | Out-Null
+    $count = 0
+    foreach ($f in Get-ChildItem "$theme\ocean\stereo" -Filter "*.oga" -File | Where-Object { $_.Length -gt 0 -and -not $_.LinkType }) {
+        & $ffmpeg -nostdin -v error -y -i $f.FullName -map_metadata -1 -bitexact -c:a pcm_s16le "$dst\stereo\$($f.BaseName).wav" *> $null
+        if ($LASTEXITCODE) { Write-Host "::warning::$($f.Name) was not converted" } else { $count++ }
+    }
+    if ($count -lt 20) { throw "only $count sounds were converted" }
+    # CC-BY-SA-4.0: licence text, author and the note that the files were changed
+    Copy-Item "$theme\LICENSES\CC-BY-SA-4.0.txt" "$dst\LICENSE-CC-BY-SA-4.0.txt" -Force
+    $notice = @("Ocean sound theme of KDE Plasma $PlasmaTarget (https://invent.kde.org/plasma/ocean-sound-theme), licensed under",
+                "CC-BY-SA-4.0 (LICENSE-CC-BY-SA-4.0.txt). KFenetre changed the files: .oga (Ogg Vorbis) converted to .wav (PCM, 16 bit).",
+                "Copyright of the sounds:")
+    $notice += Get-ChildItem "$theme\ocean\stereo" -Filter "*.license" -File | ForEach-Object { Get-Content $_.FullName -Encoding UTF8 } |
+        Where-Object { $_ -match '^SPDX-FileCopyrightText:' } | ForEach-Object { $_ -replace '\s*<[^>]*>\s*$', '' } | Sort-Object -Unique
+    $notice | Set-Content "$dst\README.txt" -Encoding UTF8
+    Write-Host "converted $count sounds to $dst"
+} catch {
+    Write-Host "::warning::the notification sounds were not made, notifications stay silent: $_"
+} finally {
+    $ErrorActionPreference = $eap
+}
 EndStep
 
 # ---- 6. packages -----------------------------------------------------------------------------------------------------
