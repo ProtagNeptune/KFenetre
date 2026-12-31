@@ -1,0 +1,41 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace: place the length ruler of a panel on Windows
+
+The ruler appears in the settings of a panel with a custom length. On Wayland the compositor gives it
+its size and place. On Windows nothing did.
+
+diff -ruN a/shell/panelconfigview.cpp b/shell/panelconfigview.cpp
+--- a/shell/panelconfigview.cpp	2026-12-31 14:50:13.901178800 +0100
++++ b/shell/panelconfigview.cpp	2026-12-31 14:50:14.265478300 +0100
+@@ -147,6 +147,31 @@
+     // m_layerWindow->setMargins(margins);
+     m_layerWindow->setAnchors(anchors);
+ 
++#ifdef Q_OS_WIN
++    // There is no compositor that applies the size and the anchors: place the ruler between the panel and the windows
++    const QSize size = m_layerWindow->desiredSize();
++    if (!size.isEmpty()) {
++        const QRect panel = m_panelView->geometry();
++        QRect ruler(available.topLeft(), size);
++        switch (m_containment->location()) {
++        case Plasma::Types::TopEdge:
++            ruler.moveTop(std::max(available.top(), panel.bottom() + 1));
++            break;
++        case Plasma::Types::LeftEdge:
++            ruler.moveLeft(std::max(available.left(), panel.right() + 1));
++            break;
++        case Plasma::Types::RightEdge:
++            ruler.moveRight(std::min(available.right(), panel.left() - 1));
++            break;
++        case Plasma::Types::BottomEdge:
++        default:
++            ruler.moveBottom(std::min(available.bottom(), panel.top() - 1));
++            break;
++        }
++        setGeometry(ruler);
++    }
++#endif
++
+     requestUpdate();
+ }
+ 

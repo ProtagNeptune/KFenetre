@@ -1,0 +1,20 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace: one task button for a program that does not respond
+
+Windows puts a copy of the window (class Ghost, owned by dwm.exe) over the window of such a program.
+The Task Manager listed both.
+
+diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
+--- a/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 14:49:08.655351400 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 14:49:09.037246700 +0100
+@@ -543,6 +543,10 @@
+     if (!std::wcscmp(name, L"Windows.UI.Core.CoreWindow")) {
+         return false;
+     }
++    // Windows covers the window of a program that does not respond with a copy. The program is already in the list.
++    if (!std::wcscmp(name, L"Ghost")) {
++        return false;
++    }
+     return GetWindowTextLengthW(hwnd) > 0;
+ }
+ } // namespace
