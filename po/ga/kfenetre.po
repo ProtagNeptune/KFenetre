@@ -523,11 +523,11 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Taispeáin fógraí Windows in Plasma"
 
-# source: AI b3d3315e
+# source: AI 07346c3a
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
-msgstr "Lean téama Windows"
+msgid "Use the same theme in Windows and Plasma"
+msgstr "Úsáid an téama céanna in Windows agus in Plasma"
 
 # source: AI 537fd48f
 #: installer/kfenetre.iss
@@ -541,11 +541,11 @@ msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Taispeánann Windows féin iad freisin. Is féidir leat é sin a mhúchadh i socruithe Windows."
 
-# source: AI 3c124e66
+# source: AI c9785619
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
-msgstr "Úsáideann sé seo mód geal nó dorcha Windows agus an dath béime atá ann. Múchann sé é féin nuair a roghnaíonn tú dathanna nó Téama Domhanda i Socruithe an Chórais."
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr "Fanann an mód geal nó dorcha agus an dath béime mar an gcéanna, cibé acu in Windows nó in Plasma a athraíonn tú iad."
 
 # source: AI e0d6d291
 #: src/options/optionsdialog.cpp

@@ -523,11 +523,11 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Erakutsi Windowsen jakinarazpenak Plasman"
 
-# source: AI a0fe6ca3
+# source: AI 43aed252
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
-msgstr "Jarraitu Windowsen gaiari"
+msgid "Use the same theme in Windows and Plasma"
+msgstr "Erabili gai bera Windowsen eta Plasman"
 
 # source: AI 05cff01d
 #: installer/kfenetre.iss
@@ -541,11 +541,11 @@ msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windowsek ere erakusten ditu. Windowsen ezarpenetan desaktiba dezakezu hori."
 
-# source: AI b0a73fd1
+# source: AI bab443b8
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
-msgstr "Windowsen modu argia edo iluna eta azentu-kolorea erabiltzen ditu. Automatikoki desaktibatzen da Sistemaren ezarpenetan koloreak edo gai globala aukeratzen dituzunean."
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr "Modu argia edo iluna eta azentu-kolorea berdin mantentzen dira, bai Windowsen bai Plasman aldatuta ere."
 
 # source: AI 4badedf8
 #: src/options/optionsdialog.cpp

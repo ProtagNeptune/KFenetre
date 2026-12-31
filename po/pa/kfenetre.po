@@ -523,11 +523,11 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Plasma ਵਿੱਚ Windows ਨੋਟੀਫਿਕੇਸ਼ਨ ਵੇਖਾਓ"
 
-# source: AI 2bed128d
+# source: AI b5ef53b2
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
-msgstr "Windows ਥੀਮ ਦੀ ਪਾਲਣਾ ਕਰੋ"
+msgid "Use the same theme in Windows and Plasma"
+msgstr "Windows ਅਤੇ Plasma ਵਿੱਚ ਇੱਕੋ ਥੀਮ ਵਰਤੋ"
 
 # source: AI c8fdf7c5
 #: installer/kfenetre.iss
@@ -541,11 +541,11 @@ msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows ਵੀ ਇਹਨਾਂ ਨੂੰ ਆਪ ਵੇਖਾਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਇਸ ਨੂੰ Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।"
 
-# source: AI be8700d7
+# source: AI be11c20c
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
-msgstr "Windows ਦੇ ਹਲਕੇ ਜਾਂ ਗੂੜ੍ਹੇ ਮੋਡ ਅਤੇ ਐਕਸੈਂਟ ਰੰਗ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਜਦੋਂ ਤੁਸੀਂ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਰੰਗ ਜਾਂ ਗਲੋਬਲ ਥੀਮ ਚੁਣਦੇ ਹੋ, ਤਾਂ ਇਹ ਆਪਣੇ-ਆਪ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ।"
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr "ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ ਮੋਡ ਅਤੇ ਐਕਸੈਂਟ ਰੰਗ ਇੱਕੋ ਜਿਹੇ ਰਹਿੰਦੇ ਹਨ, ਭਾਵੇਂ ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ Windows ਵਿੱਚ ਬਦਲੋ ਜਾਂ Plasma ਵਿੱਚ।"
 
 # source: AI b978095c
 #: src/options/optionsdialog.cpp

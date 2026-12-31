@@ -523,11 +523,11 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "在 Plasma 中顯示 Windows 通知"
 
-# source: AI a6ffd8ca
+# source: AI 561a1b88
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
-msgstr "跟隨 Windows 主題"
+msgid "Use the same theme in Windows and Plasma"
+msgstr "在 Windows 和 Plasma 中使用相同的主題"
 
 # source: AI d1743209
 #: installer/kfenetre.iss
@@ -541,11 +541,11 @@ msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows 本身也會顯示這些通知。您可以在 Windows 設定中關閉。"
 
-# source: AI 941c5ea6
+# source: AI 1e47adec
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
-msgstr "使用 Windows 的淺色或深色模式與輔色。當您在系統設定中選擇色彩或全域主題時，此選項會自動關閉。"
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr "無論在 Windows 或 Plasma 中變更，淺色或深色模式與強調色都會保持一致。"
 
 # source: AI 22e0bdae
 #: src/options/optionsdialog.cpp

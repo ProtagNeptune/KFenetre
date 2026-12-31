@@ -523,11 +523,11 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Amosar los avisos de Windows en Plasma"
 
-# source: AI 172ed0ae
+# source: AI dc9088b6
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
-msgstr "Siguir el tema de Windows"
+msgid "Use the same theme in Windows and Plasma"
+msgstr "Usar el mesmu tema en Windows y Plasma"
 
 # source: AI 2ec3d379
 #: installer/kfenetre.iss
@@ -541,11 +541,11 @@ msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows tamién los amuesa. Pues desactivar eso na configuración de Windows."
 
-# source: AI 2e90db68
+# source: AI f0b2c4e4
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
-msgstr "Usa'l mou claru o escuru y el color d'acentu de Windows. Esta opción desactívase al escoyer colores o un tema global na Configuración del sistema."
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr "El mou claru o escuru y el color d'acentu caltiénense iguales, cámbieslos en Windows o en Plasma."
 
 # source: AI d880e5c7
 #: src/options/optionsdialog.cpp

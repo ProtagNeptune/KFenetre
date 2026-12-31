@@ -4,7 +4,8 @@
 #include <optional>
 #include <string>
 
-/// "Follow the Windows theme": what KDE's settings should contain, given the theme of Windows and what the user chose.
+/// "Same theme as Windows": light or dark and the accent color are the same in Windows and in KDE's settings. A change on
+/// either side is copied to the other one. The first time, KDE takes over the theme of Windows.
 /// No Windows, Qt or KDE here; shell/windowsthemefollower.cpp (patch 0062, plasma-workspace) reads and writes.
 namespace kfenetre
 {
@@ -21,6 +22,22 @@ struct WindowsTheme {
     std::string accent; ///< "r,g,b"; empty if unknown
     bool highContrast = false;
     bool highContrastDark = false; ///< the high contrast theme has a dark window color
+
+    bool operator==(const WindowsTheme &o) const
+    {
+        return appsDark == o.appsDark && systemDark == o.systemDark && accent == o.accent && highContrast == o.highContrast
+            && highContrastDark == o.highContrastDark;
+    }
+    bool operator!=(const WindowsTheme &o) const
+    {
+        return !(*this == o);
+    }
+};
+
+/// What the color scheme in KDE's settings looks like.
+struct SchemeLook {
+    bool dark = false;
+    std::string accent; ///< its own accent color, "r,g,b"
 };
 
 /// Empty = the key is not in the file, so that KDE's default applies.
@@ -46,14 +63,18 @@ struct KdeTheme {
 /// Kept on disk while the theme is followed.
 struct FollowState {
     bool active = false; ///< the rest is valid
-    KdeTheme before; ///< the user's own settings, from before the first change
+    KdeTheme before; ///< the user's own settings, from before the first change; empty after a choice made while following
     KdeTheme written; ///< the settings as the last run left them: anything else is a choice of the user
+    std::optional<WindowsTheme> windows; ///< Windows as the last run left it: anything else was changed in Windows
+    std::string lightScheme; ///< the light color scheme that the user chose last; empty = Breeze
+    std::string darkScheme;
     bool followIcons = false;
     bool followStyle = false;
 
     bool operator==(const FollowState &o) const
     {
-        return active == o.active && before == o.before && written == o.written && followIcons == o.followIcons && followStyle == o.followStyle;
+        return active == o.active && before == o.before && written == o.written && windows == o.windows && lightScheme == o.lightScheme
+            && darkScheme == o.darkScheme && followIcons == o.followIcons && followStyle == o.followStyle;
     }
     bool operator!=(const FollowState &o) const
     {
@@ -68,6 +89,7 @@ struct ThemePlan {
     bool writeColors = false; ///< scheme, accent and accentFromWallpaper
     bool writeIcons = false;
     bool writeStyle = false;
+    std::optional<WindowsTheme> setWindows; ///< the new theme of Windows, if the user chose something in KDE's settings
 };
 
 namespace theme
@@ -113,7 +135,8 @@ inline bool followsByDefault(bool active, bool hasColorScheme, bool hasAccent)
 }
 
 /// Pure function; the result is stable: with `settings` and `state` of the plan written, the same input gives an empty plan.
-inline ThemePlan planTheme(FollowTheme option, const WindowsTheme &windows, const KdeTheme &now, const FollowState &state)
+/// `look` describes the color scheme of `now`.
+inline ThemePlan planTheme(FollowTheme option, const WindowsTheme &windows, const KdeTheme &now, const SchemeLook &look, const FollowState &state)
 {
     ThemePlan plan;
     plan.state = state;
@@ -132,14 +155,6 @@ inline ThemePlan planTheme(FollowTheme option, const WindowsTheme &windows, cons
     const bool newColors = state.active
         && (theme::schemeName(now) != theme::schemeName(state.written) || now.accent != state.written.accent
             || now.accentFromWallpaper != state.written.accentFromWallpaper);
-
-    if (newGlobalTheme || newColors) {
-        // The user chose something in System Settings: that wins, and the option ends.
-        if (option != FollowTheme::Off) {
-            plan.setOption = false;
-        }
-        follow = false;
-    }
 
     if (!follow) {
         // No KDE colors to go back to: stay as it looks now. A dark desktop must not turn light because the option was turned off.
@@ -170,15 +185,50 @@ inline ThemePlan planTheme(FollowTheme option, const WindowsTheme &windows, cons
             plan.state.followStyle = theme::breezeStyle(now);
         } else {
             // Another icon theme or Plasma style leaves the colors alone: just stop changing that one.
-            plan.state.followIcons = state.followIcons && iconsUntouched;
-            plan.state.followStyle = state.followStyle && styleUntouched;
+            // A Global Theme brings its own: keep changing them if they are Breeze.
+            plan.state.followIcons = newGlobalTheme ? theme::breezeIcons(now) : state.followIcons && iconsUntouched;
+            plan.state.followStyle = newGlobalTheme ? theme::breezeStyle(now) : state.followStyle && styleUntouched;
         }
 
-        const bool appsDark = windows.highContrast ? windows.highContrastDark : windows.appsDark;
-        const bool panelDark = windows.highContrast ? windows.highContrastDark : windows.systemDark;
-        plan.settings.scheme = appsDark ? theme::dark : theme::light;
-        plan.settings.accent = windows.highContrast ? std::string() : windows.accent; // Breeze's own accent has a known contrast
-        plan.settings.accentFromWallpaper = false;
+        bool appsDark = windows.highContrast ? windows.highContrastDark : windows.appsDark;
+        bool panelDark = windows.highContrast ? windows.highContrastDark : windows.systemDark;
+        if (newGlobalTheme || newColors) {
+            // Chosen in System Settings. It stays, and Windows gets the same.
+            appsDark = look.dark;
+            (appsDark ? plan.state.darkScheme : plan.state.lightScheme) = theme::schemeName(now);
+            plan.state.before = KdeTheme{};
+            if (newGlobalTheme || appsDark != windows.appsDark) {
+                // The opposite of what is done with the Plasma style below. A Global Theme can say it itself (Breeze Twilight).
+                panelDark = theme::styleName(now) == "breeze-dark" || (appsDark && theme::styleName(now) != "breeze-light");
+            }
+            if (!windows.highContrast) {
+                WindowsTheme wanted = windows;
+                wanted.appsDark = appsDark;
+                wanted.systemDark = panelDark;
+                if (!now.accent.empty()) {
+                    wanted.accent = now.accent;
+                } else if (!look.accent.empty()) {
+                    wanted.accent = look.accent;
+                }
+                if (wanted != windows) {
+                    plan.setWindows = wanted;
+                }
+            }
+        } else if (!state.active || !state.windows || *state.windows != windows) {
+            // Changed in Windows. Only what is different there changes here.
+            const bool sameLook = state.active && state.windows && look.dark == appsDark;
+            if (!sameLook) {
+                plan.settings.scheme = appsDark ? theme::orDefault(state.darkScheme, theme::dark) : theme::orDefault(state.lightScheme, theme::light);
+            }
+            if (!state.active || !state.windows || state.windows->accent != windows.accent || state.windows->highContrast != windows.highContrast) {
+                plan.settings.accent = windows.highContrast ? std::string() : windows.accent; // Breeze's own accent has a known contrast
+                plan.settings.accentFromWallpaper = false;
+            }
+        }
+        if (plan.settings.scheme.empty()) {
+            plan.settings.scheme = theme::light;
+        }
+        plan.state.windows = plan.setWindows ? *plan.setWindows : windows;
         if (plan.state.followIcons) {
             const std::string wanted = appsDark ? "breeze-dark" : "breeze";
             if (theme::iconsName(now) != wanted) {

@@ -1,0 +1,214 @@
+Plasma Workspace 6.8.4: keep the theme the same in Windows and in Plasma.
+
+Until now Plasma followed Windows, and the option turned itself off when the user
+chose colors in System Settings. Now the choice is given to Windows as well: light
+or dark mode and the accent color.
+
+diff -ruN a/shell/windowsthemefollower.cpp b/shell/windowsthemefollower.cpp
+--- a/shell/windowsthemefollower.cpp	2026-12-31 16:00:09.657126100 +0100
++++ b/shell/windowsthemefollower.cpp	2026-12-31 16:13:40.037503700 +0100
+@@ -19,6 +19,7 @@
+ #include <QCoreApplication>
+ #include <QDBusConnection>
+ #include <QStandardPaths>
++#include <QThreadPool>
+ 
+ #include <cwchar>
+ #include <optional>
+@@ -31,6 +32,7 @@
+ 
+ using kfenetre::FollowState;
+ using kfenetre::KdeTheme;
++using kfenetre::SchemeLook;
+ using kfenetre::SessionConfig;
+ using kfenetre::ThemePlan;
+ using kfenetre::WindowsTheme;
+@@ -87,6 +89,65 @@
+     return theme;
+ }
+ 
++bool setRegistryNumber(const wchar_t *key, const wchar_t *value, DWORD number)
++{
++    return RegSetKeyValueW(HKEY_CURRENT_USER, key, value, REG_DWORD, &number, sizeof(number)) == ERROR_SUCCESS;
++}
++
++// The accent color of Windows. There is no documented function; this is the one that the Settings of Windows use. It
++// makes the lighter and darker shades and tells the desktop window manager.
++bool setWindowsAccent(const QColor &color)
++{
++    struct ColorPreference {
++        COLORREF start;
++        COLORREF accent;
++    };
++    using SetUserColorPreference = HRESULT(WINAPI *)(const ColorPreference *, BOOL);
++    static const auto set = reinterpret_cast<SetUserColorPreference>(GetProcAddress(GetModuleHandleW(L"uxtheme.dll"), MAKEINTRESOURCEA(122)));
++    if (!set) {
++        return false;
++    }
++    const auto native = [](const QColor &c) {
++        return COLORREF(0xff000000 | RGB(c.red(), c.green(), c.blue()));
++    };
++    const ColorPreference preference{native(color.darker(118)), native(color)};
++    if (FAILED(set(&preference, TRUE))) {
++        return false;
++    }
++    // A color of one's own: Windows no longer takes it from the wallpaper
++    setRegistryNumber(L"Control Panel\\Desktop", L"AutoColorization", 0);
++    return true;
++}
++
++void writeWindowsTheme(const WindowsTheme &wanted, const WindowsTheme &now)
++{
++    const wchar_t *personalize = L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize";
++    bool ok = true;
++    if (wanted.appsDark != now.appsDark) {
++        ok = setRegistryNumber(personalize, L"AppsUseLightTheme", wanted.appsDark ? 0 : 1) && ok;
++    }
++    if (wanted.systemDark != now.systemDark) {
++        ok = setRegistryNumber(personalize, L"SystemUsesLightTheme", wanted.systemDark ? 0 : 1) && ok;
++    }
++    if (wanted.accent != now.accent) {
++        ok = setWindowsAccent(colorFromText(wanted.accent)) && ok;
++    }
++    if (!ok) {
++        qCWarning(PLASMASHELL) << "Could not write the whole theme to Windows";
++    }
++    // Every window gets this message in turn, ours too: not on this thread, so that a slow program does not stop Plasma.
++    QThreadPool::globalInstance()->start([] {
++        DWORD_PTR unused = 0;
++        SendMessageTimeoutW(HWND_BROADCAST,
++                            WM_SETTINGCHANGE,
++                            0,
++                            reinterpret_cast<LPARAM>(L"ImmersiveColorSet"),
++                            SMTO_ABORTIFHUNG | SMTO_NOTIMEOUTIFNOTHUNG,
++                            1000,
++                            &unused);
++    });
++}
++
+ std::string text(const KConfigGroup &group, const char *key)
+ {
+     return group.readEntry(key, QString()).toStdString();
+@@ -142,8 +203,20 @@
+     if (state.active) {
+         state.followIcons = general.readEntry("FollowIcons", false);
+         state.followStyle = general.readEntry("FollowPlasmaStyle", false);
++        state.lightScheme = text(general, "LightScheme");
++        state.darkScheme = text(general, "DarkScheme");
+         state.before = readSavedTheme(KConfigGroup(&file, QStringLiteral("Before")));
+         state.written = readSavedTheme(KConfigGroup(&file, QStringLiteral("Written")));
++        const KConfigGroup windows(&file, QStringLiteral("Windows"));
++        if (windows.hasKey("AppsDark")) { // not in the file of older versions
++            WindowsTheme theme;
++            theme.appsDark = windows.readEntry("AppsDark", false);
++            theme.systemDark = windows.readEntry("SystemDark", false);
++            theme.accent = text(windows, "AccentColor");
++            theme.highContrast = windows.readEntry("HighContrast", false);
++            theme.highContrastDark = windows.readEntry("HighContrastDark", false);
++            state.windows = theme;
++        }
+     }
+     return state;
+ }
+@@ -156,11 +229,22 @@
+     if (state.active) {
+         general.writeEntry("FollowIcons", state.followIcons);
+         general.writeEntry("FollowPlasmaStyle", state.followStyle);
++        general.writeEntry("LightScheme", QString::fromStdString(state.lightScheme));
++        general.writeEntry("DarkScheme", QString::fromStdString(state.darkScheme));
++        if (state.windows) {
++            KConfigGroup windows(&file, QStringLiteral("Windows"));
++            windows.writeEntry("AppsDark", state.windows->appsDark);
++            windows.writeEntry("SystemDark", state.windows->systemDark);
++            windows.writeEntry("AccentColor", QString::fromStdString(state.windows->accent));
++            windows.writeEntry("HighContrast", state.windows->highContrast);
++            windows.writeEntry("HighContrastDark", state.windows->highContrastDark);
++        }
+         writeSavedTheme(KConfigGroup(&file, QStringLiteral("Before")), state.before);
+         writeSavedTheme(KConfigGroup(&file, QStringLiteral("Written")), state.written);
+     } else {
+         file.deleteGroup(QStringLiteral("Before"));
+         file.deleteGroup(QStringLiteral("Written"));
++        file.deleteGroup(QStringLiteral("Windows"));
+     }
+     return file.sync();
+ }
+@@ -171,6 +255,25 @@
+                                   QStringLiteral("color-schemes/%1.colors").arg(QString::fromStdString(scheme)));
+ }
+ 
++// From the file of the scheme: the colors in kdeglobals already contain the accent color.
++SchemeLook readSchemeLook(const KdeTheme &theme)
++{
++    const std::string name = kfenetre::theme::schemeName(theme);
++    SchemeLook look;
++    look.dark = name == kfenetre::theme::dark;
++    const QString path = schemePath(name);
++    if (path.isEmpty()) {
++        return look;
++    }
++    const KConfig scheme(path, KConfig::SimpleConfig);
++    const QColor window = KConfigGroup(&scheme, QStringLiteral("Colors:Window")).readEntry("BackgroundNormal", QColor());
++    if (window.isValid()) {
++        look.dark = qGray(window.rgb()) < 128;
++    }
++    look.accent = colorText(KConfigGroup(&scheme, QStringLiteral("Colors:Selection")).readEntry("BackgroundNormal", QColor()));
++    return look;
++}
++
+ // An empty value means that the key was not there.
+ void writeOrDelete(KConfigGroup group, const char *key, const std::string &value, KConfig::WriteConfigFlags flags = KConfig::Normal)
+ {
+@@ -277,13 +380,20 @@
+     plasmarc->reparseConfiguration();
+ 
+     const FollowState state = readState();
+-    ThemePlan plan = kfenetre::planTheme(SessionConfig::followTheme(), readWindowsTheme(), readKdeTheme(globals, plasmarc), state);
++    const WindowsTheme windows = readWindowsTheme();
++    const KdeTheme now = readKdeTheme(globals, plasmarc);
++    ThemePlan plan = kfenetre::planTheme(SessionConfig::followTheme(), windows, now, readSchemeLook(now), state);
+ 
+     QString path;
+     if (plan.writeColors) {
+         path = schemePath(plan.settings.scheme);
+-        if (path.isEmpty() && !plan.state.active) { // the user's own scheme was removed meanwhile
+-            plan.settings.scheme = kfenetre::theme::light;
++        if (path.isEmpty()) { // the user's own scheme was removed meanwhile
++            const bool dark = plan.state.active && plan.state.windows && plan.state.windows->appsDark;
++            plan.settings.scheme = dark ? kfenetre::theme::dark : kfenetre::theme::light;
++            if (plan.state.active) {
++                (dark ? plan.state.darkScheme : plan.state.lightScheme).clear();
++                plan.state.written.scheme = plan.settings.scheme;
++            }
+             path = schemePath(plan.settings.scheme);
+         }
+         if (path.isEmpty()) {
+@@ -295,6 +405,11 @@
+     if (plan.setOption && !SessionConfig::setFollowTheme(*plan.setOption)) {
+         qCWarning(PLASMASHELL) << "Could not save whether the Windows theme is followed";
+     }
++    if (plan.setWindows) {
++        writeWindowsTheme(*plan.setWindows, windows);
++        // As Windows has it now: a color that Windows adjusted is not a new choice.
++        plan.state.windows = readWindowsTheme();
++    }
+     // Remember the user's settings before the first change, and forget them only when they are back.
+     if (plan.state.active && plan.state != state && !writeState(plan.state)) {
+         qCWarning(PLASMASHELL) << "Could not save the KDE theme, the Windows theme is not followed";
+diff -ruN a/shell/windowsthemefollower.h b/shell/windowsthemefollower.h
+--- a/shell/windowsthemefollower.h	2026-12-31 16:00:09.683720300 +0100
++++ b/shell/windowsthemefollower.h	2026-12-31 16:00:10.210215800 +0100
+@@ -10,9 +10,10 @@
+ #include <QObject>
+ #include <QTimer>
+ 
+-// "Follow the Windows theme" of KFenetre (Options): writes light or dark, the
+-// accent color of Windows, and where they fit the Breeze icons and Plasma style,
+-// into KDE's own settings, the way the pages of System Settings do. The rules are
++// The same theme in Windows and Plasma (Options of KFenetre): writes light or dark,
++// the accent color of Windows, and where they fit the Breeze icons and Plasma style,
++// into KDE's own settings, the way the pages of System Settings do. Light or dark and
++// the accent color chosen there are written to Windows, like its Settings do. The rules are
+ // in KFenetre's src/core/themepolicy.h, copied to kfenetre/ before the build.
+ class WindowsThemeFollower : public QObject, public QAbstractNativeEventFilter
+ {

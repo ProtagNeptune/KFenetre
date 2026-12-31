@@ -523,11 +523,11 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "أظهر إشعارات Windows في Plasma"
 
-# source: AI f473632c
+# source: AI 8b87cf57
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
-msgstr "اتّبع سمة Windows"
+msgid "Use the same theme in Windows and Plasma"
+msgstr "استخدام السمة نفسها في Windows وPlasma"
 
 # source: AI 6874de5d
 #: installer/kfenetre.iss
@@ -541,11 +541,11 @@ msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "يعرضها Windows بنفسه أيضًا. يمكنك إيقاف ذلك في إعدادات Windows."
 
-# source: AI 2f2142df
+# source: AI d5e84e63
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
-msgstr "يستخدم الوضع الفاتح أو الداكن ولون التمييز في Windows. يتوقف تلقائيًا عند اختيارك ألوانًا أو سمة عامة في إعدادات النظام."
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr "يبقى الوضع الفاتح أو الداكن ولون التمييز متطابقين، سواء غيّرتهما في Windows أو في Plasma."
 
 # source: AI 134832ea
 #: src/options/optionsdialog.cpp

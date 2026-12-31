@@ -512,7 +512,7 @@ msgstr ""
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
+msgid "Use the same theme in Windows and Plasma"
 msgstr ""
 
 #: installer/kfenetre.iss
@@ -527,7 +527,7 @@ msgstr ""
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr ""
 
 #: src/options/optionsdialog.cpp

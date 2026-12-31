@@ -42,7 +42,7 @@ OptionsDialog::OptionsDialog()
     , m_hybrid(new QRadioButton(i18nc("setup", "Hybrid Mode (next to the Windows taskbar)"), this))
     , m_autostart(new QCheckBox(i18nc("setup", "Start KFenetre when I sign in"), this))
     , m_notifications(new QCheckBox(i18nc("options", "Show Windows notifications in Plasma"), this))
-    , m_theme(new QCheckBox(i18nc("options", "Follow the Windows theme"), this))
+    , m_theme(new QCheckBox(i18nc("options", "Use the same theme in Windows and Plasma"), this))
 {
     setWindowTitle(i18nc("setup", "KFenetre (Options)"));
     QIcon icon;
@@ -61,7 +61,7 @@ OptionsDialog::OptionsDialog()
 
     m_themeBefore = kfenetre::SessionConfig::followsWindowsTheme();
     m_theme->setChecked(m_themeBefore);
-    m_theme->setToolTip(i18nc("options", "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."));
+    m_theme->setToolTip(i18nc("options", "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."));
 
     // PowerShell needs a moment: the box can be used once the answer is there
     m_autostart->setEnabled(false);

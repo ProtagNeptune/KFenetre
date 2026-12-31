@@ -523,11 +523,11 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Vis Windows-varsler i Plasma"
 
-# source: AI 311e1055
+# source: AI cde66526
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Follow the Windows theme"
-msgstr "Følg Windows-temaet"
+msgid "Use the same theme in Windows and Plasma"
+msgstr "Bruk samme tema i Windows og Plasma"
 
 # source: AI 2482d405
 #: installer/kfenetre.iss
@@ -541,11 +541,11 @@ msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows viser dem også selv. Du kan slå det av i Windows-innstillingene."
 
-# source: AI 57098116
+# source: AI ef25e408
 #: src/options/optionsdialog.cpp
 msgctxt "options"
-msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
-msgstr "Bruker lys eller mørk modus og aksentfargen fra Windows. Slår seg av automatisk når du velger farger eller et globalt tema i Systeminnstillinger."
+msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr "Lys eller mørk modus og aksentfargen forblir like, enten du endrer dem i Windows eller i Plasma."
 
 # source: AI 741c4735
 #: src/options/optionsdialog.cpp
