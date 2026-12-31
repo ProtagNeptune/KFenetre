@@ -212,8 +212,9 @@ if ($FFmpegCache -and -not $Release) {
     $recipes = @("libs/ffmpeg") + @([regex]::Matches([IO.File]::ReadAllText("$bp\libs\ffmpeg\ffmpeg.py"), 'Dependencies\["(libs/[^"]+)"\]') | ForEach-Object { $_.Groups[1].Value })
     $parts = @($Abi, (Get-FileHash "$repo\craft\blueprints\blueprint-edits.patch").Hash)
     foreach ($r in $recipes | Sort-Object -Unique) {
-        $tree = git -C $bp rev-parse "HEAD:$r"
-        if ($LASTEXITCODE) { throw "the recipe $r was not found" }
+        # Libraries for other systems, or whose recipe is part of Craft itself, have no folder here
+        $tree = if (Test-Path "$bp\$r") { git -C $bp rev-parse "HEAD:$r" } else { "-" }
+        if (-not $tree) { throw "could not read the version of the recipe $r" }
         $parts += "$r $tree"
     }
     $sha = [Security.Cryptography.SHA256]::Create()
