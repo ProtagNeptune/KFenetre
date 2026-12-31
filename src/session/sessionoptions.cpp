@@ -27,12 +27,12 @@ SessionOptions SessionOptions::parse(const std::vector<std::string> &args)
             if (!v) {
                 break;
             }
-            if (*v == "companion") {
-                o.mode = Mode::Companion;
-            } else if (*v == "hide") {
-                o.mode = Mode::Hide;
+            if (*v == "hybrid") {
+                o.mode = Mode::Hybrid;
+            } else if (*v == "hidden") {
+                o.mode = Mode::Hidden;
             } else {
-                o.error = "unknown mode '" + *v + "' (companion|hide)";
+                o.error = "unknown mode '" + *v + "' (hybrid|hidden)";
                 break;
             }
         } else if (a == "--launcher") {

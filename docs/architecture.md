@@ -5,7 +5,7 @@
 1. **Stay close to upstream.** Plasma is built from the official sources. Changes are patches in `patches/upstream/`, guarded for Windows where practical. New Windows code goes into `src/` or into new files added by a patch.
 2. **C++ with Qt 6 and KDE Frameworks 6, CMake.** No .NET. No code from GPL-3.0-only projects.
 3. **Testable core.** Logic that does not need Windows is separate and has unit tests in `tests/`.
-4. **Companion mode first.** Explorer keeps running in every mode that exists today.
+4. **On top of Windows.** Explorer keeps running in every mode.
 
 ## Processes
 
@@ -47,11 +47,11 @@
 
 ## Modes
 
-`kfenetre-session --mode companion|hide`. In hide mode Explorer keeps running; its taskbar is set to auto-hide and its windows are hidden, then restored at the end. `KFENETRE_MODE` is `companion` by default.
+`kfenetre-session --mode hybrid|hidden`. In Hidden Mode Explorer keeps running; its taskbar is set to auto-hide and its windows are hidden, then restored at the end. `KFENETRE_MODE` is `hybrid` by default.
 
 Explorer stays the Windows shell in both modes. Registering Plasma as the shell is not a goal: the user would see the same desktop, and Windows notifications, startup programs, virtual desktops and parts of Store apps would have to be replaced.
 
-`tools/autostart.ps1 -Action On|Off|Status [-Mode hide|companion]` starts KFenetre at sign-in, with a scheduled task of the user, or the startup list of Windows if the task is refused. The installer has a box for it. Every start counts as failed in `%LOCALAPPDATA%\kfenetre\failed-starts.txt` until Plasma has run for two minutes. A sign-out does not count. After three failures, `kfenetre-session --autostart` shows a message and does not start Plasma. A start by hand that lasts two minutes resets the count.
+`tools/autostart.ps1 -Action On|Off|Status [-Mode hidden|hybrid]` starts KFenetre at sign-in, with a scheduled task of the user, or the startup list of Windows if the task is refused. The installer has a box for it. Every start counts as failed in `%LOCALAPPDATA%\kfenetre\failed-starts.txt` until Plasma has run for two minutes. A sign-out does not count. After three failures, `kfenetre-session --autostart` shows a message and does not start Plasma. A start by hand that lasts two minutes resets the count.
 
 ## Build
 

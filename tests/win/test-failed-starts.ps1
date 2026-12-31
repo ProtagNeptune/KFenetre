@@ -1,7 +1,7 @@
 <#
  A Plasma that fails must not start at every sign-in. Runs kfenetre-session with a launcher that fails at once.
    powershell -NoProfile -ExecutionPolicy Bypass -File tests\win\test-failed-starts.ps1 -Session <kfenetre-session.exe>
- For a test machine or CI: it uses companion mode, so the taskbar stays as it is, but writes to %LOCALAPPDATA%\kfenetre.
+ For a test machine or CI: it uses Hybrid Mode, so the taskbar stays as it is, but writes to %LOCALAPPDATA%\kfenetre.
 #>
 param([Parameter(Mandatory = $true)][string]$Session)
 $ErrorActionPreference = "Stop"
@@ -13,7 +13,7 @@ $folder = Join-Path ([IO.Path]::GetTempPath()) ("kfenetre-start-" + [Guid]::NewG
 New-Item -ItemType Directory $folder | Out-Null
 $failed = 0
 function Check($text, $ok) { if (-not $ok) { $script:failed++ }; Write-Host "$(if ($ok) { 'ok    ' } else { 'FAILED' }) $text" }
-function Start-Session($launcher) { Start-Process $Session "--mode companion --autostart --launcher `"$folder\$launcher`"" -PassThru }
+function Start-Session($launcher) { Start-Process $Session "--mode hybrid --autostart --launcher `"$folder\$launcher`"" -PassThru }
 try {
     Set-Content "$folder\bad.cmd" "@exit /b 1"
     Set-Content "$folder\closed.cmd" "@exit /b 0"

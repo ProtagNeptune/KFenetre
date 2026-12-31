@@ -11,7 +11,7 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.svnTargets["master"] = "https://github.com/Inokinoki/KFenetre.git"
         self.defaultTarget = "master"
-        self.description = "Plasma shell on Windows: companion/replacement shell integration"
+        self.description = "Plasma shell on Windows: integration with Explorer"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/ecm"] = None

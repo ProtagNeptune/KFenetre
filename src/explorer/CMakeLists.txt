@@ -1,4 +1,4 @@
-# Companion/hide-mode control of Explorer's taskbar (Win32 only).
+# Hybrid Mode and Hidden Mode control of Explorer's taskbar (Win32 only).
 if(WIN32)
     add_library(KFenetreExplorer STATIC taskbar_win.cpp)
     add_library(KFenetre::Explorer ALIAS KFenetreExplorer)

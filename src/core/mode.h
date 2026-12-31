@@ -6,14 +6,15 @@
 namespace kfenetre
 {
 
-/// Shell mode. Companion keeps Explorer running; Replace owns the Winlogon shell.
+/// Hybrid: the Windows taskbar stays, next to the panel of Plasma. Hidden: the Windows taskbar is hidden.
+/// Explorer keeps running in both.
 enum class Mode {
-    Companion,
-    Replace,
+    Hybrid,
+    Hidden,
 };
 
-/// Parses the value of KFENETRE_MODE ("companion" / "replace", case-insensitive).
-/// Anything else (including empty) yields Companion, the safe default.
+/// Parses the value of KFENETRE_MODE ("hybrid" / "hidden", case-insensitive).
+/// Anything else (including empty) yields Hybrid, the safe default.
 Mode parseMode(const std::string &value);
 
 const char *modeName(Mode mode);
@@ -21,10 +22,9 @@ const char *modeName(Mode mode);
 /// Reads KFENETRE_MODE from the process environment.
 Mode currentMode();
 
-/// Full-replacement-only code paths must be gated on this.
-inline bool isReplaceMode()
+inline bool isHiddenMode()
 {
-    return currentMode() == Mode::Replace;
+    return currentMode() == Mode::Hidden;
 }
 
 } // namespace kfenetre

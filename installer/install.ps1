@@ -27,8 +27,8 @@ function New-Link($name, $target, $arguments) {
 }
 $ps = "powershell.exe"
 # English names. The setup program has them in the language of the user (installer\languages.iss).
-New-Link "KFenetre (next to the Windows taskbar)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode companion"
-New-Link "KFenetre (replaces the Windows taskbar)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode hide"
+New-Link "KFenetre (next to the Windows taskbar)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode hybrid"
+New-Link "KFenetre (replaces the Windows taskbar)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode hidden"
 New-Link "KFenetre status and recovery" "$Dest\runtime\bin\kfenetre-ctl.exe" "status"
 # Works with or without a running session, and after a crash: asks the session to stop, then forces the taskbar back.
 New-Link "Restore the Windows taskbar" "$Dest\runtime\bin\kfenetre-ctl.exe" "restore"
@@ -44,4 +44,4 @@ if ($StartAtSignIn) { Write-Host "Start at sign-in: $(& "$Dest\tools\autostart.p
 Write-Host "Installed to $Dest."
 Write-Host "Start a 'KFenetre' entry from the Start Menu. The icon theme is set at the first start; the desktop folder"
 Write-Host "and pinned apps are set by themselves at the second start, and never replace your own settings."
-Write-Host "Hide-mode is reversible: press Ctrl+Alt+Shift+E (session mode) or use 'Restore the Windows taskbar' to bring the normal taskbar back."
+Write-Host "Hidden Mode is reversible: press Ctrl+Alt+Shift+E (session mode) or use 'Restore the Windows taskbar' to bring the normal taskbar back."

@@ -57,8 +57,8 @@ CtlCommand CtlCommand::parse(const std::vector<std::string> &args)
                 return c;
             }
             c.mode = args[++i];
-            if (c.mode != "companion" && c.mode != "hide") {
-                c.error = "unknown mode '" + c.mode + "' (companion|hide)";
+            if (c.mode != "hybrid" && c.mode != "hidden") {
+                c.error = "unknown mode '" + c.mode + "' (hybrid|hidden)";
                 return c;
             }
         } else if (a == "--out" && c.verb == Verb::Dump) {

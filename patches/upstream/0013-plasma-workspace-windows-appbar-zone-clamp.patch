@@ -30,12 +30,12 @@ diff -ru --strip-trailing-cr a/shell/windows/layershell/LayerShellQt/zorder_win.
      SHAppBarMessage(ABM_NEW, &abd);
      abd.rc = rc;
 -    SHAppBarMessage(ABM_QUERYPOS, &abd);
-+    // In replacement mode Explorer's taskbar is hidden but may still be registered as an appbar:
++    // In Hidden Mode Explorer's taskbar is hidden but may still be registered as an appbar:
 +    // do not let ABM_QUERYPOS carve its space out of ours.
 +    static const bool replaceMode = GetEnvironmentVariableW(L"KFENETRE_MODE", nullptr, 0) > 0 && []() {
 +        wchar_t buf[16] = {};
 +        GetEnvironmentVariableW(L"KFENETRE_MODE", buf, 16);
-+        return wcscmp(buf, L"replace") == 0;
++        return wcscmp(buf, L"hidden") == 0;
 +    }();
 +    if (!replaceMode) {
 +        SHAppBarMessage(ABM_QUERYPOS, &abd);

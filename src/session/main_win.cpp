@@ -6,7 +6,7 @@
 //   - launcher:   cmd /c launch-plasmashell.cmd, inside a job object, which lists everything Plasma started.
 //                 Ending the session stops Plasma's own processes; apps opened from Plasma stay open
 //   - watchdog:   exit code != 0 counts as a crash (WatchdogPolicy); too many crashes => Explorer fallback
-//   - hide mode:  Explorer's taskbar is hidden/auto-hidden while Plasma runs, restored afterwards
+//   - Hidden Mode:  Explorer's taskbar is hidden/auto-hidden while Plasma runs, restored afterwards
 //   - sign-in:    with --autostart, Plasma does not start if the last three starts failed (StartGuard)
 //   - recovery:   Ctrl+Alt+Shift+E (RegisterHotKey, works even if Plasma is frozen) or the flag file
 //                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
@@ -379,7 +379,7 @@ bool readNumber(const std::wstring &path, unsigned *number)
     return true;
 }
 
-/// Reads the AppBar state that a hide-mode session wrote. False if there is no usable file.
+/// Reads the AppBar state that a Hidden Mode session wrote. False if there is no usable file.
 bool readTaskbarState(const std::wstring &path, unsigned *state)
 {
     const bool got = readNumber(path, state);
@@ -420,7 +420,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 
     const SessionOptions opts = SessionOptions::parse(args);
     if (opts.help || !opts.error.empty()) {
-        const std::wstring msg = opts.error.empty() ? L"kfenetre-session [--mode companion|hide] [--launcher <launch-plasmashell.cmd>] "
+        const std::wstring msg = opts.error.empty() ? L"kfenetre-session [--mode hybrid|hidden] [--launcher <launch-plasmashell.cmd>] "
                                                       L"[--max-crashes N] [--window SECONDS] [--autostart]\n\nRecovery hotkey: Ctrl+Alt+Shift+E"
                                                     : widen(opts.error);
         MessageBoxW(nullptr, msg.c_str(), L"kfenetre-session", opts.error.empty() ? MB_OK : MB_OK | MB_ICONERROR);
@@ -461,14 +461,14 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     g_endSession.failuresAfterNormalEnd = guard.afterNormalEnd();
     const auto sessionStart = std::chrono::steady_clock::now();
 
-    const bool hide = opts.mode == SessionOptions::Mode::Hide;
-    SetEnvironmentVariableW(L"KFENETRE_MODE", hide ? L"replace" : L"companion");
+    const bool hide = opts.mode == SessionOptions::Mode::Hidden;
+    SetEnvironmentVariableW(L"KFENETRE_MODE", hide ? L"hidden" : L"hybrid");
     const std::wstring flag = state + L"\\restore-explorer.flag";
     DeleteFileW(flag.c_str());
 
     // The recovery hotkey must work no matter what the shell is doing.
     const bool hotkey = RegisterHotKey(nullptr, kHotkeyId, MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_NOREPEAT, 'E') != 0;
-    logf("session start (%s mode), hotkey %s, launcher %s", hide ? "hide" : "companion", hotkey ? "Ctrl+Alt+Shift+E" : "UNAVAILABLE",
+    logf("session start (%s mode), hotkey %s, launcher %s", hide ? "hidden" : "hybrid", hotkey ? "Ctrl+Alt+Shift+E" : "UNAVAILABLE",
          narrow(launcher).c_str());
 
     // Windows ends programs from the highest level (normal programs: 0x280) to the lowest (Explorer). Being among the last
@@ -501,7 +501,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             stateSaved = writeNumber(stateFile, hider.originalState());
         }
     } else if (haveLeftState && kfenetre::explorer::explorerRunning()) {
-        logf("restoring the taskbar state (%u) that an earlier hide-mode session left behind", leftState);
+        logf("restoring the taskbar state (%u) that an earlier Hidden Mode session left behind", leftState);
         kfenetre::explorer::TaskbarHider::applyAppBarState(leftState);
         kfenetre::explorer::TaskbarHider::showAll();
         DeleteFileW(stateFile.c_str());

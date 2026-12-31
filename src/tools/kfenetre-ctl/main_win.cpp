@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // kfenetre-ctl: command line control of a running KFenetre session.
-//   status | start [--mode companion|hide] | stop | restore | dump [--out file]
+//   status | start [--mode hybrid|hidden] | stop | restore | dump [--out file]
 //   notifications [status|on|off|exclude <program>|include <program>]
 #include "ctloptions.h"
 #include "taskbar.h"
@@ -177,7 +177,7 @@ std::string status()
         }
     }
     o << "restore flag: " << (fileExists(state + L"\\restore-explorer.flag") ? "PENDING" : "no") << "\n";
-    o << "saved AppBar state: " << (fileExists(state + L"\\taskbar-state.txt") ? "yes (hide mode active)" : "no") << "\n";
+    o << "saved AppBar state: " << (fileExists(state + L"\\taskbar-state.txt") ? "yes (Hidden Mode active)" : "no") << "\n";
     return o.str();
 }
 
@@ -381,7 +381,7 @@ void help()
 {
     std::printf("kfenetre-ctl <command>\n"
                 "  status                         show session, Explorer and Plasma state\n"
-                "  start [--mode companion|hide]  start kfenetre-session (detached)\n"
+                "  start [--mode hybrid|hidden]  start kfenetre-session (detached)\n"
                 "  stop                           stop the session and bring Explorer back\n"
                 "  restore                        emergency: force Explorer's taskbar back, even without a session\n"
                 "  dump [--out file]              diagnostic report for bug reports\n"

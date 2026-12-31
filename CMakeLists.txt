@@ -17,7 +17,7 @@ option(KFENETRE_WERROR "Treat warnings as errors in KFenetre code" OFF)
 
 # Per-module switches. Win32 modules are only meaningful on Windows.
 option(KFENETRE_BUILD_SESSION "Build kfenetre-session" ON)
-option(KFENETRE_BUILD_EXPLORER "Build companion-mode Explorer control" ${WIN32})
+option(KFENETRE_BUILD_EXPLORER "Build the control of Explorer's taskbar" ${WIN32})
 option(KFENETRE_BUILD_APPBAR "Build AppBar panel placement" ${WIN32})
 option(KFENETRE_BUILD_TASKMANAGER "Build libtaskmanager Windows backend" ${WIN32})
 option(KFENETRE_BUILD_APPS "Build kfenetre-appsync" ${WIN32})

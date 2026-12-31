@@ -9,21 +9,22 @@ int main()
     {
         const auto o = SessionOptions::parse({});
         CHECK(o.error.empty());
-        CHECK(o.mode == SessionOptions::Mode::Companion);
+        CHECK(o.mode == SessionOptions::Mode::Hybrid);
         CHECK(o.maxCrashes == 3);
         CHECK(o.windowSeconds == 30);
         CHECK(!o.autostart);
     }
     {
-        const auto o = SessionOptions::parse({"--mode", "hide", "--launcher", "C:/x/launch.cmd", "--max-crashes", "5", "--window", "60"});
+        const auto o = SessionOptions::parse({"--mode", "hidden", "--launcher", "C:/x/launch.cmd", "--max-crashes", "5", "--window", "60"});
         CHECK(o.error.empty());
-        CHECK(o.mode == SessionOptions::Mode::Hide);
+        CHECK(o.mode == SessionOptions::Mode::Hidden);
         CHECK(o.launcher == "C:/x/launch.cmd");
         CHECK(o.maxCrashes == 5);
         CHECK(o.windowSeconds == 60);
     }
-    CHECK(SessionOptions::parse({"--mode", "hide", "--autostart"}).autostart);
+    CHECK(SessionOptions::parse({"--mode", "hidden", "--autostart"}).autostart);
     CHECK(SessionOptions::parse({"--help"}).help);
+    CHECK(SessionOptions::parse({"--mode", "hybrid"}).error.empty());
     CHECK(!SessionOptions::parse({"--mode", "replace"}).error.empty());
     CHECK(!SessionOptions::parse({"--mode"}).error.empty());
     CHECK(!SessionOptions::parse({"--max-crashes", "0"}).error.empty());

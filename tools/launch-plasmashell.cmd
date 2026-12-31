@@ -1,5 +1,5 @@
 @echo off
-rem KFenetre companion-mode launcher: runs Craft-built plasmashell next to Explorer.
+rem KFenetre Hybrid Mode launcher: runs Craft-built plasmashell next to Explorer.
 rem Stop it with: taskkill /im plasmashell.exe /f   (Explorer is never touched.)
 if not defined CRAFTROOT set "CRAFTROOT=C:\CraftRoot"
 rem packaged layout: <install>\tools next to <install>\runtime
@@ -11,7 +11,7 @@ set QML2_IMPORT_PATH=%CRAFTROOT%\qml
 set XDG_DATA_DIRS=%CRAFTROOT%\bin\data;%CRAFTROOT%\share
 rem Language: Plasma follows the languages and the regional format of Windows, unless plasma-localerc has a choice made in Plasma.
 call "%~dp0language.cmd"
-if not defined KFENETRE_MODE set KFENETRE_MODE=companion
+if not defined KFENETRE_MODE set KFENETRE_MODE=hybrid
 rem First starts: icon theme, then desktop folder and pinned apps once Plasma has made its layout. Runs until it
 rem has finished once, only adds settings that are not there yet, and so never replaces a choice of the user.
 if not exist "%LOCALAPPDATA%\kfenetre\first-run-done" if exist "%~dp0first-run-config.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0first-run-config.ps1" -Auto >nul 2>&1

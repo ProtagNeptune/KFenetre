@@ -1,6 +1,6 @@
 # KFenetre "Explorer hidden" mode (non-persistent, no Winlogon change, no process killing).
 # Explorer keeps running (Windows would respawn it anyway) but its taskbar windows are hidden and its
-# taskbar is set to auto-hide so it releases the work area; Plasma runs with KFENETRE_MODE=replace.
+# taskbar is set to auto-hide so it releases the work area; Plasma runs with KFENETRE_MODE=hidden.
 # Everything is undone when plasmashell exits, never starts within 60 s, or when the flag file
 # %LOCALAPPDATA%\kfenetre\restore-explorer.flag is created. Run in the interactive session.
 $ErrorActionPreference = 'Continue'
@@ -41,11 +41,11 @@ function Restore {
     [TB]::SetState($script:origState)
     [TB]::Show()
 }
-Log 'start (hide mode)'
+Log 'start (Hidden Mode)'
 $script:origState = [TB]::GetState()      # bit0 = autohide, bit1 = always-on-top
 Log "original taskbar state $script:origState"
 [TB]::SetState($script:origState -bor 1)  # auto-hide: releases the work area
-$env:KFENETRE_MODE = 'replace'
+$env:KFENETRE_MODE = 'hidden'
 $p = Start-Process cmd.exe -ArgumentList '/c', "`"$root\launch-plasmashell.cmd`"" -WindowStyle Hidden -PassThru
 $t0 = Get-Date; $seen = $false
 while ($true) {

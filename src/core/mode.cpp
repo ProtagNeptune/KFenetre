@@ -12,12 +12,12 @@ Mode parseMode(const std::string &value)
 {
     std::string v = value;
     std::transform(v.begin(), v.end(), v.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-    return v == "replace" ? Mode::Replace : Mode::Companion;
+    return v == "hidden" ? Mode::Hidden : Mode::Hybrid;
 }
 
 const char *modeName(Mode mode)
 {
-    return mode == Mode::Replace ? "replace" : "companion";
+    return mode == Mode::Hidden ? "hidden" : "hybrid";
 }
 
 Mode currentMode()

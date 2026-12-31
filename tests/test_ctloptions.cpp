@@ -14,11 +14,11 @@ int main()
     CHECK(CtlCommand::parse({"restore"}).verb == Verb::Restore);
     {
         const auto c = CtlCommand::parse({"start"});
-        CHECK(c.verb == Verb::Start && c.error.empty() && c.mode == "companion");
+        CHECK(c.verb == Verb::Start && c.error.empty() && c.mode == "hybrid");
     }
     {
-        const auto c = CtlCommand::parse({"start", "--mode", "hide"});
-        CHECK(c.verb == Verb::Start && c.error.empty() && c.mode == "hide");
+        const auto c = CtlCommand::parse({"start", "--mode", "hidden"});
+        CHECK(c.verb == Verb::Start && c.error.empty() && c.mode == "hidden");
     }
     {
         const auto c = CtlCommand::parse({"dump", "--out", "report.txt"});
@@ -26,8 +26,8 @@ int main()
     }
     CHECK(!CtlCommand::parse({"start", "--mode", "replace"}).error.empty());
     CHECK(!CtlCommand::parse({"start", "--mode"}).error.empty());
-    CHECK(!CtlCommand::parse({"status", "--mode", "hide"}).error.empty()); // --mode is only for start
-    CHECK(!CtlCommand::parse({"dump", "--mode", "hide"}).error.empty());
+    CHECK(!CtlCommand::parse({"status", "--mode", "hidden"}).error.empty()); // --mode is only for start
+    CHECK(!CtlCommand::parse({"dump", "--mode", "hidden"}).error.empty());
     CHECK(!CtlCommand::parse({"frobnicate"}).error.empty());
     {
         const auto c = CtlCommand::parse({"notifications"});

@@ -10,11 +10,11 @@ namespace kfenetre
 /// Command line of kfenetre-session. Pure: parsed from a string list so it is testable anywhere.
 struct SessionOptions {
     enum class Mode {
-        Companion, ///< Explorer's taskbar stays as it is.
-        Hide, ///< Explorer keeps running, its taskbar is hidden (KFENETRE_MODE=replace for Plasma).
+        Hybrid, ///< Explorer's taskbar stays as it is.
+        Hidden, ///< Explorer keeps running, its taskbar is hidden (KFENETRE_MODE=hidden for Plasma).
     };
 
-    Mode mode = Mode::Companion;
+    Mode mode = Mode::Hybrid;
     std::string launcher; ///< launch-plasmashell.cmd; empty = discover next to the executable
     std::size_t maxCrashes = 3;
     int windowSeconds = 30;

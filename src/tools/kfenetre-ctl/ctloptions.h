@@ -21,7 +21,7 @@ struct CtlCommand {
     };
 
     Verb verb = Verb::None;
-    std::string mode = "companion"; ///< start: companion | hide
+    std::string mode = "hybrid"; ///< start: hybrid | hidden
     std::string out; ///< dump: write the report to this file instead of stdout
     std::string action = "status"; ///< notifications: status | on | off | exclude | include
     std::string program; ///< notifications exclude, include: name or AppUserModelID

@@ -266,7 +266,7 @@ cmake -S "$repo\src\toastmirror" -B "$repo\build\toastmirror" -G Ninja -DCMAKE_B
 if (-not $LASTEXITCODE) { cmake --build "$repo\build\toastmirror" }
 if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-toastmirror was not built, Windows notifications cannot be shown in Plasma" }
 else { Copy-Item "$repo\build\toastmirror\kfenetre-toastmirror.exe" "$CraftRoot\bin\" -Force }
-# kfenetre-session (watchdog / hide mode / recovery hotkey), kfenetre-ctl and kfenetre-appsync come from the repository's own CMake build
+# kfenetre-session (watchdog / Hidden Mode / recovery hotkey), kfenetre-ctl and kfenetre-appsync come from the repository's own CMake build
 cmake -S $repo -B "$repo\build\repo" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DKFENETRE_BUILD_TESTS=ON
 cmake --build "$repo\build\repo"
 if ($LASTEXITCODE) { throw "build of kfenetre-session / kfenetre-ctl failed" }

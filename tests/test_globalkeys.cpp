@@ -231,13 +231,13 @@ int main()
     }
     {   // who gets which default
         const auto both = [](int chord) {
-            return belongsToWindows(chord, Mode::Companion) && belongsToWindows(chord, Mode::Replace);
+            return belongsToWindows(chord, Mode::Hybrid) && belongsToWindows(chord, Mode::Hidden);
         };
         const auto neither = [](int chord) {
-            return !belongsToWindows(chord, Mode::Companion) && !belongsToWindows(chord, Mode::Replace);
+            return !belongsToWindows(chord, Mode::Hybrid) && !belongsToWindows(chord, Mode::Hidden);
         };
-        const auto companionOnly = [](int chord) {
-            return belongsToWindows(chord, Mode::Companion) && !belongsToWindows(chord, Mode::Replace);
+        const auto hybridOnly = [](int chord) {
+            return belongsToWindows(chord, Mode::Hybrid) && !belongsToWindows(chord, Mode::Hidden);
         };
         for (const int key : {int('A'), int('D'), int('L'), int('N'), int('R'), int('S'), int('V'), int('X'), int('.'), keys::Tab, keys::Left, keys::Down}) {
             CHECK(both(keys::Meta | key));
@@ -245,9 +245,9 @@ int main()
         CHECK(both(keys::Print));
         CHECK(both(keys::Meta | keys::Shift | 'S'));
         CHECK(both(keys::Control | keys::Alt | keys::Delete));
-        CHECK(companionOnly(keys::Meta | 'E'));
-        CHECK(companionOnly(keys::Meta | 'I'));
-        CHECK(companionOnly(keys::Alt | ' '));
+        CHECK(hybridOnly(keys::Meta | 'E'));
+        CHECK(hybridOnly(keys::Meta | 'I'));
+        CHECK(hybridOnly(keys::Alt | ' '));
         CHECK(neither(keys::MetaKey));
         CHECK(neither(keys::Meta | '1'));
         CHECK(neither(keys::Meta | '9'));

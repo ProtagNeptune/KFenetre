@@ -66,8 +66,8 @@ Type: files; Name: "{group}\Restore Explorer taskbar.lnk"
 Type: files; Name: "{group}\Uninstall KFenetre.lnk"
 
 [Icons]
-Name: "{group}\{cm:StartNextTo}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode companion"; WorkingDir: "{app}"
-Name: "{group}\{cm:StartReplace}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hide"; WorkingDir: "{app}"
+Name: "{group}\{cm:StartNextTo}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hybrid"; WorkingDir: "{app}"
+Name: "{group}\{cm:StartReplace}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hidden"; WorkingDir: "{app}"
 Name: "{group}\{cm:StatusAndRecovery}"; Filename: "cmd.exe"; Parameters: "/k ""{app}\runtime\bin\kfenetre-ctl.exe"" status"; WorkingDir: "{app}"
 ; works with or without a running session, and after a crash: asks the session to stop, then forces the taskbar back
 Name: "{group}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; WorkingDir: "{app}"; Flags: runminimized
@@ -76,8 +76,8 @@ Name: "{group}\{cm:UninstallKFenetre}"; Filename: "{uninstallexe}"
 [Run]
 Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: AppSyncExists
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\gen-start-menu-apps.ps1"""; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: not AppSyncExists
-; hide mode: Plasma is what the user sees, Explorer keeps running underneath
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hide"; Flags: runhidden; Tasks: autostart
+; Hidden Mode: Plasma is what the user sees, Explorer keeps running underneath
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hidden"; Flags: runhidden; Tasks: autostart
 ; the box was unticked. Not in a silent update: it may have been turned on with the script since
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action Off"; Flags: runhidden; Tasks: not autostart; Check: not WizardSilent
 

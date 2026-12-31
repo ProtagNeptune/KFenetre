@@ -6,12 +6,12 @@ It is early software. Try it in a virtual machine first.
 
 ## Modes
 
-- **Companion mode:** Explorer's taskbar stays. Plasma adds its desktop and panel. Today Plasma's panel covers Explorer's taskbar and both show through, so hide mode looks better.
-- **Hide mode:** Explorer's taskbar is hidden while Plasma runs, and comes back when it ends. Nothing is changed for good.
+- **Hybrid Mode:** Explorer's taskbar stays. Plasma adds its desktop and panel. Today Plasma's panel covers Explorer's taskbar and both show through, so Hidden Mode looks better.
+- **Hidden Mode:** Explorer's taskbar is hidden while Plasma runs, and comes back when it ends. Nothing is changed for good.
 
 KFenetre always runs on top of Windows. It does not replace Explorer as the Windows shell.
 
-**Start at sign-in:** tick "Start KFenetre when I sign in" in the installer. It uses hide mode. After three failed starts in a row, KFenetre no longer starts by itself, and you get the normal Windows desktop.
+**Start at sign-in:** tick "Start KFenetre when I sign in" in the installer. It uses Hidden Mode. After three failed starts in a row, KFenetre no longer starts by itself, and you get the normal Windows desktop.
 
 **To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "Restore the Windows taskbar" in the Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
 
@@ -25,7 +25,7 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | --- | --- |
 | Panel, clock, application launcher with search, Windows key | tested |
 | Task manager for Windows apps, Dolphin, system tray with Windows tray icons | tested |
-| Maximized windows stop at the panel; hide mode; recovery hotkey; restart after a crash | tested |
+| Maximized windows stop at the panel; Hidden Mode; recovery hotkey; restart after a crash | tested |
 | Apps opened from Plasma stay open when the session ends | not tested |
 | Fixes for Store apps (focus, icon), tray popup position | not tested |
 | Wallpaper set in Windows, shown on the desktop | not tested |

@@ -6,7 +6,7 @@ State as of 31 December 2026.
 
 | Problem | State |
 | --- | --- |
-| In companion mode, Plasma's panel covers Explorer's taskbar and both show through | changed (patch 0032 puts the panel next to it); not tested |
+| In Hybrid Mode, Plasma's panel covers Explorer's taskbar and both show through | changed (patch 0032 puts the panel next to it); not tested |
 | System Settings had one page and no icons | changed (patches 0018, 0021); not tested |
 | Few widgets; "show desktop", spacer and pager failed to load | changed (0017, 0024, 0026, tray widgets); not tested |
 | No blur, so text behind the launcher showed through | changed (0019, 0020); not tested |
@@ -60,7 +60,7 @@ State as of 31 December 2026.
 - Folders opened from the desktop open in Explorer.
 
 **Keyboard shortcuts**
-- Win opens the launcher and Win+1 to 9 the task manager entries. In companion mode, Win+E, Win+I and Alt+Space stay with Windows; in hide mode they open Dolphin, System Settings and KRunner (not in the build yet). Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not in the build yet). Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
 

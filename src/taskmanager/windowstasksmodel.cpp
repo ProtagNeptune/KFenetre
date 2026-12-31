@@ -659,8 +659,8 @@ public:
         // EnumWindows is top-to-bottom z-order; keep it for StackingOrder
         active = GetForegroundWindow();
 
-        // Shell hook activation events are unreliable when Explorer is not the shell (replacement
-        // mode) or for windows that activate before the hook sees them, so also poll the foreground.
+        // Shell hook activation events can be missed, for example
+        // for windows that activate before the hook sees them, so also poll the foreground.
         auto *poll = new QTimer(q);
         poll->setInterval(500);
         QObject::connect(poll, &QTimer::timeout, q, [this]() {

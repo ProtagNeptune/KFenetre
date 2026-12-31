@@ -38,13 +38,13 @@ constexpr int F4 = 0x01000033;
 ///
 /// Windows keeps snapping, desktops, Task View, lock, clipboard history, emoji, screenshots, search, quick settings,
 /// notifications, Run, the Win+X menu and the magnifier in both modes, because nothing in Plasma replaces them here.
-/// Files (Win+E), settings (Win+I) and the window menu (Alt+Space) go to Plasma in hide mode only.
+/// Files (Win+E), settings (Win+I) and the window menu (Alt+Space) go to Plasma in Hidden Mode only.
 /// Win alone, Win+1 to Win+0 (task manager) and Win+Q (activities; Win+S also searches) always go to Plasma.
 inline bool belongsToWindows(int chord, Mode mode)
 {
     const int mods = chord & keys::Modifiers;
     const int key = chord & ~keys::Modifiers;
-    const bool replace = mode == Mode::Replace;
+    const bool replace = mode == Mode::Hidden;
 
     if (key == keys::Print) {
         return true; // Snipping Tool, with any modifiers

@@ -1,4 +1,4 @@
-plasma-workspace: several screens, mixed scale factors and companion mode (Windows)
+plasma-workspace: several screens, mixed scale factors and Hybrid Mode (Windows)
 
 Traced for a PC with a 1920x1200 main screen at 125 % and two 1080x1920 screens
 at 100 % to its left (negative coordinates).
@@ -22,14 +22,14 @@ shell/windows/layershell (AppBar backend of the panel):
 - Measure the zone clamp of patch 0013 from the edge that ABM_QUERYPOS
   returns, and skip it while the window is still on another monitor.
 - kfenetreTaskbarInset(): the space Explorer's own taskbar takes at one edge of
-  one monitor (Shell_TrayWnd or Shell_SecondaryTrayWnd), 0 in hide mode or when
+  one monitor (Shell_TrayWnd or Shell_SecondaryTrayWnd), 0 in Hidden Mode or when
   the taskbar hides itself.
 
 shell/panelview.cpp:
-- Companion mode: place the panel next to Explorer's taskbar instead of on top
+- Hybrid Mode: place the panel next to Explorer's taskbar instead of on top
   of it (the first VM test showed the panel covering the taskbar), per screen
   and in the logical pixels of that screen. A two-second timer follows a
-  taskbar that appears, goes away or changes size. Nothing changes in hide mode.
+  taskbar that appears, goes away or changes size. Nothing changes in Hidden Mode.
 
 libkworkspace/windows/outputorderwatcher_win.cpp:
 - Order the screens after the primary one by the number in their device name
@@ -119,8 +119,8 @@ index b54acc6..4effb3e 100644
  using namespace Qt::StringLiterals;
  
 +#ifdef Q_OS_WIN
-+// Companion mode on Windows: the height (or width) that Explorer's taskbar takes at the panel's edge of the
-+// panel's screen, in logical pixels of that screen. 0 when there is none, and always 0 in hide mode.
++// Hybrid Mode on Windows: the height (or width) that Explorer's taskbar takes at the panel's edge of the
++// panel's screen, in logical pixels of that screen. 0 when there is none, and always 0 in Hidden Mode.
 +static int explorerTaskbarInset(const QScreen *screen, Plasma::Types::Location location)
 +{
 +    if (!screen) {
@@ -156,7 +156,7 @@ index b54acc6..4effb3e 100644
      connect(&m_unhideTimer, &QTimer::timeout, this, &PanelView::restoreAutoHide);
  
 +#ifdef Q_OS_WIN
-+    // Companion mode: Explorer's taskbar can appear, go away or change size (a screen was added, the user
++    // Hybrid Mode: Explorer's taskbar can appear, go away or change size (a screen was added, the user
 +    // switched its auto-hide on or off). The panel sits next to it, so follow it.
 +    auto *taskbarWatch = new QTimer(this);
 +    taskbarWatch->setInterval(2s);
@@ -184,7 +184,7 @@ index b54acc6..4effb3e 100644
  
      const QRect screenGeometry = m_screenToFollow->geometry();
 +#ifdef Q_OS_WIN
-+    // Companion mode: Explorer's taskbar is shown too. Sit next to it, not on top of it.
++    // Hybrid Mode: Explorer's taskbar is shown too. Sit next to it, not on top of it.
 +    distance += explorerTaskbarInset(m_screenToFollow, containment()->location());
 +#endif
      QRect r(QPoint(0, 0),
@@ -304,13 +304,13 @@ index 38dcd97..1b3f0df 100644
  
 +namespace
 +{
-+// Hide mode ("replace"): Explorer's taskbars are hidden. Companion mode: they stay visible.
++// Hidden Mode ("hidden"): Explorer's taskbars are hidden. Hybrid Mode: they stay visible.
 +bool kfenetreReplaceMode()
 +{
 +    static const bool replace = []() {
 +        wchar_t buf[16] = {};
 +        const DWORD n = GetEnvironmentVariableW(L"KFENETRE_MODE", buf, 16);
-+        return n > 0 && n < 16 && wcscmp(buf, L"replace") == 0;
++        return n > 0 && n < 16 && wcscmp(buf, L"hidden") == 0;
 +    }();
 +    return replace;
 +}
@@ -345,8 +345,8 @@ index 38dcd97..1b3f0df 100644
      }
  }
  
-+// Companion mode: how many physical pixels Explorer's taskbar takes at `edge` (1=top 2=bottom 4=left 8=right)
-+// of the monitor whose top-left corner is (screenX, screenY). 0 in hide mode, when that monitor has no
++// Hybrid Mode: how many physical pixels Explorer's taskbar takes at `edge` (1=top 2=bottom 4=left 8=right)
++// of the monitor whose top-left corner is (screenX, screenY). 0 in Hidden Mode, when that monitor has no
 +// taskbar at that edge, or when the taskbar hides itself. Only looks at windows: it never waits for Explorer.
 +int kfenetreTaskbarInset(int screenX, int screenY, int edge)
 +{
@@ -508,12 +508,12 @@ index 38dcd97..1b3f0df 100644
 -    abd.rc = rc;
 +    SHAppBarMessage(ABM_NEW, &abd); // does nothing when this window is already an AppBar
 +    abd.rc = mi.rcMonitor;
-     // In replacement mode Explorer's taskbar is hidden but may still be registered as an appbar:
+     // In Hidden Mode Explorer's taskbar is hidden but may still be registered as an appbar:
      // do not let ABM_QUERYPOS carve its space out of ours.
 -    static const bool replaceMode = GetEnvironmentVariableW(L"KFENETRE_MODE", nullptr, 0) > 0 && []() {
 -        wchar_t buf[16] = {};
 -        GetEnvironmentVariableW(L"KFENETRE_MODE", buf, 16);
--        return wcscmp(buf, L"replace") == 0;
+-        return wcscmp(buf, L"hidden") == 0;
 -    }();
 -    if (!replaceMode) {
 +    if (!kfenetreReplaceMode()) {
