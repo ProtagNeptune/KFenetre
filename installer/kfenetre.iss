@@ -127,6 +127,7 @@ begin
 end;
 
 // True if Windows trusts the signature of the file and it is the one of the makers of UniGetUI.
+// PSModulePath: started from PowerShell 7, Windows PowerShell would look for its own modules in the wrong place.
 function SignedByDevolutions(const FileName: String): Boolean;
 var
   Name: String;
@@ -135,7 +136,8 @@ begin
   Name := FileName;
   StringChangeEx(Name, '''', '''''', True);
   Result := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-    '-NoProfile -ExecutionPolicy Bypass -Command "$s = Get-AuthenticodeSignature -LiteralPath ''' + Name + '''; ' +
+    '-NoProfile -ExecutionPolicy Bypass -Command "$env:PSModulePath = $PSHOME + ''\Modules''; ' +
+    '$s = Get-AuthenticodeSignature -LiteralPath ''' + Name + '''; ' +
     'if ($s.Status -eq ''Valid'' -and $s.SignerCertificate.Subject -match ''(^|, )O=.?Devolutions Inc\b'') { exit 0 } else { exit 1 }"',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode) and (ResultCode = 0);
 end;
