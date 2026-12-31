@@ -1,0 +1,48 @@
+From: KFenetre
+Subject: [PATCH] Windows: show the window of console programs
+
+PowerShell and the command prompt started from Plasma ran without a window. Upstream handles this only for
+commands that begin with powershell.exe, pwsh.exe or wt.exe, and Start menu entries have the full path.
+
+diff -ruN a/src/gui/kprocessrunner.cpp b/src/gui/kprocessrunner.cpp
+--- a/src/gui/kprocessrunner.cpp	2026-12-31 15:35:20.319905800 +0100
++++ b/src/gui/kprocessrunner.cpp	2026-12-31 15:35:50.159827700 +0100
+@@ -346,8 +346,38 @@
+     startProcess();
+ }
+ 
++#ifdef Q_OS_WIN
++// QProcess hides the console of a console program when the program that starts it has none, so PowerShell, a command
++// prompt or a batch file would run without a window. The programs next to this one stay hidden: they only do a job.
++static bool needsOwnConsole(const KProcess &process)
++{
++    const QStringList command = process.program();
++    // With native arguments KProcess runs the command through cmd.exe itself.
++    if (command.isEmpty() || !process.nativeArguments().isEmpty() || process.createProcessArgumentsModifier()) {
++        return false;
++    }
++    const QFileInfo program(command.constFirst());
++    const QString ownDir = QCoreApplication::applicationDirPath();
++    if (!program.isAbsolute() || program.absolutePath().compare(ownDir, Qt::CaseInsensitive) == 0) {
++        return false;
++    }
++    const std::wstring path = QDir::toNativeSeparators(program.absoluteFilePath()).toStdWString();
++    // "PE" without a Windows version in the high word is a console program or a batch file.
++    const DWORD_PTR type = SHGetFileInfoW(path.c_str(), 0, nullptr, 0, SHGFI_EXETYPE);
++    return LOWORD(type) == 0x4550 && HIWORD(type) == 0;
++}
++#endif
++
+ void ForkingProcessRunner::startProcess()
+ {
++#ifdef Q_OS_WIN
++    if (needsOwnConsole(*m_process)) {
++        m_process->setCreateProcessArgumentsModifier([](QProcess::CreateProcessArguments *args) {
++            args->flags = (args->flags & ~DWORD(CREATE_NO_WINDOW)) | CREATE_NEW_CONSOLE;
++            args->startupInfo->dwFlags &= ~DWORD(STARTF_USESTDHANDLES);
++        });
++    }
++#endif
+     connect(m_process.get(), &QProcess::finished, this, &ForkingProcessRunner::slotProcessExited);
+     connect(m_process.get(), &QProcess::started, this, &ForkingProcessRunner::slotProcessStarted, Qt::QueuedConnection);
+     connect(m_process.get(), &QProcess::errorOccurred, this, &ForkingProcessRunner::slotProcessError);
