@@ -20,7 +20,7 @@ State as of 31 December 2026.
 ## Missing
 
 - Replacing Explorer as the Windows shell.
-- Settings pages for application style, cursors, fonts, sounds, notifications, night light, default apps, autostart, users, region and language.
+- Settings pages for application style, cursors, fonts, sounds, notifications, night light, default apps, autostart, users.
 - Window shadows from Plasma, sliding popup animations.
 - Previews of minimized windows.
 - Notification sounds. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
@@ -61,5 +61,6 @@ State as of 31 December 2026.
 ## Development notes
 
 - A tool that runs in Windows session 0 cannot show anything on the desktop or reserve screen space. Start Plasma in the logged-in user's session.
+- Region & Language: Qt on Windows takes one format for numbers, dates and currency together. If only the formats were changed, some GTK programs started from Plasma may show English.
 - KDE's Craft binary cache has no libplasma, plasma-workspace or plasma-desktop. They are built from source.
 - With Qt's default Windows 11 style, selected items in Dolphin became invisible. `tools\run-kapp.cmd` sets `QT_STYLE_OVERRIDE=windowsvista`. Do not set it for plasmashell: every widget then fails to load.

@@ -48,6 +48,13 @@ $settings = "$CraftRoot\etc\CraftSettings.ini"
 Set-Alias -Name cls -Value Out-Null -Force -Option AllScope -Scope Global
 . "$CraftRoot\craft\craftenv.ps1" *> $null
 
+# While KDE rebuilds its binary cache, its list of packages is missing or incomplete. Fill the gaps with the packages that the
+# last successful build left in the download cache
+Step "Saved packages"
+python "$repo\tools\saved-packages.py" $CraftRoot 2>&1 | Capture
+if ($LASTEXITCODE) { throw "saved-packages.py failed" }
+EndStep
+
 # No unit tests for KDE packages: they only add build time and some need Qt modules the cache lacks (e.g. krunner autotests)
 $bs = "$CraftRoot\etc\BlueprintSettings.ini"
 if (-not (Select-String -Path $bs -Pattern '^\[kde\]\s*$' -Quiet)) { Add-Content $bs "`n[kde]`nbuildTests = False`n" }
@@ -101,7 +108,7 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008", "0045") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still

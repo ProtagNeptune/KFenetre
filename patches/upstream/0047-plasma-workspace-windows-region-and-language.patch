@@ -1,0 +1,1500 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: Region & Language page for Windows
+
+The page in kcms/region_language needs glibc locales, AccountsService and a
+polkit helper. This adds a version for Windows in kcms/region_language/windows,
+built instead of it. It has the same plugin name, metadata and translation
+catalog. The files of the original page are not changed.
+
+- Language: one or more of the languages that have a catalog of the Plasma shell
+  in the package, in order. Saved as LANGUAGE in plasma-localerc.
+- Formats: one choice for numbers, currency, measurements, dates and times. Qt
+  reads only LANG on Windows and ignores LC_NUMERIC, LC_TIME and the others.
+- Data and storage sizes, as on Linux (kdeglobals).
+- "Same as Windows" is the default for the first two. The settings of Windows
+  are never changed; a button opens them.
+
+LANG is saved as "de-DE", not "de_DE.UTF-8". Windows does not know the second
+form, and Qt then keeps the formats of Windows without a warning. The hyphen also
+keeps KI18n from taking the language of the texts from LANG.
+
+The French texts that are new here are added to po/fr/kcm_regionandlang.po.
+
+Credits: the pages and the language names are adapted from the original page by
+Han Young, Sebastian Kügler, Kevin Ottens, Marco Martin, Eike Hein and Harald
+Sitter (KDE, GPL-2.0-or-later and LGPL-3.0-or-later, as in the files).
+
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index da874eb..511123f 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -2,13 +2,14 @@ if(WIN32)
+     # KFenetre: the System Settings pages that make sense next to the Windows shell.
+     # Left out: style (needs Union and kded), cursortheme (X cursor themes), fonts and
+     # kfontinst (fontconfig, X11), notifications and soundtheme (libcanberra), and the
+-    # pages that belong to Windows Settings (users, region, autostart, night light,
+-    # default applications).
++    # pages that belong to Windows Settings (users, autostart, night light, default
++    # applications). Region & Language has a version of its own for Windows.
+     add_subdirectory(desktoptheme)
+     add_subdirectory(colors)
+     add_subdirectory(icons)
+     add_subdirectory(lookandfeel)
+     add_subdirectory(wallpaper)
++    add_subdirectory(region_language/windows)
+     return()
+ endif()
+ 
+diff --git a/kcms/region_language/windows/CMakeLists.txt b/kcms/region_language/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..3c2577e
+--- /dev/null
++++ b/kcms/region_language/windows/CMakeLists.txt
+@@ -0,0 +1,37 @@
++# SPDX-License-Identifier: BSD-2-Clause
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++# KFenetre: the Region & Language page for Windows. It keeps the plugin name, the metadata and the
++# translation catalog of the page in the parent folder, which needs glibc locales, AccountsService
++# and a polkit helper.
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_regionandlang\")
++
++# The metadata file is in the parent folder, so the .desktop file is generated below.
++kcmutils_add_qml_kcm(kcm_regionandlang DISABLE_DESKTOP_FILE_GENERATION)
++target_sources(kcm_regionandlang PRIVATE
++    kcmregionandlang_win.cpp kcmregionandlang_win.h
++    languagemodels_win.cpp languagemodels_win.h
++    formatsmodel_win.cpp formatsmodel_win.h
++    ../binarydialectmodel.cpp ../binarydialectmodel.h
++)
++kconfig_add_kcfg_files(kcm_regionandlang regionandlangsettings_win.kcfgc GENERATE_MOC)
++
++target_link_libraries(kcm_regionandlang PRIVATE
++    Qt::Core
++    Qt::Quick
++    KF6::ConfigCore
++    KF6::ConfigGui
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++)
++
++# Same steps as kcmutils_generate_desktop_file()
++set(_kcm_json ${CMAKE_CURRENT_SOURCE_DIR}/../kcm_regionandlang.json)
++set(_kcm_desktop ${CMAKE_CURRENT_BINARY_DIR}/kcm_regionandlang.desktop)
++add_custom_target(kcm_regionandlang-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator ${_kcm_json} ${_kcm_desktop}
++    DEPENDS ${_kcm_json})
++add_dependencies(kcm_regionandlang kcm_regionandlang-kcm-desktop-gen)
++install(FILES ${_kcm_desktop} DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/region_language/windows/formatsmodel_win.cpp b/kcms/region_language/windows/formatsmodel_win.cpp
+new file mode 100644
+index 0000000..1cc94fa
+--- /dev/null
++++ b/kcms/region_language/windows/formatsmodel_win.cpp
+@@ -0,0 +1,159 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "formatsmodel_win.h"
++
++#include <KLocalizedString>
++
++#include <QStringList>
++
++#include <algorithm>
++#include <array>
++
++#include <qt_windows.h>
++
++using namespace Qt::StringLiterals;
++
++namespace
++{
++/// Null means the user's own regional format, LOCALE_NAME_USER_DEFAULT.
++LPCWSTR windowsName(const QString &name)
++{
++    return name.isEmpty() ? nullptr : reinterpret_cast<LPCWSTR>(name.utf16());
++}
++
++/// Runs a Windows function that fills a buffer and returns the number of characters with the final zero.
++template<typename Function>
++QString readText(Function function)
++{
++    std::array<wchar_t, 256> buffer{};
++    const int length = function(buffer.data(), int(buffer.size()));
++    return length > 1 ? QString::fromWCharArray(buffer.data(), length - 1) : QString();
++}
++
++QString localeInfo(const QString &name, LCTYPE type)
++{
++    return readText([&](wchar_t *buffer, int size) {
++        return GetLocaleInfoEx(windowsName(name), type, buffer, size);
++    });
++}
++
++QString nativeDisplayName(const QString &name)
++{
++    QString text = localeInfo(name, LOCALE_SNATIVEDISPLAYNAME);
++    if (text.isEmpty()) {
++        return name;
++    }
++    text[0] = text[0].toUpper();
++    return text;
++}
++
++BOOL CALLBACK collectLocale(LPWSTR name, DWORD, LPARAM parameter)
++{
++    // Qt can only use a locale that has a number of its own. The others would silently get another format.
++    const LCID id = LocaleNameToLCID(name, 0);
++    if (id != 0 && id != LOCALE_CUSTOM_UNSPECIFIED && id != LOCALE_CUSTOM_DEFAULT) {
++        reinterpret_cast<QStringList *>(parameter)->append(QString::fromWCharArray(name));
++    }
++    return TRUE;
++}
++}
++
++FormatsModel::FormatsModel(QObject *parent)
++    : QAbstractListModel(parent)
++{
++    QStringList names;
++    EnumSystemLocalesEx(collectLocale, LOCALE_SPECIFICDATA, reinterpret_cast<LPARAM>(&names), nullptr);
++
++    m_formats.reserve(names.size() + 1);
++    for (const QString &name : std::as_const(names)) {
++        const QString display = nativeDisplayName(name);
++        const QStringList searched{display, localeInfo(name, LOCALE_SLOCALIZEDDISPLAYNAME), localeInfo(name, LOCALE_SENGLISHDISPLAYNAME), name};
++        m_formats.append(Format{name, display, searched.join(u' ')});
++    }
++    std::ranges::sort(m_formats, [](const Format &a, const Format &b) {
++        return a.displayName.localeAwareCompare(b.displayName) < 0;
++    });
++
++    const QString same = displayName(QString());
++    m_formats.prepend(Format{QString(), same, same});
++}
++
++int FormatsModel::rowCount(const QModelIndex &parent) const
++{
++    return parent.isValid() ? 0 : int(m_formats.size());
++}
++
++QVariant FormatsModel::data(const QModelIndex &index, int role) const
++{
++    if (!checkIndex(index, CheckIndexOption::IndexIsValid)) {
++        return {};
++    }
++    const Format &format = m_formats.at(index.row());
++    switch (role) {
++    case Qt::DisplayRole:
++        return format.displayName;
++    case LocaleName:
++        return format.name;
++    case Example:
++        return example(format.name);
++    case Filter:
++        return format.filter;
++    }
++    return {};
++}
++
++QHash<int, QByteArray> FormatsModel::roleNames() const
++{
++    return {{Qt::DisplayRole, "display"_ba}, {LocaleName, "localeName"_ba}, {Example, "example"_ba}, {Filter, "filter"_ba}};
++}
++
++QString FormatsModel::displayName(const QString &name) const
++{
++    if (name.isEmpty()) {
++        return i18nc("@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)",
++                     "Same as Windows: %1",
++                     nativeDisplayName(QString()));
++    }
++    return nativeDisplayName(name);
++}
++
++QString FormatsModel::example(const QString &name) const
++{
++    const LPCWSTR locale = windowsName(name);
++
++    const QString number = readText([&](wchar_t *buffer, int size) {
++        return GetNumberFormatEx(locale, 0, L"1000.01", nullptr, buffer, size);
++    });
++    const QString currency = readText([&](wchar_t *buffer, int size) {
++        return GetCurrencyFormatEx(locale, 0, L"24.00", nullptr, buffer, size);
++    });
++    const QString measurement = localeInfo(name, LOCALE_IMEASURE) == "1"_L1 ? i18nc("Measurement combobox", "Imperial US") //
++                                                                          : i18nc("Measurement combobox", "Metric");
++    const QString longDate = readText([&](wchar_t *buffer, int size) {
++        return GetDateFormatEx(locale, DATE_LONGDATE, nullptr, nullptr, buffer, size, nullptr);
++    });
++    const QString shortDate = readText([&](wchar_t *buffer, int size) {
++        return GetDateFormatEx(locale, DATE_SHORTDATE, nullptr, nullptr, buffer, size, nullptr);
++    });
++    const QString time = readText([&](wchar_t *buffer, int size) {
++        return GetTimeFormatEx(locale, TIME_NOSECONDS, nullptr, nullptr, buffer, size);
++    });
++
++    const QString separator = u" · "_s;
++    return QStringList{number, currency, measurement}.join(separator) + u'\n' + QStringList{longDate, shortDate, time}.join(separator);
++}
++
++QString FormatsModel::normalizedName(const QString &lang)
++{
++    // Windows does not know names with an encoding ("de_DE.UTF-8"), and KI18n takes the language of the texts
++    // from a name with an underscore. It finds no catalog for "de-DE" and goes on to the languages of Windows.
++    QString name = lang.section(u'.', 0, 0).section(u'@', 0, 0);
++    name.replace(u'_', u'-');
++    return name;
++}
++
++#include "moc_formatsmodel_win.cpp"
+diff --git a/kcms/region_language/windows/formatsmodel_win.h b/kcms/region_language/windows/formatsmodel_win.h
+new file mode 100644
+index 0000000..9187878
+--- /dev/null
++++ b/kcms/region_language/windows/formatsmodel_win.h
+@@ -0,0 +1,47 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QAbstractListModel>
++#include <QList>
++
++/**
++ * The regional formats that Qt can use on Windows.
++ *
++ * Qt turns LANG into a Windows LCID and reads the formats from Windows, so the list and the examples come
++ * from Windows too. The first row is the regional format of Windows itself.
++ */
++class FormatsModel : public QAbstractListModel
++{
++    Q_OBJECT
++public:
++    enum Roles {
++        LocaleName = Qt::UserRole + 1,
++        Example,
++        Filter,
++    };
++    explicit FormatsModel(QObject *parent = nullptr);
++
++    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
++    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
++    QHash<int, QByteArray> roleNames() const override;
++
++    /// Both take a Windows locale name. Empty: the regional format of Windows.
++    QString displayName(const QString &name) const;
++    QString example(const QString &name) const;
++
++    /// "de_DE.UTF-8" to "de-DE"
++    static QString normalizedName(const QString &lang);
++
++private:
++    struct Format {
++        QString name;
++        QString displayName;
++        QString filter;
++    };
++    QList<Format> m_formats;
++};
+diff --git a/kcms/region_language/windows/kcmregionandlang_win.cpp b/kcms/region_language/windows/kcmregionandlang_win.cpp
+new file mode 100644
+index 0000000..8656143
+--- /dev/null
++++ b/kcms/region_language/windows/kcmregionandlang_win.cpp
+@@ -0,0 +1,245 @@
++/*
++    SPDX-FileCopyrightText: 2014 Sebastian Kügler <sebas@kde.org>
++    SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "kcmregionandlang_win.h"
++
++#include "../binarydialectmodel.h"
++#include "formatsmodel_win.h"
++#include "languagemodels_win.h"
++#include "regionandlangsettings_win.h"
++
++#include <KConfigGroup>
++#include <KFormat>
++#include <KLocalizedString>
++#include <KPluginFactory>
++#include <KSharedConfig>
++
++using namespace Qt::StringLiterals;
++
++K_PLUGIN_CLASS_WITH_JSON(KCMRegionAndLang, "../kcm_regionandlang.json")
++
++namespace
++{
++constexpr int DefaultDialect = KFormat::IECBinaryDialect;
++
++int readBinaryDialect()
++{
++    const KConfigGroup group(KSharedConfig::openConfig(u"kdeglobals"_s), u"Locale"_s);
++    const int dialect = group.readEntry("BinaryUnitDialect", DefaultDialect);
++    // -1 is KFormat::DefaultBinaryDialect, which is the same as IEC
++    return dialect < KFormat::IECBinaryDialect || dialect > KFormat::LastBinaryDialect ? DefaultDialect : dialect;
++}
++
++void writeBinaryDialect(int dialect)
++{
++    const KSharedConfigPtr config = KSharedConfig::openConfig(u"kdeglobals"_s);
++    KConfigGroup group(config, u"Locale"_s);
++    if (dialect == DefaultDialect) {
++        group.deleteEntry("BinaryUnitDialect");
++    } else {
++        group.writeEntry("BinaryUnitDialect", dialect);
++    }
++    config->sync();
++}
++}
++
++KCMRegionAndLang::KCMRegionAndLang(QObject *parent, const KPluginMetaData &data)
++    : KQuickManagedConfigModule(parent, data)
++    , m_settings(new RegionAndLangSettings(this))
++    , m_availableLanguages(new AvailableLanguagesModel(this))
++    , m_selectedLanguages(new SelectedLanguagesModel(this))
++    , m_formats(new FormatsModel(this))
++    , m_binaryDialects(new BinaryDialectModel(this))
++{
++    connect(m_settings, &RegionAndLangSettings::languageChanged, this, &KCMRegionAndLang::readLanguages);
++    connect(m_settings, &RegionAndLangSettings::langChanged, this, &KCMRegionAndLang::formatChanged);
++
++    readLanguages();
++    m_binaryDialect = m_savedBinaryDialect = readBinaryDialect();
++}
++
++void KCMRegionAndLang::load()
++{
++    KQuickManagedConfigModule::load();
++    m_savedBinaryDialect = readBinaryDialect();
++    setBinaryDialect(m_savedBinaryDialect);
++    readLanguages();
++    Q_EMIT formatChanged();
++}
++
++void KCMRegionAndLang::save()
++{
++    const bool restartNeeded = m_settings->isSaveNeeded();
++
++    if (m_binaryDialect != m_savedBinaryDialect) {
++        writeBinaryDialect(m_binaryDialect);
++        m_savedBinaryDialect = m_binaryDialect;
++    }
++    KQuickManagedConfigModule::save();
++
++    // KFormat reads the unit of file sizes each time. Only the other two need a new start.
++    if (restartNeeded) {
++        Q_EMIT takeEffectNextTime();
++    }
++    settingsChanged(); // the unit of file sizes is not part of m_settings
++}
++
++void KCMRegionAndLang::defaults()
++{
++    KQuickManagedConfigModule::defaults();
++    setBinaryDialect(DefaultDialect);
++    readLanguages();
++    Q_EMIT formatChanged();
++}
++
++bool KCMRegionAndLang::isSaveNeeded() const
++{
++    return m_binaryDialect != m_savedBinaryDialect;
++}
++
++bool KCMRegionAndLang::isDefaults() const
++{
++    return m_binaryDialect == DefaultDialect;
++}
++
++QAbstractItemModel *KCMRegionAndLang::availableLanguages() const
++{
++    return m_availableLanguages;
++}
++
++QAbstractItemModel *KCMRegionAndLang::selectedLanguages() const
++{
++    return m_selectedLanguages;
++}
++
++QAbstractItemModel *KCMRegionAndLang::formats() const
++{
++    return m_formats;
++}
++
++QAbstractItemModel *KCMRegionAndLang::binaryDialects() const
++{
++    return m_binaryDialects;
++}
++
++bool KCMRegionAndLang::languageFromWindows() const
++{
++    return m_selectedLanguages->languages().isEmpty();
++}
++
++bool KCMRegionAndLang::warnMultipleLanguages() const
++{
++    const QStringList languages = m_selectedLanguages->languages();
++    return languages.size() >= 2 && languages.constFirst().startsWith("en_"_L1);
++}
++
++QString KCMRegionAndLang::languageSummary() const
++{
++    const QStringList languages = m_selectedLanguages->languages();
++    if (languages.isEmpty()) {
++        return i18nc("@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)",
++                     "Same as Windows: %1",
++                     windowsLanguage());
++    }
++    QStringList names;
++    names.reserve(languages.size());
++    for (const QString &code : languages) {
++        names.append(LanguageNames::nativeName(code));
++    }
++    return names.join(", "_L1);
++}
++
++QString KCMRegionAndLang::windowsLanguage() const
++{
++    return m_availableLanguages->windowsLanguageName();
++}
++
++QString KCMRegionAndLang::format() const
++{
++    return FormatsModel::normalizedName(m_settings->lang());
++}
++
++void KCMRegionAndLang::setFormat(const QString &name)
++{
++    if (name == format()) {
++        return;
++    }
++    m_settings->setLang(name);
++}
++
++QString KCMRegionAndLang::formatSummary() const
++{
++    const QString name = format();
++    return m_formats->displayName(name) + u'\n' + m_formats->example(name);
++}
++
++int KCMRegionAndLang::binaryDialect() const
++{
++    return m_binaryDialect;
++}
++
++void KCMRegionAndLang::setBinaryDialect(int dialect)
++{
++    if (dialect == m_binaryDialect || dialect < KFormat::IECBinaryDialect || dialect > KFormat::LastBinaryDialect) {
++        return;
++    }
++    m_binaryDialect = dialect;
++    Q_EMIT binaryDialectChanged();
++    settingsChanged();
++}
++
++QString KCMRegionAndLang::binaryDialectSummary() const
++{
++    const QModelIndex index = m_binaryDialects->index(m_binaryDialect, 0);
++    return index.data(BinaryDialectModel::Description).toString() + u'\n' + index.data(BinaryDialectModel::Example).toString();
++}
++
++void KCMRegionAndLang::addLanguage(const QString &code)
++{
++    m_selectedLanguages->add(code);
++    storeLanguages();
++}
++
++void KCMRegionAndLang::replaceLanguage(int index, const QString &code)
++{
++    m_selectedLanguages->replace(index, code);
++    storeLanguages();
++}
++
++void KCMRegionAndLang::moveLanguage(int from, int to)
++{
++    m_selectedLanguages->move(from, to);
++    storeLanguages();
++}
++
++void KCMRegionAndLang::removeLanguage(int index)
++{
++    m_selectedLanguages->remove(index);
++    storeLanguages();
++}
++
++void KCMRegionAndLang::useWindowsLanguage()
++{
++    m_selectedLanguages->setLanguages({});
++    storeLanguages();
++}
++
++void KCMRegionAndLang::storeLanguages()
++{
++    m_settings->setLanguage(m_selectedLanguages->languages().join(u':'));
++    readLanguages(); // also when an administrator locked the setting and nothing changed
++}
++
++void KCMRegionAndLang::readLanguages()
++{
++    m_selectedLanguages->setLanguages(m_settings->language().split(u':', Qt::SkipEmptyParts));
++    Q_EMIT languageSettingChanged();
++}
++
++#include "kcmregionandlang_win.moc"
++#include "moc_kcmregionandlang_win.cpp"
+diff --git a/kcms/region_language/windows/kcmregionandlang_win.h b/kcms/region_language/windows/kcmregionandlang_win.h
+new file mode 100644
+index 0000000..43a4910
+--- /dev/null
++++ b/kcms/region_language/windows/kcmregionandlang_win.h
+@@ -0,0 +1,98 @@
++/*
++    SPDX-FileCopyrightText: 2014 Sebastian Kügler <sebas@kde.org>
++    SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <KQuickManagedConfigModule>
++
++#include <QAbstractItemModel>
++#include <QString>
++
++class AvailableLanguagesModel;
++class BinaryDialectModel;
++class FormatsModel;
++class RegionAndLangSettings;
++class SelectedLanguagesModel;
++
++/**
++ * Region & Language on Windows.
++ *
++ * The languages go to LANGUAGE, which KI18n reads. The formats go to LANG, which Qt reads on Windows.
++ * Qt ignores LC_NUMERIC, LC_TIME and the other LC_* variables there, so there is one choice for all formats.
++ */
++class KCMRegionAndLang : public KQuickManagedConfigModule
++{
++    Q_OBJECT
++    Q_PROPERTY(QAbstractItemModel *availableLanguages READ availableLanguages CONSTANT)
++    Q_PROPERTY(QAbstractItemModel *selectedLanguages READ selectedLanguages CONSTANT)
++    Q_PROPERTY(QAbstractItemModel *formats READ formats CONSTANT)
++    Q_PROPERTY(QAbstractItemModel *binaryDialects READ binaryDialects CONSTANT)
++
++    Q_PROPERTY(bool languageFromWindows READ languageFromWindows NOTIFY languageSettingChanged)
++    Q_PROPERTY(bool warnMultipleLanguages READ warnMultipleLanguages NOTIFY languageSettingChanged)
++    Q_PROPERTY(QString languageSummary READ languageSummary NOTIFY languageSettingChanged)
++    Q_PROPERTY(QString windowsLanguage READ windowsLanguage CONSTANT)
++
++    Q_PROPERTY(QString format READ format WRITE setFormat NOTIFY formatChanged)
++    Q_PROPERTY(QString formatSummary READ formatSummary NOTIFY formatChanged)
++
++    Q_PROPERTY(int binaryDialect READ binaryDialect WRITE setBinaryDialect NOTIFY binaryDialectChanged)
++    Q_PROPERTY(QString binaryDialectSummary READ binaryDialectSummary NOTIFY binaryDialectChanged)
++
++public:
++    explicit KCMRegionAndLang(QObject *parent, const KPluginMetaData &data);
++
++    void load() override;
++    void save() override;
++    void defaults() override;
++
++    QAbstractItemModel *availableLanguages() const;
++    QAbstractItemModel *selectedLanguages() const;
++    QAbstractItemModel *formats() const;
++    QAbstractItemModel *binaryDialects() const;
++
++    bool languageFromWindows() const;
++    bool warnMultipleLanguages() const;
++    QString languageSummary() const;
++    QString windowsLanguage() const;
++
++    /// A Windows locale name such as "de-DE". Empty: the same as Windows.
++    QString format() const;
++    void setFormat(const QString &name);
++    QString formatSummary() const;
++
++    int binaryDialect() const;
++    void setBinaryDialect(int dialect);
++    QString binaryDialectSummary() const;
++
++    Q_INVOKABLE void addLanguage(const QString &code);
++    Q_INVOKABLE void replaceLanguage(int index, const QString &code);
++    Q_INVOKABLE void moveLanguage(int from, int to);
++    Q_INVOKABLE void removeLanguage(int index);
++    Q_INVOKABLE void useWindowsLanguage();
++
++Q_SIGNALS:
++    void languageSettingChanged();
++    void formatChanged();
++    void binaryDialectChanged();
++    void takeEffectNextTime();
++
++private:
++    bool isSaveNeeded() const override;
++    bool isDefaults() const override;
++    void storeLanguages();
++    void readLanguages();
++
++    RegionAndLangSettings *const m_settings;
++    AvailableLanguagesModel *const m_availableLanguages;
++    SelectedLanguagesModel *const m_selectedLanguages;
++    FormatsModel *const m_formats;
++    BinaryDialectModel *const m_binaryDialects;
++    int m_binaryDialect = 0;
++    int m_savedBinaryDialect = 0;
++};
+diff --git a/kcms/region_language/windows/languagemodels_win.cpp b/kcms/region_language/windows/languagemodels_win.cpp
+new file mode 100644
+index 0000000..9315250
+--- /dev/null
++++ b/kcms/region_language/windows/languagemodels_win.cpp
+@@ -0,0 +1,169 @@
++/*
++    SPDX-FileCopyrightText: 2019 Kevin Ottens <kevin.ottens@enioka.com>
++    SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "languagemodels_win.h"
++
++#include <KLocalizedString>
++
++#include <QLocale>
++#include <QSet>
++
++#include <algorithm>
++
++using namespace Qt::StringLiterals;
++
++QString LanguageNames::nativeName(const QString &code)
++{
++    QString name = QLocale(code).nativeLanguageName();
++    if (name.isEmpty()) {
++        return code;
++    }
++    // QLocale::nativeLanguageName returns sentence case, this looks bad in a list
++    name[0] = name[0].toUpper();
++
++    if (code.contains(u'@')) {
++        return i18nc("%1 is language name, %2 is language code name", "%1 (%2)", name, code);
++    }
++    if (code == "pt_BR"_L1) {
++        return i18nc("%1 is português in system locale name, Brazil is to distinguish European português and Brazilian português", "%1 (Brazil)", name);
++    }
++    return name;
++}
++
++AvailableLanguagesModel::AvailableLanguagesModel(QObject *parent)
++    : QAbstractListModel(parent)
++{
++    QSet<QString> languages = KLocalizedString::availableDomainTranslations("plasmashell");
++    // 'pt' is European Portuguese for gettext and Brazilian Portuguese for QLocale
++    if (languages.remove(u"pt"_s)) {
++        languages.insert(u"pt_PT"_s);
++    }
++    m_languages = languages.values();
++    std::ranges::sort(m_languages, [](const QString &a, const QString &b) {
++        return LanguageNames::nativeName(a).localeAwareCompare(LanguageNames::nativeName(b)) < 0;
++    });
++}
++
++int AvailableLanguagesModel::rowCount(const QModelIndex &parent) const
++{
++    return parent.isValid() ? 0 : int(m_languages.size());
++}
++
++QVariant AvailableLanguagesModel::data(const QModelIndex &index, int role) const
++{
++    if (!checkIndex(index, CheckIndexOption::IndexIsValid)) {
++        return {};
++    }
++    const QString &code = m_languages.at(index.row());
++    switch (role) {
++    case Qt::DisplayRole:
++    case NativeName:
++        return LanguageNames::nativeName(code);
++    case LanguageCode:
++        return code;
++    }
++    return {};
++}
++
++QHash<int, QByteArray> AvailableLanguagesModel::roleNames() const
++{
++    return {{NativeName, "nativeName"_ba}, {LanguageCode, "languageCode"_ba}};
++}
++
++QString AvailableLanguagesModel::windowsLanguageName() const
++{
++    // The list of Windows, in the order in which KI18n tries it when LANGUAGE is not set
++    const QStringList languages = QLocale::system().uiLanguages();
++    for (const QString &tag : languages) {
++        const QString language = tag.section(u'-', 0, 0);
++        const bool available = std::ranges::any_of(m_languages, [&language](const QString &code) {
++            return code == language || (code.startsWith(language) && code.size() > language.size() && !code.at(language.size()).isLetter());
++        });
++        if (available) {
++            return LanguageNames::nativeName(tag);
++        }
++    }
++    return LanguageNames::nativeName(u"en_US"_s);
++}
++
++SelectedLanguagesModel::SelectedLanguagesModel(QObject *parent)
++    : QAbstractListModel(parent)
++{
++}
++
++int SelectedLanguagesModel::rowCount(const QModelIndex &parent) const
++{
++    return parent.isValid() ? 0 : int(m_languages.size());
++}
++
++QVariant SelectedLanguagesModel::data(const QModelIndex &index, int role) const
++{
++    if (role != Qt::DisplayRole || !checkIndex(index, CheckIndexOption::IndexIsValid)) {
++        return {};
++    }
++    return LanguageNames::nativeName(m_languages.at(index.row()));
++}
++
++QStringList SelectedLanguagesModel::languages() const
++{
++    return m_languages;
++}
++
++void SelectedLanguagesModel::setLanguages(const QStringList &languages)
++{
++    if (languages == m_languages) {
++        return;
++    }
++    beginResetModel();
++    m_languages = languages;
++    endResetModel();
++}
++
++void SelectedLanguagesModel::add(const QString &code)
++{
++    if (code.isEmpty() || m_languages.contains(code)) {
++        return;
++    }
++    const int row = int(m_languages.size());
++    beginInsertRows({}, row, row);
++    m_languages.append(code);
++    endInsertRows();
++}
++
++void SelectedLanguagesModel::replace(int index, const QString &code)
++{
++    if (index < 0 || index >= m_languages.size() || code.isEmpty() || m_languages.contains(code)) {
++        return;
++    }
++    m_languages[index] = code;
++    const QModelIndex changed = this->index(index);
++    Q_EMIT dataChanged(changed, changed);
++}
++
++void SelectedLanguagesModel::move(int from, int to)
++{
++    if (from == to || from < 0 || from >= m_languages.size() || to < 0 || to >= m_languages.size()) {
++        return;
++    }
++    // Qt wants the row before which the item goes
++    beginMoveRows({}, from, from, {}, to > from ? to + 1 : to);
++    m_languages.move(from, to);
++    endMoveRows();
++}
++
++void SelectedLanguagesModel::remove(int index)
++{
++    if (index < 0 || index >= m_languages.size()) {
++        return;
++    }
++    beginRemoveRows({}, index, index);
++    m_languages.removeAt(index);
++    endRemoveRows();
++}
++
++#include "moc_languagemodels_win.cpp"
+diff --git a/kcms/region_language/windows/languagemodels_win.h b/kcms/region_language/windows/languagemodels_win.h
+new file mode 100644
+index 0000000..ab30953
+--- /dev/null
++++ b/kcms/region_language/windows/languagemodels_win.h
+@@ -0,0 +1,61 @@
++/*
++    SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QAbstractListModel>
++#include <QStringList>
++
++namespace LanguageNames
++{
++/// The name of a KDE language ("fr", "pt_BR", "sr@latin") in that language.
++QString nativeName(const QString &code);
++}
++
++/// The languages that have a catalog of the Plasma shell in this installation.
++class AvailableLanguagesModel : public QAbstractListModel
++{
++    Q_OBJECT
++public:
++    enum Roles {
++        NativeName = Qt::UserRole + 1,
++        LanguageCode,
++    };
++    explicit AvailableLanguagesModel(QObject *parent = nullptr);
++
++    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
++    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
++    QHash<int, QByteArray> roleNames() const override;
++
++    /// What Plasma uses when no language is chosen here.
++    QString windowsLanguageName() const;
++
++private:
++    QStringList m_languages;
++};
++
++/// The chosen languages, the preferred one first. Empty: the same as Windows.
++class SelectedLanguagesModel : public QAbstractListModel
++{
++    Q_OBJECT
++public:
++    explicit SelectedLanguagesModel(QObject *parent = nullptr);
++
++    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
++    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
++
++    QStringList languages() const;
++    void setLanguages(const QStringList &languages);
++
++    void add(const QString &code);
++    void replace(int index, const QString &code);
++    void move(int from, int to);
++    void remove(int index);
++
++private:
++    QStringList m_languages;
++};
+diff --git a/kcms/region_language/windows/regionandlangsettings_win.kcfg b/kcms/region_language/windows/regionandlangsettings_win.kcfg
+new file mode 100644
+index 0000000..e891bad
+--- /dev/null
++++ b/kcms/region_language/windows/regionandlangsettings_win.kcfg
+@@ -0,0 +1,17 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
++<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
++      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
++      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
++  <!-- The programs that start Plasma put both values in the environment. Empty means the same as Windows. -->
++  <kcfgfile name="plasma-localerc" />
++  <group name="Formats">
++    <entry key="LANG" name="lang" type="String">
++    </entry>
++  </group>
++  <group name="Translations">
++    <entry key="LANGUAGE" name="language" type="String">
++    </entry>
++  </group>
++</kcfg>
+diff --git a/kcms/region_language/windows/regionandlangsettings_win.kcfgc b/kcms/region_language/windows/regionandlangsettings_win.kcfgc
+new file mode 100644
+index 0000000..0744ec5
+--- /dev/null
++++ b/kcms/region_language/windows/regionandlangsettings_win.kcfgc
+@@ -0,0 +1,6 @@
++File=regionandlangsettings_win.kcfg
++ClassName=RegionAndLangSettings
++Mutators=true
++DefaultValueGetters=true
++GenerateProperties=true
++ParentInConstructor=true
+diff --git a/kcms/region_language/windows/ui/BinaryDialectPage.qml b/kcms/region_language/windows/ui/BinaryDialectPage.qml
+new file mode 100644
+index 0000000..0b328e6
+--- /dev/null
++++ b/kcms/region_language/windows/ui/BinaryDialectPage.qml
+@@ -0,0 +1,65 @@
++/*
++  SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++  SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++  SPDX-License-Identifier: LGPL-3.0-or-later
++*/
++import QtQuick
++import QtQuick.Controls as QQC2
++import QtQuick.Layouts
++
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.ScrollViewKCM {
++    title: i18nc("@title:window", "Data and Storage Sizes")
++
++    QQC2.ButtonGroup {
++        id: buttonGroup
++    }
++
++    view: ListView {
++        clip: true
++        model: kcm.binaryDialects
++
++        delegate: QQC2.RadioDelegate {
++            id: binaryDialectDelegate
++
++            required property int index
++            required property string name
++            required property string example
++            required property string description
++
++            width: ListView.view.width
++            Kirigami.Theme.useAlternateBackgroundColor: true
++
++            text: name
++            checked: index === kcm.binaryDialect
++            highlighted: checked || pressed
++            QQC2.ButtonGroup.group: buttonGroup
++
++            contentItem: RowLayout {
++                spacing: Kirigami.Units.smallSpacing
++
++                Kirigami.TitleSubtitle {
++                    id: titleSubtitle
++                    Layout.fillWidth: true
++                    title: binaryDialectDelegate.name
++                    subtitle: binaryDialectDelegate.example
++                    selected: binaryDialectDelegate.highlighted
++                }
++
++                QQC2.Label {
++                    text: binaryDialectDelegate.description
++                    color: titleSubtitle.color
++                    textFormat: Text.PlainText
++                }
++            }
++
++            onClicked: {
++                kcm.binaryDialect = index;
++                kcm.pop();
++            }
++        }
++    }
++}
+diff --git a/kcms/region_language/windows/ui/FormatPage.qml b/kcms/region_language/windows/ui/FormatPage.qml
+new file mode 100644
+index 0000000..4c420bb
+--- /dev/null
++++ b/kcms/region_language/windows/ui/FormatPage.qml
+@@ -0,0 +1,80 @@
++/*
++  SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++  SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++  SPDX-License-Identifier: LGPL-3.0-or-later
++*/
++import QtQuick
++import QtQuick.Controls as QQC2
++import QtQuick.Layouts
++
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++import org.kde.kitemmodels as ItemModels
++
++KCM.ScrollViewKCM {
++    id: formatPage
++
++    title: i18nc("@info:title", "Formats")
++
++    header: Kirigami.SearchField {
++        id: searchField
++    }
++
++    view: ListView {
++        id: formatListView
++
++        clip: true
++        currentIndex: -1
++        model: ItemModels.KSortFilterProxyModel {
++            sourceModel: kcm.formats
++            filterRoleName: "filter"
++            filterString: searchField.text
++            filterCaseSensitivity: Qt.CaseInsensitive
++        }
++
++        delegate: QQC2.ItemDelegate {
++            id: formatDelegate
++
++            required property var model
++
++            width: ListView.view.width
++            text: model.display
++            highlighted: pressed || kcm.format === model.localeName
++
++            Kirigami.Theme.useAlternateBackgroundColor: true
++
++            contentItem: RowLayout {
++                spacing: Kirigami.Units.smallSpacing
++
++                Kirigami.TitleSubtitle {
++                    id: titleSubtitle
++                    Layout.fillWidth: true
++                    title: formatDelegate.model.display
++                    subtitle: formatDelegate.model.example
++                    selected: formatDelegate.highlighted
++                }
++
++                QQC2.Label {
++                    color: formatDelegate.highlighted ? titleSubtitle.color : Kirigami.Theme.disabledTextColor
++                    text: formatDelegate.model.localeName
++                    textFormat: Text.PlainText
++                }
++            }
++
++            onClicked: {
++                kcm.format = model.localeName;
++                kcm.pop();
++            }
++        }
++
++        Kirigami.PlaceholderMessage {
++            anchors.centerIn: parent
++            width: parent.width - (Kirigami.Units.largeSpacing * 4)
++            visible: formatListView.count === 0
++            icon.name: "languages-symbolic"
++            text: i18nc("@info:placeholder", "This system does not include settings for “%1”", searchField.text)
++            explanation: i18nc("@info:usagetip", "Try searching for a nearby region.")
++        }
++    }
++}
+diff --git a/kcms/region_language/windows/ui/LanguagePage.qml b/kcms/region_language/windows/ui/LanguagePage.qml
+new file mode 100644
+index 0000000..85cb873
+--- /dev/null
++++ b/kcms/region_language/windows/ui/LanguagePage.qml
+@@ -0,0 +1,241 @@
++/*
++  SPDX-FileCopyrightText: 2015 Marco Martin <mart@kde.org>
++  SPDX-FileCopyrightText: 2018 Eike Hein <hein@kde.org>
++  SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++  SPDX-FileCopyrightText: 2021 Harald Sitter <sitter@kde.org>
++  SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++  SPDX-License-Identifier: LGPL-3.0-or-later
++*/
++import QtQuick
++import QtQuick.Controls as QQC2
++import QtQuick.Layouts
++
++import org.kde.kirigami as Kirigami
++import org.kde.kirigami.dialogs as KDialogs
++import org.kde.kcmutils as KCM
++import org.kde.kitemmodels as ItemModels
++
++KCM.ScrollViewKCM {
++    id: languagePage
++
++    // The row that the next chosen language replaces, or -1 to add one
++    property int replaceIndex: -1
++
++    title: i18n("Language")
++
++    headerPaddingEnabled: false // Let the InlineMessage touch the edges
++    header: ColumnLayout {
++        spacing: 0
++
++        Kirigami.InlineMessage {
++            text: i18n("Putting any other languages below English will cause undesired behavior in some applications. If you would like to use your system in English, remove all other languages.")
++            Layout.fillWidth: true
++            type: Kirigami.MessageType.Error
++            position: Kirigami.InlineMessage.Position.Header
++            visible: kcm.warnMultipleLanguages
++        }
++
++        QQC2.Label {
++            horizontalAlignment: Qt.AlignHCenter
++            wrapMode: Text.Wrap
++            Layout.fillWidth: true
++            // Equal to the margins removed by disabling header padding
++            Layout.margins: Kirigami.Units.mediumSpacing
++            text: i18n("Add languages in the order you want to see them in your applications.")
++            textFormat: Text.PlainText
++        }
++    }
++
++    view: ListView {
++        id: languageListView
++
++        clip: true
++        model: kcm.selectedLanguages
++
++        delegate: QQC2.ItemDelegate {
++            id: listItem
++
++            required property int index
++            required property var model
++
++            width: ListView.view.width
++            text: model.display
++
++            // There's no click action, so disable the hover effect too
++            background: null
++
++            contentItem: RowLayout {
++                spacing: Kirigami.Units.smallSpacing
++
++                Kirigami.ListItemDragHandle {
++                    listItem: listItem
++                    listView: languageListView
++                    visible: languageListView.count > 1
++                    onMoveRequested: (oldIndex, newIndex) => kcm.moveLanguage(oldIndex, newIndex)
++                }
++
++                QQC2.Label {
++                    Layout.fillWidth: true
++                    text: listItem.text
++                    elide: Text.ElideRight
++                    textFormat: Text.PlainText
++                }
++
++                QQC2.Button {
++                    display: QQC2.AbstractButton.IconOnly
++                    text: i18nc("@info:tooltip", "Change Language")
++                    icon.name: "configure"
++                    QQC2.ToolTip.text: text
++                    QQC2.ToolTip.visible: hovered || activeFocus
++                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++                    onClicked: {
++                        languagePage.replaceIndex = listItem.index;
++                        addLanguagesSheet.titleText = i18nc("@title:window", "Change Language");
++                        addLanguagesSheet.open();
++                    }
++                }
++                QQC2.Button {
++                    enabled: listItem.index > 0
++                    visible: languageListView.count > 1
++                    display: QQC2.AbstractButton.IconOnly
++                    text: i18nc("@info:tooltip", "Move to top")
++                    icon.name: "go-top"
++                    QQC2.ToolTip.text: text
++                    QQC2.ToolTip.visible: hovered || activeFocus
++                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++                    onClicked: kcm.moveLanguage(listItem.index, 0)
++                }
++                QQC2.Button {
++                    display: QQC2.AbstractButton.IconOnly
++                    text: i18nc("@info:tooltip", "Remove")
++                    icon.name: "edit-delete"
++                    QQC2.ToolTip.text: text
++                    QQC2.ToolTip.visible: hovered || activeFocus
++                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++                    onClicked: kcm.removeLanguage(listItem.index)
++                }
++            }
++        }
++
++        Kirigami.PlaceholderMessage {
++            anchors.centerIn: parent
++            width: parent.width - (Kirigami.Units.largeSpacing * 4)
++            visible: kcm.languageFromWindows
++            icon.name: "languages-symbolic"
++            text: kcm.languageSummary
++        }
++    }
++
++    footer: RowLayout {
++        spacing: Kirigami.Units.smallSpacing
++
++        Item {
++            Layout.fillWidth: true
++        }
++        QQC2.Button {
++            enabled: !kcm.languageFromWindows
++            text: i18nc("@action:button", "Same as Windows")
++            icon.name: "edit-undo"
++            onClicked: kcm.useWindowsLanguage()
++        }
++        QQC2.Button {
++            text: i18nc("@action:button", "Add More…")
++            icon.name: "list-add"
++            onClicked: {
++                languagePage.replaceIndex = -1;
++                addLanguagesSheet.open();
++            }
++        }
++    }
++
++    Kirigami.Dialog {
++        id: addLanguagesSheet
++
++        property string titleText: i18nc("@title:window", "Add Languages")
++
++        parent: languagePage
++        title: titleText
++        preferredWidth: 18 * Kirigami.Units.gridUnit
++        implicitHeight: Math.round(parent.height * 0.8)
++
++        header: KDialogs.DialogHeader {
++            dialog: addLanguagesSheet
++
++            contentItem: ColumnLayout {
++                spacing: Kirigami.Units.smallSpacing
++
++                KDialogs.DialogHeaderTopContent {
++                    dialog: addLanguagesSheet
++                }
++
++                Kirigami.SearchField {
++                    id: searchField
++                    Layout.fillWidth: true
++                    focus: true
++                    Keys.onDownPressed: event => {
++                        availableLanguagesList.currentIndex = 0;
++                        availableLanguagesList.forceActiveFocus(Qt.TabFocusReason);
++                    }
++                }
++            }
++        }
++
++        onOpened: searchField.forceActiveFocus(Qt.PopupFocusReason)
++        onClosed: {
++            titleText = i18nc("@title:window", "Add Languages");
++            searchField.clear();
++        }
++
++        ListView {
++            id: availableLanguagesList
++
++            model: ItemModels.KSortFilterProxyModel {
++                sourceModel: kcm.availableLanguages
++                filterString: searchField.text
++                filterRoleName: "nativeName"
++                filterCaseSensitivity: Qt.CaseInsensitive
++            }
++
++            delegate: QQC2.ItemDelegate {
++                id: languageItem
++
++                required property int index
++                required property string nativeName
++                required property string languageCode
++
++                function chooseLanguage() {
++                    if (languagePage.replaceIndex >= 0) {
++                        kcm.replaceLanguage(languagePage.replaceIndex, languageCode);
++                        languagePage.replaceIndex = -1;
++                    } else {
++                        kcm.addLanguage(languageCode);
++                    }
++                    addLanguagesSheet.close();
++                }
++
++                width: ListView.view.width
++                text: nativeName
++
++                onClicked: chooseLanguage()
++                Keys.onPressed: event => {
++                    if (event.key === Qt.Key_Enter || event.key === Qt.Key_Return) {
++                        event.accepted = true;
++                        chooseLanguage();
++                    } else if (event.key === Qt.Key_Up && index === 0) {
++                        event.accepted = true;
++                        searchField.forceActiveFocus(Qt.TabFocusReason);
++                    }
++                }
++            }
++
++            Kirigami.PlaceholderMessage {
++                anchors.centerIn: parent
++                width: parent.width - (Kirigami.Units.largeSpacing * 4)
++                visible: availableLanguagesList.count === 0
++                icon.name: "languages-symbolic"
++                text: i18nc("@info:placeholder", "This system does not include “%1”", searchField.text)
++            }
++        }
++    }
++}
+diff --git a/kcms/region_language/windows/ui/main.qml b/kcms/region_language/windows/ui/main.qml
+new file mode 100644
+index 0000000..e4808e9
+--- /dev/null
++++ b/kcms/region_language/windows/ui/main.qml
+@@ -0,0 +1,105 @@
++/*
++  SPDX-FileCopyrightText: 2021 Han Young <hanyoung@protonmail.com>
++  SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++  SPDX-License-Identifier: LGPL-3.0-or-later
++*/
++import QtQuick
++import QtQuick.Controls as QQC2
++import QtQuick.Layouts
++
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.ScrollViewKCM {
++    id: root
++
++    implicitHeight: Kirigami.Units.gridUnit * 30
++    implicitWidth: Kirigami.Units.gridUnit * 30
++
++    actions: [
++        Kirigami.Action {
++            icon.name: "preferences-desktop-locale"
++            text: i18nc("@action:button", "Open the Windows Settings…")
++            onTriggered: Qt.openUrlExternally("ms-settings:regionlanguage")
++        }
++    ]
++
++    headerPaddingEnabled: false // Let the InlineMessage touch the edges
++    header: Kirigami.InlineMessage {
++        id: takeEffectNextTimeMsg
++
++        type: Kirigami.MessageType.Information
++        position: Kirigami.InlineMessage.Position.Header
++        showCloseButton: true
++
++        text: i18nc("@info", "Changes will take effect the next time Plasma starts.")
++    }
++
++    Connections {
++        target: kcm
++        function onTakeEffectNextTime() {
++            takeEffectNextTimeMsg.visible = true;
++        }
++    }
++
++    view: ListView {
++        clip: true
++        model: [
++            {
++                title: i18nc("@info:title", "Language"),
++                summary: kcm.languageSummary,
++                page: "LanguagePage.qml"
++            },
++            {
++                title: i18nc("@info:title", "Formats"),
++                summary: kcm.formatSummary,
++                page: "FormatPage.qml"
++            },
++            {
++                title: i18nc("@info:title", "Data and Storage Sizes"),
++                summary: kcm.binaryDialectSummary,
++                page: "BinaryDialectPage.qml"
++            }
++        ]
++
++        delegate: QQC2.ItemDelegate {
++            id: optionDelegate
++
++            required property var modelData
++
++            width: ListView.view.width
++            text: modelData.title
++
++            Kirigami.Theme.useAlternateBackgroundColor: true
++
++            // No hover effects wanted here
++            hoverEnabled: false
++            highlighted: false
++            down: false
++
++            contentItem: RowLayout {
++                spacing: Kirigami.Units.smallSpacing
++
++                Kirigami.TitleSubtitle {
++                    Layout.fillWidth: true
++                    title: optionDelegate.modelData.title
++                    subtitle: optionDelegate.modelData.summary
++                }
++
++                QQC2.Button {
++                    text: i18nc("@action:button for change the locale used", "Modify…")
++                    icon.name: "edit-entry"
++                    onClicked: {
++                        const page = optionDelegate.modelData.page;
++                        // remove the excess pages before pushing new page
++                        while (kcm.depth > 1) {
++                            kcm.pop();
++                        }
++                        kcm.push(page);
++                    }
++                }
++            }
++        }
++    }
++}
+diff --git a/po/fr/kcm_regionandlang.po b/po/fr/kcm_regionandlang.po
+index 509a20c..e09c063 100644
+--- a/po/fr/kcm_regionandlang.po
++++ b/po/fr/kcm_regionandlang.po
+@@ -665,6 +665,40 @@ msgctxt "@info:usagetip"
+ msgid "Try searching for a nearby region."
+ msgstr "Essayez de rechercher une région à proximité."
+ 
++#. KFenetre: texts of the Windows version of this page
++#: windows/formatsmodel_win.cpp windows/kcmregionandlang_win.cpp
++#, kde-format
++msgctxt ""
++"@info the setting follows Windows, %1 is a language such as Français or a "
++"format such as Français (France)"
++msgid "Same as Windows: %1"
++msgstr "Identique à Windows : %1"
++
++#: windows/ui/LanguagePage.qml
++#, kde-format
++msgctxt "@action:button"
++msgid "Same as Windows"
++msgstr "Identique à Windows"
++
++#: windows/ui/main.qml windows/ui/FormatPage.qml
++#, kde-format
++msgctxt "@info:title"
++msgid "Formats"
++msgstr "Formats"
++
++#: windows/ui/main.qml
++#, kde-format
++msgctxt "@action:button"
++msgid "Open the Windows Settings…"
++msgstr "Ouvrir les Paramètres de Windows…"
++
++#: windows/ui/main.qml
++#, kde-format
++msgctxt "@info"
++msgid "Changes will take effect the next time Plasma starts."
++msgstr ""
++"Les modifications seront prises en compte au prochain démarrage de Plasma."
++
+ #~ msgid ""
+ #~ "You can configure the formats used for time, dates, money and other "
+ #~ "numbers here."
