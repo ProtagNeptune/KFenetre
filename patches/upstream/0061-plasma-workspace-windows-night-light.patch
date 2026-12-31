@@ -1,0 +1,2728 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: Night Light page for Windows
+
+The page in kcms/nightlight talks to KWin, which does not exist on Windows.
+This adds a version in kcms/nightlight/windows that controls Night light of
+Windows itself. It has the same plugin name, metadata and translation catalog.
+The files of the original page are not changed.
+
+- Switching times: always off, always on, sunrise and sunset, custom times.
+- On or off now, while a schedule runs.
+- Color temperature, 1200 to 6500 K as in Windows.
+
+Windows has no function for this. It keeps the state in two binary values of the
+current user (CloudStore, Bond Compact Binary version 1), and explorer.exe
+applies a newer value. nightlightrecord.* reads every byte, changes only the
+wanted fields and keeps the unknown ones. nightlightcontrol.* gives the new value
+a newer time, reads it again, and puts the old content back if it is damaged.
+Both have no Qt and no Windows headers and are tested in tests/test_nightlight.cpp.
+
+It writes only on builds 22631, 26100 and 26300 (25H2, build 26200, is read-only until tested), and only if the values are
+the known ones. Otherwise the page shows what it could read, with a button that
+opens Windows Settings. It never writes to the copies "per device".
+
+Sources for the format and the behavior (no code was taken from them):
+- learn.microsoft.com/windows/apps/develop/settings/settings-common (names and
+  types of the fields)
+- github.com/kvnxiao/win-nightlight-cli, docs/nightlight-registry-format.md and
+  probes/timestamp-rewind (measured on build 26300)
+- github.com/Enyium/sem-reg-rs, github.com/zomfg/NightLightLibrary
+- github.com/patbaumgartner/beam-windows, github.com/alchemyyy/TrayAppDotNET
+
+Credits: the page is adapted from kcms/nightlight by Roman Gilg, Bharadwaj Raju
+and Ismael Asensio, and the time field from kcms/nighttime by Vlad Zahorodnii
+(KDE, GPL-2.0-or-later).
+
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index 025b180..8c8e822 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -2,10 +2,9 @@ if(WIN32)
+     # KFenetre: the System Settings pages that make sense next to the Windows shell.
+     # Left out: kfontinst (fontconfig, X11).
+     # style, fonts, notifications and region_language have parts or versions for Windows.
+-    # windowslink has pages that only open Windows Settings.
+     add_subdirectory(desktoptheme)
+     add_subdirectory(notifications)
+-    add_subdirectory(windowslink)
++    add_subdirectory(nightlight/windows)
+     add_subdirectory(cursortheme/windows)
+     add_subdirectory(soundtheme/windows)
+     add_subdirectory(autostart/windows)
+diff --git a/kcms/nightlight/windows/CMakeLists.txt b/kcms/nightlight/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..e889bf1
+--- /dev/null
++++ b/kcms/nightlight/windows/CMakeLists.txt
+@@ -0,0 +1,35 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++# KFenetre: the Night Light page for Windows. It changes Night light of Windows itself.
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_nightlight\")
++
++kcmutils_add_qml_kcm(kcm_nightlight DISABLE_DESKTOP_FILE_GENERATION
++    SOURCES
++        kcmnightlight_win.cpp
++        nightlightcontrol.cpp
++        nightlightcontrol.h
++        nightlightrecord.cpp
++        nightlightrecord.h
++        nightlightregistry_win.cpp
++        nightlightregistry_win.h
++)
++target_link_libraries(kcm_nightlight PRIVATE
++    Qt::Core
++    Qt::Gui
++    Qt::Qml
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++    advapi32
++)
++
++# Generate the desktop file from the shared, translated metadata.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../kcm_nightlight.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_nightlight.desktop")
++add_custom_target(kcm_nightlight-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_nightlight kcm_nightlight-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/nightlight/windows/kcmnightlight_win.cpp b/kcms/nightlight/windows/kcmnightlight_win.cpp
+new file mode 100644
+index 0000000..4b285db
+--- /dev/null
++++ b/kcms/nightlight/windows/kcmnightlight_win.cpp
+@@ -0,0 +1,416 @@
++/*
++    SPDX-FileCopyrightText: 2017 Roman Gilg <subdiff@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "nightlightcontrol.h"
++#include "nightlightregistry_win.h"
++
++#include <KPluginFactory>
++#include <KPluginMetaData>
++#include <KQuickConfigModule>
++
++#include <QGuiApplication>
++#include <QMetaObject>
++#include <QThreadPool>
++
++namespace NightLight = kfenetre::nightlight;
++
++class KCMNightLightWindows : public KQuickConfigModule
++{
++    Q_OBJECT
++
++    Q_PROPERTY(Access access READ access NOTIFY valuesChanged)
++    Q_PROPERTY(bool busy READ isBusy NOTIFY busyChanged)
++    Q_PROPERTY(bool saveFailed READ saveFailed NOTIFY saveFailedChanged)
++
++    Q_PROPERTY(Mode mode READ mode WRITE setMode NOTIFY valuesChanged)
++    Q_PROPERTY(bool activeNow READ isActiveNow WRITE setActiveNow NOTIFY valuesChanged)
++    Q_PROPERTY(bool activeNowVisible READ isActiveNowVisible NOTIFY valuesChanged)
++    Q_PROPERTY(int temperature READ temperature WRITE setTemperature NOTIFY valuesChanged)
++    // Minutes since midnight
++    Q_PROPERTY(int switchOnTime READ switchOnTime WRITE setSwitchOnTime NOTIFY valuesChanged)
++    Q_PROPERTY(int switchOffTime READ switchOffTime WRITE setSwitchOffTime NOTIFY valuesChanged)
++    Q_PROPERTY(int sunsetTime READ sunsetTime NOTIFY valuesChanged)
++    Q_PROPERTY(int sunriseTime READ sunriseTime NOTIFY valuesChanged)
++
++    Q_PROPERTY(int minimumTemperature READ minimumTemperature CONSTANT)
++    Q_PROPERTY(int maximumTemperature READ maximumTemperature CONSTANT)
++    Q_PROPERTY(int defaultTemperature READ defaultTemperature CONSTANT)
++    Q_PROPERTY(int defaultSwitchOnTime READ defaultSwitchOnTime CONSTANT)
++    Q_PROPERTY(int defaultSwitchOffTime READ defaultSwitchOffTime CONSTANT)
++
++public:
++    /// In the order of the list on the page
++    enum Mode {
++        AlwaysOff,
++        AlwaysOn,
++        SunsetToSunrise,
++        CustomTimes,
++    };
++    Q_ENUM(Mode)
++
++    enum Access {
++        Writable,
++        ReadOnly,
++        NotUsedYet,
++        NotAvailable,
++        Unknown,
++    };
++    Q_ENUM(Access)
++
++    KCMNightLightWindows(QObject *parent, const KPluginMetaData &data)
++        : KQuickConfigModule(parent, data)
++    {
++        setButtons(NoAdditionalButton);
++        // One change after the other
++        m_worker.setMaxThreadCount(1);
++
++        // Windows switches the light by itself, and its own settings can be open next to this page
++        connect(qGuiApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
++            if (state == Qt::ApplicationActive && !m_busy && !needsSave()) {
++                readValues();
++            }
++        });
++    }
++
++    ~KCMNightLightWindows() override
++    {
++        // The worker uses this object
++        m_worker.waitForDone();
++    }
++
++    Access access() const
++    {
++        return m_access;
++    }
++
++    bool isBusy() const
++    {
++        return m_busy;
++    }
++
++    bool saveFailed() const
++    {
++        return m_saveFailed;
++    }
++
++    Mode mode() const
++    {
++        return m_values.mode;
++    }
++
++    void setMode(Mode mode)
++    {
++        if (!canEdit() || m_values.mode == mode) {
++            return;
++        }
++        m_values.mode = mode;
++        valuesEdited();
++    }
++
++    bool isActiveNow() const
++    {
++        return m_values.activeNow;
++    }
++
++    void setActiveNow(bool active)
++    {
++        if (!canEdit() || m_values.activeNow == active) {
++            return;
++        }
++        m_values.activeNow = active;
++        valuesEdited();
++    }
++
++    /// Only while a schedule runs and stays as it is: Windows itself switches when it changes.
++    bool isActiveNowVisible() const
++    {
++        return isScheduled(m_values.mode) && m_values.mode == m_loaded.mode;
++    }
++
++    int temperature() const
++    {
++        return m_values.temperature;
++    }
++
++    void setTemperature(int temperature)
++    {
++        temperature = qBound(minimumTemperature(), temperature, maximumTemperature());
++        if (!canEdit() || m_values.temperature == temperature) {
++            return;
++        }
++        m_values.temperature = temperature;
++        valuesEdited();
++    }
++
++    int switchOnTime() const
++    {
++        return m_values.switchOn;
++    }
++
++    void setSwitchOnTime(int minutes)
++    {
++        if (!canEdit() || minutes < 0 || minutes >= MinutesPerDay || m_values.switchOn == minutes) {
++            return;
++        }
++        m_values.switchOn = minutes;
++        valuesEdited();
++    }
++
++    int switchOffTime() const
++    {
++        return m_values.switchOff;
++    }
++
++    void setSwitchOffTime(int minutes)
++    {
++        if (!canEdit() || minutes < 0 || minutes >= MinutesPerDay || m_values.switchOff == minutes) {
++            return;
++        }
++        m_values.switchOff = minutes;
++        valuesEdited();
++    }
++
++    int sunsetTime() const
++    {
++        return toMinutes(m_snapshot.settings.sunset);
++    }
++
++    int sunriseTime() const
++    {
++        return toMinutes(m_snapshot.settings.sunrise);
++    }
++
++    static int minimumTemperature()
++    {
++        return NightLight::MinimumKelvin;
++    }
++
++    static int maximumTemperature()
++    {
++        return NightLight::MaximumKelvin;
++    }
++
++    // What Windows uses before the first change
++    static int defaultTemperature()
++    {
++        return 4000;
++    }
++
++    static int defaultSwitchOnTime()
++    {
++        return 21 * 60;
++    }
++
++    static int defaultSwitchOffTime()
++    {
++        return 7 * 60;
++    }
++
++    void load() override
++    {
++        setSaveFailed(false);
++        // While a change is written, its end reads everything again
++        if (!m_busy) {
++            readValues();
++        }
++    }
++
++    void save() override
++    {
++        if (!canEdit()) {
++            return;
++        }
++        const NightLight::Change change = wantedChange();
++        setSaveFailed(false);
++        setBusy(true);
++        setNeedsSave(false);
++
++        // This waits for Windows, so not here
++        m_worker.start([this, change] {
++            const bool ok = m_control.apply(change);
++            QMetaObject::invokeMethod(
++                this,
++                [this, ok] {
++                    setBusy(false);
++                    readValues();
++                    setSaveFailed(!ok);
++                },
++                Qt::QueuedConnection);
++        });
++    }
++
++    void defaults() override
++    {
++        if (!canEdit()) {
++            return;
++        }
++        m_values.mode = AlwaysOff;
++        m_values.temperature = defaultTemperature();
++        m_values.switchOn = defaultSwitchOnTime();
++        m_values.switchOff = defaultSwitchOffTime();
++        valuesEdited();
++    }
++
++Q_SIGNALS:
++    void valuesChanged();
++    void busyChanged();
++    void saveFailedChanged();
++
++private:
++    static constexpr int MinutesPerDay = 24 * 60;
++
++    struct Values {
++        Mode mode = AlwaysOff;
++        bool activeNow = false;
++        int temperature = 4000;
++        int switchOn = 0;
++        int switchOff = 0;
++    };
++
++    static bool isScheduled(Mode mode)
++    {
++        return mode == SunsetToSunrise || mode == CustomTimes;
++    }
++
++    static int toMinutes(const NightLight::Time &time)
++    {
++        return time.hour * 60 + time.minute;
++    }
++
++    static NightLight::Time toTime(int minutes)
++    {
++        NightLight::Time time;
++        time.hour = minutes / 60;
++        time.minute = minutes % 60;
++        return time;
++    }
++
++    static Access toAccess(NightLight::Access access)
++    {
++        switch (access) {
++        case NightLight::Access::Writable:
++            return Writable;
++        case NightLight::Access::ReadOnly:
++            return ReadOnly;
++        case NightLight::Access::NotUsedYet:
++            return NotUsedYet;
++        case NightLight::Access::NotAvailable:
++            return NotAvailable;
++        case NightLight::Access::Unknown:
++            break;
++        }
++        return Unknown;
++    }
++
++    bool canEdit() const
++    {
++        return m_access == Writable && !m_busy;
++    }
++
++    /// Never while the worker runs: it uses the same object.
++    void readValues()
++    {
++        m_snapshot = m_control.read();
++        m_access = toAccess(m_snapshot.access);
++
++        const NightLight::Settings &settings = m_snapshot.settings;
++        if (settings.scheduled) {
++            m_loaded.mode = settings.sunsetToSunrise ? SunsetToSunrise : CustomTimes;
++        } else {
++            m_loaded.mode = m_snapshot.state.on ? AlwaysOn : AlwaysOff;
++        }
++        m_loaded.activeNow = m_snapshot.state.on;
++        m_loaded.temperature = settings.kelvin.value_or(defaultTemperature());
++        m_loaded.switchOn = toMinutes(settings.switchOn);
++        m_loaded.switchOff = toMinutes(settings.switchOff);
++        m_values = m_loaded;
++
++        setButtons(m_access == Writable ? Apply | Default : Buttons(NoAdditionalButton));
++        valuesEdited();
++    }
++
++    NightLight::Change wantedChange() const
++    {
++        const NightLight::Settings &settings = m_snapshot.settings;
++        const bool scheduled = isScheduled(m_values.mode);
++
++        NightLight::Change change;
++        if (scheduled != settings.scheduled) {
++            change.scheduled = scheduled;
++        }
++        if (scheduled && (m_values.mode == SunsetToSunrise) != settings.sunsetToSunrise) {
++            change.sunsetToSunrise = m_values.mode == SunsetToSunrise;
++        }
++        if (m_values.switchOn != m_loaded.switchOn) {
++            change.switchOn = toTime(m_values.switchOn);
++        }
++        if (m_values.switchOff != m_loaded.switchOff) {
++            change.switchOff = toTime(m_values.switchOff);
++        }
++        if (m_values.temperature != m_loaded.temperature) {
++            change.kelvin = m_values.temperature;
++        }
++        if (!scheduled) {
++            change.on = m_values.mode == AlwaysOn;
++        } else if (isActiveNowVisible() && m_values.activeNow != m_loaded.activeNow) {
++            change.on = m_values.activeNow;
++        }
++        return change;
++    }
++
++    bool isChanged() const
++    {
++        return m_values.mode != m_loaded.mode || m_values.temperature != m_loaded.temperature || m_values.switchOn != m_loaded.switchOn
++            || m_values.switchOff != m_loaded.switchOff || (isActiveNowVisible() && m_values.activeNow != m_loaded.activeNow);
++    }
++
++    bool isDefault() const
++    {
++        return m_values.mode == AlwaysOff && m_values.temperature == defaultTemperature() && m_values.switchOn == defaultSwitchOnTime()
++            && m_values.switchOff == defaultSwitchOffTime();
++    }
++
++    void valuesEdited()
++    {
++        const bool writable = m_access == Writable;
++        setNeedsSave(writable && isChanged());
++        setRepresentsDefaults(!writable || isDefault());
++        Q_EMIT valuesChanged();
++    }
++
++    void setBusy(bool busy)
++    {
++        if (m_busy != busy) {
++            m_busy = busy;
++            Q_EMIT busyChanged();
++        }
++    }
++
++    void setSaveFailed(bool failed)
++    {
++        if (m_saveFailed != failed) {
++            m_saveFailed = failed;
++            Q_EMIT saveFailedChanged();
++        }
++    }
++
++    NightLight::RegistryStore m_store;
++    NightLight::Control m_control{m_store};
++    NightLight::Snapshot m_snapshot;
++
++    Values m_loaded;
++    Values m_values;
++    Access m_access = Unknown;
++    bool m_busy = false;
++    bool m_saveFailed = false;
++
++    QThreadPool m_worker;
++};
++
++K_PLUGIN_CLASS_WITH_JSON(KCMNightLightWindows, "../kcm_nightlight.json")
++
++#include "kcmnightlight_win.moc"
+diff --git a/kcms/nightlight/windows/nightlightcontrol.cpp b/kcms/nightlight/windows/nightlightcontrol.cpp
+new file mode 100644
+index 0000000..2a86e81
+--- /dev/null
++++ b/kcms/nightlight/windows/nightlightcontrol.cpp
+@@ -0,0 +1,288 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "nightlightcontrol.h"
++
++#include <algorithm>
++#include <iterator>
++
++namespace kfenetre::nightlight
++{
++
++namespace
++{
++
++// Windows takes back what it does not accept within about 70 ms
++constexpr int VerifyTime = 150;
++// How long Windows itself keeps the preview on after a click on its slider
++constexpr int PreviewTime = 60;
++// Windows switches by itself when the schedule changes
++constexpr int SettleTime = 400;
++
++std::size_t indexOf(Key key)
++{
++    return key == Key::State ? 0 : 1;
++}
++
++/// The record, if every byte is understood and it would be written again in the same way.
++std::optional<Record> parseExact(const Bytes &data)
++{
++    std::optional<Record> record = Record::parse(data);
++    if (record && record->encode() != data) {
++        return std::nullopt;
++    }
++    return record;
++}
++
++} // namespace
++
++bool isProvenBuild(std::uint32_t build)
++{
++    // 23H2, 24H2, 26H2. The sources are in the header of patch 0061.
++    // Not 25H2 (26200): three projects write there, but one saw Windows ignore the values and its own switch stop working.
++    constexpr std::uint32_t proven[] = {22631, 26100, 26300};
++    return std::find(std::begin(proven), std::end(proven), build) != std::end(proven);
++}
++
++Control::Control(Store &store)
++    : m_store(store)
++{
++}
++
++Snapshot Control::read()
++{
++    Snapshot snapshot;
++
++    Bytes stateData;
++    Bytes settingsData;
++    const ReadResult stateResult = m_store.read(Key::State, stateData);
++    const ReadResult settingsResult = m_store.read(Key::Settings, settingsData);
++    if (stateResult == ReadResult::Failed || settingsResult == ReadResult::Failed) {
++        return snapshot;
++    }
++    if (stateResult == ReadResult::Missing || settingsResult == ReadResult::Missing) {
++        snapshot.access = Access::NotUsedYet;
++        return snapshot;
++    }
++
++    std::optional<Record> stateRecord = parseExact(stateData);
++    std::optional<Record> settingsRecord = parseExact(settingsData);
++    if (!stateRecord || !settingsRecord) {
++        return snapshot;
++    }
++
++    bool writable = isProvenBuild(m_store.windowsBuild());
++
++    // Windows also has a copy for this computer, which the versions known today do not use. If one is newer and says
++    // something else, this Windows does use it: show that one, and change nothing.
++    const auto checkPerDevice = [this, &writable](Key key, std::optional<Record> &record) {
++        std::vector<Bytes> copies;
++        if (!m_store.readPerDevice(key, copies)) {
++            writable = false;
++            return;
++        }
++        for (const Bytes &data : copies) {
++            const std::optional<Record> copy = parseExact(data);
++            if (!copy) {
++                writable = false;
++            } else if (copy->stamp() > record->stamp() && !copy->sameContent(*record)) {
++                writable = false;
++                record = copy;
++            }
++        }
++    };
++    checkPerDevice(Key::State, stateRecord);
++    checkPerDevice(Key::Settings, settingsRecord);
++
++    const std::optional<State> state = stateRecord->state();
++    const std::optional<Settings> settings = settingsRecord->settings();
++    if (!state || !settings) {
++        return snapshot;
++    }
++    snapshot.state = *state;
++    snapshot.settings = *settings;
++
++    for (const Key key : {Key::State, Key::Settings}) {
++        Bytes cloud;
++        const ReadResult result = m_store.readCloud(key, cloud);
++        if (result == ReadResult::Failed || (result == ReadResult::Ok && !parseCloudStamp(cloud))) {
++            writable = false;
++        }
++    }
++
++    if (!state->available) {
++        snapshot.access = Access::NotAvailable;
++    } else if (!stateRecord->hasContent() || !settingsRecord->hasContent() || state->changedAt == 0) {
++        snapshot.access = Access::NotUsedYet;
++    } else if (!writable || stateRecord->isDerived() || settingsRecord->isDerived()) {
++        snapshot.access = Access::ReadOnly;
++    } else {
++        snapshot.access = Access::Writable;
++    }
++    return snapshot;
++}
++
++std::uint64_t Control::unixTime()
++{
++    constexpr std::uint64_t ticksPerSecond = 10000000;
++    constexpr std::uint64_t secondsBefore1970 = 11644473600;
++    const std::uint64_t seconds = m_store.fileTime() / ticksPerSecond;
++    return seconds > secondsBefore1970 ? seconds - secondsBefore1970 : 0;
++}
++
++bool Control::update(Key key, const EditFunction &edit, int milliseconds)
++{
++    Bytes oldData;
++    if (m_store.read(key, oldData) != ReadResult::Ok) {
++        return false;
++    }
++    const std::optional<Record> oldRecord = parseExact(oldData);
++    if (!oldRecord) {
++        return false;
++    }
++
++    Record record = *oldRecord;
++    switch (edit(record)) {
++    case Edit::Unchanged:
++        return true;
++    case Edit::Refused:
++        return false;
++    case Edit::Changed:
++        break;
++    }
++
++    std::uint64_t cloudStamp = 0;
++    Bytes cloudData;
++    const ReadResult cloudResult = m_store.readCloud(key, cloudData);
++    if (cloudResult == ReadResult::Ok) {
++        const std::optional<std::uint64_t> stamp = parseCloudStamp(cloudData);
++        if (!stamp) {
++            return false;
++        }
++        cloudStamp = *stamp;
++    } else if (cloudResult == ReadResult::Failed) {
++        return false;
++    }
++
++    std::uint64_t &highest = m_highestStamp[indexOf(key)];
++    record.setStamp(nextStamp(unixTime(), oldRecord->stamp(), cloudStamp, highest));
++    const Bytes newData = record.encode();
++
++    // The new value must be one that this parser reads back
++    const std::optional<Record> check = parseExact(newData);
++    if (!check || check->stamp() != record.stamp() || !check->sameContent(record)) {
++        return false;
++    }
++
++    // Written by Windows or another program in the meantime
++    Bytes currentData;
++    if (m_store.read(key, currentData) != ReadResult::Ok || currentData != oldData) {
++        return false;
++    }
++
++    if (!m_store.write(key, newData)) {
++        return false;
++    }
++    highest = record.stamp();
++    m_store.wait(milliseconds);
++
++    const ReadResult result = m_store.read(key, currentData);
++    if (result == ReadResult::Ok) {
++        if (currentData == newData) {
++            return true;
++        }
++        if (std::optional<Record> current = parseExact(currentData)) {
++            // Windows wrote it again itself. Fine if it kept the change; if not, its value is the one that counts.
++            return edit(*current) == Edit::Unchanged;
++        }
++    }
++
++    // Not readable any more: put the old content back. It needs a newer time, or Windows would ignore it.
++    Record restored = *oldRecord;
++    restored.setStamp(nextStamp(unixTime(), oldRecord->stamp(), cloudStamp, highest));
++    if (m_store.write(key, restored.encode())) {
++        highest = restored.stamp();
++    }
++    return false;
++}
++
++/// Windows can miss a new color temperature while the light is on. It does what a click on the slider of Windows does:
++/// the preview goes on and off again.
++bool Control::refreshColor()
++{
++    const auto setPreview = [](bool on) {
++        return [on](Record &record) {
++            std::optional<Settings> settings = record.settings();
++            if (!settings) {
++                return Edit::Refused;
++            }
++            settings->previewing = on;
++            return record.setSettings(*settings);
++        };
++    };
++    const bool started = update(Key::Settings, setPreview(true), PreviewTime);
++    // Also when the start seems to have failed: the preview must not stay on
++    for (int attempt = 0; attempt < 3; ++attempt) {
++        if (update(Key::Settings, setPreview(false), VerifyTime)) {
++            return started;
++        }
++    }
++    return false;
++}
++
++bool Control::apply(const Change &change)
++{
++    const Snapshot before = read();
++    if (before.access != Access::Writable) {
++        return false;
++    }
++
++    const auto editSettings = [&change](Record &record) {
++        std::optional<Settings> settings = record.settings();
++        if (!settings) {
++            return Edit::Refused;
++        }
++        settings->scheduled = change.scheduled.value_or(settings->scheduled);
++        settings->sunsetToSunrise = change.sunsetToSunrise.value_or(settings->sunsetToSunrise);
++        settings->switchOn = change.switchOn.value_or(settings->switchOn);
++        settings->switchOff = change.switchOff.value_or(settings->switchOff);
++        if (change.kelvin) {
++            settings->kelvin = change.kelvin;
++        }
++        return record.setSettings(*settings);
++    };
++    if (!update(Key::Settings, editSettings, VerifyTime)) {
++        return false;
++    }
++
++    const bool scheduleChanged = change.scheduled || change.sunsetToSunrise || change.switchOn || change.switchOff;
++    if (scheduleChanged) {
++        m_store.wait(SettleTime);
++    }
++
++    if (change.on) {
++        const bool on = *change.on;
++        const auto editState = [this, on](Record &record) {
++            return record.setOn(on, m_store.fileTime());
++        };
++        if (!update(Key::State, editState, VerifyTime)) {
++            return false;
++        }
++    }
++
++    if (change.kelvin && change.kelvin != before.settings.kelvin) {
++        const Snapshot now = read();
++        if (now.access == Access::Writable && now.state.on) {
++            if (now.state.on != before.state.on) {
++                m_store.wait(SettleTime);
++            }
++            return refreshColor();
++        }
++    }
++    return true;
++}
++
++} // namespace kfenetre::nightlight
+diff --git a/kcms/nightlight/windows/nightlightcontrol.h b/kcms/nightlight/windows/nightlightcontrol.h
+new file mode 100644
+index 0000000..9511d10
+--- /dev/null
++++ b/kcms/nightlight/windows/nightlightcontrol.h
+@@ -0,0 +1,102 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include "nightlightrecord.h"
++
++#include <functional>
++
++/*
++ * Reads and changes Night light of Windows. No Qt and no Windows headers here: the registry is behind Store.
++ *
++ * Windows has no function for it. explorer.exe watches the values of the current user and applies a newer one.
++ */
++namespace kfenetre::nightlight
++{
++
++enum class Key {
++    State, ///< on or off now
++    Settings, ///< schedule and color temperature
++};
++
++enum class ReadResult {
++    Ok,
++    Missing,
++    Failed,
++};
++
++/// Where the values are. The real one is RegistryStore, the tests have their own.
++class Store
++{
++public:
++    virtual ~Store() = default;
++
++    virtual ReadResult read(Key key, Bytes &data) = 0;
++    virtual ReadResult readCloud(Key key, Bytes &data) = 0;
++    /// The copies "per device" (per computer) that newer versions of Windows also have. False when they cannot be listed.
++    virtual bool readPerDevice(Key key, std::vector<Bytes> &data) = 0;
++    /// Changes an existing value, never creates one.
++    virtual bool write(Key key, const Bytes &data) = 0;
++
++    virtual std::uint32_t windowsBuild() = 0;
++    /// The current time as FILETIME (UTC).
++    virtual std::uint64_t fileTime() = 0;
++    virtual void wait(int milliseconds) = 0;
++};
++
++enum class Access {
++    Writable,
++    ReadOnly, ///< the values are right, but it is not proven that this version of Windows takes changes
++    NotUsedYet, ///< Windows writes complete values only after Night light was used once
++    NotAvailable, ///< Windows says that the hardware or the driver cannot do it
++    Unknown, ///< not readable, the values mean nothing
++};
++
++struct Snapshot {
++    Access access = Access::Unknown;
++    State state;
++    Settings settings;
++};
++
++/// Only what is set is changed.
++struct Change {
++    std::optional<bool> on;
++    std::optional<bool> scheduled;
++    std::optional<bool> sunsetToSunrise;
++    std::optional<Time> switchOn;
++    std::optional<Time> switchOff;
++    std::optional<int> kelvin;
++};
++
++/// The builds of Windows 11 on which others have proven that a change of these values is applied.
++bool isProvenBuild(std::uint32_t build);
++
++class Control
++{
++public:
++    explicit Control(Store &store);
++
++    Snapshot read();
++
++    /**
++     * Writes, reads again, and puts the old value back if Windows did not take the new one.
++     * Takes up to two seconds: not for the thread of the user interface.
++     */
++    bool apply(const Change &change);
++
++private:
++    using EditFunction = std::function<Edit(Record &)>;
++
++    bool update(Key key, const EditFunction &edit, int milliseconds);
++    bool refreshColor();
++    std::uint64_t unixTime();
++
++    Store &m_store;
++    std::uint64_t m_highestStamp[2] = {0, 0};
++};
++
++} // namespace kfenetre::nightlight
+diff --git a/kcms/nightlight/windows/nightlightrecord.cpp b/kcms/nightlight/windows/nightlightrecord.cpp
+new file mode 100644
+index 0000000..b36633c
+--- /dev/null
++++ b/kcms/nightlight/windows/nightlightrecord.cpp
+@@ -0,0 +1,745 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "nightlightrecord.h"
++
++#include <algorithm>
++
++namespace kfenetre::nightlight
++{
++
++namespace
++{
++
++// Types of Bond
++enum Type : std::uint8_t {
++    TypeStop = 0,
++    TypeStopBase = 1,
++    TypeBool = 2,
++    TypeUInt8 = 3,
++    TypeUInt16 = 4,
++    TypeUInt32 = 5,
++    TypeUInt64 = 6,
++    TypeFloat = 7,
++    TypeDouble = 8,
++    TypeString = 9,
++    TypeStruct = 10,
++    TypeList = 11,
++    TypeSet = 12,
++    TypeMap = 13,
++    TypeInt8 = 14,
++    TypeInt16 = 15,
++    TypeInt32 = 16,
++    TypeInt64 = 17,
++    TypeWString = 18,
++};
++
++// Fields of the envelope
++constexpr std::uint16_t OuterMetadata = 0;
++constexpr std::uint16_t OuterContainer = 1;
++constexpr std::uint16_t ContainerStamp = 0;
++constexpr std::uint16_t ContainerWrapper = 1;
++constexpr std::uint16_t WrapperContent = 1;
++
++// Fields of the state
++constexpr std::uint16_t StateActive = 0;
++constexpr std::uint16_t StateSource = 10;
++constexpr std::uint16_t StateChangedAt = 20;
++constexpr std::uint16_t StateAvailable = 30;
++
++// Fields of the settings
++constexpr std::uint16_t SettingsScheduled = 0;
++constexpr std::uint16_t SettingsSunsetToSunrise = 10;
++constexpr std::uint16_t SettingsSwitchOn = 20;
++constexpr std::uint16_t SettingsSwitchOff = 30;
++constexpr std::uint16_t SettingsKelvin = 40;
++constexpr std::uint16_t SettingsSunset = 50;
++constexpr std::uint16_t SettingsSunrise = 60;
++constexpr std::uint16_t SettingsPreviewing = 70;
++
++// Fields of a time
++constexpr std::uint16_t TimeHour = 0;
++constexpr std::uint16_t TimeMinute = 1;
++
++const Bytes Magic = {0x43, 0x42, 0x01, 0x00};
++constexpr std::size_t MaximumSize = 4096;
++constexpr int MaximumDepth = 8;
++// Far beyond any real clock, and far from an overflow when seconds are added
++constexpr std::uint64_t MaximumStamp = std::uint64_t(1) << 40;
++
++class Reader
++{
++public:
++    explicit Reader(const Bytes &data, std::size_t position = 0)
++        : m_data(data)
++        , m_position(position)
++    {
++    }
++
++    bool atEnd() const
++    {
++        return m_position == m_data.size();
++    }
++
++    std::size_t position() const
++    {
++        return m_position;
++    }
++
++    Bytes since(std::size_t start) const
++    {
++        return Bytes(m_data.begin() + static_cast<std::ptrdiff_t>(start), m_data.begin() + static_cast<std::ptrdiff_t>(m_position));
++    }
++
++    bool byte(std::uint8_t &out)
++    {
++        if (atEnd()) {
++            return false;
++        }
++        out = m_data[m_position++];
++        return true;
++    }
++
++    bool skip(std::uint64_t count)
++    {
++        if (count > m_data.size() - m_position) {
++            return false;
++        }
++        m_position += static_cast<std::size_t>(count);
++        return true;
++    }
++
++    /// Seven bits per byte, the lowest first
++    bool number(std::uint64_t &out, std::uint64_t maximum)
++    {
++        out = 0;
++        for (int shift = 0; shift < 64; shift += 7) {
++            std::uint8_t part = 0;
++            if (!byte(part)) {
++                return false;
++            }
++            const std::uint64_t bits = part & 0x7F;
++            if (shift == 63 && bits > 1) {
++                return false;
++            }
++            out |= bits << shift;
++            if ((part & 0x80) == 0) {
++                return out <= maximum;
++            }
++        }
++        return false;
++    }
++
++    bool structure(Struct &out, int depth)
++    {
++        if (depth > MaximumDepth) {
++            return false;
++        }
++        int last = -1;
++        while (true) {
++            const std::size_t start = m_position;
++            std::uint8_t head = 0;
++            if (!byte(head)) {
++                return false;
++            }
++            const std::uint8_t type = static_cast<std::uint8_t>(head & 0x1F);
++            const std::uint8_t shortId = static_cast<std::uint8_t>(head >> 5);
++
++            if (type == TypeStop) {
++                return shortId == 0;
++            }
++            if (type == TypeStopBase) {
++                if (shortId != 0) {
++                    return false;
++                }
++                const std::size_t derivedStart = m_position;
++                Struct derived;
++                if (!structure(derived, depth + 1)) {
++                    return false;
++                }
++                out.derived = since(derivedStart);
++                return true;
++            }
++
++            Field field;
++            field.type = type;
++            field.id = shortId;
++            if (shortId >= 6) {
++                std::uint8_t low = 0;
++                std::uint8_t high = 0;
++                if (!byte(low) || (shortId == 7 && !byte(high))) {
++                    return false;
++                }
++                field.id = static_cast<std::uint16_t>(low | (high << 8));
++                // Windows always takes the shortest form
++                if (field.id <= 5 || (shortId == 7 && field.id <= 0xFF)) {
++                    return false;
++                }
++            }
++            if (int(field.id) <= last) {
++                return false;
++            }
++            last = field.id;
++            field.header = since(start);
++
++            const std::size_t valueStart = m_position;
++            if (!value(type, depth)) {
++                return false;
++            }
++            field.value = since(valueStart);
++            out.fields.push_back(field);
++        }
++    }
++
++    bool value(std::uint8_t type, int depth)
++    {
++        std::uint64_t number64 = 0;
++        switch (type) {
++        case TypeBool:
++        case TypeUInt8:
++        case TypeInt8:
++            return skip(1);
++        case TypeUInt16:
++        case TypeInt16:
++            return number(number64, 0xFFFF);
++        case TypeUInt32:
++        case TypeInt32:
++            return number(number64, 0xFFFFFFFF);
++        case TypeUInt64:
++        case TypeInt64:
++            return number(number64, UINT64_MAX);
++        case TypeFloat:
++            return skip(4);
++        case TypeDouble:
++            return skip(8);
++        case TypeString:
++            return number(number64, 0xFFFFFFFF) && skip(number64);
++        case TypeWString:
++            return number(number64, 0xFFFFFFFF) && skip(number64 * 2);
++        case TypeStruct: {
++            Struct nested;
++            return structure(nested, depth + 1);
++        }
++        case TypeList:
++        case TypeSet:
++            return items(1, depth);
++        case TypeMap:
++            return items(2, depth);
++        default:
++            return false;
++        }
++    }
++
++private:
++    bool items(int typesPerItem, int depth)
++    {
++        if (depth > MaximumDepth) {
++            return false;
++        }
++        std::uint8_t types[2] = {0, 0};
++        for (int i = 0; i < typesPerItem; ++i) {
++            if (!byte(types[i]) || types[i] < TypeBool || types[i] > TypeWString) {
++                return false;
++            }
++        }
++        std::uint64_t count = 0;
++        if (!number(count, 0xFFFFFFFF)) {
++            return false;
++        }
++        // Every value has at least one byte, so this ends with the data
++        for (std::uint64_t i = 0; i < count; ++i) {
++            for (int j = 0; j < typesPerItem; ++j) {
++                if (!value(types[j], depth + 1)) {
++                    return false;
++                }
++            }
++        }
++        return true;
++    }
++
++    const Bytes &m_data;
++    std::size_t m_position;
++};
++
++void append(Bytes &to, const Bytes &data)
++{
++    to.insert(to.end(), data.begin(), data.end());
++}
++
++Bytes encodeNumber(std::uint64_t number)
++{
++    Bytes out;
++    do {
++        const std::uint8_t part = static_cast<std::uint8_t>(number & 0x7F);
++        number >>= 7;
++        out.push_back(static_cast<std::uint8_t>(part | (number != 0 ? 0x80 : 0)));
++    } while (number != 0);
++    return out;
++}
++
++Bytes encodeStruct(const Struct &data)
++{
++    Bytes out;
++    for (const Field &field : data.fields) {
++        append(out, field.header);
++        append(out, field.value);
++    }
++    if (data.derived) {
++        out.push_back(TypeStopBase);
++        append(out, *data.derived);
++    } else {
++        out.push_back(TypeStop);
++    }
++    return out;
++}
++
++/// A struct that fills @p data to the end
++std::optional<Struct> decodeStruct(const Bytes &data, std::size_t start = 0)
++{
++    Struct out;
++    Reader reader(data, start);
++    if (!reader.structure(out, 0) || !reader.atEnd()) {
++        return std::nullopt;
++    }
++    return out;
++}
++
++std::optional<Struct> decodeDocument(const Bytes &data)
++{
++    if (data.size() > MaximumSize || data.size() < Magic.size() || !std::equal(Magic.begin(), Magic.end(), data.begin())) {
++        return std::nullopt;
++    }
++    return decodeStruct(data, Magic.size());
++}
++
++const Field *find(const Struct &data, std::uint16_t id)
++{
++    for (const Field &field : data.fields) {
++        if (field.id == id) {
++            return &field;
++        }
++    }
++    return nullptr;
++}
++
++void set(Struct &data, std::uint16_t id, std::uint8_t type, const Bytes &value)
++{
++    Field field;
++    field.id = id;
++    field.type = type;
++    field.value = value;
++    if (id <= 5) {
++        field.header = {static_cast<std::uint8_t>((id << 5) | type)};
++    } else if (id <= 0xFF) {
++        field.header = {static_cast<std::uint8_t>(0xC0 | type), static_cast<std::uint8_t>(id)};
++    } else {
++        field.header = {static_cast<std::uint8_t>(0xE0 | type), static_cast<std::uint8_t>(id & 0xFF), static_cast<std::uint8_t>(id >> 8)};
++    }
++
++    auto place = data.fields.begin();
++    while (place != data.fields.end() && place->id < id) {
++        ++place;
++    }
++    if (place != data.fields.end() && place->id == id) {
++        *place = field;
++    } else {
++        data.fields.insert(place, field);
++    }
++}
++
++void remove(Struct &data, std::uint16_t id)
++{
++    data.fields.erase(std::remove_if(data.fields.begin(),
++                                     data.fields.end(),
++                                     [id](const Field &field) {
++                                         return field.id == id;
++                                     }),
++                      data.fields.end());
++}
++
++std::optional<std::uint64_t> toUnsigned(const Field &field)
++{
++    std::uint64_t number = 0;
++    Reader reader(field.value);
++    if (field.type != TypeUInt64 || !reader.number(number, UINT64_MAX)) {
++        return std::nullopt;
++    }
++    return number;
++}
++
++/// int16 and int32: 0, -1, 1, -2, 2 ... are written as 0, 1, 2, 3, 4 ...
++std::optional<int> toSigned(const Field &field, std::uint8_t type)
++{
++    std::uint64_t number = 0;
++    Reader reader(field.value);
++    if (field.type != type || !reader.number(number, 0xFFFFFFFF)) {
++        return std::nullopt;
++    }
++    const std::int64_t half = static_cast<std::int64_t>(number >> 1);
++    return static_cast<int>((number & 1) != 0 ? -half - 1 : half);
++}
++
++Bytes encodeSigned(int number)
++{
++    const std::int64_t wide = number;
++    return encodeNumber(static_cast<std::uint64_t>(wide < 0 ? -2 * wide - 1 : 2 * wide));
++}
++
++std::optional<bool> toBool(const Field &field)
++{
++    if (field.type != TypeBool || field.value.size() != 1 || field.value[0] > 1) {
++        return std::nullopt;
++    }
++    return field.value[0] == 1;
++}
++
++/// Reads a number of a time. Leaves @p out alone when the field is absent.
++bool readTimePart(const Struct &data, std::uint16_t id, int maximum, int &out)
++{
++    const Field *field = find(data, id);
++    if (!field) {
++        return true;
++    }
++    if (field->type != TypeInt8 || field->value.size() != 1 || field->value[0] > maximum) {
++        return false;
++    }
++    out = field->value[0];
++    return true;
++}
++
++std::optional<Time> toTime(const Field &field)
++{
++    if (field.type != TypeStruct) {
++        return std::nullopt;
++    }
++    const std::optional<Struct> data = decodeStruct(field.value);
++    Time time;
++    if (!data || data->derived || !readTimePart(*data, TimeHour, 23, time.hour) || !readTimePart(*data, TimeMinute, 59, time.minute)) {
++        return std::nullopt;
++    }
++    return time;
++}
++
++bool isValid(const Time &time)
++{
++    return time.hour >= 0 && time.hour <= 23 && time.minute >= 0 && time.minute <= 59;
++}
++
++/// Values that are the default (0) are left out, as Windows does.
++void setTime(Struct &data, std::uint16_t id, const Time &time)
++{
++    Struct value;
++    if (const Field *field = find(data, id)) {
++        if (const std::optional<Struct> old = decodeStruct(field->value)) {
++            value = *old;
++        }
++    }
++    const auto setPart = [&value](std::uint16_t part, int number) {
++        if (number == 0) {
++            remove(value, part);
++        } else {
++            set(value, part, TypeInt8, {static_cast<std::uint8_t>(number)});
++        }
++    };
++    setPart(TimeHour, time.hour);
++    setPart(TimeMinute, time.minute);
++    set(data, id, TypeStruct, encodeStruct(value));
++}
++
++} // namespace
++
++std::optional<Record> Record::parse(const Bytes &data)
++{
++    const std::optional<Struct> outer = decodeDocument(data);
++    if (!outer || outer->derived) {
++        return std::nullopt;
++    }
++    Record record;
++    record.m_outer = *outer;
++
++    const Field *metadata = find(record.m_outer, OuterMetadata);
++    if (!metadata || metadata->type != TypeStruct || metadata->value != Bytes{0x02, 0x01, 0x00}) {
++        return std::nullopt;
++    }
++
++    const Field *containerField = find(record.m_outer, OuterContainer);
++    if (!containerField || containerField->type != TypeStruct) {
++        return std::nullopt;
++    }
++    const std::optional<Struct> container = decodeStruct(containerField->value);
++    if (!container || container->derived) {
++        return std::nullopt;
++    }
++    record.m_container = *container;
++
++    if (const Field *stampField = find(record.m_container, ContainerStamp)) {
++        const std::optional<std::uint64_t> stamp = toUnsigned(*stampField);
++        if (!stamp || *stamp > MaximumStamp) {
++            return std::nullopt;
++        }
++        record.m_stamp = *stamp;
++    }
++
++    const Field *wrapperField = find(record.m_container, ContainerWrapper);
++    if (!wrapperField || wrapperField->type != TypeStruct) {
++        return std::nullopt;
++    }
++    const std::optional<Struct> wrapper = decodeStruct(wrapperField->value);
++    if (!wrapper || wrapper->derived) {
++        return std::nullopt;
++    }
++    record.m_wrapper = *wrapper;
++
++    if (const Field *contentField = find(record.m_wrapper, WrapperContent)) {
++        if (contentField->type != TypeList) {
++            return std::nullopt;
++        }
++        std::uint8_t itemType = 0;
++        std::uint64_t count = 0;
++        Reader reader(contentField->value);
++        if (!reader.byte(itemType) || itemType != TypeInt8 || !reader.number(count, MaximumSize)
++            || count != contentField->value.size() - reader.position()) {
++            return std::nullopt;
++        }
++        const Bytes content(contentField->value.begin() + static_cast<std::ptrdiff_t>(reader.position()), contentField->value.end());
++        record.m_content = decodeDocument(content);
++        if (!record.m_content) {
++            return std::nullopt;
++        }
++    }
++    return record;
++}
++
++Bytes Record::encode() const
++{
++    Struct wrapper = m_wrapper;
++    if (m_content) {
++        Bytes content = Magic;
++        append(content, encodeStruct(*m_content));
++        Bytes list = {TypeInt8};
++        append(list, encodeNumber(content.size()));
++        append(list, content);
++        set(wrapper, WrapperContent, TypeList, list);
++    }
++
++    Struct container = m_container;
++    if (m_stamp != 0) {
++        set(container, ContainerStamp, TypeUInt64, encodeNumber(m_stamp));
++    }
++    set(container, ContainerWrapper, TypeStruct, encodeStruct(wrapper));
++
++    Struct outer = m_outer;
++    set(outer, OuterContainer, TypeStruct, encodeStruct(container));
++
++    Bytes out = Magic;
++    append(out, encodeStruct(outer));
++    return out;
++}
++
++std::uint64_t Record::stamp() const
++{
++    return m_stamp;
++}
++
++void Record::setStamp(std::uint64_t seconds)
++{
++    m_stamp = seconds;
++}
++
++bool Record::hasContent() const
++{
++    return m_content.has_value();
++}
++
++bool Record::isDerived() const
++{
++    return m_content && m_content->derived;
++}
++
++bool Record::sameContent(const Record &other) const
++{
++    if (!m_content || !other.m_content) {
++        return m_content.has_value() == other.m_content.has_value();
++    }
++    // An empty derived struct adds nothing
++    const Bytes nothing = {TypeStop};
++    if (m_content->derived.value_or(nothing) != other.m_content->derived.value_or(nothing)) {
++        return false;
++    }
++    return std::equal(m_content->fields.begin(),
++                      m_content->fields.end(),
++                      other.m_content->fields.begin(),
++                      other.m_content->fields.end(),
++                      [](const Field &a, const Field &b) {
++                          return a.header == b.header && a.value == b.value;
++                      });
++}
++
++std::optional<State> Record::state() const
++{
++    State state;
++    if (!m_content) {
++        return state;
++    }
++    if (const Field *field = find(*m_content, StateActive)) {
++        const std::optional<int> value = toSigned(*field, TypeInt32);
++        if (!value || *value < 0 || *value > 1) {
++            return std::nullopt;
++        }
++        state.on = *value == 0;
++    }
++    if (const Field *field = find(*m_content, StateSource)) {
++        const std::optional<int> value = toSigned(*field, TypeInt32);
++        if (!value || *value < 0 || *value > 1) {
++            return std::nullopt;
++        }
++        state.changedByUser = *value == 1;
++    }
++    if (const Field *field = find(*m_content, StateChangedAt)) {
++        const std::optional<std::uint64_t> value = toUnsigned(*field);
++        if (!value) {
++            return std::nullopt;
++        }
++        state.changedAt = *value;
++    }
++    if (const Field *field = find(*m_content, StateAvailable)) {
++        const std::optional<bool> value = toBool(*field);
++        if (!value) {
++            return std::nullopt;
++        }
++        state.available = *value;
++    }
++    return state;
++}
++
++std::optional<Settings> Record::settings() const
++{
++    Settings settings;
++    if (!m_content) {
++        return settings;
++    }
++
++    const auto readBool = [this](std::uint16_t id, bool &out) {
++        const Field *field = find(*m_content, id);
++        if (!field) {
++            return true;
++        }
++        const std::optional<bool> value = toBool(*field);
++        if (value) {
++            out = *value;
++        }
++        return value.has_value();
++    };
++    const auto readTime = [this](std::uint16_t id, Time &out) {
++        const Field *field = find(*m_content, id);
++        if (!field) {
++            return true;
++        }
++        const std::optional<Time> value = toTime(*field);
++        if (value) {
++            out = *value;
++        }
++        return value.has_value();
++    };
++
++    if (!readBool(SettingsScheduled, settings.scheduled) || !readBool(SettingsSunsetToSunrise, settings.sunsetToSunrise)
++        || !readBool(SettingsPreviewing, settings.previewing) || !readTime(SettingsSwitchOn, settings.switchOn)
++        || !readTime(SettingsSwitchOff, settings.switchOff) || !readTime(SettingsSunset, settings.sunset) || !readTime(SettingsSunrise, settings.sunrise)) {
++        return std::nullopt;
++    }
++
++    if (const Field *field = find(*m_content, SettingsKelvin)) {
++        const std::optional<int> value = toSigned(*field, TypeInt16);
++        if (!value || *value < MinimumKelvin || *value > MaximumKelvin) {
++            return std::nullopt;
++        }
++        settings.kelvin = *value;
++    }
++    return settings;
++}
++
++Edit Record::setOn(bool on, std::uint64_t fileTime)
++{
++    const std::optional<State> current = state();
++    if (!current || !hasContent() || isDerived() || !current->available) {
++        return Edit::Refused;
++    }
++    if (current->on == on) {
++        return Edit::Unchanged;
++    }
++    if (on) {
++        set(*m_content, StateActive, TypeInt32, encodeSigned(0));
++    } else {
++        remove(*m_content, StateActive);
++    }
++    set(*m_content, StateSource, TypeInt32, encodeSigned(1));
++    set(*m_content, StateChangedAt, TypeUInt64, encodeNumber(fileTime));
++    return Edit::Changed;
++}
++
++Edit Record::setSettings(const Settings &wanted)
++{
++    const std::optional<Settings> current = settings();
++    if (!current || !hasContent() || isDerived() || !isValid(wanted.switchOn) || !isValid(wanted.switchOff)
++        || (wanted.kelvin && (*wanted.kelvin < MinimumKelvin || *wanted.kelvin > MaximumKelvin))) {
++        return Edit::Refused;
++    }
++
++    Edit result = Edit::Unchanged;
++    // Windows leaves out what is the default
++    const auto changeBool = [this, &result](std::uint16_t id, bool from, bool to, bool defaultValue) {
++        if (from == to) {
++            return;
++        }
++        if (to == defaultValue) {
++            remove(*m_content, id);
++        } else {
++            set(*m_content, id, TypeBool, {static_cast<std::uint8_t>(to ? 1 : 0)});
++        }
++        result = Edit::Changed;
++    };
++    changeBool(SettingsScheduled, current->scheduled, wanted.scheduled, false);
++    changeBool(SettingsSunsetToSunrise, current->sunsetToSunrise, wanted.sunsetToSunrise, true);
++    changeBool(SettingsPreviewing, current->previewing, wanted.previewing, false);
++    if (current->switchOn != wanted.switchOn) {
++        setTime(*m_content, SettingsSwitchOn, wanted.switchOn);
++        result = Edit::Changed;
++    }
++    if (current->switchOff != wanted.switchOff) {
++        setTime(*m_content, SettingsSwitchOff, wanted.switchOff);
++        result = Edit::Changed;
++    }
++    if (wanted.kelvin && wanted.kelvin != current->kelvin) {
++        set(*m_content, SettingsKelvin, TypeInt16, encodeSigned(*wanted.kelvin));
++        result = Edit::Changed;
++    }
++    return result;
++}
++
++std::optional<std::uint64_t> parseCloudStamp(const Bytes &data)
++{
++    const std::optional<Struct> outer = decodeDocument(data);
++    if (!outer || outer->derived) {
++        return std::nullopt;
++    }
++    const Field *metadata = find(*outer, 0);
++    const Field *stampField = find(*outer, 1);
++    if (!metadata || metadata->type != TypeStruct || !stampField) {
++        return std::nullopt;
++    }
++    const std::optional<std::uint64_t> stamp = toUnsigned(*stampField);
++    if (!stamp || *stamp > MaximumStamp) {
++        return std::nullopt;
++    }
++    return stamp;
++}
++
++std::uint64_t nextStamp(std::uint64_t now, std::uint64_t previous, std::uint64_t cloud, std::uint64_t ownHighest)
++{
++    return std::max(now, std::max(previous, std::max(cloud, ownHighest)) + 2);
++}
++
++} // namespace kfenetre::nightlight
+diff --git a/kcms/nightlight/windows/nightlightrecord.h b/kcms/nightlight/windows/nightlightrecord.h
+new file mode 100644
+index 0000000..ccbc20d
+--- /dev/null
++++ b/kcms/nightlight/windows/nightlightrecord.h
+@@ -0,0 +1,129 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <cstddef>
++#include <cstdint>
++#include <optional>
++#include <vector>
++
++/*
++ * The two values in which Windows keeps Night light. No Qt and no Windows headers here, so that it can be tested alone.
++ *
++ * A value is a Bond "Compact Binary" version 1 document, "CB" 01 00, then:
++ *   field 0: struct { 0: bool = true }
++ *   field 1: struct { 0: uint64 time of the last write (Unix seconds)
++ *                     1: struct { 1: list<int8> = the record, a second document of the same kind } }
++ *
++ * Record "state":     0: int32 (0 = on, absent or 1 = off), 10: int32 (1 = changed by the user, 0 = by the schedule),
++ *                     20: uint64 (FILETIME of the last change), 30: bool (false = not available with this hardware)
++ * Record "settings":  0: bool schedule on, 10: bool (true or absent = sunset to sunrise, false = the hours below),
++ *                     20 and 30: hours to switch on and off, 40: int16 color temperature in kelvin,
++ *                     50 and 60: sunset and sunrise that Windows found, 70: bool preview while the slider moves
++ *
++ * The parser reads every field, also those it does not know, and keeps their bytes as they are.
++ */
++namespace kfenetre::nightlight
++{
++
++using Bytes = std::vector<std::uint8_t>;
++
++struct Time {
++    int hour = 0;
++    int minute = 0;
++
++    bool operator==(const Time &other) const
++    {
++        return hour == other.hour && minute == other.minute;
++    }
++    bool operator!=(const Time &other) const
++    {
++        return !(*this == other);
++    }
++};
++
++struct State {
++    bool on = false;
++    bool changedByUser = false;
++    std::uint64_t changedAt = 0; ///< FILETIME, 0 when Night light was never used
++    bool available = true;
++};
++
++struct Settings {
++    bool scheduled = false;
++    bool sunsetToSunrise = true;
++    Time switchOn;
++    Time switchOff;
++    std::optional<int> kelvin; ///< absent: the default of Windows
++    Time sunset;
++    Time sunrise;
++    bool previewing = false;
++};
++
++constexpr int MinimumKelvin = 1200;
++constexpr int MaximumKelvin = 6500;
++
++/// A field with its bytes: the header (type and number) and the value.
++struct Field {
++    std::uint16_t id = 0;
++    std::uint8_t type = 0;
++    Bytes header;
++    Bytes value;
++};
++
++struct Struct {
++    std::vector<Field> fields; ///< in ascending order
++    std::optional<Bytes> derived; ///< what follows the fields of a base struct, up to the end
++};
++
++enum class Edit {
++    Unchanged, ///< already as wanted
++    Changed,
++    Refused, ///< this record cannot be changed safely
++};
++
++class Record
++{
++public:
++    /// Nothing when a single byte is not understood.
++    static std::optional<Record> parse(const Bytes &data);
++    Bytes encode() const;
++
++    /// Unix seconds, 0 when absent.
++    std::uint64_t stamp() const;
++    void setStamp(std::uint64_t seconds);
++
++    /// False for the short value that Windows writes before Night light was ever used.
++    bool hasContent() const;
++    /// True for the "per device" records, which have an end mark of a base struct.
++    bool isDerived() const;
++    bool sameContent(const Record &other) const;
++
++    /// Nothing when a known field has another type or an impossible value.
++    std::optional<State> state() const;
++    std::optional<Settings> settings() const;
++
++    /// Switch as the button of Windows does. @p fileTime is the current time.
++    Edit setOn(bool on, std::uint64_t fileTime);
++    /// Write only the fields that are different. The times of the sun are never written.
++    Edit setSettings(const Settings &wanted);
++
++private:
++    Struct m_outer;
++    Struct m_container;
++    Struct m_wrapper;
++    std::optional<Struct> m_content;
++    std::uint64_t m_stamp = 0;
++};
++
++/// The value of the same name under "Cloud": only the time of the last write that Windows itself made.
++std::optional<std::uint64_t> parseCloudStamp(const Bytes &data);
++
++/// Windows ignores or takes back a write that is not newer than the last one, and itself goes on by two seconds.
++std::uint64_t nextStamp(std::uint64_t now, std::uint64_t previous, std::uint64_t cloud, std::uint64_t ownHighest);
++
++} // namespace kfenetre::nightlight
+diff --git a/kcms/nightlight/windows/nightlightregistry_win.cpp b/kcms/nightlight/windows/nightlightregistry_win.cpp
+new file mode 100644
+index 0000000..51e74dd
+--- /dev/null
++++ b/kcms/nightlight/windows/nightlightregistry_win.cpp
+@@ -0,0 +1,152 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "nightlightregistry_win.h"
++
++#include <string>
++#include <string_view>
++
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++
++namespace kfenetre::nightlight
++{
++
++namespace
++{
++
++constexpr wchar_t CurrentPath[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\CloudStore\\Store\\DefaultAccount\\Current";
++constexpr wchar_t CloudPath[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\CloudStore\\Store\\DefaultAccount\\Cloud";
++constexpr wchar_t ValueName[] = L"Data";
++constexpr DWORD MaximumValueSize = 4096;
++
++std::wstring typeName(Key key)
++{
++    return key == Key::State ? L"windows.data.bluelightreduction.bluelightreductionstate" : L"windows.data.bluelightreduction.settings";
++}
++
++std::wstring keyPath(const wchar_t *parent, Key key)
++{
++    return std::wstring(parent) + L"\\default$" + typeName(key) + L"\\" + typeName(key);
++}
++
++ReadResult readValue(const std::wstring &path, Bytes &data)
++{
++    data.assign(MaximumValueSize, 0);
++    DWORD size = MaximumValueSize;
++    const LSTATUS status = RegGetValueW(HKEY_CURRENT_USER, path.c_str(), ValueName, RRF_RT_REG_BINARY, nullptr, data.data(), &size);
++    if (status != ERROR_SUCCESS) {
++        data.clear();
++        return status == ERROR_FILE_NOT_FOUND || status == ERROR_PATH_NOT_FOUND ? ReadResult::Missing : ReadResult::Failed;
++    }
++    data.resize(size);
++    return ReadResult::Ok;
++}
++
++bool endsWith(std::wstring_view text, std::wstring_view end)
++{
++    return text.size() >= end.size()
++        && CompareStringOrdinal(text.data() + (text.size() - end.size()), static_cast<int>(end.size()), end.data(), static_cast<int>(end.size()), TRUE)
++        == CSTR_EQUAL;
++}
++
++} // namespace
++
++ReadResult RegistryStore::read(Key key, Bytes &data)
++{
++    return readValue(keyPath(CurrentPath, key), data);
++}
++
++ReadResult RegistryStore::readCloud(Key key, Bytes &data)
++{
++    return readValue(keyPath(CloudPath, key), data);
++}
++
++bool RegistryStore::readPerDevice(Key key, std::vector<Bytes> &data)
++{
++    data.clear();
++    HKEY parent = nullptr;
++    if (RegOpenKeyExW(HKEY_CURRENT_USER, CurrentPath, 0, KEY_ENUMERATE_SUB_KEYS, &parent) != ERROR_SUCCESS) {
++        return false;
++    }
++
++    // {id of this computer}$windows.data.bluelightreduction.settingsperdevice
++    const std::wstring type = typeName(key) + L"perdevice";
++    const std::wstring end = L"}$" + type;
++    std::vector<std::wstring> names;
++    LSTATUS status = ERROR_SUCCESS;
++    for (DWORD index = 0; status == ERROR_SUCCESS; ++index) {
++        wchar_t name[256]; // the longest possible name of a key
++        DWORD length = 256;
++        status = RegEnumKeyExW(parent, index, name, &length, nullptr, nullptr, nullptr, nullptr);
++        if (status == ERROR_SUCCESS && endsWith(std::wstring_view(name, length), end)) {
++            names.emplace_back(name, length);
++        }
++    }
++    RegCloseKey(parent);
++    if (status != ERROR_NO_MORE_ITEMS) {
++        return false;
++    }
++
++    for (const std::wstring &name : names) {
++        Bytes value;
++        const ReadResult result = readValue(std::wstring(CurrentPath) + L"\\" + name + L"\\" + type, value);
++        if (result == ReadResult::Failed) {
++            return false;
++        }
++        if (result == ReadResult::Ok) {
++            data.push_back(value);
++        }
++    }
++    return true;
++}
++
++bool RegistryStore::write(Key key, const Bytes &data)
++{
++    HKEY handle = nullptr;
++    if (RegOpenKeyExW(HKEY_CURRENT_USER, keyPath(CurrentPath, key).c_str(), 0, KEY_SET_VALUE, &handle) != ERROR_SUCCESS) {
++        return false;
++    }
++    const LSTATUS status = RegSetValueExW(handle, ValueName, 0, REG_BINARY, data.data(), static_cast<DWORD>(data.size()));
++    RegCloseKey(handle);
++    return status == ERROR_SUCCESS;
++}
++
++std::uint32_t RegistryStore::windowsBuild()
++{
++    // GetVersionEx gives an old version to programs without a manifest
++    using RtlGetVersionFunction = LONG(WINAPI *)(OSVERSIONINFOW *);
++    const HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
++    if (!ntdll) {
++        return 0;
++    }
++    const auto function = reinterpret_cast<RtlGetVersionFunction>(reinterpret_cast<void *>(GetProcAddress(ntdll, "RtlGetVersion")));
++    OSVERSIONINFOW info{};
++    info.dwOSVersionInfoSize = sizeof(info);
++    if (!function || function(&info) != 0) {
++        return 0;
++    }
++    return info.dwBuildNumber;
++}
++
++std::uint64_t RegistryStore::fileTime()
++{
++    FILETIME time{};
++    GetSystemTimeAsFileTime(&time);
++    return (std::uint64_t(time.dwHighDateTime) << 32) | time.dwLowDateTime;
++}
++
++void RegistryStore::wait(int milliseconds)
++{
++    Sleep(static_cast<DWORD>(milliseconds));
++}
++
++} // namespace kfenetre::nightlight
+diff --git a/kcms/nightlight/windows/nightlightregistry_win.h b/kcms/nightlight/windows/nightlightregistry_win.h
+new file mode 100644
+index 0000000..4748206
+--- /dev/null
++++ b/kcms/nightlight/windows/nightlightregistry_win.h
+@@ -0,0 +1,28 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include "nightlightcontrol.h"
++
++namespace kfenetre::nightlight
++{
++
++/// The values of the current user in the registry (HKEY_CURRENT_USER only).
++class RegistryStore : public Store
++{
++public:
++    ReadResult read(Key key, Bytes &data) override;
++    ReadResult readCloud(Key key, Bytes &data) override;
++    bool readPerDevice(Key key, std::vector<Bytes> &data) override;
++    bool write(Key key, const Bytes &data) override;
++
++    std::uint32_t windowsBuild() override;
++    std::uint64_t fileTime() override;
++    void wait(int milliseconds) override;
++};
++
++} // namespace kfenetre::nightlight
+diff --git a/kcms/nightlight/windows/ui/DayNightView.qml b/kcms/nightlight/windows/ui/DayNightView.qml
+new file mode 100644
+index 0000000..3a9e686
+--- /dev/null
++++ b/kcms/nightlight/windows/ui/DayNightView.qml
+@@ -0,0 +1,261 @@
++/*
++    SPDX-FileCopyrightText: 2022 Bharadwaj Raju <bharadwaj.raju777@protonmail.com>
++    SPDX-FileCopyrightText: 2023 Ismael Asensio <isma.af@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++pragma ComponentBehavior: Bound
++
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Controls as QQC2
++import org.kde.kirigami as Kirigami
++
++// From kcms/nightlight/ui. Windows does not say how long a change takes, so it is drawn as one minute here.
++ColumnLayout {
++    id: root
++
++    required property int dayTransitionOn
++    readonly property int dayTransitionOff: (dayTransitionOn + 1) % 1440
++    required property int nightTransitionOn
++    readonly property int nightTransitionOff: (nightTransitionOn + 1) % 1440
++
++    property bool alwaysOn: false
++    property int dayTemperature: 6500
++    property int nightTemperature: 4200
++
++    readonly property bool show24h: true // TODO: Get from user's prefernces
++    readonly property bool singleColor: alwaysOn || !enabled
++
++    Rectangle {
++        id: view
++
++        Layout.fillWidth: true
++        Layout.preferredHeight: Kirigami.Units.gridUnit * 2
++        // Align the edges with the center of the first and last labels
++        Layout.leftMargin: axis.width / 50 - border.width
++        Layout.rightMargin: Layout.leftMargin
++        border.color: Qt.alpha(Kirigami.Theme.textColor, 0.2)
++        radius: Kirigami.Units.cornerRadius
++
++        gradient: root.singleColor ? null : grad
++        // The color only get used when there's no gradient
++        color: root.enabled ? grad.nightColor : Kirigami.Theme.backgroundColor
++
++        Gradient {
++            id: grad
++            orientation: Gradient.Horizontal
++
++            readonly property color dayColor: colorForTemp(root.dayTemperature)
++            readonly property color nightColor: colorForTemp(root.nightTemperature)
++
++            readonly property real edgeBlendFactor: {
++                const lastEvent = Math.max(nightTransitionOn, nightTransitionOff, dayTransitionOn, dayTransitionOff)
++
++                if (lastEvent == nightTransitionOff) {
++                    return 1  // Night color
++                } else if (lastEvent == dayTransitionOff) {
++                    return 0  // Day color
++                }
++
++                // Transition wraps around: blend the colors
++                const firstEvent = Math.min(nightTransitionOff, dayTransitionOff)  // Last event was a transition start
++                const minutesBeforeMidnight = 1440 - lastEvent
++
++                // Calculate blend factor as transition progress
++                const blendFactor = minutesBeforeMidnight / (minutesBeforeMidnight + firstEvent)
++                if (lastEvent == dayTransitionOn) {
++                    return 1 - blendFactor
++                } else {
++                    return blendFactor
++                }
++            }
++            readonly property color edgeColor: Kirigami.ColorUtils.linearInterpolation(dayColor, nightColor, edgeBlendFactor)
++
++            GradientStop { position: root.dayTransitionOn / 1440; color: grad.nightColor }
++            GradientStop { position: root.dayTransitionOff / 1440; color: grad.dayColor }
++            GradientStop { position: root.nightTransitionOn / 1440; color: grad.dayColor }
++            GradientStop { position: root.nightTransitionOff / 1440; color: grad.nightColor }
++            // Keep the edge gradient stops at the end of the list, so the dynamic values cannot override them
++            GradientStop { position: 0; color: grad.edgeColor }
++            GradientStop { position: 1; color: grad.edgeColor }
++        }
++
++        Repeater {
++            model: root.singleColor
++                ? [ { left: 0, right: 1440, isNight: true, overflow: false } ]
++                : [
++                    {
++                        left: 0,
++                        right: Math.min(root.dayTransitionOff, root.nightTransitionOn),
++                        isNight: root.dayTransitionOn < root.nightTransitionOn,
++                        overflow: root.dayTransitionOff < root.dayTransitionOn,
++                    },
++                    {
++                        left: root.dayTransitionOff,
++                        right: root.nightTransitionOn,
++                        isNight: root.dayTransitionOff > root.nightTransitionOn,
++                        overflow: false
++                    },
++                    {
++                        left: Math.max(root.dayTransitionOff, root.nightTransitionOff),
++                        right: 1440,
++                        isNight: root.dayTransitionOff < root.nightTransitionOff,
++                        overflow: root.nightTransitionOff < root.nightTransitionOn,
++                    },
++                ]
++
++            Kirigami.Icon {
++                required property var modelData
++
++                source: {
++                    if (!root.enabled) {
++                        return 'redshift-status-off'
++                    }
++                    if (modelData.isNight) {
++                        return root.nightTemperature === 6500 ? 'weather-clear-night-symbolic': 'redshift-status-on'
++                    }
++                    return root.dayTemperature === 6500 ? 'weather-clear-symbolic' : 'redshift-status-day'
++                }
++                width: Kirigami.Units.iconSizes.medium
++                height: width
++                x: (modelData.left + modelData.right) / 2 / 1440 * parent.width - width / 2
++                y: (parent.height - height) / 2
++                visible: Math.abs(modelData.right - modelData.left) > 2 * width && !modelData.overflow
++                // The view background is always light except when disabled
++                color: root.enabled ? 'black'  : Kirigami.Theme.textColor
++            }
++        }
++
++        Kirigami.Icon {
++            x: Math.round(now.minutes / 1440 * view.width - width / 2)
++            anchors.top: parent.bottom
++            source: "draw-triangle4-symbolic"  // Pointing-down triangle
++            color: Kirigami.Theme.textColor
++            width: 10
++            height: 10
++
++            Timer {
++                id: now
++                property int minutes: 0
++                interval: 60000
++                repeat: true
++                running: true
++                triggeredOnStart: true
++                onTriggered: minutes = root.minutesForDate(new Date())
++            }
++        }
++    }
++
++    RowLayout {
++        id: axis
++        Layout.fillWidth: true
++
++        Repeater {
++            model: 25
++            delegate: QQC2.Label {
++                required property int index
++
++                Layout.fillWidth: true
++                Layout.preferredWidth: 10  // The actual value doesn't matter. It just makes the labels the same size
++                Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
++                horizontalAlignment: Text.AlignHCenter
++                text: {
++                    if (root.show24h) {
++                        return `${index % 24}`
++                    }
++                    if (index % 12 === 0) {
++                        return (index % 24 === 0) ? '12\nAM' : '12\nPM'
++                    }
++                    return `${index % 12}`
++                }
++                textFormat: Text.PlainText
++                color: Kirigami.Theme.textColor
++            }
++        }
++    }
++
++    function minutesForDate(date: date): int {
++        return date.getHours() * 60 + date.getMinutes()
++    }
++
++    function isThemeDark(): bool {
++        const bg = Kirigami.Theme.backgroundColor;
++        const gray = (bg.r + bg.g + bg.b) / 3;
++        return (gray < 192);
++    }
++
++    function colorForTemp(temp) {
++        // from KWin colortemperature.h
++        /**
++            * Whitepoint values for temperatures at 100K intervals.
++            * These will be interpolated for the actual temperature.
++            * This table was provided by Ingo Thies, 2013.
++            * See the following file for more information:
++            * https://github.com/jonls/redshift/blob/master/README-colorramp
++            */
++        const temp2RGB = [
++            [1.00000000, 0.18172716, 0.00000000],     /* 1000K */
++            [1.00000000, 0.25503671, 0.00000000],     /* 1100K */
++            [1.00000000, 0.30942099, 0.00000000],     /* 1200K */
++            [1.00000000, 0.35357379, 0.00000000],     /*  ...  */
++            [1.00000000, 0.39091524, 0.00000000],
++            [1.00000000, 0.42322816, 0.00000000],
++            [1.00000000, 0.45159884, 0.00000000],
++            [1.00000000, 0.47675916, 0.00000000],
++            [1.00000000, 0.49923747, 0.00000000],
++            [1.00000000, 0.51943421, 0.00000000],
++            [1.00000000, 0.54360078, 0.08679949],     /* 2000K */
++            [1.00000000, 0.56618736, 0.14065513],
++            [1.00000000, 0.58734976, 0.18362641],
++            [1.00000000, 0.60724493, 0.22137978],
++            [1.00000000, 0.62600248, 0.25591950],
++            [1.00000000, 0.64373109, 0.28819679],
++            [1.00000000, 0.66052319, 0.31873863],
++            [1.00000000, 0.67645822, 0.34786758],
++            [1.00000000, 0.69160518, 0.37579588],
++            [1.00000000, 0.70602449, 0.40267128],
++            [1.00000000, 0.71976951, 0.42860152],     /* 3000K */
++            [1.00000000, 0.73288760, 0.45366838],
++            [1.00000000, 0.74542112, 0.47793608],
++            [1.00000000, 0.75740814, 0.50145662],
++            [1.00000000, 0.76888303, 0.52427322],
++            [1.00000000, 0.77987699, 0.54642268],
++            [1.00000000, 0.79041843, 0.56793692],
++            [1.00000000, 0.80053332, 0.58884417],
++            [1.00000000, 0.81024551, 0.60916971],
++            [1.00000000, 0.81957693, 0.62893653],
++            [1.00000000, 0.82854786, 0.64816570],     /* 4000K */
++            [1.00000000, 0.83717703, 0.66687674],
++            [1.00000000, 0.84548188, 0.68508786],
++            [1.00000000, 0.85347859, 0.70281616],
++            [1.00000000, 0.86118227, 0.72007777],
++            [1.00000000, 0.86860704, 0.73688797],     /* 4500K */
++            [1.00000000, 0.87576611, 0.75326132],
++            [1.00000000, 0.88267187, 0.76921169],
++            [1.00000000, 0.88933596, 0.78475236],
++            [1.00000000, 0.89576933, 0.79989606],
++            [1.00000000, 0.90198230, 0.81465502],     /* 5000K */
++            [1.00000000, 0.90963069, 0.82838210],
++            [1.00000000, 0.91710889, 0.84190889],
++            [1.00000000, 0.92441842, 0.85523742],
++            [1.00000000, 0.93156127, 0.86836903],
++            [1.00000000, 0.93853986, 0.88130458],
++            [1.00000000, 0.94535695, 0.89404470],
++            [1.00000000, 0.95201559, 0.90658983],
++            [1.00000000, 0.95851906, 0.91894041],
++            [1.00000000, 0.96487079, 0.93109690],
++            [1.00000000, 0.97107439, 0.94305985],     /* 6000K */
++            [1.00000000, 0.97713351, 0.95482993],
++            [1.00000000, 0.98305189, 0.96640795],
++            [1.00000000, 0.98883326, 0.97779486],
++            [1.00000000, 0.99448139, 0.98899179],
++            [1.00000000, 1.00000000, 1.00000000]      /* 6500K */
++        ]
++        // Windows does not keep to steps of 100 K
++        const rgb = temp2RGB[Math.max(0, Math.min(temp2RGB.length - 1, Math.round((temp - 1000) / 100)))];
++        return Qt.rgba(rgb[0], rgb[1], rgb[2], 1);
++    }
++}
+diff --git a/kcms/nightlight/windows/ui/TimeField.qml b/kcms/nightlight/windows/ui/TimeField.qml
+new file mode 100644
+index 0000000..e6752e8
+--- /dev/null
++++ b/kcms/nightlight/windows/ui/TimeField.qml
+@@ -0,0 +1,69 @@
++/*
++    SPDX-FileCopyrightText: 2025 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++import QtQuick
++import QtQuick.Controls as QQC2
++import QtQuick.Layouts
++
++// From kcms/nighttime/ui, with minutes since midnight instead of a date
++RowLayout {
++    id: root
++
++    readonly property var locale: Qt.locale()
++    readonly property bool isAmPm: locale.timeFormat(Locale.ShortFormat).toUpperCase().includes("AP")
++    property int value: 0
++
++    signal activated(value: int)
++
++    onValueChanged: refresh()
++
++    QQC2.SpinBox {
++        id: hoursSpinBox
++        from: root.isAmPm ? 1 : 0
++        to: root.isAmPm ? 12 : 23
++        wrap: true
++        onValueModified: root.notify()
++    }
++
++    QQC2.Label {
++        text: i18ndc("kcm_nighttime", "Time separator between hours and minutes", ":")
++        textFormat: Text.PlainText
++    }
++
++    QQC2.SpinBox {
++        id: minutesSpinBox
++        from: 0
++        to: 59
++        wrap: true
++        onValueModified: root.notify()
++    }
++
++    QQC2.ComboBox {
++        id: amPmComboBox
++        visible: root.isAmPm
++        implicitContentWidthPolicy: QQC2.ComboBox.WidestText
++        model: [root.locale.amText, root.locale.pmText]
++        onActivated: root.notify()
++    }
++
++    function notify(): void {
++        let hours = hoursSpinBox.value;
++        if (isAmPm) {
++            hours = hours % 12 + (amPmComboBox.currentIndex === 1 ? 12 : 0);
++        }
++        activated(hours * 60 + minutesSpinBox.value);
++    }
++
++    function refresh(): void {
++        const hours = Math.floor(value / 60);
++        hoursSpinBox.value = isAmPm ? (hours % 12 || 12) : hours;
++        minutesSpinBox.value = value % 60;
++        amPmComboBox.currentIndex = hours >= 12 ? 1 : 0;
++    }
++
++    Component.onCompleted: refresh()
++}
+diff --git a/kcms/nightlight/windows/ui/main.qml b/kcms/nightlight/windows/ui/main.qml
+new file mode 100644
+index 0000000..1f5d2c5
+--- /dev/null
++++ b/kcms/nightlight/windows/ui/main.qml
+@@ -0,0 +1,231 @@
++/*
++    SPDX-FileCopyrightText: 2017 Roman Gilg <subdiff@gmail.com>
++    SPDX-FileCopyrightText: 2025 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++pragma ComponentBehavior: Bound
++
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Controls as QQC2
++
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.SimpleKCM {
++    id: root
++
++    // The enumerations Access and Mode of kcmnightlight_win.cpp
++    readonly property int accessWritable: 0
++    readonly property int accessReadOnly: 1
++    readonly property int accessNotUsedYet: 2
++    readonly property int accessNotAvailable: 3
++    readonly property int modeOff: 0
++    readonly property int modeAlwaysOn: 1
++    readonly property int modeSun: 2
++    readonly property int modeCustom: 3
++
++    readonly property bool editable: kcm.access === accessWritable && !kcm.busy
++    readonly property bool valuesKnown: kcm.access === accessWritable || kcm.access === accessReadOnly
++
++    // The times that apply to the chosen mode
++    readonly property int eveningTime: kcm.mode === modeSun ? kcm.sunsetTime : kcm.switchOnTime
++    readonly property int morningTime: kcm.mode === modeSun ? kcm.sunriseTime : kcm.switchOffTime
++
++    implicitHeight: Kirigami.Units.gridUnit * 29
++    implicitWidth: Kirigami.Units.gridUnit * 35
++
++    actions: [
++        Kirigami.Action {
++            icon.name: "redshift-status-on"
++            text: i18nd("kfenetre", "Open Windows Settings")
++            onTriggered: Qt.openUrlExternally("ms-settings:nightlight")
++        }
++    ]
++
++    headerPaddingEnabled: false // Let the InlineMessage touch the edges
++    header: Kirigami.InlineMessage {
++        position: Kirigami.InlineMessage.Position.Header
++        type: kcm.saveFailed ? Kirigami.MessageType.Error : Kirigami.MessageType.Information
++        visible: kcm.saveFailed || kcm.access !== root.accessWritable
++        text: {
++            if (kcm.saveFailed) {
++                return i18ndc("kfenetre", "@info", "Windows did not accept the change.");
++            }
++            switch (kcm.access) {
++            case root.accessNotUsedYet:
++                return i18ndc("kfenetre", "@info", "Turn on Night light once in Windows Settings. After that, you can change it here.");
++            case root.accessNotAvailable:
++                return i18ndc("kfenetre", "@info", "Windows reports that Night light is not available on this computer.");
++            default:
++                return i18nd("kfenetre", "These settings are managed by Windows.");
++            }
++        }
++    }
++
++    ColumnLayout {
++        QQC2.Label {
++            Layout.fillWidth: true
++            Layout.margins: Kirigami.Units.gridUnit
++            Layout.maximumWidth: form.implicitWidth
++            Layout.alignment: Qt.AlignCenter
++
++            text: i18nc("@info", "The blue light filter makes the colors on the screen warmer.")
++            textFormat: Text.PlainText
++            wrapMode: Text.WordWrap
++            horizontalAlignment: Text.AlignHCenter
++        }
++
++        Kirigami.Form {
++            id: form
++            Layout.fillWidth: true
++            visible: root.valuesKnown
++
++            Kirigami.FormGroup {
++                Kirigami.FormEntry {
++                    title: i18nc("@label:listbox Night Light modes", "Switching times:")
++                    subtitle: kcm.mode === root.modeSun
++                        ? i18ndc("kfenetre", "@info", "Windows needs location access for this. Without it, Windows uses the custom times.")
++                        : ""
++                    contentItem: QQC2.ComboBox {
++                        id: modeSwitcher
++                        // Work around https://bugs.kde.org/show_bug.cgi?id=403153
++                        Layout.minimumWidth: Kirigami.Units.gridUnit * 17
++                        enabled: root.editable
++                        model: [
++                            i18nc("@item:inlistbox switching times", "Always off"),
++                            i18nc("@item:inlistbox switching times", "Always on"),
++                            i18nc("@item:inlistbox switching times", "Sunrise and sunset"),
++                            i18ndc("kcm_nighttime", "@item:inlistbox part of a sentence: 'Determine sunrise and sunset times'", "Using custom times")
++                        ]
++                        currentIndex: kcm.mode
++                        onActivated: index => kcm.mode = index
++
++                        KCM.SettingHighlighter {
++                            highlight: kcm.mode !== root.modeOff
++                        }
++                    }
++                }
++
++                Kirigami.FormEntry {
++                    visible: kcm.activeNowVisible
++                    contentItem: QQC2.CheckBox {
++                        enabled: root.editable
++                        text: i18ndc("kfenetre", "@option:check Night Light", "On now")
++                        checked: kcm.activeNow
++                        onToggled: kcm.activeNow = checked
++                    }
++                }
++
++                Kirigami.FormEntry {
++                    visible: kcm.mode === root.modeCustom
++                    title: i18ndc("kcm_nighttime", "@label", "Sunset:")
++                    contentItem: TimeField {
++                        enabled: root.editable
++                        value: kcm.switchOnTime
++                        onActivated: value => kcm.switchOnTime = value
++
++                        KCM.SettingHighlighter {
++                            highlight: kcm.switchOnTime !== kcm.defaultSwitchOnTime
++                        }
++                    }
++                }
++
++                Kirigami.FormEntry {
++                    visible: kcm.mode === root.modeCustom
++                    title: i18ndc("kcm_nighttime", "@label", "Sunrise:")
++                    contentItem: TimeField {
++                        enabled: root.editable
++                        value: kcm.switchOffTime
++                        onActivated: value => kcm.switchOffTime = value
++
++                        KCM.SettingHighlighter {
++                            highlight: kcm.switchOffTime !== kcm.defaultSwitchOffTime
++                        }
++                    }
++                }
++
++                Kirigami.FormSeparator {}
++
++                Kirigami.FormEntry {
++                    fullWidth: true
++                    // Windows gives both times of the sun as 0:00 until it knows them
++                    visible: kcm.mode === root.modeOff || kcm.mode === root.modeAlwaysOn || root.eveningTime !== root.morningTime
++                    contentItem: DayNightView {
++                        Layout.margins: Kirigami.Units.smallSpacing
++                        Layout.bottomMargin: Kirigami.Units.gridUnit
++                        Layout.maximumWidth: Kirigami.Units.gridUnit * 30
++                        Layout.alignment: Qt.AlignCenter
++
++                        enabled: kcm.mode !== root.modeOff
++                        alwaysOn: kcm.mode === root.modeAlwaysOn
++                        nightTemperature: kcm.temperature
++                        dayTransitionOn: root.morningTime
++                        nightTransitionOn: root.eveningTime
++                    }
++                }
++
++                QQC2.Label {
++                    id: sliderValueLabelMetrics
++                    visible: false
++                    // One digit more than the theoretical maximum, because who knows
++                    // which digit is the widest in the current font anyway.
++                    text: i18nc("Color temperature in Kelvin", "%1 K", 99999)
++                    textFormat: Text.PlainText
++                }
++
++                Kirigami.FormSeparator {}
++
++                Kirigami.FormEntry {
++                    title: i18nc("@label:slider", "Night light temperature:")
++                    contentItem: GridLayout {
++                        Kirigami.FormData.buddyFor: tempSliderNight
++                        enabled: root.editable && kcm.mode !== root.modeOff
++
++                        columns: 4
++
++                        QQC2.Slider {
++                            id: tempSliderNight
++                            // Match combobox width
++                            Layout.minimumWidth: modeSwitcher.width
++                            Layout.columnSpan: 3
++                            from: kcm.maximumTemperature
++                            to: kcm.minimumTemperature
++                            stepSize: -100
++                            live: true
++
++                            value: kcm.temperature
++                            onMoved: kcm.temperature = Math.round(value)
++
++                            KCM.SettingHighlighter {
++                                highlight: kcm.temperature !== kcm.defaultTemperature
++                            }
++                        }
++                        QQC2.Label {
++                            text: i18nc("Color temperature in Kelvin", "%1 K", kcm.temperature)
++                            textFormat: Text.PlainText
++                            horizontalAlignment: Text.AlignRight
++                            Layout.minimumWidth: sliderValueLabelMetrics.implicitWidth
++                        }
++                        //row 2
++                        QQC2.Label {
++                            text: i18nc("Night colour blue-ish; no blue light filter activated", "Cool (no filter)")
++                            textFormat: Text.PlainText
++                        }
++                        Item {
++                            Layout.fillWidth: true
++                        }
++                        QQC2.Label {
++                            text: i18nc("Night colour red-ish", "Warm")
++                            textFormat: Text.PlainText
++                        }
++                        Item {}
++                    }
++                }
++            }
++        }
++    }
++}
+diff --git a/kcms/windowslink/CMakeLists.txt b/kcms/windowslink/CMakeLists.txt
+deleted file mode 100644
+index 9b468fa..0000000
+--- a/kcms/windowslink/CMakeLists.txt
++++ /dev/null
+@@ -1,31 +0,0 @@
+-# SPDX-License-Identifier: BSD-2-Clause
+-# SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-# KFenetre: System Settings pages that only open the matching page of Windows Settings.
+-# Each one is a plugin with the id, the metadata and the translations of the page of the same name on
+-# Linux, which is not built on Windows. They share the class in windowslinkmodule.h and the QML in ui/.
+-#
+-# kfenetre_add_windows_link_kcm(<plugin id> <metadata file of the page on Linux> <source file>)
+-function(kfenetre_add_windows_link_kcm target json source)
+-    kcmutils_add_qml_kcm(${target} DISABLE_DESKTOP_FILE_GENERATION
+-        SOURCES ${source} windowslinkmodule.h
+-    )
+-    target_link_libraries(${target} PRIVATE
+-        Qt::Qml
+-        KF6::CoreAddons
+-        KF6::I18n
+-        KF6::KCMUtils
+-        KF6::KCMUtilsQuick
+-    )
+-
+-    # Same steps as kcmutils_generate_desktop_file(), for a metadata file in another folder
+-    set(_kcm_json ${CMAKE_CURRENT_SOURCE_DIR}/${json})
+-    set(_kcm_desktop ${CMAKE_CURRENT_BINARY_DIR}/${target}.desktop)
+-    add_custom_target(${target}-kcm-desktop-gen
+-        COMMAND KF6::kcmdesktopfilegenerator ${_kcm_json} ${_kcm_desktop}
+-        DEPENDS ${_kcm_json})
+-    add_dependencies(${target} ${target}-kcm-desktop-gen)
+-    install(FILES ${_kcm_desktop} DESTINATION ${KDE_INSTALL_APPDIR})
+-endfunction()
+-
+-kfenetre_add_windows_link_kcm(kcm_nightlight ../nightlight/kcm_nightlight.json link_nightlight.cpp)
+diff --git a/kcms/windowslink/link_nightlight.cpp b/kcms/windowslink/link_nightlight.cpp
+deleted file mode 100644
+index 8bccb31..0000000
+--- a/kcms/windowslink/link_nightlight.cpp
++++ /dev/null
+@@ -1,20 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-#include "windowslinkmodule.h"
+-
+-#include <KPluginFactory>
+-
+-// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
+-
+-QString KCMWindowsLink::windowsSettingsUri() const
+-{
+-    return QStringLiteral("ms-settings:nightlight");
+-}
+-
+-K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../nightlight/kcm_nightlight.json")
+-
+-#include "link_nightlight.moc"
+diff --git a/kcms/windowslink/ui/main.qml b/kcms/windowslink/ui/main.qml
+deleted file mode 100644
+index 2103105..0000000
+--- a/kcms/windowslink/ui/main.qml
++++ /dev/null
+@@ -1,31 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-import QtQuick
+-
+-import org.kde.kirigami as Kirigami
+-import org.kde.kcmutils as KCM
+-
+-KCM.AbstractKCM {
+-    id: root
+-
+-    implicitHeight: Kirigami.Units.gridUnit * 20
+-    implicitWidth: Kirigami.Units.gridUnit * 30
+-
+-    Kirigami.PlaceholderMessage {
+-        anchors.centerIn: parent
+-        width: parent.width - (Kirigami.Units.largeSpacing * 4)
+-
+-        icon.name: kcm.pageIcon
+-        text: i18nd("kfenetre", "These settings are managed by Windows.")
+-        explanation: kcm.pageDescription
+-
+-        helpfulAction: Kirigami.Action {
+-            text: i18nd("kfenetre", "Open Windows Settings")
+-            onTriggered: Qt.openUrlExternally(kcm.windowsSettingsUri)
+-        }
+-    }
+-}
+diff --git a/kcms/windowslink/windowslinkmodule.h b/kcms/windowslink/windowslinkmodule.h
+deleted file mode 100644
+index 533a4b3..0000000
+--- a/kcms/windowslink/windowslinkmodule.h
++++ /dev/null
+@@ -1,49 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-#pragma once
+-
+-#include <KPluginMetaData>
+-#include <KQuickConfigModule>
+-
+-#include <QString>
+-
+-/**
+- * A System Settings page that only opens the matching page of Windows Settings.
+- *
+- * The name, the icon and the description come from the metadata of the page that has the
+- * same name on Linux, so the translations of KDE are used. The address of the page of
+- * Windows Settings (ms-settings:...) is given by the file that builds the plugin.
+- */
+-class KCMWindowsLink : public KQuickConfigModule
+-{
+-    Q_OBJECT
+-
+-    Q_PROPERTY(QString windowsSettingsUri READ windowsSettingsUri CONSTANT)
+-    Q_PROPERTY(QString pageIcon READ pageIcon CONSTANT)
+-    Q_PROPERTY(QString pageDescription READ pageDescription CONSTANT)
+-
+-public:
+-    explicit KCMWindowsLink(QObject *parent, const KPluginMetaData &data)
+-        : KQuickConfigModule(parent, data)
+-    {
+-        // Nothing to apply or reset
+-        setButtons(NoAdditionalButton);
+-    }
+-
+-    /// Defined in the file of each plugin
+-    QString windowsSettingsUri() const;
+-
+-    QString pageIcon() const
+-    {
+-        return metaData().iconName();
+-    }
+-
+-    QString pageDescription() const
+-    {
+-        return metaData().description();
+-    }
+-};

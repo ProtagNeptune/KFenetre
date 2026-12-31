@@ -1,0 +1,2714 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: Pointers and System Sounds pages on Windows
+
+Replace the Windows Settings link stubs for Pointers (kcm_cursortheme) and
+System Sounds (kcm_soundtheme) with working Windows implementations in
+kcms/cursortheme/windows and kcms/soundtheme/windows, keeping KDE's plugin IDs,
+metadata JSON and translation catalogs.
+
+Pointers (kcms/cursortheme/windows, kcm_cursortheme):
+- Lists the built-in None scheme, HKLM system cursor schemes (resolving
+  localized indirect names via SHLoadIndirectString) and HKCU user schemes.
+- Renders asynchronous 2x4 previews of the 8 main cursors (.cur and first frame
+  of .ani) using LoadImageW and DrawIconEx onto QImage on QThreadPool, handling
+  both 32-bit ARGB and legacy masked/inverted cursors.
+- Preserves the user's current cursors as a custom entry if they match no
+  scheme, so nothing is lost on load or Reset.
+- Applies schemes via HKCU\Control Panel\Cursors ((Default), Scheme Source,
+  17 cursor role values) and SystemParametersInfoW(SPI_SETCURSORS), leaving
+  unrelated values such as CursorBaseSize untouched.
+- Leaves cursor size to Windows Settings via the "Open Windows Settings" button
+  (ms-settings:easeofaccess-mousepointer).
+
+System Sounds (kcms/soundtheme/windows, kcm_soundtheme):
+- Notification Sounds (KDE / KNotifications patch 0049): toggles kdeglobals
+  [Sounds] Enable, selects among installed themes that have .wav files under
+  <data>/sounds/<theme>/stereo/*.wav (reading optional index.theme metadata),
+  and previews sounds asynchronously via PlaySoundW.
+- Windows Sounds: lists schemes from HKCU\AppEvents\Schemes\Names with
+  SHLoadIndirectString names, detects unsaved modified schemes by comparing
+  every event's .Current against each saved scheme without overwriting them
+  unless another scheme is explicitly chosen and applied, previews asynchronously
+  via PlaySoundW, and applies via HKCU\AppEvents\Schemes and per-event .Current.
+- Keeps the "Open Windows Settings" button (ms-settings:sound).
+
+Credits:
+- Cursor preview widget and GridView layout adapted from KDE's kcms/cursortheme
+  by Fredrik Höglund and Marco Martin (GPL-2.0-only / LGPL-2.0-only).
+- Sound theme settings, metadata lookup and preview buttons adapted from KDE's
+  kcms/soundtheme by Ismael Asensio (GPL-2.0-only OR GPL-3.0-only OR
+  LicenseRef-KDE-Accepted-GPL; BSD-2-Clause for kcfg).
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index 34b84e3..025b180 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -6,6 +6,8 @@ if(WIN32)
+     add_subdirectory(desktoptheme)
+     add_subdirectory(notifications)
+     add_subdirectory(windowslink)
++    add_subdirectory(cursortheme/windows)
++    add_subdirectory(soundtheme/windows)
+     add_subdirectory(autostart/windows)
+     add_subdirectory(users/windows)
+     add_subdirectory(componentchooser/windows)
+diff --git a/kcms/cursortheme/windows/CMakeLists.txt b/kcms/cursortheme/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..7dde5c1
+--- /dev/null
++++ b/kcms/cursortheme/windows/CMakeLists.txt
+@@ -0,0 +1,40 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_cursortheme\")
++
++kcmutils_add_qml_kcm(kcm_cursortheme DISABLE_DESKTOP_FILE_GENERATION
++    SOURCES
++        kcmcursortheme_win.cpp
++        kcmcursortheme_win.h
++        cursorschemesmodel_win.cpp
++        cursorschemesmodel_win.h
++        cursorpreview_win.cpp
++        cursorpreview_win.h
++)
++
++target_include_directories(kcm_cursortheme PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
++
++target_link_libraries(kcm_cursortheme PRIVATE
++    Qt::Core
++    Qt::Gui
++    Qt::Qml
++    Qt::Quick
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++    advapi32
++    gdi32
++    shlwapi
++    user32
++)
++
++# Generate the desktop file from the shared, translated metadata.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../kcm_cursortheme.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_cursortheme.desktop")
++add_custom_target(kcm_cursortheme-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_cursortheme kcm_cursortheme-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/cursortheme/windows/cursorpreview_win.cpp b/kcms/cursortheme/windows/cursorpreview_win.cpp
+new file mode 100644
+index 0000000..11db91c
+--- /dev/null
++++ b/kcms/cursortheme/windows/cursorpreview_win.cpp
+@@ -0,0 +1,161 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "cursorpreview_win.h"
++
++#include <QPainter>
++#include <QRectF>
++
++#include <algorithm>
++
++CursorPreviewItem::CursorPreviewItem(QQuickItem *parent)
++    : QQuickPaintedItem(parent)
++{
++}
++
++CursorSchemesModel *CursorPreviewItem::schemesModel() const
++{
++    return m_model;
++}
++
++void CursorPreviewItem::setSchemesModel(CursorSchemesModel *model)
++{
++    if (m_model == model) {
++        return;
++    }
++    if (m_model) {
++        disconnect(m_model, nullptr, this, nullptr);
++    }
++    m_model = model;
++    if (m_model) {
++        connect(m_model, &CursorSchemesModel::previewsChanged, this, [this](int row) {
++            if (row == m_schemeIndex) {
++                update();
++            }
++        });
++        connect(m_model, &QAbstractItemModel::modelReset, this, [this]() {
++            update();
++        });
++    }
++    Q_EMIT schemesModelChanged();
++    update();
++}
++
++int CursorPreviewItem::schemeIndex() const
++{
++    return m_schemeIndex;
++}
++
++void CursorPreviewItem::setSchemeIndex(int index)
++{
++    if (m_schemeIndex == index) {
++        return;
++    }
++    m_schemeIndex = index;
++    Q_EMIT schemeIndexChanged();
++    update();
++}
++
++int CursorPreviewItem::cursorSize() const
++{
++    return m_cursorSize;
++}
++
++void CursorPreviewItem::setCursorSize(int size)
++{
++    if (m_cursorSize == size || size <= 0) {
++        return;
++    }
++    m_cursorSize = size;
++    Q_EMIT cursorSizeChanged();
++    update();
++}
++
++int CursorPreviewItem::padding() const
++{
++    return m_padding;
++}
++
++void CursorPreviewItem::setPadding(int padding)
++{
++    if (m_padding == padding || padding < 0) {
++        return;
++    }
++    m_padding = padding;
++    Q_EMIT paddingChanged();
++    update();
++}
++
++int CursorPreviewItem::spacing() const
++{
++    return m_spacing;
++}
++
++void CursorPreviewItem::setSpacing(int spacing)
++{
++    if (m_spacing == spacing || spacing < 0) {
++        return;
++    }
++    m_spacing = spacing;
++    Q_EMIT spacingChanged();
++    update();
++}
++
++int CursorPreviewItem::columns() const
++{
++    return m_columns;
++}
++
++void CursorPreviewItem::setColumns(int columns)
++{
++    if (m_columns == columns || columns <= 0) {
++        return;
++    }
++    m_columns = columns;
++    Q_EMIT columnsChanged();
++    update();
++}
++
++void CursorPreviewItem::paint(QPainter *painter)
++{
++    if (!m_model || m_schemeIndex < 0) {
++        return;
++    }
++    const QList<QImage> images = m_model->previewsForRow(m_schemeIndex);
++    if (images.isEmpty()) {
++        return;
++    }
++
++    const int cols = std::max(1, m_columns);
++    const int rows = (int(images.size()) + cols - 1) / cols;
++
++    const qreal availW = std::max<qreal>(1.0, width() - 2.0 * m_padding);
++    const qreal availH = std::max<qreal>(1.0, height() - 2.0 * m_padding);
++
++    const qreal maxCellW = (availW - (cols - 1) * m_spacing) / cols;
++    const qreal maxCellH = (availH - (rows - 1) * m_spacing) / rows;
++    const qreal cellSize = std::max<qreal>(8.0, std::min<qreal>(qreal(m_cursorSize), std::min<qreal>(maxCellW, maxCellH)));
++
++    const qreal gridW = cols * cellSize + (cols - 1) * m_spacing;
++    const qreal gridH = rows * cellSize + (rows - 1) * m_spacing;
++    const qreal startX = (width() - gridW) / 2.0;
++    const qreal startY = (height() - gridH) / 2.0;
++
++    painter->setRenderHint(QPainter::SmoothPixmapTransform, true);
++    for (int i = 0; i < images.size(); ++i) {
++        const QImage &img = images.at(i);
++        if (img.isNull()) {
++            continue;
++        }
++        const int col = i % cols;
++        const int row = i / cols;
++        const qreal x = startX + col * (cellSize + m_spacing);
++        const qreal y = startY + row * (cellSize + m_spacing);
++        painter->drawImage(QRectF(x, y, cellSize, cellSize), img);
++    }
++}
++
++#include "moc_cursorpreview_win.cpp"
+diff --git a/kcms/cursortheme/windows/cursorpreview_win.h b/kcms/cursortheme/windows/cursorpreview_win.h
+new file mode 100644
+index 0000000..1c3b512
+--- /dev/null
++++ b/kcms/cursortheme/windows/cursorpreview_win.h
+@@ -0,0 +1,62 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include "cursorschemesmodel_win.h"
++
++#include <QPointer>
++#include <QQuickPaintedItem>
++
++class CursorPreviewItem : public QQuickPaintedItem
++{
++    Q_OBJECT
++    Q_PROPERTY(CursorSchemesModel *schemesModel READ schemesModel WRITE setSchemesModel NOTIFY schemesModelChanged)
++    Q_PROPERTY(int schemeIndex READ schemeIndex WRITE setSchemeIndex NOTIFY schemeIndexChanged)
++    Q_PROPERTY(int cursorSize READ cursorSize WRITE setCursorSize NOTIFY cursorSizeChanged)
++    Q_PROPERTY(int padding READ padding WRITE setPadding NOTIFY paddingChanged)
++    Q_PROPERTY(int spacing READ spacing WRITE setSpacing NOTIFY spacingChanged)
++    Q_PROPERTY(int columns READ columns WRITE setColumns NOTIFY columnsChanged)
++
++public:
++    explicit CursorPreviewItem(QQuickItem *parent = nullptr);
++
++    CursorSchemesModel *schemesModel() const;
++    void setSchemesModel(CursorSchemesModel *model);
++
++    int schemeIndex() const;
++    void setSchemeIndex(int index);
++
++    int cursorSize() const;
++    void setCursorSize(int size);
++
++    int padding() const;
++    void setPadding(int padding);
++
++    int spacing() const;
++    void setSpacing(int spacing);
++
++    int columns() const;
++    void setColumns(int columns);
++
++    void paint(QPainter *painter) override;
++
++Q_SIGNALS:
++    void schemesModelChanged();
++    void schemeIndexChanged();
++    void cursorSizeChanged();
++    void paddingChanged();
++    void spacingChanged();
++    void columnsChanged();
++
++private:
++    QPointer<CursorSchemesModel> m_model;
++    int m_schemeIndex = -1;
++    int m_cursorSize = 32;
++    int m_padding = 12;
++    int m_spacing = 14;
++    int m_columns = 4;
++};
+diff --git a/kcms/cursortheme/windows/cursorschemesmodel_win.cpp b/kcms/cursortheme/windows/cursorschemesmodel_win.cpp
+new file mode 100644
+index 0000000..84edbad
+--- /dev/null
++++ b/kcms/cursortheme/windows/cursorschemesmodel_win.cpp
+@@ -0,0 +1,626 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "cursorschemesmodel_win.h"
++
++#include <KLocalizedString>
++
++#include <QCollator>
++#include <QCoreApplication>
++#include <QDir>
++#include <QMetaObject>
++#include <QPointer>
++#include <QStringList>
++#include <QThreadPool>
++
++#include <algorithm>
++#include <array>
++#include <cstring>
++#include <string>
++#include <utility>
++#include <vector>
++
++#include <qt_windows.h>
++
++#include <shlwapi.h>
++
++using namespace Qt::StringLiterals;
++
++namespace
++{
++constexpr int kPreviewCursorSize = 32;
++
++// Exact order used in HKLM/HKCU Control Panel\Cursors\Schemes comma-separated lists.
++constexpr std::array<const wchar_t *, WindowsCursorScheme::RoleCount> kCursorValueNames = {
++    L"Arrow",
++    L"Help",
++    L"AppStarting",
++    L"Wait",
++    L"Crosshair",
++    L"IBeam",
++    L"NWPen",
++    L"No",
++    L"SizeNS",
++    L"SizeWE",
++    L"SizeNWSE",
++    L"SizeNESW",
++    L"SizeAll",
++    L"UpArrow",
++    L"Hand",
++    L"Pin",
++    L"Person",
++};
++
++struct PreviewSlot {
++    int roleIndex;
++    WORD stockCursorId;
++};
++
++// Matches the main 8 preview cursors shown by KDE's cursor KCM:
++// Arrow, AppStarting, Wait, Hand, Help, IBeam, SizeAll, SizeNWSE.
++constexpr std::array<PreviewSlot, WindowsCursorScheme::PreviewCount> kPreviewSlots = {{
++    {0, 32512},  // Arrow (IDC_ARROW)
++    {2, 32650},  // AppStarting (IDC_APPSTARTING)
++    {3, 32514},  // Wait (IDC_WAIT)
++    {14, 32649}, // Hand (IDC_HAND)
++    {1, 32651},  // Help (IDC_HELP)
++    {5, 32513},  // IBeam (IDC_IBEAM)
++    {12, 32646}, // SizeAll (IDC_SIZEALL)
++    {10, 32642}, // SizeNWSE (IDC_SIZENWSE)
++}};
++
++QString expandEnvPath(const QString &raw)
++{
++    if (raw.isEmpty() || !raw.contains(u'%')) {
++        return raw;
++    }
++    const LPCWSTR src = reinterpret_cast<LPCWSTR>(raw.utf16());
++    const DWORD needed = ExpandEnvironmentStringsW(src, nullptr, 0);
++    if (needed == 0 || needed > 32768) {
++        return raw;
++    }
++    std::vector<wchar_t> buf(needed, L'\0');
++    const DWORD written = ExpandEnvironmentStringsW(src, buf.data(), needed);
++    if (written == 0 || written > needed) {
++        return raw;
++    }
++    return QString::fromWCharArray(buf.data());
++}
++
++QString normalizePathForCompare(const QString &raw)
++{
++    QString s = expandEnvPath(raw.trimmed());
++    s.replace(u'/', u'\\');
++    return s.toLower();
++}
++
++QString resolveIndirectString(const QString &raw, const QString &fallback)
++{
++    if (!raw.startsWith(u'@')) {
++        return raw.isEmpty() ? fallback : raw;
++    }
++    std::array<wchar_t, 512> buf{};
++    const HRESULT hr = SHLoadIndirectString(reinterpret_cast<LPCWSTR>(raw.utf16()), buf.data(), static_cast<UINT>(buf.size()), nullptr);
++    if (SUCCEEDED(hr) && buf[0] != L'\0') {
++        return QString::fromWCharArray(buf.data());
++    }
++    return fallback;
++}
++
++bool readRegString(HKEY hKey, const wchar_t *valueName, QString &outValue, quint32 *outType = nullptr)
++{
++    DWORD type = 0;
++    DWORD cbData = 0;
++    LONG rc = RegQueryValueExW(hKey, valueName, nullptr, &type, nullptr, &cbData);
++    if (rc != ERROR_SUCCESS || (type != REG_SZ && type != REG_EXPAND_SZ)) {
++        return false;
++    }
++    if (outType) {
++        *outType = static_cast<quint32>(type);
++    }
++    if (cbData == 0) {
++        outValue.clear();
++        return true;
++    }
++    std::vector<wchar_t> buf((cbData / sizeof(wchar_t)) + 2, L'\0');
++    DWORD cbRead = cbData;
++    rc = RegQueryValueExW(hKey, valueName, nullptr, &type, reinterpret_cast<LPBYTE>(buf.data()), &cbRead);
++    if (rc != ERROR_SUCCESS || (type != REG_SZ && type != REG_EXPAND_SZ)) {
++        return false;
++    }
++    size_t len = cbRead / sizeof(wchar_t);
++    while (len > 0 && buf[len - 1] == L'\0') {
++        --len;
++    }
++    outValue = QString::fromWCharArray(buf.data(), static_cast<qsizetype>(len));
++    return true;
++}
++
++bool readRegDword(HKEY hKey, const wchar_t *valueName, quint32 &outValue)
++{
++    DWORD type = 0;
++    DWORD data = 0;
++    DWORD cbData = sizeof(data);
++    const LONG rc = RegQueryValueExW(hKey, valueName, nullptr, &type, reinterpret_cast<LPBYTE>(&data), &cbData);
++    if (rc != ERROR_SUCCESS || type != REG_DWORD || cbData != sizeof(data)) {
++        return false;
++    }
++    outValue = static_cast<quint32>(data);
++    return true;
++}
++
++bool writeRegString(HKEY hKey, const wchar_t *valueName, const QString &value, DWORD regType)
++{
++    const std::wstring w = value.toStdWString();
++    const DWORD cbData = static_cast<DWORD>((w.size() + 1) * sizeof(wchar_t));
++    const LONG rc = RegSetValueExW(hKey, valueName, 0, regType, reinterpret_cast<const BYTE *>(w.c_str()), cbData);
++    return rc == ERROR_SUCCESS;
++}
++
++bool writeRegDword(HKEY hKey, const wchar_t *valueName, quint32 value)
++{
++    const DWORD data = static_cast<DWORD>(value);
++    const LONG rc = RegSetValueExW(hKey, valueName, 0, REG_DWORD, reinterpret_cast<const BYTE *>(&data), sizeof(data));
++    return rc == ERROR_SUCCESS;
++}
++
++WindowsCursorScheme parseSchemeValue(const QString &valueName, const QString &rawData, quint32 source)
++{
++    WindowsCursorScheme scheme;
++    scheme.schemeSource = source;
++    scheme.rawTypes.fill(REG_EXPAND_SZ);
++
++    const QStringList parts = rawData.split(u',');
++    const qsizetype count = std::min<qsizetype>(parts.size(), WindowsCursorScheme::RoleCount);
++    for (qsizetype i = 0; i < count; ++i) {
++        scheme.rawPaths[static_cast<size_t>(i)] = parts.at(i).trimmed();
++    }
++
++    // HKLM system schemes append an indirect string such as "@%systemroot%\system32\main.cpl,-1020"
++    // after the 17 cursor slots. That string itself contains a comma before the resource ID.
++    QString displayName = valueName;
++    if (parts.size() > WindowsCursorScheme::RoleCount) {
++        const QString indirect = parts.mid(WindowsCursorScheme::RoleCount).join(u',').trimmed();
++        if (indirect.startsWith(u'@')) {
++            displayName = resolveIndirectString(indirect, valueName);
++        }
++    }
++
++    scheme.displayName = displayName;
++    scheme.registryDefaultName = (source == 2) ? displayName : valueName;
++    if (source == 2) {
++        scheme.hklmKeyName = valueName;
++    }
++    return scheme;
++}
++
++QList<WindowsCursorScheme> readSchemesFromKey(HKEY rootKey, const wchar_t *subKeyPath, quint32 source)
++{
++    QList<WindowsCursorScheme> result;
++    HKEY hKey = nullptr;
++    if (RegOpenKeyExW(rootKey, subKeyPath, 0, KEY_QUERY_VALUE, &hKey) != ERROR_SUCCESS) {
++        return result;
++    }
++
++    DWORD valueCount = 0;
++    DWORD maxNameLen = 0;
++    DWORD maxDataLen = 0;
++    if (RegQueryInfoKeyW(hKey, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &valueCount, &maxNameLen, &maxDataLen, nullptr, nullptr)
++        == ERROR_SUCCESS) {
++        std::vector<wchar_t> nameBuf(maxNameLen + 2, L'\0');
++        std::vector<BYTE> dataBuf(maxDataLen + sizeof(wchar_t) * 2, 0);
++
++        for (DWORD i = 0; i < valueCount; ++i) {
++            DWORD nameLen = static_cast<DWORD>(nameBuf.size());
++            DWORD dataLen = static_cast<DWORD>(dataBuf.size());
++            DWORD type = 0;
++            const LONG rc = RegEnumValueW(hKey, i, nameBuf.data(), &nameLen, nullptr, &type, dataBuf.data(), &dataLen);
++            if (rc != ERROR_SUCCESS || (type != REG_SZ && type != REG_EXPAND_SZ) || nameLen == 0) {
++                continue;
++            }
++            const QString valueName = QString::fromWCharArray(nameBuf.data(), static_cast<qsizetype>(nameLen));
++            const auto *wData = reinterpret_cast<const wchar_t *>(dataBuf.data());
++            size_t wLen = dataLen / sizeof(wchar_t);
++            while (wLen > 0 && wData[wLen - 1] == L'\0') {
++                --wLen;
++            }
++            const QString rawData = QString::fromWCharArray(wData, static_cast<qsizetype>(wLen));
++            result.append(parseSchemeValue(valueName, rawData, source));
++        }
++    }
++
++    RegCloseKey(hKey);
++    return result;
++}
++
++bool pathsMatchScheme(const std::array<QString, WindowsCursorScheme::RoleCount> &currentNorm, const WindowsCursorScheme &scheme)
++{
++    for (size_t i = 0; i < WindowsCursorScheme::RoleCount; ++i) {
++        if (currentNorm[i] != normalizePathForCompare(scheme.rawPaths[i])) {
++            return false;
++        }
++    }
++    return true;
++}
++
++bool drawCursorToBuffer(HCURSOR hCursor, int size, quint32 fillRgb, std::vector<quint32> &outPixels)
++{
++    HDC hdc = CreateCompatibleDC(nullptr);
++    if (!hdc) {
++        return false;
++    }
++
++    BITMAPINFO bmi{};
++    bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
++    bmi.bmiHeader.biWidth = size;
++    bmi.bmiHeader.biHeight = -size; // top-down DIB
++    bmi.bmiHeader.biPlanes = 1;
++    bmi.bmiHeader.biBitCount = 32;
++    bmi.bmiHeader.biCompression = BI_RGB;
++
++    void *bits = nullptr;
++    HBITMAP hbmp = CreateDIBSection(hdc, &bmi, DIB_RGB_COLORS, &bits, nullptr, 0);
++    if (!hbmp || !bits) {
++        if (hbmp) {
++            DeleteObject(hbmp);
++        }
++        DeleteDC(hdc);
++        return false;
++    }
++
++    const size_t pixelCount = static_cast<size_t>(size) * static_cast<size_t>(size);
++    auto *dst = static_cast<quint32 *>(bits);
++    std::fill_n(dst, pixelCount, fillRgb);
++
++    HGDIOBJ oldBmp = SelectObject(hdc, hbmp);
++    // istepIfAniCur = 0 renders the first frame of .ani cursors and the image of .cur cursors.
++    const BOOL ok = DrawIconEx(hdc, 0, 0, hCursor, size, size, 0, nullptr, DI_NORMAL);
++    SelectObject(hdc, oldBmp);
++
++    if (ok) {
++        outPixels.resize(pixelCount);
++        std::memcpy(outPixels.data(), dst, pixelCount * sizeof(quint32));
++    }
++
++    DeleteObject(hbmp);
++    DeleteDC(hdc);
++    return ok != FALSE;
++}
++
++QImage renderCursorToImage(const QString &expandedPath, WORD stockCursorId, int size)
++{
++    HCURSOR hCursor = nullptr;
++    bool owned = false;
++
++    if (!expandedPath.isEmpty()) {
++        const QString nativePath = QDir::toNativeSeparators(expandedPath);
++        const LPCWSTR wPath = reinterpret_cast<LPCWSTR>(nativePath.utf16());
++        hCursor = static_cast<HCURSOR>(LoadImageW(nullptr, wPath, IMAGE_CURSOR, size, size, LR_LOADFROMFILE));
++        if (!hCursor) {
++            hCursor = static_cast<HCURSOR>(LoadImageW(nullptr, wPath, IMAGE_CURSOR, 0, 0, LR_LOADFROMFILE | LR_DEFAULTSIZE));
++        }
++        owned = (hCursor != nullptr);
++    } else if (stockCursorId != 0) {
++        hCursor = static_cast<HCURSOR>(LoadImageW(nullptr, MAKEINTRESOURCEW(stockCursorId), IMAGE_CURSOR, size, size, LR_SHARED));
++        owned = false;
++    }
++
++    if (!hCursor) {
++        return {};
++    }
++
++    std::vector<quint32> blackPixels;
++    if (!drawCursorToBuffer(hCursor, size, 0x00000000u, blackPixels)) {
++        if (owned) {
++            DestroyCursor(hCursor);
++        }
++        return {};
++    }
++
++    bool hasAlpha = false;
++    for (quint32 px : blackPixels) {
++        if ((px & 0xFF000000u) != 0) {
++            hasAlpha = true;
++            break;
++        }
++    }
++
++    QImage image(size, size, QImage::Format_ARGB32_Premultiplied);
++    image.fill(Qt::transparent);
++
++    if (hasAlpha) {
++        // 32-bit ARGB cursor: DrawIconEx already wrote premultiplied alpha pixels.
++        for (int y = 0; y < size; ++y) {
++            std::memcpy(image.scanLine(y), blackPixels.data() + static_cast<size_t>(y) * static_cast<size_t>(size), static_cast<size_t>(size) * sizeof(quint32));
++        }
++    } else {
++        // Legacy masked or XOR-inverted cursor (1/4/8-bit): compare against black and white backgrounds
++        // so opaque pixels receive alpha=255 and inverted pixels stay visible on light and dark themes.
++        std::vector<quint32> whitePixels;
++        if (drawCursorToBuffer(hCursor, size, 0x00FFFFFFu, whitePixels)) {
++            for (int y = 0; y < size; ++y) {
++                auto *row = reinterpret_cast<quint32 *>(image.scanLine(y));
++                for (int x = 0; x < size; ++x) {
++                    const size_t idx = static_cast<size_t>(y) * static_cast<size_t>(size) + static_cast<size_t>(x);
++                    const quint32 b = blackPixels[idx] & 0x00FFFFFFu;
++                    const quint32 w = whitePixels[idx] & 0x00FFFFFFu;
++                    if (b == 0x000000u && w == 0xFFFFFFu) {
++                        row[x] = 0x00000000u; // transparent
++                    } else if (b == w) {
++                        row[x] = 0xFF000000u | b; // opaque
++                    } else {
++                        row[x] = 0xFF707070u; // inverted (XOR) pixel
++                    }
++                }
++            }
++        }
++    }
++
++    if (owned) {
++        DestroyCursor(hCursor);
++    }
++    return image;
++}
++} // namespace
++
++CursorSchemesModel::CursorSchemesModel(QObject *parent)
++    : QAbstractListModel(parent)
++{
++}
++
++CursorSchemesModel::~CursorSchemesModel()
++{
++    m_generation->fetch_add(1, std::memory_order_relaxed);
++}
++
++int CursorSchemesModel::rowCount(const QModelIndex &parent) const
++{
++    return parent.isValid() ? 0 : int(m_schemes.size());
++}
++
++QVariant CursorSchemesModel::data(const QModelIndex &index, int role) const
++{
++    if (!checkIndex(index, CheckIndexOption::IndexIsValid)) {
++        return {};
++    }
++    const WindowsCursorScheme &scheme = m_schemes.at(index.row());
++    switch (role) {
++    case Qt::DisplayRole:
++        return scheme.displayName;
++    case DescriptionRole:
++        return scheme.description;
++    case IsCustomRole:
++        return scheme.isCustomCurrent;
++    case PreviewsReadyRole:
++        return !scheme.previews.isEmpty();
++    }
++    return {};
++}
++
++QHash<int, QByteArray> CursorSchemesModel::roleNames() const
++{
++    return {
++        {Qt::DisplayRole, "display"_ba},
++        {DescriptionRole, "description"_ba},
++        {IsCustomRole, "isCustom"_ba},
++        {PreviewsReadyRole, "previewsReady"_ba},
++    };
++}
++
++void CursorSchemesModel::reload(int &outCurrentIndex, int &outDefaultIndex)
++{
++    beginResetModel();
++    m_schemes.clear();
++    m_generation->fetch_add(1, std::memory_order_relaxed);
++
++    // Built-in Windows "None" scheme (Scheme Source = 0, all empty values).
++    WindowsCursorScheme noneScheme;
++    noneScheme.displayName = i18ndc("kfenetre", "Built-in Windows pointer scheme with no custom cursor files", "None (Windows default)");
++    noneScheme.registryDefaultName = QString();
++    noneScheme.schemeSource = 0;
++    noneScheme.isBuiltInNone = true;
++    noneScheme.rawTypes.fill(REG_EXPAND_SZ);
++
++    QList<WindowsCursorScheme> systemSchemes =
++        readSchemesFromKey(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Control Panel\\Cursors\\Schemes", 2);
++    QList<WindowsCursorScheme> userSchemes = readSchemesFromKey(HKEY_CURRENT_USER, L"Control Panel\\Cursors\\Schemes", 1);
++
++    QCollator collator;
++    collator.setCaseSensitivity(Qt::CaseInsensitive);
++    auto sortByName = [&collator](const WindowsCursorScheme &a, const WindowsCursorScheme &b) {
++        return collator.compare(a.displayName, b.displayName) < 0;
++    };
++    std::sort(systemSchemes.begin(), systemSchemes.end(), sortByName);
++    std::sort(userSchemes.begin(), userSchemes.end(), sortByName);
++
++    // Read the user's currently active cursors from HKCU\Control Panel\Cursors.
++    QString currentDefaultName;
++    quint32 currentSource = 0;
++    std::array<QString, WindowsCursorScheme::RoleCount> currentRawPaths;
++    std::array<quint32, WindowsCursorScheme::RoleCount> currentRawTypes{};
++    currentRawTypes.fill(REG_EXPAND_SZ);
++    std::array<QString, WindowsCursorScheme::RoleCount> currentNormPaths;
++
++    HKEY hCurrent = nullptr;
++    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Control Panel\\Cursors", 0, KEY_QUERY_VALUE, &hCurrent) == ERROR_SUCCESS) {
++        readRegString(hCurrent, nullptr, currentDefaultName);
++        readRegDword(hCurrent, L"Scheme Source", currentSource);
++        for (size_t i = 0; i < WindowsCursorScheme::RoleCount; ++i) {
++            quint32 type = REG_EXPAND_SZ;
++            QString val;
++            if (readRegString(hCurrent, kCursorValueNames[i], val, &type)) {
++                currentRawPaths[i] = val;
++                currentRawTypes[i] = type;
++                currentNormPaths[i] = normalizePathForCompare(val);
++            }
++        }
++        RegCloseKey(hCurrent);
++    }
++
++    m_schemes.append(noneScheme);
++    m_schemes.append(systemSchemes);
++    m_schemes.append(userSchemes);
++
++    // Match the active cursors against the known schemes.
++    int matchedIndex = -1;
++    for (int i = 0; i < m_schemes.size(); ++i) {
++        const WindowsCursorScheme &candidate = m_schemes.at(i);
++        if (!pathsMatchScheme(currentNormPaths, candidate)) {
++            continue;
++        }
++        if (matchedIndex < 0) {
++            matchedIndex = i;
++        }
++        const bool sourceMatches = candidate.schemeSource == currentSource;
++        const bool nameMatches = candidate.registryDefaultName.compare(currentDefaultName, Qt::CaseInsensitive) == 0
++            || candidate.displayName.compare(currentDefaultName, Qt::CaseInsensitive) == 0
++            || (!candidate.hklmKeyName.isEmpty() && candidate.hklmKeyName.compare(currentDefaultName, Qt::CaseInsensitive) == 0);
++        if (sourceMatches && nameMatches) {
++            matchedIndex = i;
++            break;
++        }
++    }
++
++    if (matchedIndex < 0) {
++        // Keep the user's current cursors as an entry so nothing is lost.
++        WindowsCursorScheme customScheme;
++        customScheme.displayName = currentDefaultName.isEmpty()
++            ? i18nd("kfenetre", "Current (custom)")
++            : i18ndc("kfenetre", "%1 is the name of a Windows pointer scheme", "%1 (custom)", currentDefaultName);
++        customScheme.registryDefaultName = currentDefaultName;
++        customScheme.schemeSource = currentSource;
++        customScheme.isCustomCurrent = true;
++        customScheme.rawPaths = currentRawPaths;
++        customScheme.rawTypes = currentRawTypes;
++        m_schemes.prepend(customScheme);
++        matchedIndex = 0;
++    }
++
++    // Standard Windows 11 default is "Windows Aero" (localized as "Windows Default"); fall back to None.
++    int defaultIndex = -1;
++    int noneIndex = -1;
++    for (int i = 0; i < m_schemes.size(); ++i) {
++        if (m_schemes.at(i).hklmKeyName.compare(u"Windows Aero"_s, Qt::CaseInsensitive) == 0) {
++            defaultIndex = i;
++            break;
++        }
++        if (m_schemes.at(i).isBuiltInNone) {
++            noneIndex = i;
++        }
++    }
++    if (defaultIndex < 0) {
++        defaultIndex = noneIndex >= 0 ? noneIndex : 0;
++    }
++
++    outCurrentIndex = matchedIndex;
++    outDefaultIndex = defaultIndex;
++
++    endResetModel();
++    startPreviewLoading();
++}
++
++void CursorSchemesModel::startPreviewLoading()
++{
++    struct JobRow {
++        int row = 0;
++        std::array<QString, WindowsCursorScheme::PreviewCount> expandedPaths;
++    };
++
++    QList<JobRow> rows;
++    rows.reserve(m_schemes.size());
++    for (int i = 0; i < m_schemes.size(); ++i) {
++        JobRow jr;
++        jr.row = i;
++        const WindowsCursorScheme &scheme = m_schemes.at(i);
++        for (size_t p = 0; p < WindowsCursorScheme::PreviewCount; ++p) {
++            const QString &raw = scheme.rawPaths[static_cast<size_t>(kPreviewSlots[p].roleIndex)];
++            jr.expandedPaths[p] = expandEnvPath(raw);
++        }
++        rows.append(std::move(jr));
++    }
++
++    const std::shared_ptr<std::atomic<quint64>> generationPtr = m_generation;
++    const quint64 generation = generationPtr->load(std::memory_order_relaxed);
++    QPointer<CursorSchemesModel> self(this);
++
++    QThreadPool::globalInstance()->start([self, generationPtr, generation, rows = std::move(rows)]() {
++        for (const JobRow &jr : rows) {
++            if (generationPtr->load(std::memory_order_relaxed) != generation) {
++                return;
++            }
++            QList<QImage> images;
++            images.reserve(WindowsCursorScheme::PreviewCount);
++            for (size_t p = 0; p < WindowsCursorScheme::PreviewCount; ++p) {
++                images.append(renderCursorToImage(jr.expandedPaths[p], kPreviewSlots[p].stockCursorId, kPreviewCursorSize));
++            }
++            if (generationPtr->load(std::memory_order_relaxed) != generation) {
++                return;
++            }
++            const int row = jr.row;
++            if (QCoreApplication *app = QCoreApplication::instance()) {
++                QMetaObject::invokeMethod(
++                    app,
++                    [self, generationPtr, generation, row, images = std::move(images)]() mutable {
++                        if (!self || generationPtr->load(std::memory_order_relaxed) != generation || row < 0 || row >= self->m_schemes.size()) {
++                            return;
++                        }
++                        self->m_schemes[row].previews = std::move(images);
++                        const QModelIndex idx = self->index(row, 0);
++                        Q_EMIT self->dataChanged(idx, idx, {PreviewsReadyRole});
++                        Q_EMIT self->previewsChanged(row);
++                    },
++                    Qt::QueuedConnection);
++            }
++        }
++    });
++}
++
++bool CursorSchemesModel::applyScheme(int index, QString *errorMessage)
++{
++    if (index < 0 || index >= m_schemes.size()) {
++        return false;
++    }
++
++    const WindowsCursorScheme &scheme = m_schemes.at(index);
++
++    HKEY hKey = nullptr;
++    if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Control Panel\\Cursors", 0, nullptr, 0, KEY_SET_VALUE | KEY_QUERY_VALUE, nullptr, &hKey, nullptr)
++        != ERROR_SUCCESS) {
++        if (errorMessage) {
++            *errorMessage = i18nd("kfenetre", "Could not apply the pointer scheme.");
++        }
++        return false;
++    }
++
++    bool ok = writeRegString(hKey, nullptr, scheme.registryDefaultName, REG_SZ);
++    ok = writeRegDword(hKey, L"Scheme Source", scheme.schemeSource) && ok;
++
++    for (size_t i = 0; i < WindowsCursorScheme::RoleCount; ++i) {
++        const DWORD regType = scheme.isCustomCurrent ? static_cast<DWORD>(scheme.rawTypes[i]) : REG_EXPAND_SZ;
++        ok = writeRegString(hKey, kCursorValueNames[i], scheme.rawPaths[i], regType) && ok;
++    }
++
++    RegCloseKey(hKey);
++
++    if (!ok || !SystemParametersInfoW(SPI_SETCURSORS, 0, nullptr, SPIF_SENDCHANGE)) {
++        if (errorMessage) {
++            *errorMessage = i18nd("kfenetre", "Could not apply the pointer scheme.");
++        }
++        return false;
++    }
++
++    return true;
++}
++
++QList<QImage> CursorSchemesModel::previewsForRow(int row) const
++{
++    if (row < 0 || row >= m_schemes.size()) {
++        return {};
++    }
++    return m_schemes.at(row).previews;
++}
++
++#include "moc_cursorschemesmodel_win.cpp"
+diff --git a/kcms/cursortheme/windows/cursorschemesmodel_win.h b/kcms/cursortheme/windows/cursorschemesmodel_win.h
+new file mode 100644
+index 0000000..1fe6925
+--- /dev/null
++++ b/kcms/cursortheme/windows/cursorschemesmodel_win.h
+@@ -0,0 +1,64 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QAbstractListModel>
++#include <QImage>
++#include <QList>
++#include <QString>
++
++#include <array>
++#include <atomic>
++#include <memory>
++
++struct WindowsCursorScheme {
++    static constexpr int RoleCount = 17;
++    static constexpr int PreviewCount = 8;
++
++    QString displayName;
++    QString description;
++    QString registryDefaultName;
++    QString hklmKeyName;
++    quint32 schemeSource = 0; // 0 = built-in None, 1 = HKCU user scheme, 2 = HKLM system scheme
++    bool isCustomCurrent = false;
++    bool isBuiltInNone = false;
++    std::array<QString, RoleCount> rawPaths;
++    std::array<quint32, RoleCount> rawTypes{};
++    QList<QImage> previews;
++};
++
++class CursorSchemesModel : public QAbstractListModel
++{
++    Q_OBJECT
++
++public:
++    enum Roles {
++        DescriptionRole = Qt::UserRole + 1,
++        IsCustomRole,
++        PreviewsReadyRole,
++    };
++
++    explicit CursorSchemesModel(QObject *parent = nullptr);
++    ~CursorSchemesModel() override;
++
++    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
++    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
++    QHash<int, QByteArray> roleNames() const override;
++
++    void reload(int &outCurrentIndex, int &outDefaultIndex);
++    bool applyScheme(int index, QString *errorMessage = nullptr);
++    QList<QImage> previewsForRow(int row) const;
++
++Q_SIGNALS:
++    void previewsChanged(int row);
++
++private:
++    void startPreviewLoading();
++
++    QList<WindowsCursorScheme> m_schemes;
++    std::shared_ptr<std::atomic<quint64>> m_generation = std::make_shared<std::atomic<quint64>>(0);
++};
+diff --git a/kcms/cursortheme/windows/kcmcursortheme_win.cpp b/kcms/cursortheme/windows/kcmcursortheme_win.cpp
+new file mode 100644
+index 0000000..1219184
+--- /dev/null
++++ b/kcms/cursortheme/windows/kcmcursortheme_win.cpp
+@@ -0,0 +1,92 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "kcmcursortheme_win.h"
++
++#include "cursorpreview_win.h"
++#include "cursorschemesmodel_win.h"
++
++#include <KPluginFactory>
++#include <QtQml/qqml.h>
++
++using namespace Qt::StringLiterals;
++
++K_PLUGIN_CLASS_WITH_JSON(KCMCursorThemeWindows, "../kcm_cursortheme.json")
++
++KCMCursorThemeWindows::KCMCursorThemeWindows(QObject *parent, const KPluginMetaData &data)
++    : KQuickConfigModule(parent, data)
++    , m_model(new CursorSchemesModel(this))
++{
++    setButtons(Apply | Default);
++    qmlRegisterType<CursorPreviewItem>("org.kde.private.kcm_cursortheme", 1, 0, "CursorPreview");
++    qmlRegisterAnonymousType<CursorSchemesModel>("org.kde.private.kcm_cursortheme", 1);
++}
++
++CursorSchemesModel *KCMCursorThemeWindows::schemesModel() const
++{
++    return m_model;
++}
++
++int KCMCursorThemeWindows::selectedIndex() const
++{
++    return m_selectedIndex;
++}
++
++void KCMCursorThemeWindows::setSelectedIndex(int index)
++{
++    if (index < 0 || index >= m_model->rowCount() || index == m_selectedIndex) {
++        return;
++    }
++    m_selectedIndex = index;
++    Q_EMIT selectedIndexChanged();
++    updateButtonState();
++}
++
++QString KCMCursorThemeWindows::windowsSettingsUri() const
++{
++    return u"ms-settings:easeofaccess-mousepointer"_s;
++}
++
++void KCMCursorThemeWindows::load()
++{
++    m_model->reload(m_savedIndex, m_defaultIndex);
++    m_selectedIndex = m_savedIndex;
++    Q_EMIT selectedIndexChanged();
++    updateButtonState();
++}
++
++void KCMCursorThemeWindows::save()
++{
++    if (m_selectedIndex == m_savedIndex) {
++        return;
++    }
++
++    QString error;
++    if (!m_model->applyScheme(m_selectedIndex, &error)) {
++        if (!error.isEmpty()) {
++            Q_EMIT showErrorMessage(error);
++        }
++        return;
++    }
++
++    load();
++}
++
++void KCMCursorThemeWindows::defaults()
++{
++    if (m_defaultIndex >= 0) {
++        setSelectedIndex(m_defaultIndex);
++    }
++}
++
++void KCMCursorThemeWindows::updateButtonState()
++{
++    setNeedsSave(m_selectedIndex >= 0 && m_selectedIndex != m_savedIndex);
++    setRepresentsDefaults(m_defaultIndex < 0 || m_selectedIndex == m_defaultIndex);
++}
++
++#include "kcmcursortheme_win.moc"
++#include "moc_kcmcursortheme_win.cpp"
+diff --git a/kcms/cursortheme/windows/kcmcursortheme_win.h b/kcms/cursortheme/windows/kcmcursortheme_win.h
+new file mode 100644
+index 0000000..8f958fb
+--- /dev/null
++++ b/kcms/cursortheme/windows/kcmcursortheme_win.h
+@@ -0,0 +1,45 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <KQuickConfigModule>
++
++#include <QString>
++
++class CursorSchemesModel;
++
++class KCMCursorThemeWindows : public KQuickConfigModule
++{
++    Q_OBJECT
++    Q_PROPERTY(CursorSchemesModel *schemesModel READ schemesModel CONSTANT)
++    Q_PROPERTY(int selectedIndex READ selectedIndex WRITE setSelectedIndex NOTIFY selectedIndexChanged)
++    Q_PROPERTY(QString windowsSettingsUri READ windowsSettingsUri CONSTANT)
++
++public:
++    explicit KCMCursorThemeWindows(QObject *parent, const KPluginMetaData &data);
++
++    CursorSchemesModel *schemesModel() const;
++    int selectedIndex() const;
++    void setSelectedIndex(int index);
++    QString windowsSettingsUri() const;
++
++    void load() override;
++    void save() override;
++    void defaults() override;
++
++Q_SIGNALS:
++    void selectedIndexChanged();
++    void showErrorMessage(const QString &message);
++
++private:
++    void updateButtonState();
++
++    CursorSchemesModel *const m_model;
++    int m_selectedIndex = -1;
++    int m_savedIndex = -1;
++    int m_defaultIndex = -1;
++};
+diff --git a/kcms/cursortheme/windows/ui/main.qml b/kcms/cursortheme/windows/ui/main.qml
+new file mode 100644
+index 0000000..d771626
+--- /dev/null
++++ b/kcms/cursortheme/windows/ui/main.qml
+@@ -0,0 +1,97 @@
++/*
++    SPDX-FileCopyrightText: 2015 Marco Martin <mart@kde.org>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.0-only
++*/
++
++import QtQuick
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++import org.kde.private.kcm_cursortheme
++
++KCM.GridViewKCM {
++    id: root
++
++    readonly property int previewCursorsPerRow: 4
++    readonly property int previewCursorRows: 2
++    readonly property int previewCursorSize: 32
++    readonly property int previewPadding: 12
++    readonly property int previewSpacing: 14
++
++    view.model: kcm.schemesModel
++
++    Binding {
++        target: root.view
++        property: "currentIndex"
++        value: kcm.selectedIndex
++    }
++
++    view.onCurrentIndexChanged: {
++        if (view.currentIndex >= 0 && view.currentIndex !== kcm.selectedIndex) {
++            kcm.selectedIndex = view.currentIndex;
++        }
++        if (view.currentIndex >= 0) {
++            view.positionViewAtIndex(view.currentIndex, GridView.Contain);
++        }
++    }
++
++    view.implicitCellWidth: root.previewCursorSize * root.previewCursorsPerRow
++                            + root.previewSpacing * (root.previewCursorsPerRow - 1)
++                            + 2 * root.previewPadding + Kirigami.Units.gridUnit
++    view.implicitCellHeight: root.previewCursorSize * root.previewCursorRows
++                             + root.previewSpacing * (root.previewCursorRows - 1)
++                             + 2 * root.previewPadding + 4 * Kirigami.Units.gridUnit
++
++    headerPaddingEnabled: false
++    header: Kirigami.InlineMessage {
++        id: errorBanner
++        position: Kirigami.InlineMessage.Position.Header
++        type: Kirigami.MessageType.Error
++        showCloseButton: true
++
++        Connections {
++            target: kcm
++            function onShowErrorMessage(message) {
++                errorBanner.text = message;
++                errorBanner.visible = true;
++            }
++        }
++    }
++
++    actions: [
++        Kirigami.Action {
++            text: i18nd("kfenetre", "Open Windows Settings")
++            icon.name: "configure"
++            onTriggered: Qt.openUrlExternally(kcm.windowsSettingsUri)
++        }
++    ]
++
++    view.delegate: KCM.GridDelegate {
++        id: delegate
++
++        text: model.display
++        toolTip: model.description
++
++        thumbnailAvailable: true
++        thumbnail: CursorPreview {
++            anchors.fill: parent
++            schemesModel: kcm.schemesModel
++            schemeIndex: index
++            cursorSize: root.previewCursorSize
++            padding: root.previewPadding
++            spacing: root.previewSpacing
++            columns: root.previewCursorsPerRow
++        }
++
++        onClicked: {
++            view.forceActiveFocus();
++            kcm.selectedIndex = index;
++        }
++        onDoubleClicked: {
++            kcm.selectedIndex = index;
++            kcm.save();
++        }
++    }
++}
+diff --git a/kcms/soundtheme/windows/CMakeLists.txt b/kcms/soundtheme/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..0354b3e
+--- /dev/null
++++ b/kcms/soundtheme/windows/CMakeLists.txt
+@@ -0,0 +1,40 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_soundtheme\")
++
++kcmutils_add_qml_kcm(kcm_soundtheme DISABLE_DESKTOP_FILE_GENERATION
++    SOURCES
++        kcmsoundtheme_win.cpp
++        kcmsoundtheme_win.h
++        windowssoundschemes.cpp
++        windowssoundschemes.h
++)
++
++kconfig_add_kcfg_files(kcm_soundtheme soundthemesettings_win.kcfgc GENERATE_MOC)
++
++target_include_directories(kcm_soundtheme PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
++
++target_link_libraries(kcm_soundtheme PRIVATE
++    Qt::Core
++    Qt::Qml
++    Qt::Quick
++    KF6::ConfigCore
++    KF6::ConfigGui
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++    advapi32
++    shlwapi
++    winmm
++)
++
++# Generate the desktop file from the shared, translated metadata.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../kcm_soundtheme.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_soundtheme.desktop")
++add_custom_target(kcm_soundtheme-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_soundtheme kcm_soundtheme-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/soundtheme/windows/kcmsoundtheme_win.cpp b/kcms/soundtheme/windows/kcmsoundtheme_win.cpp
+new file mode 100644
+index 0000000..ce1965e
+--- /dev/null
++++ b/kcms/soundtheme/windows/kcmsoundtheme_win.cpp
+@@ -0,0 +1,415 @@
++/*
++    SPDX-FileCopyrightText: 2023 Ismael Asensio <isma.af@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
++*/
++
++#include "kcmsoundtheme_win.h"
++
++#include <KConfig>
++#include <KConfigGroup>
++#include <KLocalizedString>
++#include <KPluginFactory>
++
++#include <QCollator>
++#include <QDir>
++#include <QFileInfo>
++#include <QStandardPaths>
++#include <QtQml/qqml.h>
++
++#include <algorithm>
++#include <utility>
++
++#include <qt_windows.h>
++
++#include <mmsystem.h>
++
++using namespace Qt::StringLiterals;
++
++K_PLUGIN_CLASS_WITH_JSON(KCMSoundThemeWindows, "../kcm_soundtheme.json")
++
++namespace
++{
++constexpr QLatin1String kFallbackTheme("freedesktop");
++
++// Matches the symlink aliases handled by KNotifications on Windows (patch 0049).
++struct SoundAlias {
++    const char *name;
++    const char *target;
++};
++
++constexpr SoundAlias kAliases[] = {
++    {"battery-full", "outcome-success"},
++    {"bell", "bell-window-system"},
++    {"complete-media-burn", "outcome-success"},
++    {"complete-media-error", "completion-partial"},
++    {"dialog-error-critical", "dialog-error-serious"},
++    {"game-over-loser", "outcome-failure"},
++    {"game-over-winner", "service-login"},
++    {"media-insert-request", "completion-rotation"},
++    {"message-attention", "outcome-success"},
++    {"message-contact-in", "completion-success"},
++    {"message-contact-out", "completion-fail"},
++    {"message-highlight", "completion-partial"},
++    {"message-sent-instant", "service-login"},
++    {"theme-demo", "desktop-login"},
++};
++
++bool isPlainName(const QString &name)
++{
++    return !name.isEmpty() //
++        && !name.contains(u'/') //
++        && !name.contains(u'\\') //
++        && !name.contains(u':') //
++        && !name.contains(u".."_s);
++}
++
++bool themeHasWavFiles(const QStringList &dataDirs, const QString &themeId)
++{
++    for (const QString &dir : dataDirs) {
++        const QDir stereoDir(dir + u"/sounds/"_s + themeId + u"/stereo"_s);
++        if (stereoDir.exists() && !stereoDir.entryList({u"*.wav"_s}, QDir::Files | QDir::Readable).isEmpty()) {
++            return true;
++        }
++    }
++    return false;
++}
++
++QString findWavInTheme(const QStringList &dataDirs, const QString &themeId, const QString &soundName)
++{
++    for (const QString &dir : dataDirs) {
++        const QString path = dir + u"/sounds/"_s + themeId + u"/stereo/"_s + soundName + u".wav"_s;
++        if (QFileInfo::exists(path)) {
++            return path;
++        }
++    }
++    return QString();
++}
++
++QString firstWavInTheme(const QStringList &dataDirs, const QString &themeId)
++{
++    for (const QString &dir : dataDirs) {
++        const QDir stereoDir(dir + u"/sounds/"_s + themeId + u"/stereo"_s);
++        if (!stereoDir.exists()) {
++            continue;
++        }
++        const QStringList files = stereoDir.entryList({u"*.wav"_s}, QDir::Files | QDir::Readable, QDir::Name);
++        if (!files.isEmpty()) {
++            return stereoDir.filePath(files.constFirst());
++        }
++    }
++    return QString();
++}
++
++QString fallbackThemeDisplayName(const QString &themeId)
++{
++    if (themeId.isEmpty()) {
++        return themeId;
++    }
++    QString display = themeId;
++    display[0] = display[0].toUpper();
++    return display;
++}
++} // namespace
++
++KdeSoundThemeInfo::KdeSoundThemeInfo(const QString &themeId, QObject *parent)
++    : QObject(parent)
++    , id(themeId)
++    , name(fallbackThemeDisplayName(themeId))
++{
++    const QStringList dataDirs = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
++    if (!isPlainName(themeId) || !themeHasWavFiles(dataDirs, themeId)) {
++        return;
++    }
++
++    const QStringList themeInfoSources =
++        QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, u"sounds/%1/index.theme"_s.arg(themeId));
++    if (!themeInfoSources.isEmpty()) {
++        KConfig config;
++        config.addConfigSources(themeInfoSources);
++        const KConfigGroup themeGroup = config.group(u"Sound Theme"_s);
++        if (themeGroup.exists()) {
++            name = themeGroup.readEntry("Name", name);
++            comment = themeGroup.readEntry("Comment", QString());
++            inherits = themeGroup.readEntry("Inherits", QStringList());
++            isHidden = themeGroup.readEntry("Hidden", false);
++            example = themeGroup.readEntry("Example", QString());
++        }
++    }
++
++    if (id == kFallbackTheme) {
++        name = i18nc("Name of the fallback \"freedesktop\" sound theme", "FreeDesktop");
++        comment = i18n("Fallback sound theme from freedesktop.org");
++    }
++
++    isValid = true;
++}
++
++KCMSoundThemeWindows::KCMSoundThemeWindows(QObject *parent, const KPluginMetaData &data)
++    : KQuickManagedConfigModule(parent, data)
++    , m_settings(new WindowsSoundThemeSettings(this))
++{
++    setButtons(Apply | Default);
++    qmlRegisterAnonymousType<WindowsSoundThemeSettings>("org.kde.private.kcms.soundtheme", 1);
++    qmlRegisterAnonymousType<KdeSoundThemeInfo>("org.kde.private.kcms.soundtheme", 1);
++
++    connect(m_settings, &WindowsSoundThemeSettings::soundsEnabledChanged, this, &KCMSoundThemeWindows::stopSound);
++}
++
++KCMSoundThemeWindows::~KCMSoundThemeWindows()
++{
++    if (m_playedPreview) {
++        PlaySoundW(nullptr, nullptr, 0);
++    }
++}
++
++WindowsSoundThemeSettings *KCMSoundThemeWindows::settings() const
++{
++    return m_settings;
++}
++
++QList<KdeSoundThemeInfo *> KCMSoundThemeWindows::kdeThemes() const
++{
++    return m_kdeThemes;
++}
++
++bool KCMSoundThemeWindows::windowsSchemesAvailable() const
++{
++    return m_windowsState.available;
++}
++
++QStringList KCMSoundThemeWindows::windowsSchemeNames() const
++{
++    return m_windowsSchemeNames;
++}
++
++int KCMSoundThemeWindows::windowsSchemeIndex() const
++{
++    return m_windowsSchemeIndex;
++}
++
++void KCMSoundThemeWindows::setWindowsSchemeIndex(int index)
++{
++    if (!m_windowsState.available || index < 0 || index >= m_windowsState.schemes.size() || index == m_windowsSchemeIndex) {
++        return;
++    }
++    m_windowsSchemeIndex = index;
++    Q_EMIT windowsSchemeIndexChanged();
++    settingsChanged();
++}
++
++bool KCMSoundThemeWindows::canPreviewWindowsScheme() const
++{
++    if (!m_windowsState.available || m_windowsSchemeIndex < 0 || m_windowsSchemeIndex >= m_windowsState.schemes.size()) {
++        return false;
++    }
++    const WindowsSoundScheme &scheme = m_windowsState.schemes.at(m_windowsSchemeIndex);
++    return !scheme.isNoSounds && !scheme.previewWavPath.isEmpty();
++}
++
++QString KCMSoundThemeWindows::windowsSettingsUri() const
++{
++    return u"ms-settings:sound"_s;
++}
++
++QString KCMSoundThemeWindows::nameForKdeTheme(const QString &themeId) const
++{
++    for (const KdeSoundThemeInfo *theme : m_kdeThemes) {
++        if (theme->id == themeId) {
++            return theme->name;
++        }
++    }
++    return themeId;
++}
++
++int KCMSoundThemeWindows::playKdeSound(const QString &themeId, const QStringList &soundList, bool fallbackToAny)
++{
++    const QString path = findKdeSoundFile(themeId, soundList, fallbackToAny);
++    if (path.isEmpty()) {
++        return 1;
++    }
++    return playWavAsync(path) ? 0 : 2;
++}
++
++void KCMSoundThemeWindows::playWindowsSchemePreview()
++{
++    if (!canPreviewWindowsScheme()) {
++        return;
++    }
++    const QString &wavPath = m_windowsState.schemes.at(m_windowsSchemeIndex).previewWavPath;
++    if (!playWavAsync(wavPath)) {
++        Q_EMIT showErrorMessage(i18nd("kfenetre", "Could not play the preview sound."));
++    }
++}
++
++void KCMSoundThemeWindows::stopSound()
++{
++    if (m_playedPreview) {
++        PlaySoundW(nullptr, nullptr, 0);
++        m_playedPreview = false;
++    }
++}
++
++void KCMSoundThemeWindows::load()
++{
++    KQuickManagedConfigModule::load();
++    loadKdeThemes();
++    loadWindowsSchemes();
++    settingsChanged();
++}
++
++void KCMSoundThemeWindows::save()
++{
++    KQuickManagedConfigModule::save();
++
++    if (m_windowsState.available && m_windowsSchemeIndex != m_savedWindowsSchemeIndex) {
++        QString error;
++        if (!applyWindowsSoundScheme(m_windowsState, m_windowsSchemeIndex, &error)) {
++            if (!error.isEmpty()) {
++                Q_EMIT showErrorMessage(error);
++            }
++        } else {
++            loadWindowsSchemes();
++        }
++    }
++
++    settingsChanged();
++}
++
++void KCMSoundThemeWindows::defaults()
++{
++    KQuickManagedConfigModule::defaults();
++    if (m_windowsState.available && m_windowsState.defaultIndex >= 0) {
++        setWindowsSchemeIndex(m_windowsState.defaultIndex);
++    }
++}
++
++bool KCMSoundThemeWindows::isSaveNeeded() const
++{
++    return m_windowsState.available && m_windowsSchemeIndex != m_savedWindowsSchemeIndex;
++}
++
++bool KCMSoundThemeWindows::isDefaults() const
++{
++    return !m_windowsState.available || m_windowsState.defaultIndex < 0 || m_windowsSchemeIndex == m_windowsState.defaultIndex;
++}
++
++void KCMSoundThemeWindows::loadKdeThemes()
++{
++    qDeleteAll(m_kdeThemes);
++    m_kdeThemes.clear();
++
++    const QStringList soundLocations =
++        QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, u"sounds"_s, QStandardPaths::LocateDirectory);
++
++    QStringList seenIds;
++    for (const QString &location : soundLocations) {
++        const QStringList dirs = QDir(location).entryList({}, QDir::AllDirs | QDir::Readable | QDir::NoDotAndDotDot);
++        for (const QString &dirName : dirs) {
++            if (seenIds.contains(dirName)) {
++                continue;
++            }
++            seenIds.append(dirName);
++
++            auto *theme = new KdeSoundThemeInfo(dirName, this);
++            if (!theme->isValid || theme->isHidden) {
++                delete theme;
++                continue;
++            }
++            m_kdeThemes.append(theme);
++        }
++    }
++
++    QCollator collator;
++    std::sort(m_kdeThemes.begin(), m_kdeThemes.end(), [&collator](const KdeSoundThemeInfo *a, const KdeSoundThemeInfo *b) {
++        if (a->id == kFallbackTheme) {
++            return false;
++        }
++        if (b->id == kFallbackTheme) {
++            return true;
++        }
++        return collator.compare(a->name, b->name) < 0;
++    });
++
++    Q_EMIT kdeThemesLoaded();
++}
++
++void KCMSoundThemeWindows::loadWindowsSchemes()
++{
++    m_windowsState = loadWindowsSoundSchemes();
++    m_windowsSchemeNames.clear();
++    m_windowsSchemeNames.reserve(m_windowsState.schemes.size());
++    for (const WindowsSoundScheme &scheme : std::as_const(m_windowsState.schemes)) {
++        m_windowsSchemeNames.append(scheme.displayName);
++    }
++    m_savedWindowsSchemeIndex = m_windowsState.activeIndex;
++    m_windowsSchemeIndex = m_windowsState.activeIndex;
++
++    Q_EMIT windowsSchemesChanged();
++    Q_EMIT windowsSchemeIndexChanged();
++}
++
++QString KCMSoundThemeWindows::findKdeSoundFile(const QString &themeId, const QStringList &soundList, bool fallbackToAny) const
++{
++    if (!isPlainName(themeId)) {
++        return QString();
++    }
++
++    const QStringList dataDirs = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
++
++    QStringList themeChain{themeId};
++    for (const KdeSoundThemeInfo *theme : m_kdeThemes) {
++        if (theme->id == themeId) {
++            for (const QString &parentId : theme->inherits) {
++                if (isPlainName(parentId) && !themeChain.contains(parentId)) {
++                    themeChain.append(parentId);
++                }
++            }
++            break;
++        }
++    }
++
++    for (const QString &soundName : soundList) {
++        if (!isPlainName(soundName)) {
++            continue;
++        }
++        QString aliasTarget;
++        for (const SoundAlias &alias : kAliases) {
++            if (soundName == QLatin1String(alias.name)) {
++                aliasTarget = QString::fromLatin1(alias.target);
++                break;
++            }
++        }
++        for (const QString &t : std::as_const(themeChain)) {
++            QString path = findWavInTheme(dataDirs, t, soundName);
++            if (path.isEmpty() && !aliasTarget.isEmpty()) {
++                path = findWavInTheme(dataDirs, t, aliasTarget);
++            }
++            if (!path.isEmpty()) {
++                return path;
++            }
++        }
++    }
++
++    if (fallbackToAny) {
++        return firstWavInTheme(dataDirs, themeId);
++    }
++    return QString();
++}
++
++bool KCMSoundThemeWindows::playWavAsync(const QString &filePath)
++{
++    if (filePath.isEmpty() || !QFileInfo::exists(filePath)) {
++        return false;
++    }
++    const QString nativePath = QDir::toNativeSeparators(filePath);
++    if (!PlaySoundW(reinterpret_cast<LPCWSTR>(nativePath.utf16()), nullptr, SND_FILENAME | SND_ASYNC | SND_NODEFAULT)) {
++        return false;
++    }
++    m_playedPreview = true;
++    return true;
++}
++
++#include "kcmsoundtheme_win.moc"
++#include "moc_kcmsoundtheme_win.cpp"
+diff --git a/kcms/soundtheme/windows/kcmsoundtheme_win.h b/kcms/soundtheme/windows/kcmsoundtheme_win.h
+new file mode 100644
+index 0000000..a92c1a5
+--- /dev/null
++++ b/kcms/soundtheme/windows/kcmsoundtheme_win.h
+@@ -0,0 +1,99 @@
++/*
++    SPDX-FileCopyrightText: 2023 Ismael Asensio <isma.af@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
++*/
++
++#pragma once
++
++#include "soundthemesettings_win.h"
++#include "windowssoundschemes.h"
++
++#include <KQuickManagedConfigModule>
++
++#include <QList>
++#include <QString>
++#include <QStringList>
++
++class KdeSoundThemeInfo : public QObject
++{
++    Q_OBJECT
++
++    Q_PROPERTY(QString id MEMBER id CONSTANT)
++    Q_PROPERTY(QString name MEMBER name CONSTANT)
++    Q_PROPERTY(QString comment MEMBER comment CONSTANT)
++    Q_PROPERTY(QStringList inherits MEMBER inherits CONSTANT)
++    Q_PROPERTY(QString example MEMBER example CONSTANT)
++
++public:
++    explicit KdeSoundThemeInfo(const QString &themeId, QObject *parent = nullptr);
++
++    QString id;
++    QString name;
++    QString comment;
++    QStringList inherits;
++    QString example;
++    bool isHidden = false;
++    bool isValid = false;
++};
++
++class KCMSoundThemeWindows : public KQuickManagedConfigModule
++{
++    Q_OBJECT
++
++    Q_PROPERTY(WindowsSoundThemeSettings *settings READ settings CONSTANT)
++    Q_PROPERTY(QList<KdeSoundThemeInfo *> kdeThemes READ kdeThemes NOTIFY kdeThemesLoaded)
++    Q_PROPERTY(bool windowsSchemesAvailable READ windowsSchemesAvailable NOTIFY windowsSchemesChanged)
++    Q_PROPERTY(QStringList windowsSchemeNames READ windowsSchemeNames NOTIFY windowsSchemesChanged)
++    Q_PROPERTY(int windowsSchemeIndex READ windowsSchemeIndex WRITE setWindowsSchemeIndex NOTIFY windowsSchemeIndexChanged)
++    Q_PROPERTY(bool canPreviewWindowsScheme READ canPreviewWindowsScheme NOTIFY windowsSchemeIndexChanged)
++    Q_PROPERTY(QString windowsSettingsUri READ windowsSettingsUri CONSTANT)
++
++public:
++    explicit KCMSoundThemeWindows(QObject *parent, const KPluginMetaData &data);
++    ~KCMSoundThemeWindows() override;
++
++    WindowsSoundThemeSettings *settings() const;
++    QList<KdeSoundThemeInfo *> kdeThemes() const;
++
++    bool windowsSchemesAvailable() const;
++    QStringList windowsSchemeNames() const;
++    int windowsSchemeIndex() const;
++    void setWindowsSchemeIndex(int index);
++    bool canPreviewWindowsScheme() const;
++    QString windowsSettingsUri() const;
++
++    Q_INVOKABLE QString nameForKdeTheme(const QString &themeId) const;
++    /// Returns 0 on success, 1 if no sound file was found in the theme, 2 if PlaySound failed.
++    Q_INVOKABLE int playKdeSound(const QString &themeId, const QStringList &soundList, bool fallbackToAny = false);
++    Q_INVOKABLE void playWindowsSchemePreview();
++    Q_INVOKABLE void stopSound();
++
++    void load() override;
++    void save() override;
++    void defaults() override;
++
++Q_SIGNALS:
++    void kdeThemesLoaded();
++    void windowsSchemesChanged();
++    void windowsSchemeIndexChanged();
++    void showErrorMessage(const QString &message);
++
++private:
++    bool isSaveNeeded() const override;
++    bool isDefaults() const override;
++
++    void loadKdeThemes();
++    void loadWindowsSchemes();
++    QString findKdeSoundFile(const QString &themeId, const QStringList &soundList, bool fallbackToAny) const;
++    bool playWavAsync(const QString &filePath);
++
++    WindowsSoundThemeSettings *const m_settings;
++    QList<KdeSoundThemeInfo *> m_kdeThemes;
++    WindowsSoundState m_windowsState;
++    QStringList m_windowsSchemeNames;
++    int m_windowsSchemeIndex = -1;
++    int m_savedWindowsSchemeIndex = -1;
++    bool m_playedPreview = false;
++};
+diff --git a/kcms/soundtheme/windows/soundthemesettings_win.kcfg b/kcms/soundtheme/windows/soundthemesettings_win.kcfg
+new file mode 100644
+index 0000000..ecd4800
+--- /dev/null
++++ b/kcms/soundtheme/windows/soundthemesettings_win.kcfg
+@@ -0,0 +1,19 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--
++    SPDX-FileCopyrightText: 2023 Ismael Asensio <isma.af@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: BSD-2-Clause
++-->
++<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
++      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 https://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
++  <kcfgfile name="kdeglobals" />
++  <group name="Sounds">
++    <entry name="theme" key="Theme" type="String">
++      <default>ocean</default>
++    </entry>
++    <entry name="soundsEnabled" key="Enable" type="Bool">
++      <default>true</default>
++    </entry>
++  </group>
++</kcfg>
+diff --git a/kcms/soundtheme/windows/soundthemesettings_win.kcfgc b/kcms/soundtheme/windows/soundthemesettings_win.kcfgc
+new file mode 100644
+index 0000000..bd83096
+--- /dev/null
++++ b/kcms/soundtheme/windows/soundthemesettings_win.kcfgc
+@@ -0,0 +1,10 @@
++# SPDX-FileCopyrightText: 2023 Ismael Asensio <isma.af@gmail.com>
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++File=soundthemesettings_win.kcfg
++ClassName=WindowsSoundThemeSettings
++Mutators=true
++DefaultValueGetters=true
++Notifiers=true
++GenerateProperties=true
++ParentInConstructor=true
+diff --git a/kcms/soundtheme/windows/ui/main.qml b/kcms/soundtheme/windows/ui/main.qml
+new file mode 100644
+index 0000000..247c188
+--- /dev/null
++++ b/kcms/soundtheme/windows/ui/main.qml
+@@ -0,0 +1,264 @@
++/*
++    SPDX-FileCopyrightText: 2023 Ismael Asensio <isma.af@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
++*/
++
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Controls as QQC2
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.SimpleKCM {
++    id: root
++
++    headerPaddingEnabled: false
++    header: Kirigami.InlineMessage {
++        id: infoLabel
++        position: Kirigami.InlineMessage.Position.Header
++        showCloseButton: true
++
++        function display(message, messageType) {
++            text = message;
++            type = messageType ?? Kirigami.MessageType.Error;
++            visible = true;
++        }
++
++        Connections {
++            target: kcm
++            function onShowErrorMessage(message) {
++                infoLabel.display(message, Kirigami.MessageType.Error);
++            }
++        }
++    }
++
++    actions: [
++        Kirigami.Action {
++            text: i18nd("kfenetre", "Open Windows Settings")
++            icon.name: "configure"
++            onTriggered: Qt.openUrlExternally(kcm.windowsSettingsUri)
++        }
++    ]
++
++    Kirigami.FormLayout {
++        Kirigami.Separator {
++            Kirigami.FormData.isSection: true
++            Kirigami.FormData.label: i18nd("kfenetre", "Notification Sounds")
++        }
++
++        QQC2.CheckBox {
++            id: enableSoundsCheck
++            text: i18nc("@option:check", "Enable notification sounds")
++            onToggled: kcm.settings.soundsEnabled = checked
++
++            Binding {
++                target: enableSoundsCheck
++                property: "checked"
++                value: kcm.settings.soundsEnabled
++            }
++
++            KCM.SettingStateBinding {
++                configObject: kcm.settings
++                settingName: "soundsEnabled"
++            }
++        }
++
++        ColumnLayout {
++            id: kdeThemeList
++            Layout.fillWidth: true
++            spacing: Kirigami.Units.smallSpacing
++
++            QQC2.ButtonGroup {
++                id: themeButtonGroup
++            }
++
++            KCM.SettingStateBinding {
++                configObject: kcm.settings
++                settingName: "theme"
++            }
++
++            QQC2.Label {
++                visible: kcm.kdeThemes.length === 0
++                text: i18nd("kfenetre", "No notification sound themes installed.")
++                opacity: 0.75
++                wrapMode: Text.WordWrap
++                Layout.fillWidth: true
++            }
++
++            Repeater {
++                model: kcm.kdeThemes
++
++                delegate: QQC2.Frame {
++                    id: themeCard
++                    required property var modelData
++                    readonly property var theme: modelData
++                    readonly property bool isSelected: kcm.settings.theme === theme.id
++
++                    Layout.fillWidth: true
++                    Layout.maximumWidth: Kirigami.Units.gridUnit * 28
++
++                    contentItem: GridLayout {
++                        columns: 2
++                        rowSpacing: Kirigami.Units.smallSpacing
++                        columnSpacing: Kirigami.Units.smallSpacing
++
++                        QQC2.RadioButton {
++                            id: themeRadio
++                            QQC2.ButtonGroup.group: themeButtonGroup
++                            text: themeCard.theme.name
++                            font.bold: themeCard.isSelected
++                            onClicked: kcm.settings.theme = themeCard.theme.id
++                            Layout.fillWidth: true
++
++                            Binding {
++                                target: themeRadio
++                                property: "checked"
++                                value: themeCard.isSelected
++                            }
++                        }
++
++                        SoundButton {
++                            themeId: themeCard.theme.id
++                            fallbackToAny: true
++                            sounds: {
++                                const demoSounds = ["theme-demo", "desktop-login", "service-login"];
++                                if (themeCard.theme.example.length > 0) {
++                                    demoSounds.unshift(themeCard.theme.example);
++                                }
++                                return demoSounds;
++                            }
++                            icon.name: "media-playback-start-symbolic"
++                            text: i18nc("@info:tooltip", "Preview the demo sound for the theme \"%1\"", themeCard.theme.name)
++                            Layout.alignment: Qt.AlignRight | Qt.AlignTop
++                        }
++
++                        QQC2.Label {
++                            visible: text.length > 0
++                            text: themeCard.theme.comment
++                            textFormat: Text.PlainText
++                            opacity: 0.75
++                            wrapMode: Text.WordWrap
++                            Layout.columnSpan: 2
++                            Layout.fillWidth: true
++                        }
++
++                        QQC2.Label {
++                            visible: themeCard.theme.inherits.length > 0
++                            text: i18ncp("%2 is a theme name or a list of theme names that the current theme inherits from",
++                                         "Based on: %2", "Based on: %2", themeCard.theme.inherits.length,
++                                         themeCard.theme.inherits.map(themeId => kcm.nameForKdeTheme(themeId)).join(", "))
++                            textFormat: Text.PlainText
++                            opacity: 0.75
++                            wrapMode: Text.WordWrap
++                            Layout.columnSpan: 2
++                            Layout.fillWidth: true
++                        }
++
++                        RowLayout {
++                            Layout.columnSpan: 2
++                            Layout.fillWidth: true
++                            spacing: Kirigami.Units.smallSpacing
++
++                            QQC2.Label {
++                                text: i18nc("@label Precedes a list of buttons which can be clicked to preview the theme's sounds. Keep it very short", "Preview:")
++                                textFormat: Text.PlainText
++                                elide: Text.ElideLeft
++                            }
++
++                            Repeater {
++                                model: [
++                                    { iconName: "preferences-desktop-notification-bell", sounds: ["bell-window-system"] },
++                                    { iconName: "dialog-warning", sounds: ["dialog-warning", "dialog-information"] },
++                                    { iconName: "message-new", sounds: ["message-new-instant", "message-new-email"] },
++                                    { iconName: "battery-low", sounds: ["battery-caution", "battery-low"] },
++                                    { iconName: "device-notifier", sounds: ["device-added", "device-removed"] },
++                                ]
++                                delegate: SoundButton {
++                                    required property var modelData
++                                    themeId: themeCard.theme.id
++                                    sounds: modelData.sounds
++                                    icon.name: modelData.iconName
++                                    text: i18nc("@info:tooltip", "Preview sound \"%1\"", sounds[0])
++                                }
++                            }
++                        }
++                    }
++                }
++            }
++        }
++
++        Kirigami.Separator {
++            Kirigami.FormData.isSection: true
++            Kirigami.FormData.label: i18nd("kfenetre", "Windows Sounds")
++        }
++
++        RowLayout {
++            visible: kcm.windowsSchemesAvailable
++            Kirigami.FormData.label: i18nd("kfenetre", "Sound scheme:")
++            spacing: Kirigami.Units.smallSpacing
++
++            QQC2.ComboBox {
++                id: windowsSchemeCombo
++                model: kcm.windowsSchemeNames
++                Layout.minimumWidth: Kirigami.Units.gridUnit * 14
++                onActivated: index => kcm.windowsSchemeIndex = index
++
++                Binding {
++                    target: windowsSchemeCombo
++                    property: "currentIndex"
++                    value: kcm.windowsSchemeIndex
++                }
++            }
++
++            QQC2.ToolButton {
++                icon.name: "media-playback-start-symbolic"
++                display: QQC2.AbstractButton.IconOnly
++                enabled: kcm.canPreviewWindowsScheme
++                text: i18nc("@info:tooltip", "Preview the demo sound for the theme \"%1\"", windowsSchemeCombo.currentText)
++                onClicked: kcm.playWindowsSchemePreview()
++
++                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++                QQC2.ToolTip.text: text
++                QQC2.ToolTip.visible: (hovered || activeFocus) && enabled
++            }
++        }
++
++        QQC2.Label {
++            visible: !kcm.windowsSchemesAvailable
++            text: i18nd("kfenetre", "Windows sound schemes could not be read.")
++            opacity: 0.75
++            wrapMode: Text.WordWrap
++        }
++    }
++
++    component SoundButton: QQC2.ToolButton {
++        property string themeId: ""
++        property var sounds: []
++        property bool fallbackToAny: false
++
++        display: QQC2.AbstractButton.IconOnly
++        onClicked: {
++            const result = kcm.playKdeSound(themeId, sounds, fallbackToAny);
++            if (result === 0) {
++                infoLabel.visible = false;
++            } else if (result === 1) {
++                infoLabel.display(i18nc("%1 is a sound theme name. %2 is a sound name",
++                                        "The %1 theme doesn't include the sound '%2'",
++                                        kcm.nameForKdeTheme(themeId), sounds[0]),
++                                  Kirigami.MessageType.Information);
++            } else {
++                infoLabel.display(i18nd("kfenetre", "Could not play the preview sound."),
++                                  Kirigami.MessageType.Error);
++            }
++        }
++
++        Layout.preferredWidth: Kirigami.Units.iconSizes.medium
++        Layout.preferredHeight: Kirigami.Units.iconSizes.medium
++
++        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++        QQC2.ToolTip.text: text
++        QQC2.ToolTip.visible: (hovered || activeFocus) && enabled
++    }
++}
+diff --git a/kcms/soundtheme/windows/windowssoundschemes.cpp b/kcms/soundtheme/windows/windowssoundschemes.cpp
+new file mode 100644
+index 0000000..c383dec
+--- /dev/null
++++ b/kcms/soundtheme/windows/windowssoundschemes.cpp
+@@ -0,0 +1,441 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowssoundschemes.h"
++
++#include <KLocalizedString>
++
++#include <QCollator>
++#include <QDir>
++#include <QFileInfo>
++#include <QStringList>
++
++#include <algorithm>
++#include <array>
++#include <string>
++#include <vector>
++
++#include <qt_windows.h>
++
++#include <shlwapi.h>
++
++using namespace Qt::StringLiterals;
++
++namespace
++{
++QString expandEnvPath(const QString &raw)
++{
++    if (raw.isEmpty() || !raw.contains(u'%')) {
++        return raw;
++    }
++    const LPCWSTR src = reinterpret_cast<LPCWSTR>(raw.utf16());
++    const DWORD needed = ExpandEnvironmentStringsW(src, nullptr, 0);
++    if (needed == 0 || needed > 32768) {
++        return raw;
++    }
++    std::vector<wchar_t> buf(needed, L'\0');
++    const DWORD written = ExpandEnvironmentStringsW(src, buf.data(), needed);
++    if (written == 0 || written > needed) {
++        return raw;
++    }
++    return QString::fromWCharArray(buf.data());
++}
++
++QString resolveIndirectString(const QString &raw, const QString &fallback)
++{
++    if (!raw.startsWith(u'@')) {
++        return raw.isEmpty() ? fallback : raw;
++    }
++    std::array<wchar_t, 512> buf{};
++    const HRESULT hr = SHLoadIndirectString(reinterpret_cast<LPCWSTR>(raw.utf16()), buf.data(), static_cast<UINT>(buf.size()), nullptr);
++    if (SUCCEEDED(hr) && buf[0] != L'\0') {
++        return QString::fromWCharArray(buf.data());
++    }
++    return fallback;
++}
++
++bool readRegString(HKEY hKey, const wchar_t *valueName, QString &outValue, DWORD *outType = nullptr)
++{
++    DWORD type = 0;
++    DWORD cbData = 0;
++    LONG rc = RegQueryValueExW(hKey, valueName, nullptr, &type, nullptr, &cbData);
++    if (rc != ERROR_SUCCESS || (type != REG_SZ && type != REG_EXPAND_SZ)) {
++        return false;
++    }
++    if (outType) {
++        *outType = type;
++    }
++    if (cbData == 0) {
++        outValue.clear();
++        return true;
++    }
++    std::vector<wchar_t> buf((cbData / sizeof(wchar_t)) + 2, L'\0');
++    DWORD cbRead = cbData;
++    rc = RegQueryValueExW(hKey, valueName, nullptr, &type, reinterpret_cast<LPBYTE>(buf.data()), &cbRead);
++    if (rc != ERROR_SUCCESS || (type != REG_SZ && type != REG_EXPAND_SZ)) {
++        return false;
++    }
++    size_t len = cbRead / sizeof(wchar_t);
++    while (len > 0 && buf[len - 1] == L'\0') {
++        --len;
++    }
++    outValue = QString::fromWCharArray(buf.data(), static_cast<qsizetype>(len));
++    return true;
++}
++
++bool writeRegString(HKEY hKey, const wchar_t *valueName, const QString &value, DWORD regType)
++{
++    const std::wstring w = value.toStdWString();
++    const DWORD cbData = static_cast<DWORD>((w.size() + 1) * sizeof(wchar_t));
++    return RegSetValueExW(hKey, valueName, 0, regType, reinterpret_cast<const BYTE *>(w.c_str()), cbData) == ERROR_SUCCESS;
++}
++
++QStringList enumerateSubKeys(HKEY hKey)
++{
++    QStringList names;
++    DWORD subKeyCount = 0;
++    DWORD maxSubKeyLen = 0;
++    if (RegQueryInfoKeyW(hKey, nullptr, nullptr, nullptr, &subKeyCount, &maxSubKeyLen, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr)
++        != ERROR_SUCCESS) {
++        return names;
++    }
++    std::vector<wchar_t> buf(maxSubKeyLen + 2, L'\0');
++    names.reserve(static_cast<qsizetype>(subKeyCount));
++    for (DWORD i = 0; i < subKeyCount; ++i) {
++        DWORD len = static_cast<DWORD>(buf.size());
++        if (RegEnumKeyExW(hKey, i, buf.data(), &len, nullptr, nullptr, nullptr, nullptr) == ERROR_SUCCESS && len > 0) {
++            names.append(QString::fromWCharArray(buf.data(), static_cast<qsizetype>(len)));
++        }
++    }
++    return names;
++}
++
++QString resolveSoundFile(const QString &raw, const QString &mediaBaseDir)
++{
++    const QString trimmed = raw.trimmed();
++    if (trimmed.isEmpty()) {
++        return QString();
++    }
++    QString expanded = expandEnvPath(trimmed);
++    expanded.replace(u'/', u'\\');
++    if (!expanded.contains(u'\\') && !expanded.contains(u':') && !mediaBaseDir.isEmpty()) {
++        expanded = mediaBaseDir + u'\\' + expanded;
++    }
++    return expanded;
++}
++
++QString normalizeSoundForCompare(const QString &raw, const QString &mediaBaseDir)
++{
++    return resolveSoundFile(raw, mediaBaseDir).toLower();
++}
++
++int previewPriority(const QString &appName, const QString &eventName)
++{
++    if (appName.compare(u".Default"_s, Qt::CaseInsensitive) == 0) {
++        if (eventName.compare(u"Notification.Default"_s, Qt::CaseInsensitive) == 0) {
++            return 5;
++        }
++        if (eventName.compare(u"SystemAsterisk"_s, Qt::CaseInsensitive) == 0) {
++            return 4;
++        }
++        if (eventName.compare(u".Default"_s, Qt::CaseInsensitive) == 0) {
++            return 3;
++        }
++        if (eventName.compare(u"SystemNotification"_s, Qt::CaseInsensitive) == 0) {
++            return 2;
++        }
++    }
++    return 1;
++}
++
++void considerPreview(QString &bestPath, int &bestPriority, const QString &raw, const QString &mediaBaseDir, int prio)
++{
++    if (prio <= bestPriority || raw.trimmed().isEmpty()) {
++        return;
++    }
++    const QString resolved = resolveSoundFile(raw, mediaBaseDir);
++    if (resolved.endsWith(u".wav"_s, Qt::CaseInsensitive) && QFileInfo::exists(resolved)) {
++        bestPath = QDir::toNativeSeparators(resolved);
++        bestPriority = prio;
++    }
++}
++
++bool readEventSchemeSound(HKEY hEvent, const QString &schemeSubKey, QString &outRaw, DWORD &outType)
++{
++    outRaw.clear();
++    outType = REG_SZ;
++    HKEY hScheme = nullptr;
++    const std::wstring wSub = schemeSubKey.toStdWString();
++    if (RegOpenKeyExW(hEvent, wSub.c_str(), 0, KEY_QUERY_VALUE, &hScheme) != ERROR_SUCCESS) {
++        return false;
++    }
++    const bool ok = readRegString(hScheme, nullptr, outRaw, &outType);
++    RegCloseKey(hScheme);
++    return ok;
++}
++} // namespace
++
++WindowsSoundState loadWindowsSoundSchemes()
++{
++    WindowsSoundState state;
++
++    HKEY hSchemes = nullptr;
++    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"AppEvents\\Schemes", 0, KEY_QUERY_VALUE | KEY_ENUMERATE_SUB_KEYS, &hSchemes) != ERROR_SUCCESS) {
++        return state;
++    }
++
++    QString activeId;
++    readRegString(hSchemes, nullptr, activeId);
++
++    QString mediaBase;
++    if (!readRegString(hSchemes, L"packagebase", mediaBase) || mediaBase.trimmed().isEmpty()) {
++        mediaBase = expandEnvPath(u"%SystemRoot%\\media"_s);
++    } else {
++        mediaBase = expandEnvPath(mediaBase.trimmed());
++    }
++    mediaBase.replace(u'/', u'\\');
++    while (mediaBase.endsWith(u'\\')) {
++        mediaBase.chop(1);
++    }
++
++    HKEY hNames = nullptr;
++    if (RegOpenKeyExW(hSchemes, L"Names", 0, KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE, &hNames) != ERROR_SUCCESS) {
++        RegCloseKey(hSchemes);
++        return state;
++    }
++
++    const QStringList schemeIds = enumerateSubKeys(hNames);
++    for (const QString &id : schemeIds) {
++        if (id.compare(u".Current"_s, Qt::CaseInsensitive) == 0 || id.compare(u".Modified"_s, Qt::CaseInsensitive) == 0) {
++            continue;
++        }
++        QString rawDisplay;
++        HKEY hId = nullptr;
++        const std::wstring wId = id.toStdWString();
++        if (RegOpenKeyExW(hNames, wId.c_str(), 0, KEY_QUERY_VALUE, &hId) == ERROR_SUCCESS) {
++            readRegString(hId, nullptr, rawDisplay);
++            RegCloseKey(hId);
++        }
++        WindowsSoundScheme scheme;
++        scheme.id = id;
++        scheme.displayName = resolveIndirectString(rawDisplay, id);
++        scheme.isNoSounds = (id.compare(u".None"_s, Qt::CaseInsensitive) == 0);
++        state.schemes.append(scheme);
++    }
++    RegCloseKey(hNames);
++
++    if (state.schemes.isEmpty()) {
++        RegCloseKey(hSchemes);
++        return state;
++    }
++
++    QCollator collator;
++    collator.setCaseSensitivity(Qt::CaseInsensitive);
++    std::sort(state.schemes.begin(), state.schemes.end(), [&collator](const WindowsSoundScheme &a, const WindowsSoundScheme &b) {
++        const auto rank = [](const WindowsSoundScheme &s) {
++            if (s.id.compare(u".Default"_s, Qt::CaseInsensitive) == 0) {
++                return 0;
++            }
++            if (s.isNoSounds) {
++                return 1;
++            }
++            return 2;
++        };
++        const int ra = rank(a);
++        const int rb = rank(b);
++        if (ra != rb) {
++            return ra < rb;
++        }
++        return collator.compare(a.displayName, b.displayName) < 0;
++    });
++
++    HKEY hApps = nullptr;
++    if (RegOpenKeyExW(hSchemes, L"Apps", 0, KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE, &hApps) != ERROR_SUCCESS) {
++        RegCloseKey(hSchemes);
++        return state;
++    }
++
++    std::vector<bool> matchesAll(static_cast<size_t>(state.schemes.size()), true);
++    std::vector<int> bestPreviewPrio(static_cast<size_t>(state.schemes.size()), 0);
++    QString currentPreviewPath;
++    int currentPreviewPrio = 0;
++
++    const QStringList appNames = enumerateSubKeys(hApps);
++    for (const QString &appName : appNames) {
++        HKEY hApp = nullptr;
++        const std::wstring wApp = appName.toStdWString();
++        if (RegOpenKeyExW(hApps, wApp.c_str(), 0, KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE, &hApp) != ERROR_SUCCESS) {
++            continue;
++        }
++        const QStringList eventNames = enumerateSubKeys(hApp);
++        for (const QString &eventName : eventNames) {
++            HKEY hEvent = nullptr;
++            const std::wstring wEvent = eventName.toStdWString();
++            if (RegOpenKeyExW(hApp, wEvent.c_str(), 0, KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE, &hEvent) != ERROR_SUCCESS) {
++                continue;
++            }
++
++            QString curRaw;
++            DWORD curType = REG_SZ;
++            readEventSchemeSound(hEvent, u".Current"_s, curRaw, curType);
++            const QString curNorm = normalizeSoundForCompare(curRaw, mediaBase);
++            const int prio = previewPriority(appName, eventName);
++            considerPreview(currentPreviewPath, currentPreviewPrio, curRaw, mediaBase, prio);
++
++            for (qsizetype i = 0; i < state.schemes.size(); ++i) {
++                const WindowsSoundScheme &scheme = state.schemes.at(i);
++                QString schemeRaw;
++                if (!scheme.isNoSounds) {
++                    DWORD schemeType = REG_SZ;
++                    readEventSchemeSound(hEvent, scheme.id, schemeRaw, schemeType);
++                    considerPreview(state.schemes[i].previewWavPath, bestPreviewPrio[static_cast<size_t>(i)], schemeRaw, mediaBase, prio);
++                }
++                if (matchesAll[static_cast<size_t>(i)]) {
++                    const QString schemeNorm = scheme.isNoSounds ? QString() : normalizeSoundForCompare(schemeRaw, mediaBase);
++                    if (curNorm != schemeNorm) {
++                        matchesAll[static_cast<size_t>(i)] = false;
++                    }
++                }
++            }
++
++            RegCloseKey(hEvent);
++        }
++        RegCloseKey(hApp);
++    }
++
++    RegCloseKey(hApps);
++    RegCloseKey(hSchemes);
++
++    int matchedIndex = -1;
++    int namedIndex = -1;
++    for (int i = 0; i < state.schemes.size(); ++i) {
++        if (state.schemes.at(i).id.compare(activeId, Qt::CaseInsensitive) == 0) {
++            namedIndex = i;
++            if (matchesAll[static_cast<size_t>(i)]) {
++                matchedIndex = i;
++                break;
++            }
++        }
++    }
++    if (matchedIndex < 0) {
++        for (int i = 0; i < state.schemes.size(); ++i) {
++            if (matchesAll[static_cast<size_t>(i)]) {
++                matchedIndex = i;
++                break;
++            }
++        }
++    }
++
++    if (matchedIndex < 0) {
++        // Current event sounds match no saved scheme: expose them as an unsaved entry just like
++        // Windows Sound control panel so nothing is overwritten unless the user picks another scheme.
++        WindowsSoundScheme modified;
++        modified.isUnsavedModified = true;
++        modified.previewWavPath = currentPreviewPath;
++        if (namedIndex >= 0) {
++            modified.displayName =
++                i18ndc("kfenetre", "%1 is the name of a Windows sound scheme", "%1 (modified)", state.schemes.at(namedIndex).displayName);
++        } else {
++            modified.displayName = i18nd("kfenetre", "Current (modified)");
++        }
++        state.schemes.prepend(modified);
++        matchedIndex = 0;
++    }
++
++    state.activeIndex = matchedIndex;
++    state.defaultIndex = -1;
++    for (int i = 0; i < state.schemes.size(); ++i) {
++        if (!state.schemes.at(i).isUnsavedModified && state.schemes.at(i).id.compare(u".Default"_s, Qt::CaseInsensitive) == 0) {
++            state.defaultIndex = i;
++            break;
++        }
++    }
++    state.available = true;
++    return state;
++}
++
++bool applyWindowsSoundScheme(const WindowsSoundState &state, int targetIndex, QString *errorMessage)
++{
++    if (!state.available || targetIndex < 0 || targetIndex >= state.schemes.size()) {
++        return false;
++    }
++
++    const WindowsSoundScheme &target = state.schemes.at(targetIndex);
++    if (target.isUnsavedModified) {
++        // Keeping the current unsaved modified sounds requires no registry change.
++        return true;
++    }
++
++    HKEY hSchemes = nullptr;
++    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"AppEvents\\Schemes", 0, KEY_SET_VALUE | KEY_ENUMERATE_SUB_KEYS, &hSchemes) != ERROR_SUCCESS) {
++        if (errorMessage) {
++            *errorMessage = i18nd("kfenetre", "Could not apply the Windows sound scheme.");
++        }
++        return false;
++    }
++
++    bool ok = writeRegString(hSchemes, nullptr, target.id, REG_SZ);
++
++    HKEY hApps = nullptr;
++    if (ok && RegOpenKeyExW(hSchemes, L"Apps", 0, KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE, &hApps) == ERROR_SUCCESS) {
++        const QStringList appNames = enumerateSubKeys(hApps);
++        for (const QString &appName : appNames) {
++            HKEY hApp = nullptr;
++            const std::wstring wApp = appName.toStdWString();
++            if (RegOpenKeyExW(hApps, wApp.c_str(), 0, KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE, &hApp) != ERROR_SUCCESS) {
++                continue;
++            }
++            const QStringList eventNames = enumerateSubKeys(hApp);
++            for (const QString &eventName : eventNames) {
++                HKEY hEvent = nullptr;
++                const std::wstring wEvent = eventName.toStdWString();
++                if (RegOpenKeyExW(hApp, wEvent.c_str(), 0, KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE | KEY_CREATE_SUB_KEY, &hEvent)
++                    != ERROR_SUCCESS) {
++                    continue;
++                }
++
++                QString targetRaw;
++                DWORD targetType = REG_SZ;
++                if (!target.isNoSounds) {
++                    readEventSchemeSound(hEvent, target.id, targetRaw, targetType);
++                    if (targetRaw.contains(u'%')) {
++                        targetType = REG_EXPAND_SZ;
++                    }
++                }
++
++                HKEY hCurrent = nullptr;
++                if (RegOpenKeyExW(hEvent, L".Current", 0, KEY_SET_VALUE, &hCurrent) == ERROR_SUCCESS) {
++                    if (!writeRegString(hCurrent, nullptr, targetRaw, targetType)) {
++                        ok = false;
++                    }
++                    RegCloseKey(hCurrent);
++                } else if (!targetRaw.isEmpty()) {
++                    if (RegCreateKeyExW(hEvent, L".Current", 0, nullptr, 0, KEY_SET_VALUE, nullptr, &hCurrent, nullptr) == ERROR_SUCCESS) {
++                        if (!writeRegString(hCurrent, nullptr, targetRaw, targetType)) {
++                            ok = false;
++                        }
++                        RegCloseKey(hCurrent);
++                    } else {
++                        ok = false;
++                    }
++                }
++
++                RegCloseKey(hEvent);
++            }
++            RegCloseKey(hApp);
++        }
++        RegCloseKey(hApps);
++    } else {
++        ok = false;
++    }
++
++    RegCloseKey(hSchemes);
++
++    if (!ok && errorMessage) {
++        *errorMessage = i18nd("kfenetre", "Could not apply the Windows sound scheme.");
++    }
++    return ok;
++}
+diff --git a/kcms/soundtheme/windows/windowssoundschemes.h b/kcms/soundtheme/windows/windowssoundschemes.h
+new file mode 100644
+index 0000000..8491734
+--- /dev/null
++++ b/kcms/soundtheme/windows/windowssoundschemes.h
+@@ -0,0 +1,28 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QList>
++#include <QString>
++
++struct WindowsSoundScheme {
++    QString id;
++    QString displayName;
++    QString previewWavPath;
++    bool isUnsavedModified = false;
++    bool isNoSounds = false;
++};
++
++struct WindowsSoundState {
++    bool available = false;
++    QList<WindowsSoundScheme> schemes;
++    int activeIndex = -1;
++    int defaultIndex = -1;
++};
++
++WindowsSoundState loadWindowsSoundSchemes();
++bool applyWindowsSoundScheme(const WindowsSoundState &state, int targetIndex, QString *errorMessage = nullptr);
+diff --git a/kcms/windowslink/CMakeLists.txt b/kcms/windowslink/CMakeLists.txt
+index bc4f4c1..9b468fa 100644
+--- a/kcms/windowslink/CMakeLists.txt
++++ b/kcms/windowslink/CMakeLists.txt
+@@ -29,5 +29,3 @@ function(kfenetre_add_windows_link_kcm target json source)
+ endfunction()
+ 
+ kfenetre_add_windows_link_kcm(kcm_nightlight ../nightlight/kcm_nightlight.json link_nightlight.cpp)
+-kfenetre_add_windows_link_kcm(kcm_soundtheme ../soundtheme/kcm_soundtheme.json link_sounds.cpp)
+-kfenetre_add_windows_link_kcm(kcm_cursortheme ../cursortheme/kcm_cursortheme.json link_pointers.cpp)
+diff --git a/kcms/windowslink/link_pointers.cpp b/kcms/windowslink/link_pointers.cpp
+deleted file mode 100644
+index 2b24c6d..0000000
+--- a/kcms/windowslink/link_pointers.cpp
++++ /dev/null
+@@ -1,20 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-#include "windowslinkmodule.h"
+-
+-#include <KPluginFactory>
+-
+-// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
+-
+-QString KCMWindowsLink::windowsSettingsUri() const
+-{
+-    return QStringLiteral("ms-settings:easeofaccess-mousepointer");
+-}
+-
+-K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../cursortheme/kcm_cursortheme.json")
+-
+-#include "link_pointers.moc"
+diff --git a/kcms/windowslink/link_sounds.cpp b/kcms/windowslink/link_sounds.cpp
+deleted file mode 100644
+index de97601..0000000
+--- a/kcms/windowslink/link_sounds.cpp
++++ /dev/null
+@@ -1,20 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-#include "windowslinkmodule.h"
+-
+-#include <KPluginFactory>
+-
+-// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
+-
+-QString KCMWindowsLink::windowsSettingsUri() const
+-{
+-    return QStringLiteral("ms-settings:sound");
+-}
+-
+-K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../soundtheme/kcm_soundtheme.json")
+-
+-#include "link_sounds.moc"

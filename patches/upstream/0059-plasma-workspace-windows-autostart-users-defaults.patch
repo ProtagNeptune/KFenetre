@@ -1,0 +1,2241 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: Native Windows Autostart, Users and Default Applications pages
+
+Read Windows startup entries, accounts and current app associations in the
+corresponding System Settings modules. Support adding and removing user
+startup entries, and changing startup approval when its format is known.
+Use Windows Settings for account management and changes to defaults.
+
+Reuse the KDE plugin IDs, metadata, translations and QML layouts. The
+adapted QML comes from Plasma 6.8.4 Autostart by Nicolas Fella, Users by
+Nicolas Fella and Carson Black, and Default Applications by Tobias Fella.
+
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index a165cf0..34b84e3 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -2,11 +2,13 @@ if(WIN32)
+     # KFenetre: the System Settings pages that make sense next to the Windows shell.
+     # Left out: kfontinst (fontconfig, X11).
+     # style, fonts, notifications and region_language have parts or versions for Windows.
+-    # windowslink has the pages that open Windows Settings: night light, system
+-    # sounds, users, default applications, autostart and pointers.
++    # windowslink has pages that only open Windows Settings.
+     add_subdirectory(desktoptheme)
+     add_subdirectory(notifications)
+     add_subdirectory(windowslink)
++    add_subdirectory(autostart/windows)
++    add_subdirectory(users/windows)
++    add_subdirectory(componentchooser/windows)
+     add_subdirectory(style/windows)
+     add_subdirectory(fonts/windows)
+     add_subdirectory(colors)
+diff --git a/kcms/autostart/windows/CMakeLists.txt b/kcms/autostart/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..0ffa71f
+--- /dev/null
++++ b/kcms/autostart/windows/CMakeLists.txt
+@@ -0,0 +1,37 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_autostart\")
++
++kcmutils_add_qml_kcm(kcm_autostart DISABLE_DESKTOP_FILE_GENERATION
++    SOURCES
++        kcmautostart_win.cpp
++        windowshelpers.h
++)
++target_link_libraries(kcm_autostart PRIVATE
++    Qt::Concurrent
++    Qt::Gui
++    Qt::Qml
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++    advapi32
++    ole32
++    shell32
++    user32
++    uuid
++    windowsapp
++)
++
++# C++/WinRT reports errors with exceptions.
++kde_target_enable_exceptions(kcm_autostart PRIVATE)
++
++# Use the original desktop metadata and all its translations.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../kcm_autostart.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_autostart.desktop")
++add_custom_target(kcm_autostart-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_autostart kcm_autostart-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/autostart/windows/kcmautostart_win.cpp b/kcms/autostart/windows/kcmautostart_win.cpp
+new file mode 100644
+index 0000000..75ef625
+--- /dev/null
++++ b/kcms/autostart/windows/kcmautostart_win.cpp
+@@ -0,0 +1,679 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowshelpers.h"
++
++#include <KLocalizedString>
++#include <KPluginFactory>
++#include <KQuickConfigModule>
++
++#include <QDir>
++#include <QFile>
++#include <QFileInfo>
++#include <QFutureWatcher>
++#include <QUrl>
++#include <QVariant>
++#include <QXmlStreamReader>
++#include <QtConcurrentRun>
++
++#include <roapi.h>
++#include <knownfolders.h>
++#include <shlobj.h>
++#include <wrl/client.h>
++#include <winrt/Windows.ApplicationModel.h>
++#include <winrt/Windows.Foundation.h>
++#include <winrt/Windows.Foundation.Collections.h>
++#include <winrt/Windows.Management.Deployment.h>
++
++#include <cstring>
++#include <functional>
++#include <optional>
++
++using namespace WindowsKcm;
++using Microsoft::WRL::ComPtr;
++
++namespace
++{
++const auto runPath = QStringLiteral("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run");
++const auto approvedPath = QStringLiteral("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\");
++const auto registryTaskPath = QStringLiteral("Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\");
++
++enum class Source {
++    UserRun,
++    MachineRun,
++    MachineRun32,
++    UserFolder,
++    CommonFolder,
++    Packaged,
++};
++
++enum class State {
++    Unknown,
++    Enabled,
++    Disabled,
++};
++
++struct Entry {
++    QString name;
++    QString icon;
++    QString id;
++    Source source;
++    State state = State::Unknown;
++    RegistryValue command;
++    RegistryValue approval;
++    QString file;
++    FILETIME modified{};
++    quint64 size = 0;
++    bool managed = false;
++};
++
++struct Entries {
++    QList<Entry> items;
++    bool partial = false;
++};
++
++struct WorkResult {
++    Entries entries;
++    bool error = false;
++};
++
++bool isUserEntry(Source source)
++{
++    return source == Source::UserRun || source == Source::UserFolder;
++}
++
++QString approvalList(Source source)
++{
++    if (source == Source::MachineRun32) {
++        return QStringLiteral("Run32");
++    }
++    if (source == Source::UserFolder || source == Source::CommonFolder) {
++        return QStringLiteral("StartupFolder");
++    }
++    return QStringLiteral("Run");
++}
++
++QString sourceText(Source source)
++{
++    switch (source) {
++    case Source::UserRun:
++        return i18nd("kfenetre", "Current user (registry)");
++    case Source::MachineRun:
++        return i18nd("kfenetre", "All users (registry)");
++    case Source::MachineRun32:
++        return i18nd("kfenetre", "All users (32-bit registry)");
++    case Source::UserFolder:
++        return i18nd("kfenetre", "Startup folder");
++    case Source::CommonFolder:
++        return i18nd("kfenetre", "Common Startup folder");
++    case Source::Packaged:
++        return i18nd("kfenetre", "Packaged app");
++    }
++    return {};
++}
++
++bool missing(const RegistryValue &value)
++{
++    return value.status == ERROR_FILE_NOT_FOUND || value.status == ERROR_PATH_NOT_FOUND;
++}
++
++State approvalState(const RegistryValue &value)
++{
++    if (missing(value)) {
++        return State::Enabled;
++    }
++    if (value.status != ERROR_SUCCESS || value.type != REG_BINARY || value.bytes.size() != 12 || value.bytes.sliced(1, 3) != QByteArray(3, '\0')) {
++        return State::Unknown;
++    }
++    const bool zeroTimestamp = value.bytes.sliced(4) == QByteArray(8, '\0');
++    // Read the older and newer markers observed on Windows 11. Keep marker
++    // families other than 02/03 read-only because their write semantics are undocumented.
++    switch (value.bytes[0]) {
++    case '\x00':
++    case '\x02':
++    case '\x04':
++        return zeroTimestamp ? State::Enabled : State::Unknown;
++    case '\x01':
++    case '\x03':
++        return zeroTimestamp ? State::Unknown : State::Disabled;
++    default:
++        return State::Unknown;
++    }
++}
++
++bool canToggle(const Entry &entry)
++{
++    return isUserEntry(entry.source) && !entry.managed && entry.state != State::Unknown
++        && (missing(entry.approval) || entry.approval.bytes[0] == '\x02' || entry.approval.bytes[0] == '\x03');
++}
++
++QString expandedPath(const QString &path)
++{
++    if (!path.contains(u'%')) {
++        return path;
++    }
++    const auto size = ExpandEnvironmentStringsW(native(path), nullptr, 0);
++    if (!size || size > 32768) {
++        return {};
++    }
++    std::wstring result(size, L'\0');
++    const auto written = ExpandEnvironmentStringsW(native(path), result.data(), size);
++    return written && written <= size ? QString::fromWCharArray(result.c_str()) : QString{};
++}
++
++QString commandIcon(const RegistryValue &command)
++{
++    const auto text = command.string().trimmed();
++    if (text.isEmpty()) {
++        return {};
++    }
++    const auto expanded = command.type == REG_EXPAND_SZ ? expandedPath(text) : text;
++    if (expanded.isEmpty()) {
++        return {};
++    }
++    int argumentCount = 0;
++    const auto arguments = CommandLineToArgvW(native(expanded), &argumentCount);
++    const auto executable = arguments && argumentCount > 0 ? QString::fromWCharArray(arguments[0]) : QString{};
++    LocalFree(arguments);
++    return fileIcon(executable);
++}
++
++void readRun(Entries &entries, Source source, HKEY root, REGSAM view)
++{
++    const RegistryKey run(root, runPath, KEY_QUERY_VALUE | view);
++    const RegistryKey approvals(root, approvedPath + approvalList(source), KEY_QUERY_VALUE | (root == HKEY_LOCAL_MACHINE ? KEY_WOW64_64KEY : 0));
++    if (run.status() != ERROR_SUCCESS && run.status() != ERROR_FILE_NOT_FOUND && run.status() != ERROR_PATH_NOT_FOUND) {
++        entries.partial = true;
++    }
++    for (const auto &name : run.names()) {
++        const auto command = run.value(name);
++        if (command.string().isEmpty()) {
++            continue;
++        }
++        Entry entry{name, commandIcon(command), name, source};
++        entry.command = command;
++        entry.approval = approvals.value(name);
++        entry.state = approvalState(entry.approval);
++        // KFenetre Options owns this fallback when its scheduled task is unavailable.
++        entry.managed = source == Source::UserRun && name.compare(QStringLiteral("KFenetre"), Qt::CaseInsensitive) == 0;
++        entries.items.append(entry);
++    }
++}
++
++QString startupDirectory(Source source)
++{
++    PWSTR path = nullptr;
++    const auto &folder = source == Source::UserFolder ? FOLDERID_Startup : FOLDERID_CommonStartup;
++    QString directory;
++    if (SUCCEEDED(SHGetKnownFolderPath(folder, KF_FLAG_DONT_VERIFY, nullptr, &path))) {
++        directory = QDir::fromNativeSeparators(QString::fromWCharArray(path));
++    }
++    CoTaskMemFree(path);
++    return directory;
++}
++
++QString shortcutIcon(const QString &file)
++{
++    if (!isFixedDrivePath(file)) {
++        return {};
++    }
++    ComPtr<IShellLinkW> link;
++    ComPtr<IPersistFile> persisted;
++    if (FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(link.GetAddressOf())))
++        || FAILED(link.As(&persisted)) || FAILED(persisted->Load(native(file), STGM_READ))) {
++        return {};
++    }
++    wchar_t path[MAX_PATH]{};
++    int index = 0;
++    if (SUCCEEDED(link->GetIconLocation(path, MAX_PATH, &index))) {
++        const auto iconPath = expandedPath(QString::fromWCharArray(path));
++        if (isFixedDrivePath(iconPath)) {
++            HICON icon = nullptr;
++            ExtractIconExW(native(iconPath), index, nullptr, &icon, 1);
++            if (icon) {
++                return iconSource(icon);
++            }
++        }
++    }
++    if (SUCCEEDED(link->GetPath(path, MAX_PATH, nullptr, SLGP_RAWPATH))) {
++        return fileIcon(expandedPath(QString::fromWCharArray(path)));
++    }
++    return {};
++}
++
++bool fileDetails(const QString &file, FILETIME &modified, quint64 &size)
++{
++    WIN32_FILE_ATTRIBUTE_DATA data{};
++    if (!GetFileAttributesExW(native(QDir::toNativeSeparators(file)), GetFileExInfoStandard, &data)
++        || (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
++        return false;
++    }
++    modified = data.ftLastWriteTime;
++    size = (quint64(data.nFileSizeHigh) << 32) | data.nFileSizeLow;
++    return true;
++}
++
++void readFolder(Entries &entries, Source source, bool useLinkIcons)
++{
++    const auto directory = startupDirectory(source);
++    if (directory.isEmpty()) {
++        entries.partial = true;
++        return;
++    }
++    const RegistryKey approvals(source == Source::UserFolder ? HKEY_CURRENT_USER : HKEY_LOCAL_MACHINE,
++                                approvedPath + approvalList(source),
++                                KEY_QUERY_VALUE | (source == Source::CommonFolder ? KEY_WOW64_64KEY : 0));
++    const auto files = QDir(directory).entryInfoList(QDir::Files | QDir::System | QDir::Hidden, QDir::Name | QDir::IgnoreCase);
++    for (const auto &file : files) {
++        const auto name = file.fileName();
++        if (name.compare(QStringLiteral("desktop.ini"), Qt::CaseInsensitive) == 0 || name.compare(QStringLiteral("Thumbs.db"), Qt::CaseInsensitive) == 0) {
++            continue;
++        }
++        const bool shortcut = file.suffix().compare(QStringLiteral("lnk"), Qt::CaseInsensitive) == 0;
++        Entry entry{shortcut ? file.completeBaseName() : name, {}, name, source};
++        entry.file = file.filePath();
++        if (!fileDetails(entry.file, entry.modified, entry.size)) {
++            continue;
++        }
++        if (shortcut) {
++            if (useLinkIcons) {
++                entry.icon = shortcutIcon(QDir::toNativeSeparators(entry.file));
++            }
++        } else {
++            entry.icon = fileIcon(QDir::toNativeSeparators(entry.file));
++        }
++        entry.approval = approvals.value(name);
++        entry.state = approvalState(entry.approval);
++        entries.items.append(entry);
++    }
++}
++
++struct StartupTask {
++    QString application;
++    QString id;
++    QString displayName;
++};
++
++QList<StartupTask> manifestTasks(const QString &packagePath)
++{
++    QFile manifest(QDir(packagePath).filePath(QStringLiteral("AppxManifest.xml")));
++    if (!manifest.open(QIODevice::ReadOnly)) {
++        return {};
++    }
++    QXmlStreamReader xml(&manifest);
++    int depth = 0;
++    int appDepth = 0;
++    int extensionDepth = 0;
++    QString app;
++    QList<StartupTask> tasks;
++    while (!xml.atEnd()) {
++        const auto token = xml.readNext();
++        if (token == QXmlStreamReader::DTD) {
++            return {};
++        }
++        if (token == QXmlStreamReader::StartElement) {
++            ++depth;
++            if (xml.name() == u"Application") {
++                appDepth = depth;
++                app = xml.attributes().value(QLatin1String("Id")).toString();
++            } else if (appDepth && xml.name() == u"Extension" && xml.attributes().value(QLatin1String("Category")) == u"windows.startupTask") {
++                extensionDepth = depth;
++            } else if (extensionDepth && depth == extensionDepth + 1 && xml.name() == u"StartupTask") {
++                const auto ns = xml.namespaceUri();
++                if (ns != u"http://schemas.microsoft.com/appx/manifest/desktop/windows10"
++                    && ns != u"http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
++                    && ns != u"http://schemas.microsoft.com/appx/manifest/uap/windows10/11"
++                    && ns != u"http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities/5") {
++                    continue;
++                }
++                const auto id = xml.attributes().value(QLatin1String("TaskId")).toString();
++                if (!app.isEmpty() && !id.isEmpty() && id.size() <= 255 && !id.contains(u'\\') && !id.contains(u'/')) {
++                    tasks.append({app, id, xml.attributes().value(QLatin1String("DisplayName")).toString()});
++                }
++            }
++        } else if (token == QXmlStreamReader::EndElement) {
++            if (extensionDepth == depth) {
++                extensionDepth = 0;
++            }
++            if (appDepth == depth) {
++                appDepth = 0;
++            }
++            --depth;
++        }
++    }
++    return xml.hasError() ? QList<StartupTask>{} : tasks;
++}
++
++State packagedState(const QString &family, const QString &task)
++{
++    const RegistryKey key(HKEY_CURRENT_USER, registryTaskPath + family + u'\\' + task, KEY_QUERY_VALUE);
++    const auto state = key.value(QStringLiteral("State"));
++    if (state.status != ERROR_SUCCESS || state.type != REG_DWORD || state.bytes.size() != 4 || state.bytes.sliced(1) != QByteArray(3, '\0')) {
++        return State::Unknown;
++    }
++    switch (state.bytes[0]) {
++    case '\0': // Disabled
++    case '\1': // DisabledByUser
++    case '\3': // DisabledByPolicy
++        return State::Disabled;
++    case '\2': // Enabled
++    case '\4': // EnabledByPolicy
++        return State::Enabled;
++    default:
++        return State::Unknown;
++    }
++}
++
++void readPackages(Entries &entries)
++{
++    if (FAILED(RoInitialize(RO_INIT_MULTITHREADED))) {
++        entries.partial = true;
++        return;
++    }
++    struct Uninitialize {
++        ~Uninitialize()
++        {
++            RoUninitialize();
++        }
++    } uninitialize;
++
++    try {
++        const winrt::Windows::Management::Deployment::PackageManager manager;
++        for (const auto &package : manager.FindPackagesForUser(winrt::hstring{})) {
++            try {
++                if (package.IsFramework() || package.IsResourcePackage() || package.IsBundle()) {
++                    continue;
++                }
++                const auto tasks = manifestTasks(QString::fromWCharArray(package.InstalledPath().c_str()));
++                if (tasks.isEmpty()) {
++                    continue;
++                }
++                const auto family = QString::fromWCharArray(package.Id().FamilyName().c_str());
++                const auto packageName = QString::fromWCharArray(package.DisplayName().c_str());
++                for (const auto &task : tasks) {
++                    const QString appId = family + u'!' + task.application;
++                    const auto app = packagedApp(appId);
++                    auto name = task.displayName;
++                    if (name.isEmpty() || name.startsWith(QStringLiteral("ms-resource:"), Qt::CaseInsensitive)) {
++                        name = app.name.isEmpty() ? packageName : app.name;
++                        if (name.isEmpty()) {
++                            name = task.id;
++                        }
++                    }
++                    Entry entry{name, app.icon, appId + u'\\' + task.id, Source::Packaged};
++                    entry.state = packagedState(family, task.id);
++                    entries.items.append(entry);
++                }
++            } catch (const winrt::hresult_error &) {
++                entries.partial = true;
++            }
++        }
++    } catch (const winrt::hresult_error &) {
++        entries.partial = true;
++    }
++}
++
++Entries readEntries()
++{
++    Entries result;
++    {
++        const Apartment apartment;
++        // The per-user Run key is shared between the two registry views.
++        readRun(result, Source::UserRun, HKEY_CURRENT_USER, 0);
++        readRun(result, Source::MachineRun, HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY);
++        readRun(result, Source::MachineRun32, HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY);
++        readFolder(result, Source::UserFolder, apartment.initialized());
++        readFolder(result, Source::CommonFolder, apartment.initialized());
++    }
++    readPackages(result);
++    return result;
++}
++
++bool stillMatches(const Entry &entry)
++{
++    if (entry.source == Source::UserRun) {
++        const RegistryKey run(HKEY_CURRENT_USER, runPath, KEY_QUERY_VALUE);
++        return run.value(entry.id) == entry.command;
++    }
++    FILETIME modified{};
++    quint64 size = 0;
++    return entry.source == Source::UserFolder && QDir(startupDirectory(entry.source)).filePath(entry.id) == entry.file
++        && fileDetails(entry.file, modified, size) && CompareFileTime(&modified, &entry.modified) == 0 && size == entry.size;
++}
++
++bool setApproval(const Entry &entry, bool enabled)
++{
++    if (!canToggle(entry) || !stillMatches(entry)) {
++        return false;
++    }
++    const RegistryKey approvals(HKEY_CURRENT_USER, approvedPath + approvalList(entry.source), KEY_QUERY_VALUE | KEY_SET_VALUE, RegistryKey::Create{});
++    const auto previous = approvals.value(entry.id);
++    // Creating a missing approval subkey changes ERROR_PATH_NOT_FOUND to ERROR_FILE_NOT_FOUND.
++    if (!(previous == entry.approval || (missing(previous) && missing(entry.approval)))) {
++        return false;
++    }
++    FILETIME stamp{};
++    if (!enabled) {
++        GetSystemTimeAsFileTime(&stamp);
++    }
++    RegistryValue expected{ERROR_SUCCESS, REG_BINARY, QByteArray(12, '\0')};
++    expected.bytes[0] = enabled ? '\x02' : '\x03';
++    static_assert(sizeof(stamp) == 8);
++    std::memcpy(expected.bytes.data() + 4, &stamp, sizeof(stamp));
++    if (!approvals.set(entry.id, expected)) {
++        return false;
++    }
++    if (approvals.value(entry.id) != expected) {
++        // A different value may belong to a concurrent change in Task Manager.
++        return false;
++    }
++    if (!stillMatches(entry)) {
++        // The program was removed or replaced while saving. Restore the saved
++        // value if the approval was not also changed by another writer.
++        if (approvals.value(entry.id) == expected) {
++            if (missing(previous)) {
++                approvals.remove(entry.id);
++            } else {
++                approvals.set(entry.id, previous);
++            }
++        }
++        return false;
++    }
++    return true;
++}
++
++bool addProgram(const QUrl &file)
++{
++    const auto path = QDir::toNativeSeparators(file.toLocalFile());
++    const QFileInfo program(path);
++    const QString command = u'"' + path + u'"';
++    if (!file.isLocalFile() || !isFixedDrivePath(path) || command.size() > 260
++        || program.suffix().compare(QStringLiteral("exe"), Qt::CaseInsensitive) != 0 || !program.isFile()) {
++        return false;
++    }
++    const RegistryKey run(HKEY_CURRENT_USER, runPath, KEY_QUERY_VALUE | KEY_SET_VALUE, RegistryKey::Create{});
++    const RegistryKey approvals(HKEY_CURRENT_USER, approvedPath + approvalList(Source::UserRun), KEY_QUERY_VALUE);
++    const auto base = program.completeBaseName();
++    for (int i = 1; i < 1000; ++i) {
++        const QString name = i == 1 ? base : base + QStringLiteral(" (%1)").arg(i);
++        if (name.compare(QStringLiteral("KFenetre"), Qt::CaseInsensitive) != 0 && missing(run.value(name)) && missing(approvals.value(name))) {
++            const QByteArray bytes(reinterpret_cast<const char *>(command.utf16()), (command.size() + 1) * sizeof(wchar_t));
++            const RegistryValue value{ERROR_SUCCESS, REG_SZ, bytes};
++            return run.set(name, value) && run.value(name) == value;
++        }
++    }
++    return false;
++}
++
++bool removeProgram(const Entry &entry)
++{
++    if (entry.managed || !isUserEntry(entry.source) || !stillMatches(entry)) {
++        return false;
++    }
++    if (entry.source == Source::UserFolder) {
++        // Recycle per-user Startup files instead of permanently deleting them.
++        const Apartment apartment;
++        QFile file(entry.file);
++        return apartment.initialized() && file.moveToTrash();
++    }
++    const RegistryKey run(HKEY_CURRENT_USER, runPath, KEY_QUERY_VALUE | KEY_SET_VALUE);
++    return run.value(entry.id) == entry.command && run.remove(entry.id);
++}
++
++QString stateText(const Entry &entry)
++{
++    if (entry.managed) {
++        return i18nd("kfenetre", "Managed in KFenetre Options");
++    }
++    switch (entry.state) {
++    case State::Enabled:
++        return i18nd("kfenetre", "Enabled");
++    case State::Disabled:
++        return i18nd("kfenetre", "Disabled");
++    case State::Unknown:
++        return i18nd("kfenetre", "Status unavailable");
++    }
++    return {};
++}
++}
++
++class KCMWindowsAutostart : public KQuickConfigModule
++{
++    Q_OBJECT
++    Q_PROPERTY(QVariantList entries READ entries NOTIFY entriesChanged)
++    Q_PROPERTY(int revision READ revision NOTIFY entriesChanged)
++    Q_PROPERTY(bool partial READ partial NOTIFY entriesChanged)
++    Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
++
++public:
++    explicit KCMWindowsAutostart(QObject *parent, const KPluginMetaData &data)
++        : KQuickConfigModule(parent, data)
++    {
++        // As in the original Autostart KCM, each confirmed action applies immediately.
++        setButtons(Help);
++        connect(&m_work, &QFutureWatcher<WorkResult>::finished, this, [this] {
++            auto result = m_work.result();
++            m_entries = std::move(result.entries);
++            ++m_revision;
++            m_busy = false;
++            Q_EMIT entriesChanged();
++            Q_EMIT busyChanged();
++            if (result.error) {
++                Q_EMIT changeFailed();
++            }
++            if (m_refreshPending) {
++                m_refreshPending = false;
++                refresh();
++            }
++        });
++    }
++
++    void load() override
++    {
++        refresh();
++    }
++
++    Q_INVOKABLE void refresh()
++    {
++        if (m_busy) {
++            m_refreshPending = true;
++        } else {
++            run();
++        }
++    }
++
++    Q_INVOKABLE void setEntryEnabled(int index, int revision, bool enabled)
++    {
++        if (auto entry = currentEntry(index, revision); entry && canToggle(*entry)) {
++            run([entry = *entry, enabled] { return setApproval(entry, enabled); });
++        }
++    }
++
++    Q_INVOKABLE void add(const QUrl &file)
++    {
++        run([file] { return addProgram(file); });
++    }
++
++    Q_INVOKABLE void remove(int index, int revision)
++    {
++        if (auto entry = currentEntry(index, revision)) {
++            run([entry = *entry] { return removeProgram(entry); });
++        } else {
++            Q_EMIT changeFailed();
++        }
++    }
++
++    QVariantList entries() const
++    {
++        QVariantList rows;
++        for (const auto &entry : m_entries.items) {
++            rows.append(QVariantMap{
++                {QStringLiteral("name"), entry.name},
++                {QStringLiteral("icon"), entry.icon},
++                {QStringLiteral("source"), sourceText(entry.source)},
++                {QStringLiteral("status"), stateText(entry)},
++                {QStringLiteral("enabled"), entry.state == State::Enabled},
++                {QStringLiteral("toggleable"), canToggle(entry)},
++                {QStringLiteral("removable"), isUserEntry(entry.source) && !entry.managed},
++            });
++        }
++        return rows;
++    }
++
++    int revision() const
++    {
++        return m_revision;
++    }
++
++    bool partial() const
++    {
++        return m_entries.partial;
++    }
++
++    bool busy() const
++    {
++        return m_busy;
++    }
++
++Q_SIGNALS:
++    void entriesChanged();
++    void busyChanged();
++    void changeFailed();
++
++private:
++    std::optional<Entry> currentEntry(int index, int revision) const
++    {
++        if (m_busy || revision != m_revision || index < 0 || index >= m_entries.items.size()) {
++            return std::nullopt;
++        }
++        return m_entries.items[index];
++    }
++
++    void run(std::function<bool()> change = {})
++    {
++        if (m_busy) {
++            if (change) {
++                Q_EMIT changeFailed();
++            }
++            return;
++        }
++        m_busy = true;
++        Q_EMIT busyChanged();
++        m_work.setFuture(QtConcurrent::run([change = std::move(change)] {
++            const bool error = change && !change();
++            return WorkResult{readEntries(), error};
++        }));
++    }
++
++    QFutureWatcher<WorkResult> m_work;
++    Entries m_entries;
++    int m_revision = 0;
++    bool m_busy = false;
++    bool m_refreshPending = false;
++};
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsAutostart, "../kcm_autostart.json")
++
++#include "kcmautostart_win.moc"
+diff --git a/kcms/autostart/windows/ui/main.qml b/kcms/autostart/windows/ui/main.qml
+new file mode 100644
+index 0000000..fe9e82f
+--- /dev/null
++++ b/kcms/autostart/windows/ui/main.qml
+@@ -0,0 +1,210 @@
++/*
++    SPDX-FileCopyrightText: 2020 Nicolas Fella <nicolas.fella@gmx.de>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++import QtQuick
++import QtQuick.Controls as QQC2
++import QtQuick.Dialogs as QQD
++import QtQuick.Layouts
++
++import org.kde.kcmutils as KCM
++import org.kde.kirigami as Kirigami
++
++KCM.ScrollViewKCM {
++    id: root
++
++    property bool choosingFile: false
++
++    implicitHeight: Kirigami.Units.gridUnit * 28
++    implicitWidth: Kirigami.Units.gridUnit * 30
++
++    headerPaddingEnabled: false
++    header: ColumnLayout {
++        Kirigami.InlineMessage {
++            id: errorMessage
++
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Error
++            showCloseButton: true
++            text: i18nd("kfenetre", "Could not update the startup entry.")
++
++            Connections {
++                target: kcm
++                function onChangeFailed() {
++                    errorMessage.visible = true;
++                }
++            }
++        }
++        Kirigami.InlineMessage {
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Warning
++            visible: kcm.partial
++            text: i18nd("kfenetre", "Some startup apps could not be listed.")
++        }
++    }
++
++    Connections {
++        target: Qt.application
++        function onStateChanged() {
++            if (root.visible && Qt.application.state === Qt.ApplicationActive && !root.choosingFile) {
++                kcm.refresh();
++            }
++        }
++    }
++
++    actions: Kirigami.Action {
++        text: i18nc("@action:inmenu completes: add new application", "Application…")
++        icon.name: "list-add-symbolic"
++        Accessible.name: i18nc("@action:inmenu accessible", "Add application")
++        displayHint: Kirigami.DisplayHint.KeepVisible
++        enabled: !kcm.busy
++        onTriggered: {
++            root.choosingFile = true;
++            fileDialog.open();
++        }
++    }
++
++    view: ListView {
++        id: listView
++
++        clip: true
++        model: kcm.entries
++
++        delegate: QQC2.ItemDelegate {
++            id: row
++            required property var modelData
++            required property int index
++
++            width: ListView.view.width
++            hoverEnabled: false
++            text: row.modelData.name
++
++            contentItem: RowLayout {
++                spacing: Kirigami.Units.smallSpacing
++
++                QQC2.Switch {
++                    visible: row.modelData.toggleable
++                    enabled: !kcm.busy
++                    checked: row.modelData.enabled
++                    onToggled: kcm.setEntryEnabled(row.index, kcm.revision, checked)
++                    Accessible.name: checked
++                        ? i18nc("@action:button", "Disable autostart for %1", row.text)
++                        : i18nc("@action:button", "Enable autostart for %1", row.text)
++                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++                    QQC2.ToolTip.visible: hovered || activeFocus
++                    QQC2.ToolTip.text: Accessible.name
++                }
++
++                Image {
++                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
++                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
++                    source: row.modelData.icon
++                    fillMode: Image.PreserveAspectFit
++                    visible: status === Image.Ready
++                }
++                Kirigami.Icon {
++                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
++                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
++                    source: "application-x-executable"
++                    visible: row.modelData.icon.length === 0
++                }
++
++                ColumnLayout {
++                    Layout.fillWidth: true
++                    spacing: 0
++
++                    QQC2.Label {
++                        Layout.fillWidth: true
++                        text: row.text
++                        textFormat: Text.PlainText
++                        wrapMode: Text.Wrap
++                    }
++                    QQC2.Label {
++                        Layout.fillWidth: true
++                        text: row.modelData.source + " · " + row.modelData.status
++                        color: Kirigami.Theme.disabledTextColor
++                        textFormat: Text.PlainText
++                        wrapMode: Text.Wrap
++                    }
++                }
++
++                QQC2.ToolButton {
++                    text: i18nc("@action:button", "Remove entry")
++                    icon.name: "edit-delete-remove"
++                    display: QQC2.Button.IconOnly
++                    visible: row.modelData.removable
++                    enabled: !kcm.busy
++                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++                    QQC2.ToolTip.visible: hovered || activeFocus
++                    QQC2.ToolTip.text: text
++                    onClicked: {
++                        removeDialog.entry = row.index;
++                        removeDialog.revision = kcm.revision;
++                        removeDialog.entryName = row.text;
++                        removeDialog.open();
++                    }
++                }
++            }
++        }
++
++        QQC2.BusyIndicator {
++            anchors.centerIn: parent
++            running: kcm.busy && listView.count === 0
++            visible: running
++        }
++
++        Kirigami.PlaceholderMessage {
++            anchors.centerIn: parent
++            icon.name: "system-run"
++            width: listView.width - Kirigami.Units.largeSpacing * 4
++            visible: !kcm.busy && listView.count === 0
++            text: i18n("No user-specified autostart items")
++        }
++    }
++
++    footer: QQC2.Button {
++        icon.name: "configure"
++        text: i18nd("kfenetre", "Open Windows Settings")
++        onClicked: Qt.openUrlExternally("ms-settings:startupapps")
++    }
++
++    QQD.FileDialog {
++        id: fileDialog
++
++        title: i18nc("@action:inmenu accessible", "Add application")
++        nameFilters: [i18nd("kfenetre", "Windows applications (*.exe)")]
++        onAccepted: {
++            kcm.add(selectedFile);
++            root.choosingFile = false;
++        }
++        onRejected: root.choosingFile = false
++    }
++
++    QQC2.Dialog {
++        id: removeDialog
++
++        property int entry
++        property int revision
++        property string entryName
++
++        parent: root.QQC2.Overlay.overlay
++        anchors.centerIn: parent
++        width: Math.min(root.width - Kirigami.Units.gridUnit, Kirigami.Units.gridUnit * 24)
++        modal: true
++        title: i18nc("@action:button", "Remove entry")
++        standardButtons: QQC2.Dialog.Ok | QQC2.Dialog.Cancel
++
++        contentItem: QQC2.Label {
++            text: i18nd("kfenetre", "Remove %1 from startup?", removeDialog.entryName)
++            textFormat: Text.PlainText
++            wrapMode: Text.Wrap
++        }
++
++        onAccepted: kcm.remove(entry, revision)
++    }
++}
+diff --git a/kcms/autostart/windows/windowshelpers.h b/kcms/autostart/windows/windowshelpers.h
+new file mode 100644
+index 0000000..03d55da
+--- /dev/null
++++ b/kcms/autostart/windows/windowshelpers.h
+@@ -0,0 +1,223 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++// Shared Win32 helpers for the Windows Autostart, Users and Default Applications KCMs.
++#include <QBuffer>
++#include <QImage>
++#include <QStringList>
++
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#include <shellapi.h>
++#include <shlobj.h>
++
++#include <string>
++
++namespace WindowsKcm
++{
++inline const wchar_t *native(const QString &string)
++{
++    return reinterpret_cast<const wchar_t *>(string.utf16());
++}
++
++class Apartment
++{
++public:
++    explicit Apartment(DWORD model = COINIT_APARTMENTTHREADED)
++        : m_result(CoInitializeEx(nullptr, model))
++    {
++    }
++
++    ~Apartment()
++    {
++        if (SUCCEEDED(m_result)) {
++            CoUninitialize();
++        }
++    }
++
++    Apartment(const Apartment &) = delete;
++    Apartment &operator=(const Apartment &) = delete;
++
++    bool initialized() const
++    {
++        return SUCCEEDED(m_result);
++    }
++
++private:
++    HRESULT m_result;
++};
++
++struct RegistryValue {
++    LSTATUS status = ERROR_FILE_NOT_FOUND;
++    DWORD type = REG_NONE;
++    QByteArray bytes;
++
++    bool operator==(const RegistryValue &) const = default;
++
++    QString string() const
++    {
++        if (status != ERROR_SUCCESS || (type != REG_SZ && type != REG_EXPAND_SZ)
++            || bytes.size() < qsizetype(sizeof(wchar_t)) || bytes.size() % sizeof(wchar_t) != 0) {
++            return {};
++        }
++        auto string = QString::fromWCharArray(reinterpret_cast<const wchar_t *>(bytes.constData()), bytes.size() / sizeof(wchar_t));
++        while (string.endsWith(QChar::Null)) {
++            string.chop(1);
++        }
++        return string.contains(QChar::Null) ? QString{} : string;
++    }
++};
++
++class RegistryKey
++{
++public:
++    RegistryKey(HKEY root, const QString &path, REGSAM access)
++        : m_status(RegOpenKeyExW(root, native(path), 0, access, &m_key))
++    {
++    }
++
++    struct Create {};
++
++    RegistryKey(HKEY root, const QString &path, REGSAM access, Create)
++        : m_status(RegCreateKeyExW(root, native(path), 0, nullptr, REG_OPTION_NON_VOLATILE, access, nullptr, &m_key, nullptr))
++    {
++    }
++
++    ~RegistryKey()
++    {
++        if (m_key) {
++            RegCloseKey(m_key);
++        }
++    }
++
++    RegistryKey(const RegistryKey &) = delete;
++    RegistryKey &operator=(const RegistryKey &) = delete;
++
++    RegistryValue value(const QString &name) const
++    {
++        if (!m_key) {
++            return {m_status};
++        }
++        DWORD size = 0;
++        DWORD type = REG_NONE;
++        auto status = RegQueryValueExW(m_key, native(name), nullptr, &type, nullptr, &size);
++        if (status != ERROR_SUCCESS) {
++            return {status};
++        }
++        if (size > 65536) {
++            return {ERROR_MORE_DATA};
++        }
++        QByteArray bytes(size, Qt::Uninitialized);
++        status = RegQueryValueExW(m_key, native(name), nullptr, &type, reinterpret_cast<BYTE *>(bytes.data()), &size);
++        if (status != ERROR_SUCCESS) {
++            return {status};
++        }
++        bytes.truncate(size);
++        return {status, type, bytes};
++    }
++
++    QStringList names() const
++    {
++        QStringList result;
++        if (m_key) {
++            std::wstring name(16384, L'\0'); // Maximum registry value name, including its terminator.
++            for (DWORD i = 0; ; ++i) {
++                DWORD size = DWORD(name.size());
++                const auto status = RegEnumValueW(m_key, i, name.data(), &size, nullptr, nullptr, nullptr, nullptr);
++                if (status != ERROR_SUCCESS) {
++                    break;
++                }
++                result.append(QString::fromWCharArray(name.data(), size));
++            }
++        }
++        return result;
++    }
++
++    bool set(const QString &name, const RegistryValue &value) const
++    {
++        return m_key && RegSetValueExW(m_key, native(name), 0, value.type, reinterpret_cast<const BYTE *>(value.bytes.constData()), DWORD(value.bytes.size())) == ERROR_SUCCESS;
++    }
++
++    bool remove(const QString &name) const
++    {
++        return m_key && RegDeleteValueW(m_key, native(name)) == ERROR_SUCCESS;
++    }
++
++    LSTATUS status() const
++    {
++        return m_status;
++    }
++
++private:
++    HKEY m_key = nullptr;
++    LSTATUS m_status;
++};
++
++inline QString imageSource(const QImage &image)
++{
++    QByteArray png;
++    QBuffer buffer(&png);
++    if (image.isNull() || !buffer.open(QIODevice::WriteOnly) || !image.save(&buffer, "PNG")) {
++        return {};
++    }
++    return QStringLiteral("data:image/png;base64,") + QString::fromLatin1(png.toBase64());
++}
++
++inline QString iconSource(HICON icon)
++{
++    if (!icon) {
++        return {};
++    }
++    const QImage image = QImage::fromHICON(icon);
++    DestroyIcon(icon);
++    return imageSource(image);
++}
++
++inline bool isFixedDrivePath(const QString &path)
++{
++    return path.size() >= 3 && path[0].isLetter() && path[1] == u':' && (path[2] == u'\\' || path[2] == u'/')
++        && GetDriveTypeW(native(path.left(2) + u'\\')) == DRIVE_FIXED;
++}
++
++inline QString fileIcon(const QString &path)
++{
++    if (!isFixedDrivePath(path)) {
++        return {};
++    }
++    HICON icon = nullptr;
++    ExtractIconExW(native(path), 0, nullptr, &icon, 1);
++    return iconSource(icon);
++}
++
++struct PackagedApp {
++    QString name;
++    QString icon;
++};
++
++inline PackagedApp packagedApp(const QString &appId)
++{
++    PIDLIST_ABSOLUTE item = nullptr;
++    const QString parsingName = QStringLiteral("shell:AppsFolder\\") + appId;
++    if (FAILED(SHParseDisplayName(native(parsingName), nullptr, &item, 0, nullptr))) {
++        return {};
++    }
++    PackagedApp result;
++    PWSTR name = nullptr;
++    if (SUCCEEDED(SHGetNameFromIDList(item, SIGDN_NORMALDISPLAY, &name))) {
++        result.name = QString::fromWCharArray(name);
++        CoTaskMemFree(name);
++    }
++    SHFILEINFOW info{};
++    if (SHGetFileInfoW(reinterpret_cast<LPCWSTR>(item), 0, &info, sizeof(info), SHGFI_PIDL | SHGFI_ICON | SHGFI_SMALLICON)) {
++        result.icon = iconSource(info.hIcon);
++    }
++    CoTaskMemFree(item);
++    return result;
++}
++}
+diff --git a/kcms/componentchooser/windows/CMakeLists.txt b/kcms/componentchooser/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..920f386
+--- /dev/null
++++ b/kcms/componentchooser/windows/CMakeLists.txt
+@@ -0,0 +1,33 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_componentchooser\")
++
++kcmutils_add_qml_kcm(kcm_componentchooser DISABLE_DESKTOP_FILE_GENERATION
++    SOURCES
++        kcmdefaultapps_win.cpp
++)
++target_link_libraries(kcm_componentchooser PRIVATE
++    Qt::Concurrent
++    Qt::Gui
++    Qt::Qml
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++    advapi32
++    ole32
++    shell32
++    shlwapi
++    user32
++    uuid
++)
++
++# Use the original desktop metadata and all its translations.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../kcm_componentchooser.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_componentchooser.desktop")
++add_custom_target(kcm_componentchooser-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_componentchooser kcm_componentchooser-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/componentchooser/windows/kcmdefaultapps_win.cpp b/kcms/componentchooser/windows/kcmdefaultapps_win.cpp
+new file mode 100644
+index 0000000..cc9490b
+--- /dev/null
++++ b/kcms/componentchooser/windows/kcmdefaultapps_win.cpp
+@@ -0,0 +1,234 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "../../autostart/windows/windowshelpers.h"
++
++#include <KLocalizedString>
++#include <KPluginFactory>
++#include <KQuickConfigModule>
++
++#include <QFutureWatcher>
++#include <QUrl>
++#include <QVariant>
++#include <QtConcurrentRun>
++
++#include <appmodel.h>
++#include <shlobj.h>
++#include <shlwapi.h>
++#include <wrl/client.h>
++
++using namespace WindowsKcm;
++using Microsoft::WRL::ComPtr;
++
++namespace
++{
++const auto settings = QStringLiteral("ms-settings:defaultapps");
++
++struct Association {
++    QString category;
++    QString key;
++    bool protocol = false;
++};
++
++QString queryAssociation(const Association &association, ASSOCSTR field)
++{
++    const ASSOCF flags = ASSOCF_NOTRUNCATE | (association.protocol ? ASSOCF_IS_PROTOCOL : ASSOCF_NONE);
++    DWORD length = 0;
++    if (AssocQueryStringW(flags, field, native(association.key), nullptr, nullptr, &length) != S_FALSE || length == 0) {
++        return {};
++    }
++    std::wstring value(length, L'\0');
++    if (FAILED(AssocQueryStringW(flags, field, native(association.key), nullptr, value.data(), &length))) {
++        return {};
++    }
++    return QString::fromWCharArray(value.c_str());
++}
++
++QString currentProgId(const Association &association, IApplicationAssociationRegistration *registration)
++{
++    PWSTR progId = nullptr;
++    if (registration && SUCCEEDED(registration->QueryCurrentDefault(native(association.key),
++                                                                     association.protocol ? AT_URLPROTOCOL : AT_FILEEXTENSION,
++                                                                     AL_EFFECTIVE,
++                                                                     &progId))) {
++        const auto result = QString::fromWCharArray(progId);
++        CoTaskMemFree(progId);
++        return result;
++    }
++    return queryAssociation(association, ASSOCSTR_PROGID);
++}
++
++QString appSettings(const QString &parameter, const QString &value)
++{
++    return settings + u'?' + parameter + u'=' + QString::fromLatin1(QUrl::toPercentEncoding(value));
++}
++
++QString registeredAppSettings(const Association &association, const QString &progId)
++{
++    if (progId.isEmpty()) {
++        return settings;
++    }
++
++    struct View {
++        HKEY root;
++        REGSAM flag;
++        QString parameter;
++    };
++    const View views[] = {
++        {HKEY_CURRENT_USER, 0, QStringLiteral("registeredAppUser")},
++        {HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, QStringLiteral("registeredAppMachine")},
++        {HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY, QStringLiteral("registeredAppMachine")},
++    };
++    QString match;
++    for (const auto &view : views) {
++        const RegistryKey registered(view.root, QStringLiteral("SOFTWARE\\RegisteredApplications"), KEY_QUERY_VALUE | view.flag);
++        for (const auto &name : registered.names()) {
++            const auto capabilities = registered.value(name);
++            const auto path = capabilities.string();
++            if (name.isEmpty() || capabilities.type != REG_SZ || path.isEmpty()) {
++                continue;
++            }
++            const auto category = association.protocol ? QStringLiteral("\\URLAssociations") : QStringLiteral("\\FileAssociations");
++            const RegistryKey supported(view.root, path + category, KEY_QUERY_VALUE | view.flag);
++            if (supported.value(association.key).string().compare(progId, Qt::CaseInsensitive) != 0) {
++                continue;
++            }
++            const auto candidate = appSettings(view.parameter, name);
++            if (!match.isEmpty() && match != candidate) {
++                return settings;
++            }
++            match = candidate;
++        }
++    }
++    return match.isEmpty() ? settings : match;
++}
++
++QVariantList readAssociations()
++{
++    const Apartment apartment;
++    ComPtr<IApplicationAssociationRegistration> registration;
++    if (apartment.initialized()) {
++        CoCreateInstance(CLSID_ApplicationAssociationRegistration, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(registration.GetAddressOf()));
++    }
++
++    const Association associations[] = {
++        {i18n("Web browser:"), QStringLiteral("https"), true},
++        {i18n("Email client:"), QStringLiteral("mailto"), true},
++        {i18n("Image viewer:"), QStringLiteral(".jpg")},
++        {i18n("Music player:"), QStringLiteral(".mp3")},
++        {i18n("Video player:"), QStringLiteral(".mp4")},
++        {i18n("Text editor:"), QStringLiteral(".txt")},
++        {i18n("PDF viewer:"), QStringLiteral(".pdf")},
++        {i18n("Archive manager:"), QStringLiteral(".zip")},
++    };
++    QVariantList result;
++    for (const auto &association : associations) {
++        auto name = queryAssociation(association, ASSOCSTR_FRIENDLYAPPNAME);
++        const auto progId = currentProgId(association, registration.Get());
++        const auto executable = queryAssociation(association, ASSOCSTR_EXECUTABLE);
++        const auto appId = queryAssociation(association, ASSOCSTR_APPID);
++        auto uri = settings;
++        QString icon;
++
++        // Only a package application ID (package family name + "!" + application ID)
++        // qualifies for registeredAUMID. Classic Win32 application IDs do not.
++        UINT32 familyLength = 0;
++        UINT32 applicationLength = 0;
++        if (!appId.isEmpty()
++            && ParseApplicationUserModelId(native(appId), &familyLength, nullptr, &applicationLength, nullptr) == ERROR_INSUFFICIENT_BUFFER) {
++            uri = appSettings(QStringLiteral("registeredAUMID"), appId);
++            if (apartment.initialized()) {
++                const auto app = packagedApp(appId);
++                icon = app.icon;
++                if (name.isEmpty()) {
++                    name = app.name;
++                }
++            }
++        } else {
++            uri = registeredAppSettings(association, progId);
++        }
++        if (icon.isEmpty()) {
++            icon = fileIcon(executable);
++        }
++        if (name.isEmpty()) {
++            name = executable.section(u'\\', -1).section(u'/', -1);
++        }
++
++        result.append(QVariantMap{
++            {QStringLiteral("category"), association.category},
++            {QStringLiteral("key"), association.key},
++            {QStringLiteral("name"), name},
++            {QStringLiteral("icon"), icon},
++            {QStringLiteral("settingsUri"), uri},
++        });
++    }
++    return result;
++}
++}
++
++class KCMWindowsDefaultApps : public KQuickConfigModule
++{
++    Q_OBJECT
++    Q_PROPERTY(QVariantList associations READ associations NOTIFY associationsChanged)
++    Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
++
++public:
++    explicit KCMWindowsDefaultApps(QObject *parent, const KPluginMetaData &data)
++        : KQuickConfigModule(parent, data)
++    {
++        setButtons(NoAdditionalButton);
++        connect(&m_read, &QFutureWatcher<QVariantList>::finished, this, [this] {
++            m_associations = m_read.result();
++            if (m_refreshPending) {
++                m_refreshPending = false;
++                m_read.setFuture(QtConcurrent::run(readAssociations));
++            } else {
++                m_busy = false;
++                Q_EMIT busyChanged();
++            }
++            Q_EMIT associationsChanged();
++        });
++    }
++
++    Q_INVOKABLE void refresh()
++    {
++        if (m_busy) {
++            m_refreshPending = true;
++            return;
++        }
++        m_busy = true;
++        Q_EMIT busyChanged();
++        m_read.setFuture(QtConcurrent::run(readAssociations));
++    }
++
++    void load() override
++    {
++        refresh();
++    }
++
++    QVariantList associations() const
++    {
++        return m_associations;
++    }
++
++    bool busy() const
++    {
++        return m_busy;
++    }
++
++Q_SIGNALS:
++    void associationsChanged();
++    void busyChanged();
++
++private:
++    QFutureWatcher<QVariantList> m_read;
++    QVariantList m_associations;
++    bool m_busy = false;
++    bool m_refreshPending = false;
++};
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsDefaultApps, "../kcm_componentchooser.json")
++
++#include "kcmdefaultapps_win.moc"
+diff --git a/kcms/componentchooser/windows/ui/main.qml b/kcms/componentchooser/windows/ui/main.qml
+new file mode 100644
+index 0000000..0f844e4
+--- /dev/null
++++ b/kcms/componentchooser/windows/ui/main.qml
+@@ -0,0 +1,94 @@
++/*
++    SPDX-FileCopyrightText: 2020 Tobias Fella <fella@posteo.de>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Controls as QQC2
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.SimpleKCM {
++    id: root
++
++    implicitHeight: Kirigami.Units.gridUnit * 26
++    implicitWidth: Kirigami.Units.gridUnit * 30
++
++    onVisibleChanged: {
++        if (visible) {
++            kcm.refresh();
++        }
++    }
++    Connections {
++        target: Qt.application
++        function onStateChanged() {
++            if (root.visible && Qt.application.state === Qt.ApplicationActive) {
++                kcm.refresh();
++            }
++        }
++    }
++
++    Kirigami.FormLayout {
++        Repeater {
++            model: kcm.associations
++
++            RowLayout {
++                id: row
++                required property var modelData
++
++                Kirigami.FormData.label: row.modelData.category
++
++                Image {
++                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
++                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
++                    source: row.modelData.icon
++                    fillMode: Image.PreserveAspectFit
++                    visible: status === Image.Ready
++                }
++                Kirigami.Icon {
++                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
++                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
++                    source: "application-x-executable"
++                    visible: row.modelData.icon.length === 0
++                }
++                ColumnLayout {
++                    Layout.fillWidth: true
++                    spacing: 0
++
++                    QQC2.Label {
++                        Layout.fillWidth: true
++                        text: row.modelData.name || i18nd("kfenetre", "No default application")
++                        textFormat: Text.PlainText
++                        wrapMode: Text.Wrap
++                    }
++                    QQC2.Label {
++                        text: row.modelData.key
++                        color: Kirigami.Theme.disabledTextColor
++                    }
++                }
++                QQC2.Button {
++                    text: i18nd("kfenetre", "Change")
++                    onClicked: {
++                        if (!Qt.openUrlExternally(row.modelData.settingsUri)) {
++                            Qt.openUrlExternally("ms-settings:defaultapps");
++                        }
++                    }
++                }
++            }
++        }
++
++        QQC2.BusyIndicator {
++            running: kcm.busy && kcm.associations.length === 0
++            visible: running
++        }
++
++        QQC2.Button {
++            icon.name: "configure"
++            text: i18nd("kfenetre", "Open Windows Settings")
++            onClicked: Qt.openUrlExternally("ms-settings:defaultapps")
++        }
++    }
++}
+diff --git a/kcms/users/windows/CMakeLists.txt b/kcms/users/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..bd85f7f
+--- /dev/null
++++ b/kcms/users/windows/CMakeLists.txt
+@@ -0,0 +1,37 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_users\")
++
++kcmutils_add_qml_kcm(kcm_users DISABLE_DESKTOP_FILE_GENERATION
++    SOURCES
++        kcmusers_win.cpp
++)
++target_link_libraries(kcm_users PRIVATE
++    Qt::Concurrent
++    Qt::Gui
++    Qt::Qml
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++    advapi32
++    netapi32
++    ole32
++    shell32
++    user32
++    uuid
++    windowsapp
++)
++
++# C++/WinRT reports errors with exceptions.
++kde_target_enable_exceptions(kcm_users PRIVATE)
++
++# Use the original desktop metadata and all its translations.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../src/kcm_users.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_users.desktop")
++add_custom_target(kcm_users-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_users kcm_users-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_win.cpp
+new file mode 100644
+index 0000000..2ecd261
+--- /dev/null
++++ b/kcms/users/windows/kcmusers_win.cpp
+@@ -0,0 +1,400 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "../../autostart/windows/windowshelpers.h"
++
++#include <KLocalizedString>
++#include <KPluginFactory>
++#include <KQuickConfigModule>
++
++#include <QDir>
++#include <QFileInfo>
++#include <QFutureWatcher>
++#include <QImageReader>
++#include <QVariant>
++#include <QtConcurrentRun>
++
++#include <knownfolders.h>
++#include <lm.h>
++#include <roapi.h>
++#include <sddl.h>
++#include <shlobj.h>
++#include <winrt/Windows.Foundation.h>
++#include <winrt/Windows.Storage.Streams.h>
++#include <winrt/Windows.System.h>
++
++#include <iterator>
++#include <memory>
++
++using namespace WindowsKcm;
++using namespace winrt::Windows::System;
++using winrt::Windows::Storage::Streams::DataReader;
++
++namespace
++{
++struct CurrentAccount {
++    QByteArray identity;
++    QByteArray groups;
++
++    PSID sid() const
++    {
++        if (identity.isEmpty()) {
++            return nullptr;
++        }
++        return reinterpret_cast<const TOKEN_USER *>(identity.constData())->User.Sid;
++    }
++};
++
++CurrentAccount currentAccount()
++{
++    HANDLE token = nullptr;
++    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
++        return {};
++    }
++    const auto read = [token](TOKEN_INFORMATION_CLASS info) {
++        DWORD size = 0;
++        GetTokenInformation(token, info, nullptr, 0, &size);
++        QByteArray buffer(size, Qt::Uninitialized);
++        if (!size || !GetTokenInformation(token, info, buffer.data(), size, &size)) {
++            return QByteArray{};
++        }
++        return buffer;
++    };
++    CurrentAccount result{read(TokenUser), read(TokenGroups)};
++    CloseHandle(token);
++    return result;
++}
++
++QString sidName(PSID sid, QString *domain = nullptr)
++{
++    if (!sid) {
++        return {};
++    }
++    wchar_t name[UNLEN + 1]{};
++    wchar_t authority[256]{};
++    DWORD nameLength = DWORD(std::size(name));
++    DWORD authorityLength = DWORD(std::size(authority));
++    SID_NAME_USE use;
++    if (!LookupAccountSidW(nullptr, sid, name, &nameLength, authority, &authorityLength, &use)) {
++        return {};
++    }
++    if (domain) {
++        *domain = QString::fromWCharArray(authority);
++    }
++    return QString::fromWCharArray(name);
++}
++
++QString accountType(const QString &account, const QString &administratorName)
++{
++    LPBYTE buffer = nullptr;
++    DWORD entries = 0;
++    DWORD total = 0;
++    const auto status = NetUserGetLocalGroups(nullptr, native(account), 0, LG_INCLUDE_INDIRECT, &buffer, MAX_PREFERRED_LENGTH, &entries, &total);
++    const std::unique_ptr<BYTE, decltype(&NetApiBufferFree)> owned(buffer, NetApiBufferFree);
++    if (status != NERR_Success || administratorName.isEmpty()) {
++        return i18nd("kfenetre", "Account type unavailable");
++    }
++    const auto groups = reinterpret_cast<const LOCALGROUP_USERS_INFO_0 *>(buffer);
++    for (DWORD i = 0; i < entries; ++i) {
++        if (QString::fromWCharArray(groups[i].lgrui0_name).compare(administratorName, Qt::CaseInsensitive) == 0) {
++            return i18n("Administrator");
++        }
++    }
++    return i18n("Standard");
++}
++
++QString currentAccountType(const CurrentAccount &current, PSID administrators)
++{
++    if (current.groups.isEmpty() || !administrators) {
++        return i18nd("kfenetre", "Account type unavailable");
++    }
++    const auto groups = reinterpret_cast<const TOKEN_GROUPS *>(current.groups.constData());
++    for (DWORD i = 0; i < groups->GroupCount; ++i) {
++        // With UAC, membership in Administrators may be marked deny-only.
++        if (EqualSid(groups->Groups[i].Sid, administrators)) {
++            return i18n("Administrator");
++        }
++    }
++    return i18n("Standard");
++}
++
++struct Profile {
++    QString displayName;
++    QString provider;
++    QString picture;
++};
++
++Profile currentProfile()
++{
++    Profile result;
++    if (FAILED(RoInitialize(RO_INIT_MULTITHREADED))) {
++        return result;
++    }
++    struct Uninitialize {
++        ~Uninitialize()
++        {
++            RoUninitialize();
++        }
++    } uninitialize;
++    try {
++        const auto user = User::GetDefault();
++        if (!user) {
++            return result;
++        }
++        const auto property = [&user](const winrt::hstring &key) {
++            const auto value = winrt::unbox_value_or(user.GetPropertyAsync(key).get(), winrt::hstring{});
++            return QString::fromWCharArray(value.c_str(), value.size());
++        };
++        result.displayName = property(KnownUserProperties::DisplayName());
++        result.provider = property(KnownUserProperties::ProviderName());
++        const auto picture = user.GetPictureAsync(UserPictureSize::Size64x64).get();
++        if (picture && picture.Size() > 0 && picture.Size() <= 1024 * 1024) {
++            const DataReader reader(picture.GetInputStreamAt(0));
++            const auto size = uint32_t(picture.Size());
++            if (reader.LoadAsync(size).get() == size) {
++                QByteArray bytes(size, Qt::Uninitialized);
++                auto start = reinterpret_cast<uint8_t *>(bytes.data());
++                reader.ReadBytes(winrt::array_view<uint8_t>(start, start + size));
++                result.picture = imageSource(QImage::fromData(bytes));
++            }
++        }
++    } catch (const winrt::hresult_error &) {
++        // Availability depends on the account and the privacy settings.
++    }
++    return result;
++}
++
++QString publicPicture(PSID sid, const QString &directory)
++{
++    PWSTR id = nullptr;
++    if (!sid || directory.isEmpty() || !ConvertSidToStringSidW(sid, &id)) {
++        return {};
++    }
++    const auto sidString = QString::fromWCharArray(id);
++    LocalFree(id);
++
++    // Fallback for users outside the current session. Accept only the observed
++    // REG_SZ path to a JPEG in the public account-picture directory for this SID.
++    const RegistryKey accountPicture(HKEY_LOCAL_MACHINE,
++                                     QStringLiteral("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AccountPicture\\Users\\") + sidString,
++                                     KEY_QUERY_VALUE | KEY_WOW64_64KEY);
++    const auto value = accountPicture.value(QStringLiteral("Image96"));
++    if (value.type != REG_SZ) {
++        return {};
++    }
++    const QFileInfo file(value.string());
++    const auto accountDirectory = QDir(directory).filePath(sidString);
++    if (!isFixedDrivePath(file.filePath()) || file.absolutePath().compare(accountDirectory, Qt::CaseInsensitive) != 0
++        || file.suffix().compare(QStringLiteral("jpg"), Qt::CaseInsensitive) != 0) {
++        return {};
++    }
++    const auto realAccountDirectory = QFileInfo(accountDirectory).canonicalFilePath();
++    if (realAccountDirectory.compare(accountDirectory, Qt::CaseInsensitive) != 0
++        || file.canonicalPath().compare(realAccountDirectory, Qt::CaseInsensitive) != 0 || file.size() > 1024 * 1024) {
++        return {};
++    }
++    QImageReader image(file.filePath(), "jpeg");
++    const auto size = image.size();
++    if (!size.isValid() || size.width() > 256 || size.height() > 256) {
++        return {};
++    }
++    return imageSource(image.read());
++}
++
++bool isMicrosoftAccount(const QString &provider)
++{
++    return provider.compare(QStringLiteral("MicrosoftAccount"), Qt::CaseInsensitive) == 0
++        || provider.compare(QStringLiteral("Microsoft Account"), Qt::CaseInsensitive) == 0;
++}
++
++struct UsersResult {
++    QVariantList users;
++    bool partial = false;
++};
++
++UsersResult readUsers()
++{
++    const auto current = currentAccount();
++    const auto profile = currentProfile();
++
++    alignas(SID) BYTE administrators[SECURITY_MAX_SID_SIZE];
++    DWORD sidSize = sizeof(administrators);
++    PSID adminSid = CreateWellKnownSid(WinBuiltinAdministratorsSid, nullptr, administrators, &sidSize) ? administrators : nullptr;
++
++    const auto adminName = sidName(adminSid);
++
++    QString pictureDirectory;
++    PWSTR path = nullptr;
++    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_PublicUserTiles, KF_FLAG_DONT_VERIFY, nullptr, &path))) {
++        pictureDirectory = QDir::fromNativeSeparators(QString::fromWCharArray(path));
++    }
++    CoTaskMemFree(path);
++
++    UsersResult result;
++    bool foundCurrent = false;
++    bool currentHidden = false;
++    const auto appendUser = [&](QString account, QString name, QString type, QString provider, QString icon, bool isCurrent) {
++        if (!isMicrosoftAccount(provider)) {
++            provider.clear();
++        } else {
++            provider = i18nd("kfenetre", "Microsoft account");
++        }
++        if (isCurrent) {
++            foundCurrent = true;
++        }
++        if (!name.isEmpty() && name.compare(account, Qt::CaseInsensitive) == 0) {
++            name.clear();
++        }
++        const QVariantMap row{
++            {QStringLiteral("account"), account},
++            {QStringLiteral("name"), name},
++            {QStringLiteral("type"), type},
++            {QStringLiteral("provider"), provider},
++            {QStringLiteral("picture"), icon},
++            {QStringLiteral("current"), isCurrent},
++        };
++        if (isCurrent) {
++            result.users.prepend(row);
++        } else {
++            result.users.append(row);
++        }
++    };
++
++    DWORD resume = 0;
++    NET_API_STATUS status;
++    do {
++        LPBYTE buffer = nullptr;
++        DWORD count = 0;
++        DWORD total = 0;
++        status = NetUserEnum(nullptr, 20, FILTER_NORMAL_ACCOUNT, &buffer, MAX_PREFERRED_LENGTH, &count, &total, &resume);
++        const std::unique_ptr<BYTE, decltype(&NetApiBufferFree)> owned(buffer, NetApiBufferFree);
++        if (status != NERR_Success && status != ERROR_MORE_DATA) {
++            result.partial = true;
++            break;
++        }
++        const auto users = reinterpret_cast<const USER_INFO_20 *>(buffer);
++        for (DWORD i = 0; i < count; ++i) {
++            const auto &user = users[i];
++            LPBYTE details = nullptr;
++            const auto detailsStatus = NetUserGetInfo(nullptr, user.usri20_name, 23, &details);
++            const std::unique_ptr<BYTE, decltype(&NetApiBufferFree)> ownedDetails(details, NetApiBufferFree);
++            const auto info = detailsStatus == NERR_Success ? reinterpret_cast<const USER_INFO_23 *>(details) : nullptr;
++            PSID sid = info ? info->usri23_user_sid : nullptr;
++            const bool isCurrent = sid && current.sid() && EqualSid(sid, current.sid());
++
++            // Windows reserves RIDs 500 through 504 for its built-in user accounts.
++            if ((user.usri20_flags & UF_ACCOUNTDISABLE) || (user.usri20_user_id >= 500 && user.usri20_user_id <= 504)) {
++                currentHidden |= isCurrent;
++                continue;
++            }
++
++            LPBYTE online = nullptr;
++            const auto onlineStatus = NetUserGetInfo(nullptr, user.usri20_name, 24, &online);
++            const std::unique_ptr<BYTE, decltype(&NetApiBufferFree)> ownedOnline(online, NetApiBufferFree);
++            const auto connected = onlineStatus == NERR_Success ? reinterpret_cast<const USER_INFO_24 *>(online) : nullptr;
++
++            const auto account = QString::fromWCharArray(user.usri20_name);
++            auto displayName = QString::fromWCharArray(user.usri20_full_name);
++            auto provider = connected && connected->usri24_internet_identity
++                ? QString::fromWCharArray(connected->usri24_internet_provider_name)
++                : QString{};
++            if (isCurrent && !profile.displayName.isEmpty()) {
++                displayName = profile.displayName;
++            }
++            if (isCurrent && provider.isEmpty()) {
++                provider = profile.provider;
++            }
++            const auto picture = isCurrent && !profile.picture.isEmpty() ? profile.picture : publicPicture(sid, pictureDirectory);
++            const auto type = isCurrent ? currentAccountType(current, adminSid) : accountType(account, adminName);
++            appendUser(account, displayName, type, provider, picture, isCurrent);
++        }
++    } while (status == ERROR_MORE_DATA);
++
++    // A domain or work account that is signed in may have no local SAM entry.
++    if (!foundCurrent && !currentHidden && current.sid()) {
++        QString domain;
++        const auto account = sidName(current.sid(), &domain);
++        if (!account.isEmpty() && !IsWellKnownSid(current.sid(), WinLocalSystemSid)
++            && !IsWellKnownSid(current.sid(), WinLocalServiceSid) && !IsWellKnownSid(current.sid(), WinNetworkServiceSid)) {
++            const QString displayAccount = domain.isEmpty() ? account : domain + u'\\' + account;
++            const auto provider = profile.provider.isEmpty() ? domain : profile.provider;
++            const auto picture = profile.picture.isEmpty() ? publicPicture(current.sid(), pictureDirectory) : profile.picture;
++            appendUser(displayAccount, profile.displayName, currentAccountType(current, adminSid), provider, picture, true);
++        }
++    }
++    return result;
++}
++}
++
++class KCMWindowsUsers : public KQuickConfigModule
++{
++    Q_OBJECT
++    Q_PROPERTY(QVariantList users READ users NOTIFY usersChanged)
++    Q_PROPERTY(bool partial READ partial NOTIFY usersChanged)
++    Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
++
++public:
++    explicit KCMWindowsUsers(QObject *parent, const KPluginMetaData &data)
++        : KQuickConfigModule(parent, data)
++    {
++        setButtons(NoAdditionalButton);
++        connect(&m_read, &QFutureWatcher<UsersResult>::finished, this, [this] {
++            m_result = m_read.result();
++            if (m_refreshPending) {
++                m_refreshPending = false;
++                m_read.setFuture(QtConcurrent::run(readUsers));
++            } else {
++                m_busy = false;
++                Q_EMIT busyChanged();
++            }
++            Q_EMIT usersChanged();
++        });
++    }
++
++    Q_INVOKABLE void refresh()
++    {
++        if (m_busy) {
++            m_refreshPending = true;
++            return;
++        }
++        m_busy = true;
++        Q_EMIT busyChanged();
++        m_read.setFuture(QtConcurrent::run(readUsers));
++    }
++
++    void load() override
++    {
++        refresh();
++    }
++
++    QVariantList users() const
++    {
++        return m_result.users;
++    }
++
++    bool partial() const
++    {
++        return m_result.partial;
++    }
++
++    bool busy() const
++    {
++        return m_busy;
++    }
++
++Q_SIGNALS:
++    void usersChanged();
++    void busyChanged();
++
++private:
++    QFutureWatcher<UsersResult> m_read;
++    UsersResult m_result;
++    bool m_busy = false;
++    bool m_refreshPending = false;
++};
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsUsers, "../src/kcm_users.json")
++
++#include "kcmusers_win.moc"
+diff --git a/kcms/users/windows/ui/main.qml b/kcms/users/windows/ui/main.qml
+new file mode 100644
+index 0000000..7b7d21b
+--- /dev/null
++++ b/kcms/users/windows/ui/main.qml
+@@ -0,0 +1,112 @@
++/*
++    SPDX-FileCopyrightText: 2019 Nicolas Fella <nicolas.fella@gmx.de>
++    SPDX-FileCopyrightText: 2020 Carson Black <uhhadd@gmail.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Controls as QQC2
++
++import org.kde.kcmutils as KCM
++import org.kde.kirigami as Kirigami
++import org.kde.kirigamiaddons.components as KirigamiComponents
++
++KCM.ScrollViewKCM {
++    id: root
++
++    implicitHeight: Kirigami.Units.gridUnit * 22
++    implicitWidth: Kirigami.Units.gridUnit * 30
++
++    Connections {
++        target: Qt.application
++        function onStateChanged() {
++            if (root.visible && Qt.application.state === Qt.ApplicationActive) {
++                kcm.refresh();
++            }
++        }
++    }
++
++    header: Kirigami.InlineMessage {
++        type: Kirigami.MessageType.Warning
++        text: i18nd("kfenetre", "Some user accounts could not be listed.")
++        visible: kcm.partial
++    }
++
++    view: ListView {
++        id: listView
++
++        clip: true
++        model: kcm.users
++
++        delegate: Item {
++            id: row
++            required property var modelData
++
++            width: ListView.view.width
++            implicitHeight: content.implicitHeight + 2 * Kirigami.Units.smallSpacing
++
++            RowLayout {
++                id: content
++
++                anchors.fill: parent
++                anchors.margins: Kirigami.Units.smallSpacing
++                KirigamiComponents.Avatar {
++                    source: row.modelData.picture
++                    name: row.modelData.name || row.modelData.account
++                }
++                ColumnLayout {
++                    Layout.fillWidth: true
++                    spacing: 0
++
++                    QQC2.Label {
++                        Layout.fillWidth: true
++                        text: row.modelData.name || row.modelData.account
++                        textFormat: Text.PlainText
++                        wrapMode: Text.Wrap
++                    }
++                    QQC2.Label {
++                        Layout.fillWidth: true
++                        text: [
++                            row.modelData.name ? row.modelData.account : "",
++                            row.modelData.type,
++                            row.modelData.provider,
++                            row.modelData.current ? i18nd("kfenetre", "Current user") : ""
++                        ].filter(value => value.length > 0).join(" · ")
++                        color: Kirigami.Theme.disabledTextColor
++                        textFormat: Text.PlainText
++                        wrapMode: Text.Wrap
++                    }
++                }
++            }
++        }
++
++        QQC2.BusyIndicator {
++            anchors.centerIn: parent
++            running: kcm.busy && listView.count === 0
++            visible: running
++        }
++    }
++
++    footer: Flow {
++        spacing: Kirigami.Units.smallSpacing
++
++        QQC2.Button {
++            icon.name: "configure"
++            text: i18nd("kfenetre", "Open Windows Settings")
++            onClicked: Qt.openUrlExternally("ms-settings:otherusers")
++        }
++        QQC2.Button {
++            icon.name: "user-identity"
++            text: i18nd("kfenetre", "Edit Your Info")
++            onClicked: Qt.openUrlExternally("ms-settings:yourinfo")
++        }
++        QQC2.Button {
++            icon.name: "dialog-password"
++            text: i18n("Change Password")
++            onClicked: Qt.openUrlExternally("ms-settings:signinoptions")
++        }
++    }
++}
+diff --git a/kcms/windowslink/CMakeLists.txt b/kcms/windowslink/CMakeLists.txt
+index a1e91bb..bc4f4c1 100644
+--- a/kcms/windowslink/CMakeLists.txt
++++ b/kcms/windowslink/CMakeLists.txt
+@@ -30,7 +30,4 @@ endfunction()
+ 
+ kfenetre_add_windows_link_kcm(kcm_nightlight ../nightlight/kcm_nightlight.json link_nightlight.cpp)
+ kfenetre_add_windows_link_kcm(kcm_soundtheme ../soundtheme/kcm_soundtheme.json link_sounds.cpp)
+-kfenetre_add_windows_link_kcm(kcm_users ../users/src/kcm_users.json link_users.cpp)
+-kfenetre_add_windows_link_kcm(kcm_componentchooser ../componentchooser/kcm_componentchooser.json link_defaultapps.cpp)
+-kfenetre_add_windows_link_kcm(kcm_autostart ../autostart/kcm_autostart.json link_autostart.cpp)
+ kfenetre_add_windows_link_kcm(kcm_cursortheme ../cursortheme/kcm_cursortheme.json link_pointers.cpp)
+diff --git a/kcms/windowslink/link_autostart.cpp b/kcms/windowslink/link_autostart.cpp
+deleted file mode 100644
+index 4c87dd7..0000000
+--- a/kcms/windowslink/link_autostart.cpp
++++ /dev/null
+@@ -1,20 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-#include "windowslinkmodule.h"
+-
+-#include <KPluginFactory>
+-
+-// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
+-
+-QString KCMWindowsLink::windowsSettingsUri() const
+-{
+-    return QStringLiteral("ms-settings:startupapps");
+-}
+-
+-K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../autostart/kcm_autostart.json")
+-
+-#include "link_autostart.moc"
+diff --git a/kcms/windowslink/link_defaultapps.cpp b/kcms/windowslink/link_defaultapps.cpp
+deleted file mode 100644
+index 9f585e8..0000000
+--- a/kcms/windowslink/link_defaultapps.cpp
++++ /dev/null
+@@ -1,20 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-#include "windowslinkmodule.h"
+-
+-#include <KPluginFactory>
+-
+-// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
+-
+-QString KCMWindowsLink::windowsSettingsUri() const
+-{
+-    return QStringLiteral("ms-settings:defaultapps");
+-}
+-
+-K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../componentchooser/kcm_componentchooser.json")
+-
+-#include "link_defaultapps.moc"
+diff --git a/kcms/windowslink/link_users.cpp b/kcms/windowslink/link_users.cpp
+deleted file mode 100644
+index 1ca3203..0000000
+--- a/kcms/windowslink/link_users.cpp
++++ /dev/null
+@@ -1,20 +0,0 @@
+-/*
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-
+-    SPDX-License-Identifier: GPL-2.0-or-later
+-*/
+-
+-#include "windowslinkmodule.h"
+-
+-#include <KPluginFactory>
+-
+-// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
+-
+-QString KCMWindowsLink::windowsSettingsUri() const
+-{
+-    return QStringLiteral("ms-settings:otherusers");
+-}
+-
+-K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../users/src/kcm_users.json")
+-
+-#include "link_users.moc"
