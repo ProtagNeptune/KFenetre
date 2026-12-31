@@ -11,6 +11,8 @@ int main()
         return classifySessionProcess(bin + "\\" + name, bin);
     };
 
+    CHECK(kind("kfenetre-session.exe") == SessionProcess::ShellLauncher);
+
     // Plasma itself stops with the session.
     CHECK(kind("plasmashell.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-tray.exe") == SessionProcess::Shell);

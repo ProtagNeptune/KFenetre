@@ -11,7 +11,7 @@
 
 | Process | Source | Role |
 | --- | --- | --- |
-| `kfenetre-session` | `src/session` | Starts the launcher script, restarts a crashed shell, returns to Explorer after repeated crashes, recovery hotkey Ctrl+Alt+Shift+E |
+| `kfenetre-session` | `src/session` | Starts the launcher script, restarts a crashed shell and helpers that fail, returns to Explorer after repeated crashes, recovery hotkey Ctrl+Alt+Shift+E |
 | `plasmashell` | plasma-workspace with patches | Desktop, panel, widgets |
 | `kfenetre-tray` | `src/tray` | Receives Windows tray icons and publishes them as StatusNotifierItems; also runs the watcher (`--watcher`) |
 | `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
@@ -23,7 +23,7 @@
 | `kfenetre-ctl` | `src/tools/kfenetre-ctl` | Status, start, stop, restore Explorer, dump |
 | `dbus-daemon` | D-Bus | Private session bus used by all of the above |
 
-`tools/launch-plasmashell.cmd` sets the environment and starts the helpers and `plasmashell`.
+`tools/launch-plasmashell.cmd` sets the environment and starts the helpers. `plasmashell`, `kfenetre-tray` and `kfenetre-globalaccel` are started by a second `kfenetre-session` process (`--run-launcher-shell`), which watches them.
 
 ## Plugins
 

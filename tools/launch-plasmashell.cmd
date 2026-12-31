@@ -24,11 +24,6 @@ set "QT_LOGGING_RULES=*.debug=false;kde.plasmashell.debug=true;kf.plasma.quick.d
 rem Process checks must stay in the interactive session of this launcher.
 for /f %%I in ('powershell -NoProfile -NonInteractive -Command "(Get-Process -Id $PID).SessionId"') do set "KF_SESSION_ID=%%I"
 if not defined KF_SESSION_ID exit /b 1
-rem global shortcut daemon (host for KGlobalAccelD)
-tasklist /fi "session eq %KF_SESSION_ID%" /fi "imagename eq kfenetre-globalaccel.exe" | find /i "kfenetre-globalaccel.exe" >nul || start "" /b "%CRAFTROOT%\bin\kfenetre-globalaccel.exe"
-rem notification-area host (Shell_TrayWnd -> StatusNotifierItem)
-powershell -NoProfile -Command "if(-not (@(Get-CimInstance Win32_Process -Filter \"Name='kfenetre-tray.exe' AND SessionId=%KF_SESSION_ID%\")|?{$_.CommandLine -match '--watcher'})){exit 1}" || (start "" /b "%CRAFTROOT%\bin\kfenetre-tray.exe" --watcher & ping -n 3 127.0.0.1 >nul)
-powershell -NoProfile -Command "if(-not (@(Get-CimInstance Win32_Process -Filter \"Name='kfenetre-tray.exe' AND SessionId=%KF_SESSION_ID%\")|?{$_.CommandLine -notmatch '--watcher'})){exit 1}" || start "" /b "%CRAFTROOT%\bin\kfenetre-tray.exe"
 rem Windows media sessions as MPRIS players (media widget)
 if exist "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe" (tasklist /fi "session eq %KF_SESSION_ID%" /fi "imagename eq kfenetre-mprisbridge.exe" | find /i "kfenetre-mprisbridge.exe" >nul || start "" /b "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe")
 rem sensors of the system monitor widgets (it measures only while a widget asks)
@@ -41,4 +36,5 @@ rem Unique log per run: child apps (Dolphin...) inherit the handle and would blo
 if not exist "%LOCALAPPDATA%\kfenetre\logs" mkdir "%LOCALAPPDATA%\kfenetre\logs"
 set "STAMP=%RANDOM%%RANDOM%"
 set "KFLOG=%LOCALAPPDATA%\kfenetre\logs\plasmashell-%STAMP%.log"
-"%CRAFTROOT%\bin\plasmashell.exe" > "%KFLOG%" 2>&1
+rem Keep the helper watchdog in this job with the same environment as Plasma.
+"%CRAFTROOT%\bin\kfenetre-session.exe" --run-launcher-shell <nul > "%KFLOG%" 2>&1

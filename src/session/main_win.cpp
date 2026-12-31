@@ -12,7 +12,10 @@
 //                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
 //   - end of the Windows session: Explorer's taskbar is put back before Windows ends us, because Explorer saves its
 //                 auto-hide setting for the next session. Nothing is touched while the shutdown can still be cancelled
+#include "launchershell_win.h"
+#include "launchpolicy.h"
 #include "sessionconfig_win.h"
+#include "sessionmessages.h"
 #include "sessionoptions.h"
 #include "shellprocesses.h"
 #include "startguard.h"
@@ -38,6 +41,7 @@ namespace
 {
 using kfenetre::SessionOptions;
 using kfenetre::SessionProcess;
+using kfenetre::SessionToken;
 using kfenetre::StartGuard;
 using kfenetre::WatchdogPolicy;
 
@@ -198,6 +202,71 @@ std::wstring findLauncher(const SessionOptions &o)
     return {};
 }
 
+std::string readTextFile(const std::wstring &path)
+{
+    const HANDLE file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) {
+        return {};
+    }
+    std::string data;
+    char buf[16384];
+    DWORD got = 0;
+    while (data.size() < (4u << 20) && ReadFile(file, buf, static_cast<DWORD>(sizeof(buf)), &got, nullptr) && got > 0) {
+        data.append(buf, got);
+    }
+    CloseHandle(file);
+    return data;
+}
+
+/// First language of Windows ("de-DE"), the one that tools\language.cmd takes from "Languages" of the user profile.
+std::string windowsLanguage()
+{
+    wchar_t buf[256] = {};
+    DWORD size = static_cast<DWORD>(sizeof(buf) - sizeof(wchar_t)); // bytes; the last character stays 0
+    if (RegGetValueW(HKEY_CURRENT_USER, L"Control Panel\\International\\User Profile", L"Languages", RRF_RT_REG_MULTI_SZ, nullptr, buf, &size) != ERROR_SUCCESS) {
+        return {};
+    }
+    return narrow(buf); // up to the first end of string: the first language
+}
+
+/// The text of a message box in the language of the user. The program has no Qt and no KI18n, so that it still shows its
+/// message when those are damaged: the texts are in a plain UTF-8 file next to the program (bin\data\kfenetre), made by
+/// tools/update-translations.py from po/*/kfenetre.po. The language is chosen by the rules of tools\language.cmd. If anything
+/// is missing or wrong, the English text of the program is used.
+std::wstring translate(const char *context, const char *english)
+{
+    try {
+        static bool loaded = false;
+        static kfenetre::SessionMessages messages;
+        static std::vector<std::string> languages;
+        if (!loaded) {
+            loaded = true;
+            wchar_t exe[MAX_PATH] = {};
+            GetModuleFileNameW(nullptr, exe, MAX_PATH);
+            messages = kfenetre::SessionMessages::parse(readTextFile(dirOf(exe) + L"\\data\\kfenetre\\session-messages.txt"));
+            kfenetre::LanguageSources sources;
+            sources.plasmaLocale = readTextFile(envVar(L"LOCALAPPDATA") + L"\\plasma-localerc");
+            sources.languageVariable = narrow(envVar(L"LANGUAGE"));
+            sources.languageVariableStale = !envVar(L"KFENETRE_LANGUAGE_SET").empty();
+            sources.windowsLanguage = windowsLanguage();
+            languages = kfenetre::preferredLanguages(sources);
+        }
+        const std::string key = kfenetre::messageKey(context);
+        const std::string text = messages.find(languages, key);
+        logf("message %s: %s", key.c_str(), text.empty() ? "English" : "translated");
+        if (!text.empty()) {
+            return widen(text);
+        }
+    } catch (...) {
+        // fall through to English
+    }
+    return widen(english);
+}
+
+// Marks a text for tools/update-translations.py (it looks for this name, like for i18nc in the other programs).
+// The context starts with the key of the message and a colon, then tells the translators where the text is shown.
+#define kfI18nc translate
+
 std::wstring processPath(HANDLE process)
 {
     std::wstring path(32768, L'\0');
@@ -325,6 +394,7 @@ struct Shell {
     {
         if (process) {
             TerminateProcess(process, 1); // first, so that it cannot start anything else
+            WaitForSingleObject(process, 2000);
         }
         if (job) {
             // Twice: a process may have been starting while the first pass ran.
@@ -367,9 +437,13 @@ private:
         const bool kdeAppOpen = std::any_of(entries.begin(), entries.end(), [](const Entry &e) {
             return e.kind == SessionProcess::KdeApp;
         });
+        // Stop the helper watchdog first. The next pass also catches any child it just started.
+        std::stable_partition(entries.begin(), entries.end(), [](const Entry &e) {
+            return e.kind == SessionProcess::ShellLauncher;
+        });
         size_t left = 0;
         for (const Entry &e : entries) {
-            if (e.kind == SessionProcess::Shell || (e.kind == SessionProcess::Support && !kdeAppOpen)) {
+            if (e.kind == SessionProcess::ShellLauncher || e.kind == SessionProcess::Shell || (e.kind == SessionProcess::Support && !kdeAppOpen)) {
                 TerminateProcess(e.handle, 1);
                 WaitForSingleObject(e.handle, 2000);
             } else {
@@ -436,6 +510,44 @@ bool writeNumber(const std::wstring &path, unsigned number)
     return true;
 }
 
+SessionToken readSessionToken()
+{
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
+        return SessionToken::Unknown;
+    }
+    TOKEN_ELEVATION_TYPE type{};
+    DWORD size = 0;
+    const BOOL gotType = GetTokenInformation(token, TokenElevationType, &type, static_cast<DWORD>(sizeof(type)), &size);
+    CloseHandle(token);
+    if (!gotType) {
+        return SessionToken::Unknown;
+    }
+    switch (type) {
+    case TokenElevationTypeDefault: return SessionToken::Default;
+    case TokenElevationTypeFull: return SessionToken::Full;
+    case TokenElevationTypeLimited: return SessionToken::Limited;
+    default: return SessionToken::Unknown;
+    }
+}
+
+bool checkSessionElevation()
+{
+    const SessionToken token = readSessionToken();
+    if (kfenetre::canStartSession(token)) {
+        return true;
+    }
+    const std::wstring message = token == SessionToken::Full
+        ? kfI18nc("session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator).",
+                  "KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n\n"
+                  "Start it from the Start Menu instead.")
+        : kfI18nc("session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights.",
+                  "Windows did not say whether KFenetre has administrator rights, so it did not start.\n\n"
+                  "Try again from the Start Menu.");
+    MessageBoxW(nullptr, message.c_str(), L"KFenetre", MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
+    return false;
+}
+
 } // namespace
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
@@ -450,20 +562,29 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         LocalFree(argvW);
     }
 
-    const std::wstring state = stateDir();
-    const std::wstring logPath = state + L"\\session.log";
-    g_log = _wfsopen(logPath.c_str(), L"a", _SH_DENYNO); // can be read while the session runs
-
-    SessionOptions opts = SessionOptions::parse(args);
-    if (!opts.modeGiven && kfenetre::SessionConfig::hybrid()) {
-        opts.mode = SessionOptions::Mode::Hybrid;
-    }
+    const bool launcherShell = args.size() == 1 && args.front() == "--run-launcher-shell";
+    SessionOptions opts = launcherShell ? SessionOptions{} : SessionOptions::parse(args);
     if (opts.help || !opts.error.empty()) {
         const std::wstring msg = opts.error.empty() ? L"kfenetre-session [--mode hybrid|hidden] [--launcher <launch-plasmashell.cmd>] "
                                                       L"[--max-crashes N] [--window SECONDS] [--autostart]\n\nRecovery hotkey: Ctrl+Alt+Shift+E"
                                                     : widen(opts.error);
         MessageBoxW(nullptr, msg.c_str(), L"kfenetre-session", opts.error.empty() ? MB_OK : MB_OK | MB_ICONERROR);
         return opts.error.empty() ? 0 : 2;
+    }
+
+    if (!checkSessionElevation()) {
+        return 8;
+    }
+    if (launcherShell) {
+        ExitProcess(kfenetre::runLauncherShell());
+    }
+
+    const std::wstring state = stateDir();
+    const std::wstring logPath = state + L"\\session.log";
+    g_log = _wfsopen(logPath.c_str(), L"a", _SH_DENYNO); // can be read while the session runs
+
+    if (!opts.modeGiven && kfenetre::SessionConfig::hybrid()) {
+        opts.mode = SessionOptions::Mode::Hybrid;
     }
 
     // One session per desktop. A second one would take the taskbar that the first one hid for the user's own
@@ -487,8 +608,11 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         logf("the last %u starts failed: not starting at sign-in", failures);
         CloseHandle(single); // the message must not block a start from the Start Menu
         MessageBoxW(nullptr,
-                    L"KFenetre did not start, because its last three starts failed.\n\n"
-                    L"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again.",
+                    kfI18nc("session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. "
+                            "The Start Menu entry is called KFenetre (Start Plasma).",
+                            "KFenetre did not start, because its last three starts failed.\n\n"
+                            "To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again.")
+                        .c_str(),
                     L"KFenetre", MB_OK | MB_ICONWARNING | MB_SETFOREGROUND);
         return 7;
     }
@@ -499,7 +623,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     if (launcher.empty() || !fileExists(launcher)) {
         logf("launch-plasmashell.cmd not found");
         if (!opts.autostart) {
-            MessageBoxW(nullptr, L"launch-plasmashell.cmd not found. Pass --launcher <path>.", L"kfenetre-session", MB_OK | MB_ICONERROR);
+            MessageBoxW(nullptr,
+                        kfI18nc("session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name "
+                                "launch-plasmashell.cmd, the option --launcher and <path> as they are.",
+                                "launch-plasmashell.cmd not found. Pass --launcher <path>.")
+                            .c_str(),
+                        L"kfenetre-session", MB_OK | MB_ICONERROR);
         }
         return 3;
     }

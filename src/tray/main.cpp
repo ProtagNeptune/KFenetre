@@ -36,7 +36,7 @@
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
-#include <windows.h>
+#include "../core/sessionmutex_win.h"
 
 namespace
 {
@@ -713,7 +713,11 @@ int main(int argc, char **argv)
 
     // The watcher runs in its own process: KStatusNotifierItem queries it synchronously over D-Bus,
     // which cannot work against a service living in the same event loop.
-    if (app.arguments().contains(QStringLiteral("--watcher"))) {
+    const bool watcherMode = app.arguments().contains(QStringLiteral("--watcher"));
+    if (!kfenetre::claimSessionInstance(watcherMode ? kfenetre::kTrayWatcherInstance : kfenetre::kTrayHostInstance)) {
+        return 1;
+    }
+    if (watcherMode) {
         Watcher watcher;
         if (!watcher.start()) {
             qWarning("kfenetre-tray: org.kde.StatusNotifierWatcher is already owned");

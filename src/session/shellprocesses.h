@@ -10,6 +10,7 @@ namespace kfenetre
 /// What a process started by the Plasma session is, so that ending the session does not close the user's apps.
 /// Everything launched from Plasma (Dolphin, Notepad, a terminal...) ends up in the session's job object.
 enum class SessionProcess {
+    ShellLauncher, ///< The inner watchdog, which must stop before the shell and its helpers.
     Shell, ///< Plasma itself: always stopped.
     Support, ///< Shared KDE services (D-Bus, KIO...): stopped unless a KDE app that needs them is still open.
     KdeApp, ///< An app from KFenetre's own runtime, such as Dolphin: left open.

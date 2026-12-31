@@ -52,6 +52,9 @@ SessionProcess classifySessionProcess(const std::string &path, const std::string
     const std::string p = normalized(path);
     std::string dir = normalized(runtimeBin);
     const std::string name = p.substr(p.find_last_of('\\') + 1); // npos + 1 == 0: the whole string
+    if (name == "kfenetre-session.exe") {
+        return SessionProcess::ShellLauncher;
+    }
     if (isOneOf(name, {"plasmashell.exe", "krunner.exe", "kfenetre-tray.exe", "kfenetre-globalaccel.exe", "kfenetre-mprisbridge.exe", "kfenetre-sysstats.exe", "kfenetre-toastmirror.exe", "kfenetre-appsync.exe",
                        "ksmserver-logout-greeter.exe"})) {
         return SessionProcess::Shell;

@@ -5,6 +5,8 @@
 
 #include "sysstats.h"
 
+#include <KLocalizedString>
+
 #include <QDBusConnection>
 #include <QVarLengthArray>
 
@@ -60,6 +62,16 @@ double percent(double part, double whole)
     return whole > 0 ? std::clamp(100.0 * part / whole, 0.0, 100.0) : 0.0;
 }
 
+// The sensor texts are those of KDE's ksystemstats plugins (same domain, context and English text), so that KDE's
+// translations are used. Our catalog (po/kfenetre.po) is installed under that name too, see po/CMakeLists.txt.
+// A sensor of a device is shown as "<device> <name>", as in the plugins (KSysGuard::SensorProperty::setPrefix).
+constexpr const char *Plugins = "ksystemstats_plugins";
+
+QString withPrefix(const QString &prefix, const QString &name)
+{
+    return prefix + QLatin1Char(' ') + name;
+}
+
 // a sensor id part: ASCII letters, digits, '-' and '_' only
 QString idPart(const QString &text)
 {
@@ -86,22 +98,22 @@ SysStats::SysStats(QObject *parent)
     m_pageSize = si.dwPageSize;
     m_clock.start();
 
-    m_groups.insert(QStringLiteral("cpu"), QStringLiteral("CPUs"));
-    m_groups.insert(QStringLiteral("cpu/all"), QStringLiteral("All"));
-    m_groups.insert(QStringLiteral("memory"), QStringLiteral("Memory"));
-    m_groups.insert(QStringLiteral("memory/physical"), QStringLiteral("Physical Memory"));
-    m_groups.insert(QStringLiteral("disk"), QStringLiteral("Disks"));
-    m_groups.insert(QStringLiteral("disk/all"), QStringLiteral("All Disks"));
-    m_groups.insert(QStringLiteral("network"), QStringLiteral("Network Devices"));
-    m_groups.insert(QStringLiteral("network/all"), QStringLiteral("All Network Devices"));
-    m_groups.insert(QStringLiteral("os"), QStringLiteral("Operating System"));
-    m_groups.insert(QStringLiteral("os/system"), QStringLiteral("System"));
+    m_groups.insert(QStringLiteral("cpu"), i18nd(Plugins, "CPUs"));
+    m_groups.insert(QStringLiteral("cpu/all"), i18ndc(Plugins, "@title", "All"));
+    m_groups.insert(QStringLiteral("memory"), i18ndc(Plugins, "@title", "Memory"));
+    m_groups.insert(QStringLiteral("memory/physical"), i18ndc(Plugins, "@title", "Physical Memory"));
+    m_groups.insert(QStringLiteral("disk"), i18nd(Plugins, "Disks"));
+    m_groups.insert(QStringLiteral("disk/all"), i18ndc(Plugins, "@title", "All Disks"));
+    m_groups.insert(QStringLiteral("network"), i18ndc(Plugins, "@title", "Network Devices"));
+    m_groups.insert(QStringLiteral("network/all"), i18ndc(Plugins, "@title", "All Network Devices"));
+    m_groups.insert(QStringLiteral("os"), i18ndc(Plugins, "@title", "Operating System"));
+    m_groups.insert(QStringLiteral("os/system"), i18ndc(Plugins, "@title", "System"));
 
     setupCpu();
     setupMemory();
     setupDiskTotals();
     setupNetworkTotals();
-    add(QStringLiteral("os/system/uptime"), QStringLiteral("Uptime"), QStringLiteral("Uptime"), QMetaType::Double, KSysGuard::UnitTime);
+    add(QStringLiteral("os/system/uptime"), i18ndc(Plugins, "@title", "Uptime"), i18ndc(Plugins, "@title", "Uptime"), QMetaType::Double, KSysGuard::UnitTime);
 
     // first values, and the counters that the rates start from
     sampleCpu();
@@ -398,14 +410,14 @@ void SysStats::setupCpu()
     }
 
     const QString all = QStringLiteral("cpu/all/");
-    add(all + QStringLiteral("usage"), QStringLiteral("Total Usage"), QStringLiteral("Usage"), QMetaType::Double, KSysGuard::UnitPercent, 100);
-    add(all + QStringLiteral("system"), QStringLiteral("System Usage"), QStringLiteral("System"), QMetaType::Double, KSysGuard::UnitPercent, 100);
-    add(all + QStringLiteral("user"), QStringLiteral("User Usage"), QStringLiteral("User"), QMetaType::Double, KSysGuard::UnitPercent, 100);
-    add(all + QStringLiteral("cpuCount"), QStringLiteral("Number of CPUs"), QStringLiteral("CPUs"), QMetaType::UInt, KSysGuard::UnitNone);
-    add(all + QStringLiteral("coreCount"), QStringLiteral("Number of Cores"), QStringLiteral("Cores"), QMetaType::UInt, KSysGuard::UnitNone);
-    add(all + QStringLiteral("averageFrequency"), QStringLiteral("Average Frequency"), QStringLiteral("Average Frequency"), QMetaType::Double, KSysGuard::UnitMegaHertz);
-    add(all + QStringLiteral("maximumFrequency"), QStringLiteral("Maximum Frequency"), QStringLiteral("Maximum Frequency"), QMetaType::Double, KSysGuard::UnitMegaHertz);
-    add(all + QStringLiteral("minimumFrequency"), QStringLiteral("Minimum Frequency"), QStringLiteral("Minimum Frequency"), QMetaType::Double, KSysGuard::UnitMegaHertz);
+    add(all + QStringLiteral("usage"), i18ndc(Plugins, "@title", "Total Usage"), i18ndc(Plugins, "@title, Short for 'Total Usage'", "Usage"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+    add(all + QStringLiteral("system"), i18ndc(Plugins, "@title", "System Usage"), i18ndc(Plugins, "@title, Short for 'System Usage'", "System"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+    add(all + QStringLiteral("user"), i18ndc(Plugins, "@title", "User Usage"), i18ndc(Plugins, "@title, Short for 'User Usage'", "User"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+    add(all + QStringLiteral("cpuCount"), i18ndc(Plugins, "@title", "Number of CPUs"), i18ndc(Plugins, "@title, Short fort 'Number of CPUs'", "CPUs"), QMetaType::UInt, KSysGuard::UnitNone);
+    add(all + QStringLiteral("coreCount"), i18ndc(Plugins, "@title", "Number of Cores"), i18ndc(Plugins, "@title, Short fort 'Number of Cores'", "Cores"), QMetaType::UInt, KSysGuard::UnitNone);
+    add(all + QStringLiteral("averageFrequency"), i18ndc(Plugins, "@title", "Average CPU Frequency"), i18ndc(Plugins, "@title, Short for 'Average CPU Frequency'", "Average Frequency"), QMetaType::Double, KSysGuard::UnitMegaHertz);
+    add(all + QStringLiteral("maximumFrequency"), i18ndc(Plugins, "@title", "Maximum CPU Frequency"), i18ndc(Plugins, "@title, Short for 'Maximum CPU Frequency'", "Max Frequency"), QMetaType::Double, KSysGuard::UnitMegaHertz);
+    add(all + QStringLiteral("minimumFrequency"), i18ndc(Plugins, "@title", "Minimum CPU Frequency"), i18ndc(Plugins, "@title, Short for 'Minimum CPU Frequency'", "Min Frequency"), QMetaType::Double, KSysGuard::UnitMegaHertz);
     if (packages > 0) {
         set(all + QStringLiteral("cpuCount"), uint(packages));
     }
@@ -416,17 +428,17 @@ void SysStats::setupCpu()
     m_cores.resize(logical);
     for (int i = 0; i < logical; ++i) {
         const QString object = QStringLiteral("cpu/cpu%1").arg(i);
-        const QString name = QStringLiteral("Core %1").arg(i + 1);
+        const QString name = i18ndc(Plugins, "@title", "Core %1", i + 1);
         m_groups.insert(object, name);
         Core &core = m_cores[i];
         core.usage = object + QStringLiteral("/usage");
         core.system = object + QStringLiteral("/system");
         core.user = object + QStringLiteral("/user");
         core.frequency = object + QStringLiteral("/frequency");
-        add(core.usage, name + QStringLiteral(" Total Usage"), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
-        add(core.system, name + QStringLiteral(" System Usage"), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
-        add(core.user, name + QStringLiteral(" User Usage"), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
-        add(core.frequency, name + QStringLiteral(" Frequency"), name, QMetaType::Double, KSysGuard::UnitMegaHertz);
+        add(core.usage, withPrefix(name, i18ndc(Plugins, "@title", "Total Usage")), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
+        add(core.system, withPrefix(name, i18ndc(Plugins, "@title", "System Usage")), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
+        add(core.user, withPrefix(name, i18ndc(Plugins, "@title", "User Usage")), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
+        add(core.frequency, withPrefix(name, i18ndc(Plugins, "@title", "Current Frequency")), name, QMetaType::Double, KSysGuard::UnitMegaHertz);
     }
 }
 
@@ -516,11 +528,11 @@ void SysStats::setupMemory()
     status.dwLength = sizeof(status);
     const qreal total = GlobalMemoryStatusEx(&status) ? qreal(status.ullTotalPhys) : 0;
     const QString physical = QStringLiteral("memory/physical/");
-    add(physical + QStringLiteral("total"), QStringLiteral("Total Physical Memory"), QStringLiteral("Total"), QMetaType::ULongLong, KSysGuard::UnitByte);
-    add(physical + QStringLiteral("used"), QStringLiteral("Used Physical Memory"), QStringLiteral("Used"), QMetaType::ULongLong, KSysGuard::UnitByte, total);
-    add(physical + QStringLiteral("free"), QStringLiteral("Free Physical Memory"), QStringLiteral("Free"), QMetaType::ULongLong, KSysGuard::UnitByte, total);
-    add(physical + QStringLiteral("usedPercent"), QStringLiteral("Used Physical Memory Percentage"), QStringLiteral("Used"), QMetaType::Double, KSysGuard::UnitPercent, 100);
-    add(physical + QStringLiteral("freePercent"), QStringLiteral("Free Physical Memory Percentage"), QStringLiteral("Free"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+    add(physical + QStringLiteral("total"), i18ndc(Plugins, "@title", "Total Physical Memory"), i18ndc(Plugins, "@title, Short for 'Total Physical Memory'", "Total"), QMetaType::ULongLong, KSysGuard::UnitByte);
+    add(physical + QStringLiteral("used"), i18ndc(Plugins, "@title", "Used Physical Memory"), i18ndc(Plugins, "@title, Short for 'Used Physical Memory'", "Used"), QMetaType::ULongLong, KSysGuard::UnitByte, total);
+    add(physical + QStringLiteral("free"), i18ndc(Plugins, "@title", "Free Physical Memory"), i18ndc(Plugins, "@title, Short for 'Free Physical Memory'", "Free"), QMetaType::ULongLong, KSysGuard::UnitByte, total);
+    add(physical + QStringLiteral("usedPercent"), i18ndc(Plugins, "@title", "Used Physical Memory Percentage"), i18ndc(Plugins, "@title, Short for 'Used Physical Memory'", "Used"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+    add(physical + QStringLiteral("freePercent"), i18ndc(Plugins, "@title", "Free Physical Memory Percentage"), i18ndc(Plugins, "@title, Short for 'Free Physical Memory'", "Free"), QMetaType::Double, KSysGuard::UnitPercent, 100);
 }
 
 void SysStats::sampleMemory()
@@ -577,12 +589,12 @@ void SysStats::sampleMemory()
     const quint64 used = std::min(usedPages, totalPages) * m_pageSize;
     if (!m_hasSwap) {
         m_hasSwap = true;
-        m_groups.insert(QStringLiteral("memory/swap"), QStringLiteral("Swap Memory"));
-        add(swap + QStringLiteral("total"), QStringLiteral("Total Swap Memory"), QStringLiteral("Total"), QMetaType::ULongLong, KSysGuard::UnitByte);
-        add(swap + QStringLiteral("used"), QStringLiteral("Used Swap Memory"), QStringLiteral("Used"), QMetaType::ULongLong, KSysGuard::UnitByte, qreal(total));
-        add(swap + QStringLiteral("free"), QStringLiteral("Free Swap Memory"), QStringLiteral("Free"), QMetaType::ULongLong, KSysGuard::UnitByte, qreal(total));
-        add(swap + QStringLiteral("usedPercent"), QStringLiteral("Used Swap Memory Percentage"), QStringLiteral("Used"), QMetaType::Double, KSysGuard::UnitPercent, 100);
-        add(swap + QStringLiteral("freePercent"), QStringLiteral("Free Swap Memory Percentage"), QStringLiteral("Free"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+        m_groups.insert(QStringLiteral("memory/swap"), i18ndc(Plugins, "@title", "Swap Memory"));
+        add(swap + QStringLiteral("total"), i18ndc(Plugins, "@title", "Total Swap Memory"), i18ndc(Plugins, "@title, Short for 'Total Swap Memory'", "Total"), QMetaType::ULongLong, KSysGuard::UnitByte);
+        add(swap + QStringLiteral("used"), i18ndc(Plugins, "@title", "Used Swap Memory"), i18ndc(Plugins, "@title, Short for 'Used Swap Memory'", "Used"), QMetaType::ULongLong, KSysGuard::UnitByte, qreal(total));
+        add(swap + QStringLiteral("free"), i18ndc(Plugins, "@title", "Free Swap Memory"), i18ndc(Plugins, "@title, Short for 'Free Swap Memory'", "Free"), QMetaType::ULongLong, KSysGuard::UnitByte, qreal(total));
+        add(swap + QStringLiteral("usedPercent"), i18ndc(Plugins, "@title", "Used Swap Memory Percentage"), i18ndc(Plugins, "@title, Short for 'Used Swap Memory'", "Used"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+        add(swap + QStringLiteral("freePercent"), i18ndc(Plugins, "@title", "Free Swap Memory Percentage"), i18ndc(Plugins, "@title, Short for 'Free Swap Memory'", "Free"), QMetaType::Double, KSysGuard::UnitPercent, 100);
     }
     set(swap + QStringLiteral("total"), total);
     set(swap + QStringLiteral("used"), used);
@@ -596,13 +608,13 @@ void SysStats::sampleMemory()
 void SysStats::setupDiskTotals()
 {
     const QString all = QStringLiteral("disk/all/");
-    add(all + QStringLiteral("total"), QStringLiteral("Total Space"), QStringLiteral("Total"), QMetaType::ULongLong, KSysGuard::UnitByte);
-    add(all + QStringLiteral("used"), QStringLiteral("Total Used Space"), QStringLiteral("Used"), QMetaType::ULongLong, KSysGuard::UnitByte);
-    add(all + QStringLiteral("free"), QStringLiteral("Total Free Space"), QStringLiteral("Free"), QMetaType::ULongLong, KSysGuard::UnitByte);
-    add(all + QStringLiteral("usedPercent"), QStringLiteral("Total Percentage Used"), QStringLiteral("Used"), QMetaType::Double, KSysGuard::UnitPercent, 100);
-    add(all + QStringLiteral("freePercent"), QStringLiteral("Total Percentage Free"), QStringLiteral("Free"), QMetaType::Double, KSysGuard::UnitPercent, 100);
-    add(all + QStringLiteral("read"), QStringLiteral("Total Read Rate"), QStringLiteral("Read"), QMetaType::Double, KSysGuard::UnitByteRate);
-    add(all + QStringLiteral("write"), QStringLiteral("Total Write Rate"), QStringLiteral("Write"), QMetaType::Double, KSysGuard::UnitByteRate);
+    add(all + QStringLiteral("total"), i18ndc(Plugins, "@title", "Total Space"), i18ndc(Plugins, "@title Short for 'Total Space'", "Total"), QMetaType::ULongLong, KSysGuard::UnitByte);
+    add(all + QStringLiteral("used"), i18ndc(Plugins, "@title", "Used Space"), i18ndc(Plugins, "@title Short for 'Used Space'", "Used"), QMetaType::ULongLong, KSysGuard::UnitByte);
+    add(all + QStringLiteral("free"), i18ndc(Plugins, "@title", "Free Space"), i18ndc(Plugins, "@title Short for 'Free Space'", "Free"), QMetaType::ULongLong, KSysGuard::UnitByte);
+    add(all + QStringLiteral("usedPercent"), i18ndc(Plugins, "@title", "Percentage Used"), i18ndc(Plugins, "@title, Short for `Percentage Used", "Used"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+    add(all + QStringLiteral("freePercent"), i18ndc(Plugins, "@title", "Percentage Free"), i18ndc(Plugins, "@title, Short for `Percentage Free", "Free"), QMetaType::Double, KSysGuard::UnitPercent, 100);
+    add(all + QStringLiteral("read"), i18ndc(Plugins, "@title", "Read Rate"), i18ndc(Plugins, "@title Short for 'Read Rate'", "Read"), QMetaType::Double, KSysGuard::UnitByteRate);
+    add(all + QStringLiteral("write"), i18ndc(Plugins, "@title", "Write Rate"), i18ndc(Plugins, "@title Short for 'Write Rate'", "Write"), QMetaType::Double, KSysGuard::UnitByteRate);
 }
 
 // Fixed drives with a letter, and how full they are
@@ -631,14 +643,14 @@ void SysStats::sampleDriveList(bool announce)
             drive.prefix = object + QLatin1Char('/');
             m_groups.insert(object, name);
             const qreal size = qreal(total.QuadPart);
-            add(drive.prefix + QStringLiteral("name"), QStringLiteral("Name"), QStringLiteral("Name"), QMetaType::QString, KSysGuard::UnitNone);
-            add(drive.prefix + QStringLiteral("total"), name + QStringLiteral(" Total Space"), name, QMetaType::ULongLong, KSysGuard::UnitByte);
-            add(drive.prefix + QStringLiteral("used"), name + QStringLiteral(" Used Space"), name, QMetaType::ULongLong, KSysGuard::UnitByte, size);
-            add(drive.prefix + QStringLiteral("free"), name + QStringLiteral(" Free Space"), name, QMetaType::ULongLong, KSysGuard::UnitByte, size);
-            add(drive.prefix + QStringLiteral("usedPercent"), name + QStringLiteral(" Percentage Used"), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
-            add(drive.prefix + QStringLiteral("freePercent"), name + QStringLiteral(" Percentage Free"), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
-            add(drive.prefix + QStringLiteral("read"), name + QStringLiteral(" Read Rate"), name, QMetaType::Double, KSysGuard::UnitByteRate);
-            add(drive.prefix + QStringLiteral("write"), name + QStringLiteral(" Write Rate"), name, QMetaType::Double, KSysGuard::UnitByteRate);
+            add(drive.prefix + QStringLiteral("name"), i18ndc(Plugins, "@title", "Name"), i18ndc(Plugins, "@title", "Name"), QMetaType::QString, KSysGuard::UnitNone);
+            add(drive.prefix + QStringLiteral("total"), withPrefix(name, i18ndc(Plugins, "@title", "Total Space")), name, QMetaType::ULongLong, KSysGuard::UnitByte);
+            add(drive.prefix + QStringLiteral("used"), withPrefix(name, i18ndc(Plugins, "@title", "Used Space")), name, QMetaType::ULongLong, KSysGuard::UnitByte, size);
+            add(drive.prefix + QStringLiteral("free"), withPrefix(name, i18ndc(Plugins, "@title", "Free Space")), name, QMetaType::ULongLong, KSysGuard::UnitByte, size);
+            add(drive.prefix + QStringLiteral("usedPercent"), withPrefix(name, i18ndc(Plugins, "@title", "Percentage Used")), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
+            add(drive.prefix + QStringLiteral("freePercent"), withPrefix(name, i18ndc(Plugins, "@title", "Percentage Free")), name, QMetaType::Double, KSysGuard::UnitPercent, 100);
+            add(drive.prefix + QStringLiteral("read"), withPrefix(name, i18ndc(Plugins, "@title", "Read Rate")), name, QMetaType::Double, KSysGuard::UnitByteRate);
+            add(drive.prefix + QStringLiteral("write"), withPrefix(name, i18ndc(Plugins, "@title", "Write Rate")), name, QMetaType::Double, KSysGuard::UnitByteRate);
             set(drive.prefix + QStringLiteral("name"), name);
             it = m_drives.insert(letter, drive);
             if (announce) {
@@ -717,12 +729,12 @@ void SysStats::sampleDisks()
 void SysStats::setupNetworkTotals()
 {
     const QString all = QStringLiteral("network/all/");
-    add(all + QStringLiteral("download"), QStringLiteral("Download Rate"), QStringLiteral("Download"), QMetaType::Double, KSysGuard::UnitByteRate);
-    add(all + QStringLiteral("upload"), QStringLiteral("Upload Rate"), QStringLiteral("Upload"), QMetaType::Double, KSysGuard::UnitByteRate);
-    add(all + QStringLiteral("downloadBits"), QStringLiteral("Download Rate"), QStringLiteral("Download"), QMetaType::Double, KSysGuard::UnitBitRate);
-    add(all + QStringLiteral("uploadBits"), QStringLiteral("Upload Rate"), QStringLiteral("Upload"), QMetaType::Double, KSysGuard::UnitBitRate);
-    add(all + QStringLiteral("totalDownload"), QStringLiteral("Total Downloaded"), QStringLiteral("Downloaded"), QMetaType::ULongLong, KSysGuard::UnitByte);
-    add(all + QStringLiteral("totalUpload"), QStringLiteral("Total Uploaded"), QStringLiteral("Uploaded"), QMetaType::ULongLong, KSysGuard::UnitByte);
+    add(all + QStringLiteral("download"), i18ndc(Plugins, "@title", "Download Rate"), i18ndc(Plugins, "@title Short for Download Rate", "Download"), QMetaType::Double, KSysGuard::UnitByteRate);
+    add(all + QStringLiteral("upload"), i18ndc(Plugins, "@title", "Upload Rate"), i18ndc(Plugins, "@title Short for Upload Rate", "Upload"), QMetaType::Double, KSysGuard::UnitByteRate);
+    add(all + QStringLiteral("downloadBits"), i18ndc(Plugins, "@title", "Download Rate"), i18ndc(Plugins, "@title Short for Download Rate", "Download"), QMetaType::Double, KSysGuard::UnitBitRate);
+    add(all + QStringLiteral("uploadBits"), i18ndc(Plugins, "@title", "Upload Rate"), i18ndc(Plugins, "@title Short for Upload Rate", "Upload"), QMetaType::Double, KSysGuard::UnitBitRate);
+    add(all + QStringLiteral("totalDownload"), i18ndc(Plugins, "@title", "Total Downloaded"), i18ndc(Plugins, "@title Short for Total Downloaded", "Downloaded"), QMetaType::ULongLong, KSysGuard::UnitByte);
+    add(all + QStringLiteral("totalUpload"), i18ndc(Plugins, "@title", "Total Uploaded"), i18ndc(Plugins, "@title Short for Total Uploaded", "Uploaded"), QMetaType::ULongLong, KSysGuard::UnitByte);
 }
 
 // Real network adapters (Ethernet, Wi-Fi, mobile): virtual adapters carry the same traffic a second time, and are left out
@@ -758,12 +770,12 @@ void SysStats::sampleNetwork(bool announce)
             const QString object = QStringLiteral("network/") + id;
             adapter.prefix = object + QLatin1Char('/');
             m_groups.insert(object, alias);
-            add(adapter.prefix + QStringLiteral("download"), alias + QStringLiteral(" Download Rate"), alias, QMetaType::Double, KSysGuard::UnitByteRate);
-            add(adapter.prefix + QStringLiteral("upload"), alias + QStringLiteral(" Upload Rate"), alias, QMetaType::Double, KSysGuard::UnitByteRate);
-            add(adapter.prefix + QStringLiteral("downloadBits"), alias + QStringLiteral(" Download Rate"), alias, QMetaType::Double, KSysGuard::UnitBitRate);
-            add(adapter.prefix + QStringLiteral("uploadBits"), alias + QStringLiteral(" Upload Rate"), alias, QMetaType::Double, KSysGuard::UnitBitRate);
-            add(adapter.prefix + QStringLiteral("totalDownload"), alias + QStringLiteral(" Total Downloaded"), alias, QMetaType::ULongLong, KSysGuard::UnitByte);
-            add(adapter.prefix + QStringLiteral("totalUpload"), alias + QStringLiteral(" Total Uploaded"), alias, QMetaType::ULongLong, KSysGuard::UnitByte);
+            add(adapter.prefix + QStringLiteral("download"), withPrefix(alias, i18ndc(Plugins, "@title", "Download Rate")), alias, QMetaType::Double, KSysGuard::UnitByteRate);
+            add(adapter.prefix + QStringLiteral("upload"), withPrefix(alias, i18ndc(Plugins, "@title", "Upload Rate")), alias, QMetaType::Double, KSysGuard::UnitByteRate);
+            add(adapter.prefix + QStringLiteral("downloadBits"), withPrefix(alias, i18ndc(Plugins, "@title", "Download Rate")), alias, QMetaType::Double, KSysGuard::UnitBitRate);
+            add(adapter.prefix + QStringLiteral("uploadBits"), withPrefix(alias, i18ndc(Plugins, "@title", "Upload Rate")), alias, QMetaType::Double, KSysGuard::UnitBitRate);
+            add(adapter.prefix + QStringLiteral("totalDownload"), withPrefix(alias, i18ndc(Plugins, "@title", "Total Downloaded")), alias, QMetaType::ULongLong, KSysGuard::UnitByte);
+            add(adapter.prefix + QStringLiteral("totalUpload"), withPrefix(alias, i18ndc(Plugins, "@title", "Total Uploaded")), alias, QMetaType::ULongLong, KSysGuard::UnitByte);
             it = m_adapters.insert(key, adapter);
             if (announce) {
                 for (const char *property : {"download", "upload", "downloadBits", "uploadBits", "totalDownload", "totalUpload"}) {

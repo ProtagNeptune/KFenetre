@@ -35,7 +35,7 @@
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
-#include <windows.h>
+#include "sessionmutex_win.h"
 #undef interface // objbase.h: clashes with QDBusConnection::interface()
 
 namespace
@@ -395,6 +395,9 @@ void repairOldDefaults()
 
 int main(int argc, char **argv)
 {
+    if (!kfenetre::claimSessionInstance(kfenetre::kGlobalAccelInstance)) {
+        return 1;
+    }
     QApplication app(argc, argv);
     app.setQuitOnLastWindowClosed(false);
     app.setApplicationName(QStringLiteral("kglobalaccel"));
