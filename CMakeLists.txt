@@ -19,7 +19,6 @@ option(KFENETRE_WERROR "Treat warnings as errors in KFenetre code" OFF)
 option(KFENETRE_BUILD_SESSION "Build kfenetre-session" ON)
 option(KFENETRE_BUILD_EXPLORER "Build the control of Explorer's taskbar" ${WIN32})
 option(KFENETRE_BUILD_APPBAR "Build AppBar panel placement" ${WIN32})
-option(KFENETRE_BUILD_TASKMANAGER "Build libtaskmanager Windows backend" ${WIN32})
 option(KFENETRE_BUILD_APPS "Build kfenetre-appsync" ${WIN32})
 option(KFENETRE_BUILD_TRAY "Build kfenetre-trayhost" ${WIN32})
 

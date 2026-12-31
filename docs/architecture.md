@@ -52,7 +52,6 @@
 | `core` | Mode, Windows build number, Windows key logic, rules for the Windows theme |
 | `explorer` | Hides and restores Explorer's taskbar |
 | `appbar` | A demo program and the LayerShellQt stand-in header. The panel's screen reservation is done in the patched plasma-workspace |
-| `taskmanager` | Windows task model. The build uses the copy inside patches 0003 and 0023: keep them equal |
 | `windowsystem`, `private-api`, `notifications`, `runners` | Empty placeholders |
 
 ## Modes

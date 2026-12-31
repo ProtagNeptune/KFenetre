@@ -1,0 +1,168 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: new windows in front, and the right screen for each task
+
+Goes on top of 0003, 0023, 0054 and 0066.
+
+- A program started with Meta+1 to Meta+9 opened behind the current window: the
+  key goes to another process, so Windows refuses. The task list now brings the
+  first window to the front, unless the user changed windows meanwhile.
+- Find the screen of minimized windows and of windows on a screen with another
+  scaling, and notice when a window goes to another screen. This was written
+  with patch 0032, but only in a copy of the file that was never built.
+
+diff -ruN a/libtaskmanager/tasktools.cpp b/libtaskmanager/tasktools.cpp
+--- a/libtaskmanager/tasktools.cpp	2026-12-31 10:45:45.969665200 +0100
++++ b/libtaskmanager/tasktools.cpp	2026-12-31 10:45:46.446098600 +0100
+@@ -550,6 +550,10 @@
+     return screenGeometry;
+ }
+ 
++#ifdef Q_OS_WIN
++void programStarted(); // windows/windowstasksmodel.cpp
++#endif
++
+ void runApp(const AppData &appData, const QList<QUrl> &urls)
+ {
+     if (appData.url.isValid()) {
+@@ -569,6 +573,9 @@
+             auto *job = new KIO::ApplicationLauncherJob(service);
+             job->setUiDelegate(new KNotificationJobUiDelegate(KJobUiDelegate::AutoErrorHandlingEnabled));
+             job->setUrls(urls);
++#ifdef Q_OS_WIN
++            programStarted();
++#endif
+             job->start();
+ 
+             KActivities::ResourceInstance::notifyAccessed(QUrl(QString(u"applications:" + service->storageId())), QStringLiteral("org.kde.libtaskmanager"));
+diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
+--- a/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 10:45:46.021303500 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 10:45:46.447100500 +0100
+@@ -54,6 +54,7 @@
+ constexpr WPARAM kWindowDestroyed = 2;
+ constexpr WPARAM kWindowActivated = 4;
+ constexpr WPARAM kRedraw = 6;
++constexpr WPARAM kMonitorChanged = 16; // HSHELL_MONITORCHANGED: the window went to another screen
+ constexpr WPARAM kRudeAppActivated = 0x8004;
+ constexpr WPARAM kFlash = 0x8006;
+ 
+@@ -425,6 +426,39 @@
+     }
+ }
+ 
++/// The program that was started last from the panel, until its first window is there.
++struct StartedProgram {
++    ULONGLONG tick = 0; ///< 0 = none
++    ULONGLONG time = 0; ///< as in FILETIME
++    HWND foreground = nullptr; ///< the window that was used at that moment
++};
++StartedProgram s_started;
++
++ULONGLONG fileTime(const FILETIME &time)
++{
++    return (ULONGLONG(time.dwHighDateTime) << 32) | time.dwLowDateTime;
++}
++
++/// Whether a new window is the one the user waits for. Not if they went on to another window meanwhile.
++bool isWindowOfStartedProgram(HWND hwnd)
++{
++    constexpr ULONGLONG maximumWaitMs = 30'000;
++    if (!s_started.tick || GetTickCount64() - s_started.tick > maximumWaitMs || GetForegroundWindow() != s_started.foreground) {
++        s_started = {};
++        return false;
++    }
++    DWORD pid = 0;
++    GetWindowThreadProcessId(hwnd, &pid);
++    const HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
++    if (!process) {
++        return false;
++    }
++    FILETIME created{}, exited{}, kernel{}, user{};
++    const bool known = GetProcessTimes(process, &created, &exited, &kernel, &user);
++    CloseHandle(process);
++    return known && fileTime(created) >= s_started.time;
++}
++
+ bool isCloaked(HWND hwnd)
+ {
+     BOOL cloaked = FALSE;
+@@ -460,6 +494,15 @@
+ 
+ namespace TaskManager
+ {
++/// The user starts a program from the panel. With Meta+1 the key went to the process for shortcuts, so Windows does
++/// not let the new program come to the front by itself: its window would open behind the current one.
++void programStarted()
++{
++    FILETIME now{};
++    GetSystemTimePreciseAsFileTime(&now);
++    s_started = {GetTickCount64(), fileTime(now), GetForegroundWindow()};
++}
++
+ class WindowsTasksModel::Private
+ {
+ public:
+@@ -501,6 +544,14 @@
+         q->beginInsertRows(QModelIndex(), windows.size(), windows.size());
+         windows.append(hwnd);
+         q->endInsertRows();
++        if (isWindowOfStartedProgram(hwnd)) {
++            s_started = {};
++            QTimer::singleShot(0, q, [hwnd]() {
++                if (::IsWindow(hwnd)) {
++                    bringToForeground(hwnd);
++                }
++            });
++        }
+         // Apps may set their ID and icon just after showing the window: look again once.
+         QTimer::singleShot(1500, q, [this, hwnd]() {
+             refreshIdentity(hwnd);
+@@ -562,7 +613,11 @@
+         if (old && old != hwnd) {
+             changed(old, {AbstractTasksModel::IsActive});
+         }
+-        QList<int> roles{AbstractTasksModel::IsActive, AbstractTasksModel::IsMinimized, AbstractTasksModel::LastActivated};
++        // The screen too: a window that was moved to another screen is the active one at that moment.
++        QList<int> roles{AbstractTasksModel::IsActive,
++                         AbstractTasksModel::IsMinimized,
++                         AbstractTasksModel::LastActivated,
++                         AbstractTasksModel::ScreenGeometry};
+         if (flashing.removeAll(hwnd)) {
+             roles.append(AbstractTasksModel::IsDemandingAttention);
+         }
+@@ -606,6 +661,10 @@
+             }
+             changed(hwnd, {Qt::DisplayRole, AbstractTasksModel::IsActive, AbstractTasksModel::IsMinimized, AbstractTasksModel::IsMaximized});
+             break;
++        case kMonitorChanged:
++            // "Only show tasks from the current screen" filters on this.
++            changed(hwnd, {AbstractTasksModel::Geometry, AbstractTasksModel::ScreenGeometry});
++            break;
+         case kFlash:
+             add(hwnd);
+             if (!flashing.contains(hwnd)) {
+@@ -866,11 +925,20 @@
+         return GetWindowRect(hwnd, &r) ? QRect(r.left, r.top, r.right - r.left, r.bottom - r.top) : QRect();
+     }
+     case ScreenGeometry: {
+-        RECT r;
+-        if (GetWindowRect(hwnd, &r)) {
+-            const QPoint center((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+-            if (QScreen *screen = QGuiApplication::screenAt(center)) {
+-                return screen->geometry();
++        // The monitor comes from Windows: for a minimized window it is the one the window was on before
++        // (its own rectangle is then far outside every screen), and a maximized window belongs to one screen
++        // although its frame reaches into the next. Qt keeps the top-left corner of each screen in physical
++        // pixels, also when the screens have different scale factors, so that corner finds the QScreen. A
++        // window position cannot be given to QGuiApplication::screenAt(): that wants Qt's scaled coordinates.
++        MONITORINFO mi{};
++        mi.cbSize = sizeof(mi);
++        if (GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mi)) {
++            const QPoint corner(mi.rcMonitor.left, mi.rcMonitor.top);
++            const auto screens = QGuiApplication::screens();
++            for (const QScreen *screen : screens) {
++                if (screen->geometry().topLeft() == corner) {
++                    return screen->geometry();
++                }
+             }
+         }
+         return QRect();

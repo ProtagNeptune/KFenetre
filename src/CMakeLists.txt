@@ -17,5 +17,5 @@ if(KFENETRE_BUILD_APPBAR)
 endif()
 
 # Win32 / Qt modules are added here as they gain code (M1+):
-# explorer, appbar, windowsystem, taskmanager, private-api, apps, tray,
+# explorer, appbar, windowsystem, private-api, apps, tray,
 # notifications, runners/windowssearch, applets-backends, tools/kfenetre-ctl
