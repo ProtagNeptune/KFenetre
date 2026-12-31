@@ -1,0 +1,86 @@
+From: KFenetre
+Subject: [PATCH] plasmashell: KDE's icon engine and controls on Windows
+
+Icons in the menus of Plasma were dark on dark: only the icon engine of KDE recolors the Breeze icons, and nothing
+loaded it. Plain QML controls, such as the shortcut button in the panel configuration, were the white ones of Windows.
+On Linux the platform theme takes care of both.
+
+diff -ruN a/shell/CMakeLists.txt b/shell/CMakeLists.txt
+--- a/shell/CMakeLists.txt	2026-12-31 21:39:09.938718500 +0100
++++ b/shell/CMakeLists.txt	2026-12-31 21:39:10.565714500 +0100
+@@ -145,6 +145,9 @@
+     # colors and icon theme from kdeglobals (no KDE platform theme on Windows)
+     target_sources(plasmashell PRIVATE windowslook.cpp windowslook.h)
+     target_link_libraries(plasmashell PRIVATE KF6::ColorScheme)
++    # the style of plain controls in QML
++    find_package(Qt6 CONFIG REQUIRED COMPONENTS QuickControls2)
++    target_link_libraries(plasmashell PRIVATE Qt6::QuickControls2)
+     # the panel next to, opposite or instead of the Windows taskbar
+     target_sources(plasmashell PRIVATE windowspanelplace.cpp windowspanelplace.h)
+     # never in the way of a shutdown
+diff -ruN a/shell/main.cpp b/shell/main.cpp
+--- a/shell/main.cpp	2026-12-31 21:38:04.992398200 +0100
++++ b/shell/main.cpp	2026-12-31 21:39:10.565207700 +0100
+@@ -115,6 +115,9 @@
+     // The gains are minimal, disable until it's fixed.
+     QCoreApplication::setAttribute(Qt::AA_DisableShaderDiskCache);
+ 
++#ifdef Q_OS_WIN
++    WindowsLook::prepare();
++#endif
+     QApplication app(argc, argv);
+ 
+     qunsetenv("QT_WAYLAND_DISABLE_FIXED_POSITIONS");
+diff -ruN a/shell/windowslook.cpp b/shell/windowslook.cpp
+--- a/shell/windowslook.cpp	2026-12-31 21:38:05.008444000 +0100
++++ b/shell/windowslook.cpp	2026-12-31 21:39:10.564211100 +0100
+@@ -14,10 +14,12 @@
+ #include <QAccessibilityHints>
+ #include <QApplication>
+ #include <QDBusConnection>
++#include <QFileInfo>
+ #include <QIcon>
+ #include <QPalette>
+ #include <QPixmapCache>
+ #include <QQuickItem>
++#include <QQuickStyle>
+ #include <QQuickWindow>
+ #include <QStandardPaths>
+ #include <QStyle>
+@@ -145,6 +147,23 @@
+     bus.connect(QString(), QStringLiteral("/KIconLoader"), QStringLiteral("org.kde.KIconLoader"), QStringLiteral("iconChanged"), this, SLOT(iconChanged(int)));
+ }
+ 
++void WindowsLook::prepare()
++{
++    // The icon engine of KDE gives the Breeze icons the color of the text. Without it, the icons in menus are dark on dark.
++    // KIconTheme::initTheme() does the same, but then also keeps the icon theme until the next start.
++    const QStringList paths = QCoreApplication::libraryPaths();
++    for (const QString &path : paths) {
++        if (const QString engine = path + QStringLiteral("/kiconthemes6"); QFileInfo::exists(engine)) {
++            QCoreApplication::addLibraryPath(engine);
++        }
++    }
++    // Without a style, plain controls in QML are those of Windows, which stay white with dark colors.
++    // The KDE platform theme does the same on Linux.
++    if (!qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_STYLE")) {
++        QQuickStyle::setStyle(QStringLiteral("org.kde.desktop"));
++    }
++}
++
+ void WindowsLook::apply()
+ {
+     applyStyle(freshGlobals());
+diff -ruN a/shell/windowslook.h b/shell/windowslook.h
+--- a/shell/windowslook.h	2026-12-31 21:39:09.926276700 +0100
++++ b/shell/windowslook.h	2026-12-31 21:39:10.564211100 +0100
+@@ -23,6 +23,9 @@
+     // Call right after the QApplication is created, before any QML is loaded.
+     static void apply();
+ 
++    /// Call it before the QApplication object is created
++    static void prepare();
++
+ private Q_SLOTS:
+     void notifyChange(int type, int arg);
+     void iconChanged(int group);
