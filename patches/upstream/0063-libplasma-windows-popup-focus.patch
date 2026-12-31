@@ -1,0 +1,241 @@
+From: KFenetre
+Subject: [PATCH] libplasma 6.8.4: keyboard focus of applet popups on Windows
+
+Goes on top of 0002, 0009, 0020, 0028 and 0057.
+
+A popup opened with a shortcut gets the keyboard. When a popup closes, the window
+used before gets it back, and not the panel.
+
+Both ideas come from the plasma-windows fork by MKKrisz.
+
+--- a/src/plasmaquick/CMakeLists.txt	2026-12-31 09:49:01.298157100 +0100
++++ b/src/plasmaquick/CMakeLists.txt	2026-12-31 09:49:01.701167700 +0100
+@@ -108,6 +108,10 @@
+     target_link_libraries(PlasmaQuick PRIVATE Qt6::WaylandClient Wayland::Client)
+ endif()
+ 
++if(WIN32)
++    target_link_libraries(PlasmaQuick PRIVATE dwmapi user32)
++endif()
++
+ target_link_libraries(PlasmaQuick
+     PUBLIC
+         Qt6::Gui
+--- a/src/plasmaquick/popupplasmawindow.cpp	2026-12-31 09:37:53.214202700 +0100
++++ b/src/plasmaquick/popupplasmawindow.cpp	2026-12-31 09:49:01.700168300 +0100
+@@ -14,6 +14,18 @@
+ #include <qnamespace.h>
+ #include <qtmetamacros.h>
+ 
++#ifdef Q_OS_WIN
++#include <QElapsedTimer>
++#include <QTimer>
++#include <utility>
++
++#include "appletpopup.h"
++
++#include <qt_windows.h>
++
++#include <dwmapi.h>
++#endif
++
+ #include "configview.h"
+ #include "containmentview.h"
+ #include "plasmashellwaylandintegration.h"
+@@ -37,6 +49,17 @@
+ 
+     void handleFocusChanged();
+ 
++#ifdef Q_OS_WIN
++    void initFocusHandling();
++    void takeFocus();
++    void giveFocusBack();
++
++    QElapsedTimer m_sinceShown;
++    QTimer m_focusCheckTimer;
++    QTimer m_giveBackTimer;
++    bool m_mouseWasPressed = false;
++#endif
++
+     PopupPlasmaWindow *q;
+     QPointer<QQuickItem> m_visualParent;
+     QPointer<QQuickWindow> m_visualParentWindow;
+@@ -302,11 +325,160 @@
+         const bool viewClicked = qobject_cast<const PlasmaQuick::ContainmentView *>(focusWindow) || qobject_cast<const ConfigView *>(focusWindow);
+ 
+         if (viewClicked || (!parentHasFocus && !childHasFocus)) {
++#ifdef Q_OS_WIN
++            // takeFocus() can make the popup lose the focus for a moment. Look again a little later.
++            if (!focusWindow && m_sinceShown.isValid() && !m_sinceShown.hasExpired(500)) {
++                m_focusCheckTimer.start();
++                return;
++            }
++#endif
+             q->setVisible(false);
+         }
+     }
+ }
+ 
++#ifdef Q_OS_WIN
++// KWin gives the keyboard to the popup of an applet, and the panel never has it. On Windows, a popup opened with a
++// shortcut stays without the keyboard, because Windows protects the foreground window. And when a popup closes, Windows
++// activates its owner, the panel. The way to handle both comes from the plasma-windows fork by MKKrisz.
++void PopupPlasmaWindowPrivate::initFocusHandling()
++{
++    m_focusCheckTimer.setSingleShot(true);
++    m_focusCheckTimer.setInterval(150);
++    QObject::connect(&m_focusCheckTimer, &QTimer::timeout, q, [this]() {
++        if (q->isVisible()) {
++            handleFocusChanged();
++        }
++    });
++    m_giveBackTimer.setSingleShot(true);
++    QObject::connect(&m_giveBackTimer, &QTimer::timeout, q, [this]() {
++        giveFocusBack();
++    });
++    QObject::connect(q, &QWindow::visibleChanged, q, [this](bool visible) {
++        // Not for tooltips, which are PopupPlasmaWindows as well
++        if (!qobject_cast<AppletPopup *>(q) || (q->flags() & Qt::WindowDoesNotAcceptFocus)) {
++            return;
++        }
++        m_mouseWasPressed = false;
++        if (visible) {
++            m_giveBackTimer.stop();
++            m_sinceShown.start();
++            // The signal comes before the native window is shown
++            QTimer::singleShot(0, q, [this]() {
++                takeFocus();
++            });
++        } else {
++            m_focusCheckTimer.stop();
++            m_giveBackTimer.start(50);
++        }
++    });
++}
++
++void PopupPlasmaWindowPrivate::takeFocus()
++{
++    if (!q->isVisible() || !q->handle()) {
++        return;
++    }
++    const HWND hwnd = reinterpret_cast<HWND>(q->winId());
++    if (GetForegroundWindow() == hwnd || SetForegroundWindow(hwnd)) {
++        return;
++    }
++    // The process that sent the last input may change the foreground window. 0xE8 is an unassigned key.
++    INPUT input[2] = {};
++    input[0].type = INPUT_KEYBOARD;
++    input[0].ki.wVk = 0xE8;
++    input[1] = input[0];
++    input[1].ki.dwFlags = KEYEVENTF_KEYUP;
++    SendInput(2, input, sizeof(INPUT));
++    if (SetForegroundWindow(hwnd)) {
++        return;
++    }
++    // Share the input queue of the foreground window meanwhile, so that we count as the foreground process. Not with a
++    // hung window: our own input would wait for it.
++    const HWND foreground = GetForegroundWindow();
++    const DWORD ownThread = GetCurrentThreadId();
++    const DWORD otherThread = foreground ? GetWindowThreadProcessId(foreground, nullptr) : 0;
++    bool ok = false;
++    if (otherThread && otherThread != ownThread && !IsHungAppWindow(foreground) && AttachThreadInput(ownThread, otherThread, TRUE)) {
++        BringWindowToTop(hwnd);
++        ok = SetForegroundWindow(hwnd);
++        AttachThreadInput(ownThread, otherThread, FALSE);
++    }
++    if (!ok) {
++        qCWarning(LOG_PLASMAQUICK) << "Windows did not give the keyboard to the popup" << q->title();
++    }
++}
++
++// The window on top that belongs to another program and that somebody can work in
++static HWND topmostWindowOfAnotherProgram()
++{
++    for (HWND hwnd = GetTopWindow(nullptr); hwnd; hwnd = GetWindow(hwnd, GW_HWNDNEXT)) {
++        DWORD pid = 0;
++        GetWindowThreadProcessId(hwnd, &pid);
++        if (pid == GetCurrentProcessId() || !IsWindowVisible(hwnd) || IsIconic(hwnd)) {
++            continue;
++        }
++        if (GetWindowLongPtrW(hwnd, GWL_EXSTYLE) & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE)) {
++            continue;
++        }
++        BOOL cloaked = FALSE;
++        if (SUCCEEDED(DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked) {
++            continue;
++        }
++        RECT rect{};
++        if (!GetWindowRect(hwnd, &rect) || IsRectEmpty(&rect)) {
++            continue;
++        }
++        wchar_t name[64] = {};
++        GetClassNameW(hwnd, name, 64);
++        const QStringView className(name);
++        if (className == QLatin1StringView("Progman") || className == QLatin1StringView("WorkerW") || className.startsWith(QLatin1StringView("Shell_"))) {
++            continue; // the desktop and the taskbars of Explorer
++        }
++        return hwnd;
++    }
++    return nullptr;
++}
++
++void PopupPlasmaWindowPrivate::giveFocusBack()
++{
++    const auto panel = qobject_cast<const ContainmentView *>(q->transientParent());
++    if (q->isVisible() || !panel || !panel->handle() || panel->formFactor() == Plasma::Types::Planar
++        || GetForegroundWindow() != reinterpret_cast<HWND>(panel->winId())) {
++        return; // Another window has the keyboard already
++    }
++    // Taking the focus from the panel during a click on it would cancel that click
++    if ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON) | GetAsyncKeyState(VK_MBUTTON)) & 0x8000) {
++        m_mouseWasPressed = true;
++        m_giveBackTimer.start(50);
++        return;
++    }
++    if (std::exchange(m_mouseWasPressed, false)) {
++        m_giveBackTimer.start(200);
++        return;
++    }
++    const QWindowList windows = QGuiApplication::allWindows();
++    for (const QWindow *window : windows) {
++        if (!window->isVisible()) {
++            continue;
++        }
++        if (window->type() == Qt::Popup) {
++            m_giveBackTimer.start(200); // a menu of the panel
++            return;
++        }
++        const auto popup = qobject_cast<const AppletPopup *>(window);
++        if (popup && popup->hideOnWindowDeactivate() && popup->transientParent() == panel) {
++            return; // the popup of another applet was opened and gets the keyboard
++        }
++    }
++    if (const HWND target = topmostWindowOfAnotherProgram()) {
++        // A program that was just started from the popup must still be able to come to the front
++        AllowSetForegroundWindow(ASFW_ANY);
++        SetForegroundWindow(target);
++    }
++}
++#endif
++
+ PopupPlasmaWindow::PopupPlasmaWindow(const QString &svgPrefix)
+     : PlasmaWindow(svgPrefix)
+     , d(new PopupPlasmaWindowPrivate(this))
+@@ -318,10 +490,17 @@
+     QObject::connect(static_cast<QGuiApplication *>(QCoreApplication::instance()), &QGuiApplication::focusWindowChanged, this, [this]() {
+         d->handleFocusChanged();
+     });
++#ifdef Q_OS_WIN
++    d->initFocusHandling();
++#endif
+ }
+ 
+ PopupPlasmaWindow::~PopupPlasmaWindow()
+ {
++#ifdef Q_OS_WIN
++    // ~QWindow() still hides the window, when d is gone
++    disconnect(this, &QWindow::visibleChanged, this, nullptr);
++#endif
+ }
+ 
+ void PopupPlasmaWindow::setVisualParent(QQuickItem *item)

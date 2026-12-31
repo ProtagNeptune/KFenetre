@@ -16,6 +16,7 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | `patches/upstream/0020`, `0022` | Live window previews | `patches/libplasma` 0004 to 0006 | ChPu437, NekyuuYa, MKKrisz |
 | `patches/upstream/0056` | Sliding popups | `patches/kwindowsystem` 0004 | MKKrisz |
 | `patches/upstream/0057` | Idea of the picture cache for minimized windows (rewritten) | `patches/libplasma` 0005 | ChPu437 |
+| `patches/upstream/0063` | Keyboard focus of popups (rewritten) | `patches/libplasma` 0007, 0008, 0011 | MKKrisz |
 | `patches/upstream/0023`, `src/taskmanager` | Store app names and icons, window activation | `patches/plasma-workspace` 0018, 0026, 0027, 0029 and `patches/kwindowsystem` 0003 | MKKrisz |
 | `patches/upstream/0024` | Choice of widgets, notifications without Wayland | `patches/plasma-workspace` 0002, 0003 | ChPu437 |
 | `patches/upstream/0025` | Live colors and icon theme | `patches/plasma-workspace` 0020, 0031 | MKKrisz |
