@@ -2,8 +2,10 @@
 //
 // kfenetre-ctl: command line control of a running KFenetre session.
 //   status | start [--mode companion|hide] | stop | restore | dump [--out file]
+//   notifications [status|on|off|exclude <program>|include <program>]
 #include "ctloptions.h"
 #include "taskbar.h"
+#include "toastconfig_win.h"
 #include "windowsbuild.h"
 
 #include <windows.h>
@@ -162,7 +164,7 @@ std::string status()
     o << "Explorer taskbar window: " << (kfenetre::explorer::explorerRunning() ? "present" : "MISSING") << "\n";
     const std::wstring state = stateDir();
     o << "session:  " << (sessionRunning() ? "running" : "not running") << "\n";
-    for (const wchar_t *n : {L"plasmashell.exe", L"kfenetre-tray.exe", L"kfenetre-globalaccel.exe", L"kfenetre-mprisbridge.exe", L"explorer.exe"}) {
+    for (const wchar_t *n : {L"plasmashell.exe", L"kfenetre-tray.exe", L"kfenetre-globalaccel.exe", L"kfenetre-mprisbridge.exe", L"kfenetre-toastmirror.exe", L"explorer.exe"}) {
         const auto ps = processes({n});
         o << "  " << narrow(n) << ": ";
         if (ps.empty()) {
@@ -277,6 +279,92 @@ std::string dump()
     return o.str();
 }
 
+/// Starts kfenetre-toastmirror, next to this program. With an exit code to fill in, waits for it.
+bool runToastMirror(const wchar_t *arguments, DWORD *exitCode)
+{
+    const std::wstring exe = exeDir() + L"\\kfenetre-toastmirror.exe";
+    std::wstring cmd = L"\"" + exe + L"\"" + arguments;
+    STARTUPINFOW si{};
+    si.cb = sizeof(si);
+    PROCESS_INFORMATION pi{};
+    if (!fileExists(exe) || !CreateProcessW(exe.c_str(), cmd.data(), nullptr, nullptr, FALSE, DETACHED_PROCESS, nullptr, nullptr, &si, &pi)) {
+        std::fprintf(stderr, "kfenetre-toastmirror.exe is missing or could not be started\n");
+        return false;
+    }
+    bool ok = true;
+    if (exitCode) {
+        ok = WaitForSingleObject(pi.hProcess, 15000) == WAIT_OBJECT_0 && GetExitCodeProcess(pi.hProcess, exitCode);
+    }
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return ok;
+}
+
+int notifications(const CtlCommand &c)
+{
+    kfenetre::ToastConfig config = kfenetre::ToastConfig::read();
+    if (c.action == "status") {
+        std::printf("Windows notifications in Plasma: %s\n", config.enabled ? "on" : "off");
+        std::printf("kfenetre-toastmirror: %s\n", processes({L"kfenetre-toastmirror.exe"}).empty() ? "not running" : "running");
+        for (const std::wstring &p : config.excluded) {
+            std::printf("excluded: %s\n", narrow(p).c_str());
+        }
+        if (!config.enabled) {
+            return 0; // do not even ask Windows
+        }
+        DWORD code = 0;
+        if (!runToastMirror(L" --status", &code)) {
+            return 1;
+        }
+        if (code >= kfenetre::ToastAccessAllowed) {
+            std::printf("access: allowed, Windows returns %lu notification(s) now\n", code - kfenetre::ToastAccessAllowed);
+        } else {
+            std::printf("access: %s\n", code == kfenetre::ToastAccessDenied ? "denied in the Windows settings (Privacy & security > Notifications)"
+                        : code == kfenetre::ToastAccessUndecided              ? "not decided yet"
+                                                                              : "Windows did not answer");
+        }
+        return 0;
+    }
+
+    if (c.action == "on" || c.action == "off") {
+        config.enabled = c.action == "on";
+    } else {
+        const std::wstring program = widen(c.program);
+        const auto same = [&program](const std::wstring &p) {
+            return CompareStringOrdinal(p.c_str(), -1, program.c_str(), -1, TRUE) == CSTR_EQUAL;
+        };
+        config.excluded.erase(std::remove_if(config.excluded.begin(), config.excluded.end(), same), config.excluded.end());
+        if (c.action == "exclude") {
+            config.excluded.push_back(program);
+        }
+    }
+    if (!config.write()) {
+        std::fprintf(stderr, "could not write the setting (error %lu)\n", GetLastError());
+        return 1;
+    }
+
+    if (c.action == "on") {
+        std::printf("On: KFenetre now reads the text of every notification of Windows programs, including messages, mail subjects and\n"
+                    "login codes, to show it in Plasma; it neither saves nor logs it.\n"
+                    "\nWindows still shows its own banners too. To see each notification once, turn on \"Do not disturb\" in the Windows\n"
+                    "settings (System > Notifications). Windows then also stays silent while Plasma is not running.\n"
+                    "Leave a program out with: kfenetre-ctl notifications exclude \"<name>\"\n");
+        if (!processes({L"plasmashell.exe"}).empty() && processes({L"kfenetre-toastmirror.exe"}).empty()) {
+            return runToastMirror(L"", nullptr) ? 0 : 1;
+        }
+    } else if (c.action == "off") {
+        for (int i = 0; i < 150 && !processes({L"kfenetre-toastmirror.exe"}).empty(); ++i) { // it looks every few seconds
+            Sleep(100);
+        }
+        const bool stopped = processes({L"kfenetre-toastmirror.exe"}).empty();
+        std::printf("Off: %s\n", stopped ? "KFenetre does not read Windows notifications" : "kfenetre-toastmirror has not stopped yet");
+        return stopped ? 0 : 1;
+    } else {
+        std::printf("%s: %s\n", c.action == "exclude" ? "left out from now on" : "no longer left out", c.program.c_str());
+    }
+    return 0;
+}
+
 void help()
 {
     std::printf("kfenetre-ctl <command>\n"
@@ -285,6 +373,9 @@ void help()
                 "  stop                           stop the session and bring Explorer back\n"
                 "  restore                        emergency: force Explorer's taskbar back, even without a session\n"
                 "  dump [--out file]              diagnostic report for bug reports\n"
+                "  notifications [on|off]         show the notifications of Windows programs in Plasma (default: off).\n"
+                "                                 On means that KFenetre reads the text of all of them\n"
+                "  notifications exclude <name>   leave a program out; include <name> undoes it\n"
                 "\nRecovery hotkey (while a session runs): Ctrl+Alt+Shift+E\n");
 }
 } // namespace
@@ -322,6 +413,8 @@ int wmain(int argc, wchar_t **argv)
         }
         return 0;
     }
+    case CtlCommand::Verb::Notifications:
+        return notifications(c);
     default:
         help();
         return 0;

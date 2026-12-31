@@ -22,6 +22,25 @@ CtlCommand CtlCommand::parse(const std::vector<std::string> &args)
         c.verb = Verb::Restore;
     } else if (v == "dump") {
         c.verb = Verb::Dump;
+    } else if (v == "notifications") {
+        c.verb = Verb::Notifications;
+        if (args.size() > 1) {
+            c.action = args[1];
+        }
+        const bool needsProgram = c.action == "exclude" || c.action == "include";
+        if (!needsProgram && c.action != "status" && c.action != "on" && c.action != "off") {
+            c.error = "unknown action '" + c.action + "' (status|on|off|exclude|include)";
+        } else if (needsProgram && args.size() < 3) {
+            c.error = "missing program for 'notifications " + c.action + "'";
+        } else if (args.size() > (needsProgram ? 3u : 2u)) {
+            c.error = "unexpected argument '" + args.back() + "' for 'notifications " + c.action + "' (put names with spaces in quotes)";
+        } else if (needsProgram) {
+            c.program = args[2];
+            if (c.program.find('|') != std::string::npos || c.program.find_first_not_of(" \t") == std::string::npos) {
+                c.error = "invalid program name '" + c.program + "'";
+            }
+        }
+        return c;
     } else if (v == "help" || v == "--help" || v == "-h" || v == "/?") {
         c.verb = Verb::Help;
         return c;

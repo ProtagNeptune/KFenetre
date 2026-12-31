@@ -16,12 +16,15 @@ struct CtlCommand {
         Stop,
         Restore,
         Dump,
+        Notifications,
         Help,
     };
 
     Verb verb = Verb::None;
     std::string mode = "companion"; ///< start: companion | hide
     std::string out; ///< dump: write the report to this file instead of stdout
+    std::string action = "status"; ///< notifications: status | on | off | exclude | include
+    std::string program; ///< notifications exclude, include: name or AppUserModelID
     std::string error;
 
     static CtlCommand parse(const std::vector<std::string> &args);

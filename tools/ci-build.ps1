@@ -220,6 +220,11 @@ cmake -S "$repo\src\mprisbridge" -B "$repo\build\mprisbridge" -G Ninja -DCMAKE_B
 cmake --build "$repo\build\mprisbridge"
 if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-mprisbridge was not built, the media widget will find no players" }
 else { Copy-Item "$repo\build\mprisbridge\kfenetre-mprisbridge.exe" "$CraftRoot\bin\" -Force }
+# Notifications of Windows programs in Plasma, off by default: without it, the package is still usable
+cmake -S "$repo\src\toastmirror" -B "$repo\build\toastmirror" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
+if (-not $LASTEXITCODE) { cmake --build "$repo\build\toastmirror" }
+if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-toastmirror was not built, Windows notifications cannot be shown in Plasma" }
+else { Copy-Item "$repo\build\toastmirror\kfenetre-toastmirror.exe" "$CraftRoot\bin\" -Force }
 # kfenetre-session (watchdog / hide mode / recovery hotkey), kfenetre-ctl and kfenetre-appsync come from the repository's own CMake build
 cmake -S $repo -B "$repo\build\repo" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DKFENETRE_BUILD_TESTS=ON
 cmake --build "$repo\build\repo"

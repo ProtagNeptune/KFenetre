@@ -24,7 +24,7 @@ State as of 31 December 2026.
 - Settings pages for application style, cursors, fonts, sounds, notifications, night light, default apps, autostart, users, region and language.
 - Window shadows from Plasma, sliding popup animations.
 - Previews of minimized windows.
-- Notification sounds. Notifications from non-KDE Windows apps stay Windows notifications.
+- Notification sounds. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
 - Nothing starts `kfenetre-appsync --watch`: apps installed later appear after `kfenetre-appsync` runs again.
 
 ## Limits of the new features (from reading the code, none tested)

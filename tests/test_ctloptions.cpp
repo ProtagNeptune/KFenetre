@@ -29,5 +29,22 @@ int main()
     CHECK(!CtlCommand::parse({"status", "--mode", "hide"}).error.empty()); // --mode is only for start
     CHECK(!CtlCommand::parse({"dump", "--mode", "hide"}).error.empty());
     CHECK(!CtlCommand::parse({"frobnicate"}).error.empty());
+    {
+        const auto c = CtlCommand::parse({"notifications"});
+        CHECK(c.verb == Verb::Notifications && c.error.empty() && c.action == "status");
+    }
+    {
+        const auto c = CtlCommand::parse({"notifications", "on"});
+        CHECK(c.verb == Verb::Notifications && c.error.empty() && c.action == "on");
+    }
+    {
+        const auto c = CtlCommand::parse({"notifications", "exclude", "My Mail"});
+        CHECK(c.error.empty() && c.action == "exclude" && c.program == "My Mail");
+    }
+    CHECK(!CtlCommand::parse({"notifications", "maybe"}).error.empty());
+    CHECK(!CtlCommand::parse({"notifications", "on", "now"}).error.empty());
+    CHECK(!CtlCommand::parse({"notifications", "exclude"}).error.empty());
+    CHECK(!CtlCommand::parse({"notifications", "exclude", "My", "Mail"}).error.empty());
+    CHECK(!CtlCommand::parse({"notifications", "include", "a|b"}).error.empty());
     return kfResult();
 }

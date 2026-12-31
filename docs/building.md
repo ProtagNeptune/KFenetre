@@ -59,7 +59,7 @@ Craft needs a clean `PATH`: Git's `usr\bin` on it breaks the build.
 
 To rebuild one patched package by hand, use `craft --no-cache --fetch --unpack <pkg>`, apply its patches in the work folder, then `craft --configure --make --install --qmerge <pkg>`. A plain `craft <pkg>` unpacks again and drops the patches.
 
-The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
+The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `toastmirror`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
 
 ## Run
 
@@ -82,7 +82,16 @@ tools\run-kapp.cmd dolphin.exe
 
 The session watchdog gives up and returns to Explorer after 3 crashes in 30 seconds (`--max-crashes`, `--window`). Its recovery hotkey is Ctrl+Alt+Shift+E.
 
-`kfenetre-ctl` has the commands `status`, `start`, `stop`, `restore` and `dump`.
+`kfenetre-ctl` has the commands `status`, `start`, `stop`, `restore`, `dump` and `notifications`.
+
+### Notifications of Windows programs
+
+`kfenetre-ctl notifications on` shows them in Plasma. It is off by default. Turning it on means that KFenetre reads the text of every notification of Windows programs, including messages, mail subjects and login codes, to show it in Plasma; it neither saves nor logs it.
+
+- `kfenetre-ctl notifications exclude "<name>"` leaves a program out, before its text is read. `include` undoes it.
+- `kfenetre-ctl notifications status` shows the state and whether Windows gives access.
+- Turn on "Do not disturb" in the Windows settings, or each notification appears twice: once from Windows, once from Plasma.
+- The setting is in `%LOCALAPPDATA%\kfenetre\kfenetre.ini`, section `[ToastMirror]`: `Enabled=1` and `Exclude=name|name`.
 
 ## First run
 

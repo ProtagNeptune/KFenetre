@@ -19,6 +19,7 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | `patches/upstream/0025` | Live colors and icon theme | `patches/plasma-workspace` 0020, 0031 | MKKrisz |
 | `patches/upstream/0026` | Clipboard history without Wayland, and its privacy check | `patches/plasma-workspace` 0017 | MKKrisz |
 | `src/apps/main_win.cpp` | App lookup by AppUserModelID | `patches/plasma-workspace` 0018 | MKKrisz |
+| `src/toastmirror` | Windows notifications in Plasma (rewritten in C++) | `tools/toast-mirror.ps1` | MKKrisz |
 | `src/tray/main.cpp` | Position of tray icons | `src/trayhost` | ChPu437, MKKrisz |
 | `src/applets-backends` | Audio, battery, radio and Bluetooth calls | `src/applets/windowsplugin`, `src/applets/windowsnetplugin` | MKKrisz |
 

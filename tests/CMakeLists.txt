@@ -15,5 +15,6 @@ kfenetre_add_test(test_ctloptions KFenetre::CtlCore)
 kfenetre_add_test(test_mode KFenetre::Core)
 kfenetre_add_test(test_metakey KFenetre::Core)
 kfenetre_add_test(test_windowsbuild KFenetre::Core)
+kfenetre_add_test(test_toastrules KFenetre::Core)
 
 # Windows-only integration tests live in tests/win/ (added from M2).

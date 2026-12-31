@@ -1,5 +1,6 @@
 add_library(KFenetreCore STATIC
     mode.cpp
+    toastrules.cpp
     windowsbuild.cpp
 )
 add_library(KFenetre::Core ALIAS KFenetreCore)

@@ -28,6 +28,8 @@ powershell -NoProfile -Command "if(-not (@(Get-CimInstance Win32_Process -Filter
 powershell -NoProfile -Command "if(-not (@(Get-CimInstance Win32_Process -Filter \"Name='kfenetre-tray.exe'\")|?{$_.CommandLine -notmatch '--watcher'})){exit 1}" || start "" /b "%CRAFTROOT%\bin\kfenetre-tray.exe"
 rem Windows media sessions as MPRIS players (media widget)
 if exist "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe" (tasklist /fi "imagename eq kfenetre-mprisbridge.exe" | find /i "kfenetre-mprisbridge.exe" >nul || start "" /b "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe")
+rem notifications of Windows programs in Plasma: ends at once unless "kfenetre-ctl notifications on" was used
+if exist "%CRAFTROOT%\bin\kfenetre-toastmirror.exe" (tasklist /fi "imagename eq kfenetre-toastmirror.exe" | find /i "kfenetre-toastmirror.exe" >nul || start "" /b "%CRAFTROOT%\bin\kfenetre-toastmirror.exe")
 rem Unique log per run: child apps (Dolphin...) inherit the handle and would block a fixed file next time.
 if not exist "%LOCALAPPDATA%\kfenetre\logs" mkdir "%LOCALAPPDATA%\kfenetre\logs"
 set "STAMP=%RANDOM%%RANDOM%"
