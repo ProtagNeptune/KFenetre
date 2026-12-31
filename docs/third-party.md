@@ -42,18 +42,18 @@ Source: the upstream tarball plus the patches in `patches/upstream/`.
 
 | Component | Version | Patches | License | Upstream source |
 | --- | --- | --- | --- | --- |
-| plasma-workspace | 6.8.4 | 0003, 0011, 0013, 0015, 0016, 0018, 0023 to 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046 to 0048, 0053, 0054, 0059 to 0062, 0065 to 0068, 0070, 0072, 0073, 0075, 0078 to 0080, 0082 to 0084, 0086 | GPL and LGPL, per file | <https://download.kde.org/stable/plasma/6.8.4/> |
+| plasma-workspace | 6.8.4 | 0003, 0011, 0013, 0015, 0016, 0018, 0023 to 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046 to 0048, 0053, 0054, 0059 to 0062, 0065 to 0068, 0070, 0072, 0073, 0075, 0078 to 0080, 0082 to 0084, 0086, 0089 | GPL and LGPL, per file | <https://download.kde.org/stable/plasma/6.8.4/> |
 | plasma-desktop | 6.8.4 | 0007, 0017, 0022, 0030, 0037, 0042, 0055 | GPL and LGPL, per file | same |
 | libplasma | 6.8.4 | 0002, 0009, 0020, 0028, 0057, 0063, 0074 | GPL and LGPL, per file | same |
 | plasma5support | 6.8.4 | 0005 | LGPL, GPL | same |
 | plasma-activities-stats | 6.8.4 | 0004 | LGPL | same |
 | kactivitymanagerd | 6.8.4 | 0006 | GPL, LGPL | same |
 | libksysguard | 6.8.4 | 0044 | LGPL, GPL | same |
-| kglobalacceld | 6.8.4 | 0008, 0045 | LGPL | same |
+| kglobalacceld | 6.8.4 | 0008, 0045, 0087 | LGPL | same |
 | systemsettings | 6.8.4 | 0021, 0052, 0071 | GPL | same |
 | Breeze (style and color schemes) | 6.8.4 | 0051 | GPL, LGPL | same |
-| Dolphin | 26.12.0 | 0040, 0050 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
-| KConfig, KGlobalAccel, KStatusNotifierItem, KWindowSystem, KNotifications, KIO, KRunner, KIconThemes, KPackage, Sonnet | 6.33.0 | 0010 and 0064 and 0081, 0001, 0012, 0019 and 0056 and 0069, 0027 and 0049, 0041, 0014, 0076, 0077, 0085 | mostly LGPL; the KWindowSystem plugin for Windows is GPL-2.0-or-later (0056) | <https://download.kde.org/stable/frameworks/6.33/> |
+| Dolphin | 26.12.0 | 0040, 0050, 0090 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
+| KConfig, KGlobalAccel, KStatusNotifierItem, KWindowSystem, KNotifications, KIO, KRunner, KIconThemes, KPackage, Sonnet | 6.33.0 | 0010 and 0064 and 0081, 0001, 0012, 0019 and 0056 and 0069, 0027 and 0049, 0041 and 0088, 0014, 0076, 0077, 0085 | mostly LGPL; the KWindowSystem plugin for Windows is GPL-2.0-or-later (0056) | <https://download.kde.org/stable/frameworks/6.33/> |
 | Ocean sound theme (`bin/data/sounds/ocean`) | 6.8.4 | none; converted from `.oga` to `.wav` by `tools/ci-build.ps1` | CC-BY-SA-4.0 | <https://download.kde.org/stable/plasma/6.8.4/> |
 | FFmpeg | 9.1 | build options changed by `craft/blueprints/blueprint-edits.patch` | GPL-3.0-or-later | <https://ffmpeg.org/releases/> |
 

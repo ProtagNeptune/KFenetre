@@ -51,6 +51,7 @@ State as of 31 December 2026.
 - Restart and Shut down are refused while another person is signed in, so that their programs are not closed by force. Pending Windows updates are not installed by these entries.
 - Sleep on PCs with Modern Standby turns the screen off with a call that Microsoft does not document.
 - Volume: no level above 100 %, cannot move an app to another device.
+- Network folders (`\\server\share`): open in Dolphin when you type the address (patch 0088, not tested). Dolphin does not search the network for PCs, and Windows asks for a password only in Explorer.
 - Network: connects only to networks Windows has saved. Listing Wi-Fi networks needs Windows location access on recent versions.
 - Bluetooth: shows paired devices. Pairing and connecting open the Windows settings.
 - Brightness: some monitors do not answer over DDC/CI and are not listed.

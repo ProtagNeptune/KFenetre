@@ -1,0 +1,34 @@
+From: KFenetre
+Subject: [PATCH] Windows: do not hang when a network folder cannot be reached
+
+Dolphin looks for the nearest parent folder that exists. The top of a server is its own parent, so the search never ended.
+
+diff -ruN a/src/dolphinviewcontainer.cpp b/src/dolphinviewcontainer.cpp
+--- a/src/dolphinviewcontainer.cpp	2026-12-31 14:26:53.542770100 +0100
++++ b/src/dolphinviewcontainer.cpp	2026-12-31 14:27:07.869983600 +0100
+@@ -1205,7 +1205,11 @@
+     Q_ASSERT(url.isLocalFile());
+ 
+     while (!url.toLocalFile().isEmpty()) {
++        const QUrl child = url;
+         url = url.adjusted(QUrl::RemoveFilename | QUrl::StripTrailingSlash);
++        if (url == child) {
++            return false; // the top of a network server that cannot be reached
++        }
+ 
+         QFileInfo info(url.toLocalFile());
+ 
+@@ -1380,9 +1384,12 @@
+ QString DolphinViewContainer::getNearestExistingAncestorOfPath(const QString &path) const
+ {
+     QDir dir(path);
++    QString child;
+     do {
++        child = dir.path();
+         dir.setPath(QDir::cleanPath(dir.filePath(QStringLiteral(".."))));
+-    } while (!dir.exists() && !dir.isRoot());
++        // The top of a network server that cannot be reached, \\server, is no root for QDir
++    } while (!dir.exists() && !dir.isRoot() && dir.path() != child);
+ 
+     return dir.exists() ? dir.path() : QString{};
+ }

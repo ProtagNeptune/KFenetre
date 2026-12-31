@@ -105,13 +105,13 @@ $builds = @(
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028", "0057", "0063", "0074") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019", "0056", "0069") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027", "0049") },
-    @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041") },
+    @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041", "0088") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
     @{ pkg = "plasma-activities-stats"; target = $PlasmaTarget;     patches = @("0004") },
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
-    @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008", "0045") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048", "0053", "0054", "0059", "0060", "0061", "0062", "0065", "0066", "0067", "0068", "0070", "0072", "0073", "0075", "0078", "0079", "0080", "0082", "0083", "0084", "0086"); coreHeaders = @("sessionconfig_win.h", "themepolicy.h") },
+    @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008", "0045", "0087") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048", "0053", "0054", "0059", "0060", "0061", "0062", "0065", "0066", "0067", "0068", "0070", "0072", "0073", "0075", "0078", "0079", "0080", "0082", "0083", "0084", "0086", "0089"); coreHeaders = @("sessionconfig_win.h", "themepolicy.h") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042", "0055") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
@@ -215,7 +215,7 @@ foreach ($b in $later) {
 }
 # Applications (their dependencies are all installed by now)
 Step "KAuth"; Invoke-Craft kde/frameworks/tier2/kauth; EndStep
-Build-OrNote @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050"); platformTheme = $true }
+Build-OrNote @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050", "0090"); platformTheme = $true }
 Build-OrNote @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021", "0052", "0071"); platformTheme = $true }
 # Breeze has the widget style and the color schemes that the Colors and Global Theme pages offer. The rest works without them.
 try { Build-Patched @{ pkg = "breeze"; target = $PlasmaTarget; patches = @("0051") } }

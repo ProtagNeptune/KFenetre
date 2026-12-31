@@ -1,0 +1,83 @@
+From: KFenetre
+Subject: [PATCH] Windows: open network folders
+
+Dolphin passed \\server\share to the "smb" worker, which does not exist on Windows. It is now opened as
+file://server/share, which Windows reads like any other folder. smb://server/share does the same.
+
+diff -ruN a/src/filewidgets/kurlnavigator.cpp b/src/filewidgets/kurlnavigator.cpp
+--- a/src/filewidgets/kurlnavigator.cpp	2026-12-31 14:26:53.430386000 +0100
++++ b/src/filewidgets/kurlnavigator.cpp	2026-12-31 14:27:07.868982700 +0100
+@@ -998,6 +998,9 @@
+     if (text.isEmpty()) {
+         if (currentUrl.isLocalFile()) {
+ #ifdef Q_OS_WIN
++            if (!currentUrl.host().isEmpty()) { // \\server\share
++                return QLatin1String("\\\\") + currentUrl.host();
++            }
+             text = currentUrl.path().length() > 1 ? currentUrl.path().left(2) : QDir::rootPath();
+ #else
+             text = QStringLiteral("/");
+@@ -1038,7 +1041,11 @@
+             // prevent the last "/" from being stripped
+             // or we end up with an empty path
+ #ifdef Q_OS_WIN
+-            path = path.length() > 1 ? path.left(2) : QDir::rootPath();
++            if (!url.host().isEmpty()) { // \\server\share
++                path = QStringLiteral("/");
++            } else {
++                path = path.length() > 1 ? path.left(2) : QDir::rootPath();
++            }
+ #else
+             path = QStringLiteral("/");
+ #endif
+diff -ruN a/src/kioworkers/file/file.cpp b/src/kioworkers/file/file.cpp
+--- a/src/kioworkers/file/file.cpp	2026-12-31 14:26:53.504991900 +0100
++++ b/src/kioworkers/file/file.cpp	2026-12-31 14:27:07.866983200 +0100
+@@ -148,12 +148,17 @@
+         return false;
+     }
+ 
++#ifdef Q_OS_WIN
++    // file://server/share is \\server\share, which Windows opens like any other folder
++    return true;
++#else
+     const QString host = url.host();
+     if (host.isEmpty() || host.compare(QLatin1String("localhost"), Qt::CaseInsensitive) == 0) {
+         return true;
+     }
+ 
+     return host.compare(QHostInfo::localHostName(), Qt::CaseInsensitive) == 0;
++#endif
+ }
+ 
+ QUrl FileProtocol::localFileWithoutHostname(const QUrl &url)
+diff -ruN a/src/urifilters/shorturi/kshorturifilter.cpp b/src/urifilters/shorturi/kshorturifilter.cpp
+--- a/src/urifilters/shorturi/kshorturifilter.cpp	2026-12-31 14:26:53.470096100 +0100
++++ b/src/urifilters/shorturi/kshorturifilter.cpp	2026-12-31 14:27:07.867984800 +0100
+@@ -184,6 +184,26 @@
+         return true;
+     }
+ 
++#ifdef Q_OS_WIN
++    // \\server\share and smb://server/share: Windows opens these like any other folder, there is no "smb" worker
++    if (cmd.startsWith(QLatin1String("\\\\"))) {
++        setFilteredUri(data, QUrl::fromLocalFile(QDir::fromNativeSeparators(cmd)));
++        setUriType(data, KUriFilterData::LocalDir);
++        return true;
++    }
++    if (cmd.startsWith(QLatin1String("smb://"), Qt::CaseInsensitive)) {
++        QUrl share(cmd);
++        if (!share.host().isEmpty()) {
++            share.setScheme(QStringLiteral("file"));
++            share.setUserInfo(QString());
++            share.setPort(-1);
++            setFilteredUri(data, share);
++            setUriType(data, KUriFilterData::LocalDir);
++            return true;
++        }
++    }
++#endif
++
+     // Detect UNC style (aka windows SMB) URLs
+     if (cmd.startsWith(QLatin1String("\\\\"))) {
+         // make sure path is unix style

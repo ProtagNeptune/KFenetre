@@ -1,0 +1,43 @@
+From: KFenetre
+Subject: [PATCH] shortcuts: recognise full paths on Windows
+
+A file from the kglobalaccel folder was registered under its full path, because that does not start with a slash on
+Windows. Dolphin and System Settings then appeared twice on the Shortcuts page, each with its own copy of the shortcut.
+
+diff -ruN a/src/globalshortcutsregistry.cpp b/src/globalshortcutsregistry.cpp
+--- a/src/globalshortcutsregistry.cpp	2026-12-31 14:18:23.503211400 +0100
++++ b/src/globalshortcutsregistry.cpp	2026-12-31 14:18:39.904105700 +0100
+@@ -733,6 +733,13 @@
+ 
+     groupList = _config.group(QStringLiteral("services")).groupList();
+     for (const QString &groupName : groupList) {
++        if (QDir::isAbsolutePath(groupName)) {
++            // Older KFenetre versions listed these programs twice, the second time under the full path of their file
++            _config.group(QStringLiteral("services")).deleteGroup(groupName);
++            _state.group(QStringLiteral("services")).deleteGroup(groupName);
++            continue;
++        }
++
+         qCDebug(KGLOBALACCELD) << "Loading group " << groupName;
+ 
+         Q_ASSERT(groupName.indexOf(QLatin1Char('\x1d')) == -1);
+diff -ruN a/src/kserviceactioncomponent.cpp b/src/kserviceactioncomponent.cpp
+--- a/src/kserviceactioncomponent.cpp	2026-12-31 14:18:23.479824400 +0100
++++ b/src/kserviceactioncomponent.cpp	2026-12-31 14:18:39.903102100 +0100
+@@ -11,6 +11,7 @@
+ #include "globalshortcutsregistry.h"
+ #include "logging.h"
+ 
++#include <QDir>
+ #include <QFileInfo>
+ 
+ #include <KIO/ApplicationLauncherJob>
+@@ -33,7 +34,7 @@
+ 
+ QString makeUniqueName(const KService::Ptr &service)
+ {
+-    if (service->storageId().startsWith(QLatin1Char('/'))) {
++    if (QDir::isAbsolutePath(service->storageId())) { // on Windows a full path starts with a drive
+         return QFileInfo(service->storageId()).fileName();
+     }
+ 
