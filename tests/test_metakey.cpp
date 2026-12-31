@@ -53,5 +53,21 @@ int main()
         CHECK(t.onKey(Key::LeftMeta, false) == Action::None);
         CHECK(!t.metaHeld());
     }
+    {   // the release was never seen: the real state says that Win is up, so the next tap is clean
+        MetaKeyTracker t;
+        t.onKey(Key::LeftMeta, true);
+        t.onKey(Key::Other, true);
+        t.sync(false, false);
+        CHECK(!t.metaHeld());
+        t.onKey(Key::LeftMeta, true);
+        t.sync(true, false);
+        CHECK(t.onKey(Key::LeftMeta, false) == Action::Tap);
+    }
+    {   // another program used Win
+        MetaKeyTracker t;
+        t.onKey(Key::LeftMeta, true);
+        t.spoil();
+        CHECK(t.onKey(Key::LeftMeta, false) == Action::None);
+    }
     return kfResult();
 }

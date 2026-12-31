@@ -48,6 +48,22 @@ public:
         return tap ? Action::Tap : Action::None;
     }
 
+    /// The real state of the keys before the next event. Corrects the state after releases that were never seen
+    /// (administrator's window, lock screen, standby), which would make the next tap look like a combination.
+    void sync(bool leftDown, bool rightDown)
+    {
+        held_ &= (leftDown ? 1 : 0) | (rightDown ? 2 : 0);
+        if (held_ == 0) {
+            clean_ = false;
+        }
+    }
+
+    /// Something else happened while Win was down: its release is not a tap.
+    void spoil()
+    {
+        clean_ = false;
+    }
+
     bool metaHeld() const
     {
         return held_ != 0;

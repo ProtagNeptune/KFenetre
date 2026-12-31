@@ -39,7 +39,7 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `plasma-activities-stats` | 0004 |
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
-| `kglobalacceld` | 0008 |
+| `kglobalacceld` | 0008, 0045 |
 | `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0046 |
 | `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042 |
 | `dolphin` | 0040 |
@@ -98,7 +98,8 @@ The session watchdog gives up and returns to Explorer after 3 crashes in 30 seco
 ## First run
 
 1. Run `kfenetre-appsync.exe` to list Windows and Store apps in the launcher. The installers do this.
-2. Start Plasma once, close it, then run `tools\first-run-config.ps1` (icon theme and pinned apps; `-Wallpaper <file>` to set a picture). Without it, the desktop uses the Windows wallpaper (not tested).
+2. The first two starts of Plasma set the icon theme and the pinned apps by themselves (`tools\first-run-config.ps1 -Auto`). They never replace a setting that is already there.
+3. The desktop uses the Windows wallpaper. `tools\first-run-config.ps1 -Wallpaper <file>` sets another picture (close Plasma first).
 
 ## Logs
 

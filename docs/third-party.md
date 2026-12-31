@@ -31,7 +31,7 @@ Source: the upstream tarball plus the patches in `patches/upstream/`.
 | plasma5support | 6.8.4 | 0005 | LGPL, GPL | same |
 | plasma-activities-stats | 6.8.4 | 0004 | LGPL | same |
 | kactivitymanagerd | 6.8.4 | 0006 | GPL, LGPL | same |
-| kglobalacceld | 6.8.4 | 0008 | LGPL | same |
+| kglobalacceld | 6.8.4 | 0008, 0045 | LGPL | same |
 | systemsettings | 6.8.4 | 0021 | GPL | same |
 | Dolphin | 26.12.0 | 0040 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
 | KConfig, KGlobalAccel, KStatusNotifierItem, KWindowSystem, KNotifications, KIO, KRunner | 6.33.0 | 0010, 0001, 0012, 0019, 0027, 0041, 0014 | mostly LGPL | <https://download.kde.org/stable/frameworks/6.33/> |

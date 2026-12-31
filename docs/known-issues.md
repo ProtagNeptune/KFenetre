@@ -46,6 +46,11 @@ State as of 31 December 2026.
 - Moving a folder to another drive fails with a message and leaves the folder where it is. Copy it, then delete the original.
 - Folders opened from the desktop open in Explorer.
 
+**Keyboard shortcuts**
+- Win opens the launcher and Win+1 to 9 the task manager entries. In companion mode, Win+E, Win+I and Alt+Space stay with Windows; in hide mode they open Dolphin, System Settings and KRunner (not in the build yet). Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- They do not work while a program run as administrator is in front. Win then opens the Start menu.
+- System Settings cannot record a combination that Windows or Plasma already uses.
+
 **Windows and desktop**
 - Peek at Desktop and Minimize All cannot minimize programs run as administrator.
 - Screens are numbered by their Windows device name. Moving a cable to another port, or choosing another main screen, renumbers them, and with them their wallpapers and widgets.

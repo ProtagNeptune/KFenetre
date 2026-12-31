@@ -14,3 +14,39 @@
  
  ecm_set_disabled_deprecation_versions(
      QT 6.11.0
+diff --git a/src/kglobalaccel.cpp b/src/kglobalaccel.cpp
+index fe686f7..92b77f7 100644
+--- a/src/kglobalaccel.cpp
++++ b/src/kglobalaccel.cpp
+@@ -357,7 +357,15 @@ void KGlobalAccelPrivate::updateGlobalShortcut(/*const would be better*/ QAction
+         }
+ 
+         // Sets the shortcut, returns the active/real keys
+-        const auto result = iface()->setShortcutKeys(actionId, activeShortcut, activeSetterFlags);
++        auto result = iface()->setShortcutKeys(actionId, activeShortcut, activeSetterFlags);
++#ifdef Q_OS_WIN
++        result.waitForFinished();
++        if (result.isError()) {
++            // Nothing starts kglobalaccel on demand here, so it may not be running yet. An error is not "no
++            // shortcut": keep what the action asked for, reRegisterAll() sends it when kglobalaccel appears.
++            return;
++        }
++#endif
+ 
+         // Make sure we get informed about changes in the component by kglobalaccel
+         getComponent(componentUniqueForAction(action), true);
+@@ -568,7 +576,13 @@ void KGlobalAccelPrivate::reRegisterAll()
+     actions.clear();
+     for (QAction *const action : allActions) {
+         if (doRegister(action)) {
+-            updateGlobalShortcut(action, ActiveShortcut, KGlobalAccel::Autoloading);
++            ShortcutTypes types = ActiveShortcut;
++#ifdef Q_OS_WIN
++            if (actionDefaultShortcuts.contains(action)) {
++                types |= DefaultShortcut; // kglobalaccel may not have been there for the first registration
++            }
++#endif
++            updateGlobalShortcut(action, types, KGlobalAccel::Autoloading);
+         }
+     }
+ }

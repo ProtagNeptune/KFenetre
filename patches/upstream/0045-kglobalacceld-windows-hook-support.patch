@@ -1,0 +1,298 @@
+From: KFenetre
+Subject: [PATCH] kglobalacceld 6.8.4: what the Windows keyboard hook needs
+
+Goes on top of 0008.
+
+- activeKeySequences() and activeKeySequencesChanged(): kfenetre-globalaccel
+  answers the keyboard hook on a thread of its own and has to know which keys to
+  take without asking the daemon, which may be busy with files or D-Bus.
+- setSystemShortcutFilter(): default shortcuts that Windows already uses (such
+  as Meta+V, and Meta+E next to Explorer) do not become active by themselves.
+  They stay listed as defaults in System Settings, where the user can enable
+  them.
+- With such a filter, entries of applications that are in kglobalshortcutsrc
+  stay there even if they equal the default: the default can differ between the
+  two modes of KFenetre.
+
+Nothing changes for hosts that do not set a filter. None of this is on D-Bus.
+---
+diff --git a/src/globalshortcutsregistry.cpp b/src/globalshortcutsregistry.cpp
+index 1df982a..da8b8a5 100644
+--- a/src/globalshortcutsregistry.cpp
++++ b/src/globalshortcutsregistry.cpp
+@@ -828,6 +828,7 @@ bool GlobalShortcutsRegistry::registerKey(const QKeySequence &key, GlobalShortcu
+                            << shortcut->uniqueName();
+ 
+     _active_keys.insert(key, shortcut);
++    Q_EMIT activeKeysChanged();
+ 
+     return true;
+ }
+@@ -842,6 +843,7 @@ bool GlobalShortcutsRegistry::unregisterKey(const QKeySequence &key, GlobalShort
+     releaseHeldShortcut(shortcut);
+ 
+     _active_keys.remove(key, shortcut);
++    Q_EMIT activeKeysChanged();
+     return true;
+ }
+ 
+@@ -911,4 +913,41 @@ uint64_t GlobalShortcutsRegistry::nextSerial()
+     return ++m_serial;
+ }
+ 
++QList<QKeySequence> GlobalShortcutsRegistry::activeKeySequences() const
++{
++    QSet<QKeySequence> sequences;
++    for (auto it = _active_keys.cbegin(); it != _active_keys.cend(); ++it) {
++        // Same choice as in processKey()
++        const GlobalShortcut *shortcut = activeShortcutByKey(it.key());
++        if (shortcut && shortcut->isActive() && isShortcutAllowed(shortcut)) {
++            sequences.insert(it.key());
++        }
++    }
++    return QList<QKeySequence>(sequences.cbegin(), sequences.cend());
++}
++
++void GlobalShortcutsRegistry::setSystemShortcutFilter(const std::function<bool(const QKeySequence &)> &filter)
++{
++    m_systemShortcutFilter = filter;
++}
++
++bool GlobalShortcutsRegistry::hasSystemShortcutFilter() const
++{
++    return static_cast<bool>(m_systemShortcutFilter);
++}
++
++QSet<QKeySequence> GlobalShortcutsRegistry::withoutSystemShortcuts(const QSet<QKeySequence> &keys) const
++{
++    if (!m_systemShortcutFilter) {
++        return keys;
++    }
++    QSet<QKeySequence> result;
++    for (const QKeySequence &key : keys) {
++        if (!m_systemShortcutFilter(key)) {
++            result.insert(key);
++        }
++    }
++    return result;
++}
++
+ #include "moc_globalshortcutsregistry.cpp"
+diff --git a/src/globalshortcutsregistry.h b/src/globalshortcutsregistry.h
+index 6ae5d48..87c5629 100644
+--- a/src/globalshortcutsregistry.h
++++ b/src/globalshortcutsregistry.h
+@@ -20,9 +20,11 @@
+ #include <QHash>
+ #include <QKeySequence>
+ #include <QObject>
++#include <QSet>
+ #include <QTimer>
+ 
+ #include <chrono>
++#include <functional>
+ 
+ #include "kglobalacceld_export.h"
+ #include "shortcutkeystate.h"
+@@ -124,6 +126,18 @@ public:
+      */
+     uint64_t nextSerial();
+ 
++    /**
++     * Returns the key sequences that would trigger a shortcut right now.
++     */
++    QList<QKeySequence> activeKeySequences() const;
++
++    /**
++     * @see KGlobalAccelD::setSystemShortcutFilter()
++     */
++    void setSystemShortcutFilter(const std::function<bool(const QKeySequence &)> &filter);
++    bool hasSystemShortcutFilter() const;
++    QSet<QKeySequence> withoutSystemShortcuts(const QSet<QKeySequence> &keys) const;
++
+ public Q_SLOTS:
+ 
+     void clear();
+@@ -134,6 +148,7 @@ public Q_SLOTS:
+ 
+ Q_SIGNALS:
+     void needsSave();
++    void activeKeysChanged();
+ 
+ private:
+     friend struct KGlobalAccelDPrivate;
+@@ -250,6 +265,8 @@ private:
+     // Pressed keys that triggered a shortcut, mapped to the shortcuts they hold
+     QMultiHash<int, GlobalShortcut *> m_heldShortcuts;
+ 
++    std::function<bool(const QKeySequence &)> m_systemShortcutFilter;
++
+     QTimer m_refreshServicesTimer;
+     uint64_t m_serial = 0;
+ };
+diff --git a/src/kglobalacceld.cpp b/src/kglobalacceld.cpp
+index 6257940..98af34e 100644
+--- a/src/kglobalacceld.cpp
++++ b/src/kglobalacceld.cpp
+@@ -174,6 +174,7 @@ bool KGlobalAccelD::init()
+     qDBusRegisterMetaType<KGlobalAccel::MatchType>();
+ 
+     connect(d->m_registry.get(), &GlobalShortcutsRegistry::needsSave, this, &KGlobalAccelD::scheduleWriteSettings);
++    connect(d->m_registry.get(), &GlobalShortcutsRegistry::activeKeysChanged, this, &KGlobalAccelD::activeKeySequencesChanged);
+ 
+     d->writeoutTimer.setSingleShot(true);
+     connect(&d->writeoutTimer, &QTimer::timeout, d->m_registry.get(), &GlobalShortcutsRegistry::writeSettings);
+@@ -213,6 +214,16 @@ void KGlobalAccelD::resetModifierOnlyState()
+     return d->m_registry->resetModifierOnlyState();
+ }
+ 
++QList<QKeySequence> KGlobalAccelD::activeKeySequences() const
++{
++    return d->m_registry->activeKeySequences();
++}
++
++void KGlobalAccelD::setSystemShortcutFilter(const std::function<bool(const QKeySequence &)> &filter)
++{
++    d->m_registry->setSystemShortcutFilter(filter);
++}
++
+ KGlobalAccelD::~KGlobalAccelD()
+ {
+     if (d->writeoutTimer.isActive()) {
+@@ -526,7 +537,8 @@ QSet<QKeySequence> KGlobalAccelD::setShortcutKeys(const QStringList &actionId, c
+     }
+ 
+     // now we are actually changing the shortcut of the action
+-    shortcut->setKeys(normalizedKeys);
++    // A new action asks for its default shortcuts here. Leave out those that belong to the system.
++    shortcut->setKeys(isAutoloading ? d->m_registry->withoutSystemShortcuts(normalizedKeys) : normalizedKeys);
+ 
+     if (setPresent) {
+         shortcut->setIsPresent(true);
+diff --git a/src/kglobalacceld.h b/src/kglobalacceld.h
+index 9ca45b2..4d632cf 100644
+--- a/src/kglobalacceld.h
++++ b/src/kglobalacceld.h
+@@ -17,9 +17,12 @@
+ #include <KGlobalAccel>
+ #include <QDBusContext>
+ #include <QDBusObjectPath>
++#include <QKeySequence>
+ #include <QList>
+ #include <QStringList>
+ 
++#include <functional>
++
+ struct KGlobalAccelDPrivate;
+ 
+ /**
+@@ -54,6 +57,21 @@ public:
+     bool axisTriggered(int axis);
+     void resetModifierOnlyState();
+ 
++    /**
++     * Returns the key sequences that would trigger a shortcut right now.
++     *
++     * For hosts that must decide whether to consume a key without waiting for this object,
++     * such as the keyboard hook on Windows.
++     */
++    QList<QKeySequence> activeKeySequences() const;
++
++    /**
++     * Sets a function that returns true for default shortcuts that must not become active by
++     * themselves, because the system already uses them. They stay listed as defaults, so the user
++     * can still enable them. Call this before init().
++     */
++    void setSystemShortcutFilter(const std::function<bool(const QKeySequence &)> &filter);
++
+ public Q_SLOTS:
+ 
+     /**
+@@ -196,6 +214,9 @@ Q_SIGNALS:
+ 
+     Q_SCRIPTABLE void yourShortcutsChanged(const QStringList &actionId, const QSet<QKeySequence> &newKeys);
+ 
++    //! The result of activeKeySequences() may have changed. Not visible on D-Bus.
++    void activeKeySequencesChanged();
++
+ private:
+     void scheduleWriteSettings() const;
+ 
+diff --git a/src/kserviceactioncomponent.cpp b/src/kserviceactioncomponent.cpp
+index 05d3a05..a459c64 100644
+--- a/src/kserviceactioncomponent.cpp
++++ b/src/kserviceactioncomponent.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "kserviceactioncomponent.h"
+ #include "globalshortcutcontext.h"
++#include "globalshortcutsregistry.h"
+ #include "logging.h"
+ 
+ #include <QFileInfo>
+@@ -92,6 +93,10 @@ bool KServiceActionComponent::cleanUp()
+ 
+ void KServiceActionComponent::writeSettings(KConfigGroup &config, KConfigGroup &state) const
+ {
++    // With a system shortcut filter, "nothing stored" can mean something else after the next start, so an
++    // entry that is there stays there.
++    const QStringList storedKeys = _registry->hasSystemShortcutFilter() ? config.keyList() : QStringList();
++
+     // Clear the config so we remove entries after forgetGlobalShortcut
+     config.deleteGroup();
+     state.deleteGroup();
+@@ -116,7 +121,7 @@ void KServiceActionComponent::writeSettings(KConfigGroup &config, KConfigGroup &
+                 continue;
+             }
+ 
+-            if (shortcut->keys() != shortcut->defaultKeys()) {
++            if (shortcut->keys() != _registry->withoutSystemShortcuts(shortcut->defaultKeys()) || storedKeys.contains(shortcut->uniqueName())) {
+                 contextGroup.writeEntry(shortcut->uniqueName(), stringFromKeys(shortcut->keys()));
+             } else {
+                 contextGroup.revertToDefault(shortcut->uniqueName());
+@@ -127,13 +132,21 @@ void KServiceActionComponent::writeSettings(KConfigGroup &config, KConfigGroup &
+     }
+ }
+ 
++QString KServiceActionComponent::initialShortcutString(const QString &defaultShortcutString) const
++{
++    if (!_registry->hasSystemShortcutFilter()) {
++        return defaultShortcutString;
++    }
++    return stringFromKeys(_registry->withoutSystemShortcuts(keysFromString(defaultShortcutString)));
++}
++
+ void KServiceActionComponent::loadSettings(const KConfigGroup &configGroup, const KConfigGroup &stateGroup)
+ {
+     // Action shortcuts
+     const auto actions = m_service->actions();
+     for (const KServiceAction &action : actions) {
+         const QString defaultShortcutString = action.property<QString>(QStringLiteral("X-KDE-Shortcuts")).replace(QLatin1Char(','), QLatin1Char('\t'));
+-        const QString shortcutString = configGroup.readEntry(action.name(), defaultShortcutString);
++        const QString shortcutString = configGroup.readEntry(action.name(), initialShortcutString(defaultShortcutString));
+         const quint64 serial = stateGroup.readEntry<uint64_t>(action.name(), 0);
+ 
+         GlobalShortcut *shortcut = registerShortcut(action.name(), action.text(), shortcutString, defaultShortcutString, serial);
+@@ -155,7 +168,7 @@ void KServiceActionComponent::loadSettings(const KConfigGroup &configGroup, cons
+     // If no type is set assume Application
+     if (type.isEmpty() || type == QLatin1String("Application")) {
+         const QString defaultShortcutString = m_service->property<QString>(QStringLiteral("X-KDE-Shortcuts")).replace(QLatin1Char(','), QLatin1Char('\t'));
+-        const QString shortcutString = configGroup.readEntry("_launch", defaultShortcutString);
++        const QString shortcutString = configGroup.readEntry("_launch", initialShortcutString(defaultShortcutString));
+         const quint64 serial = stateGroup.readEntry<uint64_t>("_launch", 0);
+         GlobalShortcut *shortcut = registerShortcut(QStringLiteral("_launch"), m_service->name(), shortcutString, defaultShortcutString, serial);
+         shortcut->setIsPresent(true);
+diff --git a/src/kserviceactioncomponent.h b/src/kserviceactioncomponent.h
+index 4f952b9..ec76d53 100644
+--- a/src/kserviceactioncomponent.h
++++ b/src/kserviceactioncomponent.h
+@@ -35,6 +35,9 @@ private:
+     //! a KServiceActionComponent, use GlobalShortcutsRegistry::self()->createServiceActionComponent().
+     KServiceActionComponent(KService::Ptr service, GlobalShortcutsRegistry *registry);
+ 
++    //! The shortcuts to use when nothing is configured: the defaults without those of the system
++    QString initialShortcutString(const QString &defaultShortcutString) const;
++
+     KService::Ptr m_service;
+ };
+ 
