@@ -19,6 +19,7 @@
 #include "watchdogpolicy.h"
 
 #include <windows.h>
+#include <share.h>
 #include <shellapi.h>
 
 #include <algorithm>
@@ -414,9 +415,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 
     const std::wstring state = stateDir();
     const std::wstring logPath = state + L"\\session.log";
-    if (_wfopen_s(&g_log, logPath.c_str(), L"a") != 0) {
-        g_log = nullptr;
-    }
+    g_log = _wfsopen(logPath.c_str(), L"a", _SH_DENYNO); // can be read while the session runs
 
     const SessionOptions opts = SessionOptions::parse(args);
     if (opts.help || !opts.error.empty()) {

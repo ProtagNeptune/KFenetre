@@ -8,8 +8,10 @@
 #>
 param([Parameter(Mandatory = $true)][ValidateSet("On", "Off", "Status")][string]$Action,
     [ValidateSet("hidden", "hybrid")][string]$Mode = "hidden",
-    [string]$Dest = (Split-Path -Parent $PSScriptRoot))
+    [string]$Dest)
 $ErrorActionPreference = "Stop"
+# Not as a default value: Windows PowerShell 5.1 does not know $PSScriptRoot there yet
+if (-not $Dest) { $Dest = Split-Path -Parent $PSScriptRoot }
 $name = "KFenetre at sign-in ($env:USERNAME)"
 $run = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
 $exe = Join-Path $Dest "runtime\bin\kfenetre-session.exe"
