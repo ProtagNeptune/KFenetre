@@ -58,7 +58,7 @@ diff --git a/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layou
 index 10324ff..6c50b79 100644
 --- a/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
 +++ b/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
-@@ -24,7 +24,16 @@ if (panel.formFactor === "horizontal") {
+@@ -24,7 +24,17 @@ if (panel.formFactor === "horizontal") {
  panel.addWidget("org.kde.plasma.kickoff")
  //panel.addWidget("org.kde.plasma.showActivityManager")
  panel.addWidget("org.kde.plasma.pager")
@@ -71,7 +71,8 @@ index 10324ff..6c50b79 100644
 +    tasks.currentConfigGroup = ["General"]
 +    tasks.writeConfig("launchers", ["applications:systemsettings.desktop",
 +                                    "applications:kfenetre-appstore.desktop",
-+                                    "preferred://filemanager"])
++                                    "preferred://filemanager",
++                                    "preferred://browser"])
 +}
  panel.addWidget("org.kde.plasma.marginsseparator")
  

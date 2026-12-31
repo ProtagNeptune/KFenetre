@@ -1,0 +1,161 @@
+From: KFenetre
+Subject: [PATCH] task manager, launcher: the default file manager and browser on Windows
+
+The pinned file manager and browser were missing from the panel, and the browser from the favorites: KDE looks for them in
+settings that Windows does not fill. The browser is the default one of Windows, the file manager is Dolphin.
+
+diff -ruN a/applets/kicker/appentry.cpp b/applets/kicker/appentry.cpp
+--- a/applets/kicker/appentry.cpp	2026-12-31 19:37:09.236214700 +0100
++++ b/applets/kicker/appentry.cpp	2026-12-31 19:37:09.655681000 +0100
+@@ -36,6 +36,10 @@
+ #include <unicode/translit.h>
+ #endif
+ 
++#ifdef Q_OS_WIN
++#include "../../libtaskmanager/windowsdefaultapps.h"
++#endif
++
+ namespace
+ {
+ 
+@@ -478,6 +482,11 @@
+ KService::Ptr AppEntry::defaultAppByName(const QString &name)
+ {
+     Q_UNUSED(name)
++#ifdef Q_OS_WIN
++    if (const KService::Ptr browser = WindowsDefaultApps::browser()) {
++        return browser;
++    }
++#endif
+     return KApplicationTrader::preferredService(QStringLiteral("x-scheme-handler/http"));
+ }
+ 
+diff -ruN a/libtaskmanager/tasktools.cpp b/libtaskmanager/tasktools.cpp
+--- a/libtaskmanager/tasktools.cpp	2026-12-31 19:37:09.196924600 +0100
++++ b/libtaskmanager/tasktools.cpp	2026-12-31 19:37:09.655171300 +0100
+@@ -29,6 +29,10 @@
+ #include <QUrlQuery>
+ #include <qnamespace.h>
+ 
++#ifdef Q_OS_WIN
++#include "windowsdefaultapps.h"
++#endif
++
+ using namespace Qt::StringLiterals;
+ 
+ static const QString appropriateCaption(const KService::Ptr &service)
+@@ -443,6 +447,11 @@
+         if (service) {
+             return service->storageId();
+         }
++#ifdef Q_OS_WIN
++        if (const KService::Ptr browser = WindowsDefaultApps::browser()) {
++            return browser->storageId();
++        }
++#endif
+     } else if (application.compare(QLatin1String("terminal"), Qt::CaseInsensitive) == 0) {
+         KConfigGroup confGroup(KSharedConfig::openConfig(), u"General"_s);
+         const auto service = KService::serviceByStorageId(confGroup.readEntry("TerminalService", QStringLiteral("org.kde.konsole.desktop")));
+@@ -455,6 +464,9 @@
+         if (service) {
+             return service->storageId();
+         }
++#ifdef Q_OS_WIN
++        return QStringLiteral("org.kde.dolphin.desktop");
++#endif
+     } else if (KService::Ptr service = KApplicationTrader::preferredService(application)) {
+         return service->storageId();
+     }
+diff -ruN a/libtaskmanager/windowsdefaultapps.h b/libtaskmanager/windowsdefaultapps.h
+--- a/libtaskmanager/windowsdefaultapps.h	1970-01-01 01:00:00.000000000 +0100
++++ b/libtaskmanager/windowsdefaultapps.h	2026-12-31 19:37:09.349527600 +0100
+@@ -0,0 +1,89 @@
++/*
++    SPDX-FileCopyrightText: 2026 ProtagNeptune
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++// The default web browser of Windows, as an entry of the application menu. KDE looks for it in its own settings, which
++// Windows does not fill. Only for showing and pinning the browser: opening an address stays with KIO.
++#pragma once
++
++#include <QDir>
++#include <QString>
++
++#include <KApplicationTrader>
++#include <KService>
++
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++
++#include <shlwapi.h>
++
++#pragma comment(lib, "shlwapi")
++
++namespace WindowsDefaultApps
++{
++inline QString handler(ASSOCSTR what)
++{
++    // 0x1000 is ASSOCF_IS_PROTOCOL and 21, below, ASSOCSTR_APPID: the headers hide both for older versions of Windows.
++    wchar_t text[1024];
++    DWORD size = 1024;
++    if (FAILED(AssocQueryStringW(static_cast<ASSOCF>(0x1000), what, L"http", nullptr, text, &size))) {
++        return QString();
++    }
++    return QString::fromWCharArray(text);
++}
++
++inline KService::Ptr browser()
++{
++    const QString handlerExe = handler(ASSOCSTR_EXECUTABLE);
++    const QString program = handlerExe.isEmpty() ? QString() : QDir::cleanPath(QDir::fromNativeSeparators(handlerExe)).toLower();
++    const QString appId = handler(static_cast<ASSOCSTR>(21)).toLower();
++    if (program.isEmpty() && appId.isEmpty()) {
++        return KService::Ptr();
++    }
++
++    // Asked for often, so the last answer is kept while Windows gives the same one.
++    static QString lastKey;
++    static QString lastId;
++    const QString key = program + QLatin1Char('|') + appId;
++    if (key == lastKey) {
++        const KService::Ptr last = KService::serviceByStorageId(lastId);
++        if (last) {
++            return last;
++        }
++    }
++
++    KService::Ptr found;
++    const KService::List services = KApplicationTrader::query([](const KService::Ptr &) {
++        return true;
++    });
++    for (const KService::Ptr &service : services) {
++        const QString exec = service->exec().trimmed();
++        const bool quoted = exec.startsWith(QLatin1Char('"'));
++        const qsizetype end = quoted ? exec.indexOf(QLatin1Char('"'), 1) : exec.indexOf(QLatin1Char(' '));
++        const QString first = quoted ? exec.mid(1, end < 0 ? -1 : end - 1) : exec.left(end < 0 ? exec.size() : end);
++        const QString arguments = end < 0 ? QString() : exec.mid(end + 1).trimmed();
++
++        if (!program.isEmpty() && QDir::cleanPath(first).toLower() == program) {
++            if (arguments.isEmpty()) {
++                found = service; // the browser itself, not a profile or a website installed as an app
++                break;
++            }
++            if (!found) {
++                found = service;
++            }
++        } else if (!found && !appId.isEmpty() && arguments.startsWith(QLatin1String("--launch ")) && arguments.toLower().contains(appId)) {
++            found = service; // a browser from the Store
++        }
++    }
++
++    if (found) {
++        lastKey = key;
++        lastId = found->storageId();
++    }
++    return found;
++}
++}
