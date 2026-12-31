@@ -135,6 +135,19 @@ begin
     DeleteFile(ExpandConstant('{userprograms}\') + PreviousName + '.lnk');
 end;
 
+// Inno Setup's text for the last page speaks of icons, in some languages of icons on the desktop. There are none.
+procedure CurPageChanged(CurPageID: Integer);
+var
+  Text: String;
+begin
+  if (CurPageID = wpFinished) and not WizardForm.YesRadio.Visible then
+  begin
+    Text := SetupMessage(msgFinishedLabelNoIcons);
+    StringChangeEx(Text, '[name]', 'KFenetre', True);
+    WizardForm.FinishedLabel.Caption := Text + #13#10#13#10 + SetupMessage(msgClickFinish);
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
