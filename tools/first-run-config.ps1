@@ -1,19 +1,38 @@
 <#
  KFenetre first-run configuration for the Windows Plasma shell (idempotent; backs up what it changes).
- Writes into %LOCALAPPDATA%: kdeglobals (icon theme), plasma-org.kde.plasma.desktop-appletsrc (wallpaper, desktop folder),
- kglobalshortcutsrc (activates the default shortcuts Plasma registered). Run with plasmashell and kfenetre-globalaccel stopped.
+ Writes into %LOCALAPPDATA%: kdeglobals (icon theme), plasma-org.kde.plasma.desktop-appletsrc (wallpaper, desktop folder).
+ Run with plasmashell stopped. Global shortcuts need no setup: kfenetre-globalaccel activates them.
+ -Auto: what launch-plasmashell.cmd runs before each start, until it has run once with a Plasma layout present (normally
+ the second start). It only adds settings that are not there yet, so it never replaces a choice
+ of the user, and it leaves %LOCALAPPDATA%\kfenetre\first-run-done behind so that it does not run again.
 #>
 # Without -Wallpaper, the desktop shows the wallpaper of Windows.
-param([string]$Wallpaper = "")
+param([string]$Wallpaper = "", [switch]$Auto)
 $ErrorActionPreference = "Stop"
 $dir = $env:LOCALAPPDATA
+$marker = Join-Path $dir "kfenetre\first-run-done"
+if ($Auto -and ((Test-Path $marker) -or (Get-Process plasmashell -ErrorAction SilentlyContinue))) { exit 0 }
 $bak = Join-Path $dir ("kfenetre-config-backup-" + (Get-Date -Format yyyyMMdd-HHmmss))
-New-Item -ItemType Directory -Force $bak | Out-Null
-foreach ($f in "kdeglobals","plasma-org.kde.plasma.desktop-appletsrc","kglobalshortcutsrc") {
-    if (Test-Path "$dir\$f") { Copy-Item "$dir\$f" $bak }
+if ($Auto) { $bak = Join-Path $dir "kfenetre\first-run-backup" }   # one copy, of the files as they were before the first change
+$existing = @("kdeglobals","plasma-org.kde.plasma.desktop-appletsrc" | Where-Object { Test-Path "$dir\$_" })
+if ($existing -and -not ($Auto -and (Test-Path $bak))) {
+    New-Item -ItemType Directory -Force $bak | Out-Null
+    foreach ($f in $existing) { Copy-Item "$dir\$f" $bak }
+}
+
+# True if the key is already in the file, whatever its value (KConfig may add a suffix such as [$i] to the key).
+function Test-IniKey([string]$Path, [string]$Section, [string]$Key) {
+    if (-not (Test-Path $Path)) { return $false }
+    $in = $false
+    foreach ($l in [System.IO.File]::ReadAllLines($Path)) {
+        if ($l -match '^\[(.+)\]\s*$') { $in = ($Matches[1] -eq $Section) }
+        elseif ($in -and $l -match ("^" + [regex]::Escape($Key) + "(\[[^\]]*\])?=")) { return $true }
+    }
+    return $false
 }
 
 function Set-IniValue([string]$Path, [string]$Section, [string]$Key, [string]$Value) {
+    if ($Auto -and (Test-IniKey $Path $Section $Key)) { return }   # -Auto never replaces a value that is already there
     $lines = @(); if (Test-Path $Path) { $lines = [System.IO.File]::ReadAllLines($Path) }
     $out = New-Object System.Collections.Generic.List[string]
     $in = $false; $done = $false; $seen = $false
@@ -61,17 +80,8 @@ if (Test-Path $applets) {
     }
 } else { Write-Warning "No Plasma layout yet: start plasmashell once, stop it, then re-run for wallpaper/desktop folder." }
 
-# activate default global shortcuts registered by plasmashell (none,<default> -> <default>,<default>)
-$sc = "$dir\kglobalshortcutsrc"
-if (Test-Path $sc) {
-    $lines = [System.IO.File]::ReadAllLines($sc); $sec = ""; $res = New-Object System.Collections.Generic.List[string]
-    foreach ($l in $lines) {
-        if ($l -match '^\[(.+)\]\s*$') { $sec = $Matches[1] }
-        if ($sec -eq "plasmashell" -and $l -match '^([^=]+)=none,([^,]+),(.*)$' -and $Matches[2] -ne "none" -and -not $Matches[1].StartsWith("_k_")) {
-            $l = "$($Matches[1])=$($Matches[2]),$($Matches[2]),$($Matches[3])"
-        }
-        $res.Add($l)
-    }
-    [System.IO.File]::WriteAllLines($sc, $res)
-}
+# -Auto: no marker without a layout, so that a later start finishes the work.
+if ($Auto -and -not (Test-Path $applets)) { exit 0 }
+
+if ($Auto) { New-Item -ItemType File -Force $marker | Out-Null }
 Write-Host "KFenetre first-run config applied. Backup: $bak"

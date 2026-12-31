@@ -409,6 +409,15 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         return 3;
     }
 
+    // One session per desktop. A second one would take the taskbar that the first one hid for the user's own
+    // setting, remove the first one's restore flag and start a second Plasma. "Local\\" = this logon session only,
+    // so each user keeps a session of their own with fast user switching. The handle is held until the process ends.
+    const HANDLE single = CreateMutexW(nullptr, FALSE, L"Local\\KFenetreSession");
+    if (single && GetLastError() == ERROR_ALREADY_EXISTS) {
+        logf("another kfenetre-session is already running in this logon session: leaving");
+        return 6;
+    }
+
     const bool hide = opts.mode == SessionOptions::Mode::Hide;
     SetEnvironmentVariableW(L"KFENETRE_MODE", hide ? L"replace" : L"companion");
     const std::wstring flag = state + L"\\restore-explorer.flag";

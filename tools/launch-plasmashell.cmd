@@ -15,6 +15,9 @@ if exist "%LOCALAPPDATA%\plasma-localerc" for /f "usebackq tokens=1,* delims==" 
     if "%%A"=="LANG" set "LANG=%%B"
 )
 if not defined KFENETRE_MODE set KFENETRE_MODE=companion
+rem First starts: icon theme, then desktop folder and pinned apps once Plasma has made its layout. Runs until it
+rem has finished once, only adds settings that are not there yet, and so never replaces a choice of the user.
+if not exist "%LOCALAPPDATA%\kfenetre\first-run-done" if exist "%~dp0first-run-config.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0first-run-config.ps1" -Auto >nul 2>&1
 set QSG_RHI_PREFER_SOFTWARE_RENDERER=1
 rem NOTE: do NOT set QT_STYLE_OVERRIDE here: it also hits QtQuick Controls and breaks all QML applets ("module windowsvista is not installed"). Use run-kapp.cmd for Dolphin.
 set "QT_FORCE_STDERR_LOGGING=1"
