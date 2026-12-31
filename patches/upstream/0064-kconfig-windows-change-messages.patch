@@ -1,0 +1,20 @@
+From: KFenetre
+Subject: [PATCH] kconfig 6.33.0: tell other programs about changed settings on Windows
+
+KConfig sends these messages over D-Bus, which its build leaves out on Windows.
+The Plasma session has a bus. Without the messages, a running program keeps the
+old value, for example the Plasma style.
+
+--- a/CMakeLists.txt	2026-12-31 09:52:43.132536300 +0100
++++ b/CMakeLists.txt	2026-12-31 09:52:43.444929700 +0100
+@@ -46,6 +46,10 @@
+ if(UNIX AND NOT APPLE AND NOT ANDROID AND NOT HAIKU)
+     set(USE_DBUS_DEFAULT ON)
+ endif()
++if(WIN32)
++    # The Plasma session on Windows has a bus. Without this, programs do not notice a setting that another one changed.
++    set(USE_DBUS_DEFAULT ON)
++endif()
+ option(USE_DBUS "Build components using DBus" ${USE_DBUS_DEFAULT})
+ if(USE_DBUS)
+     find_package(Qt6 ${REQUIRED_QT_VERSION} CONFIG REQUIRED DBus)

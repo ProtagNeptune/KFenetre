@@ -276,6 +276,7 @@ private:
         }
         KSharedConfig::openConfig(u"kdeglobals"_s)->reparseConfiguration();
         KSharedConfig::openConfig()->reparseConfiguration(); // includes kdeglobals
+        KSharedConfig::openConfig(u"kdeglobals"_s, KConfig::NoGlobals)->reparseConfiguration(); // Breeze: toolbar colors
         readColors();
         if (!m_palette) {
             return; // nothing chosen in KDE: KColorSchemeManager follows Windows
