@@ -6,8 +6,10 @@ It is early software. Try it in a virtual machine first.
 
 ## Modes
 
-- **Hybrid Mode:** Explorer's taskbar stays. Plasma adds its desktop and its panel. If both are at the same edge, the panel sits next to the taskbar.
-- **Hidden Mode:** Explorer's taskbar is hidden while Plasma runs, and comes back when it ends. Nothing is changed for good.
+- **Hybrid Mode:** Explorer's taskbar stays. Plasma adds its desktop, and its panel at the opposite edge of the screen.
+- **Hidden Mode:** Plasma's panel takes the place of Explorer's taskbar, which is hidden while Plasma runs and comes back when it ends. Nothing is changed for good.
+
+The panel follows when you change the mode or move the Windows taskbar. Once you move it to another edge yourself, it stays there. If you put both at the same edge, the panel sits next to the taskbar.
 
 KFenetre always runs on top of Windows. It does not replace Explorer as the Windows shell.
 
@@ -59,7 +61,7 @@ The Windows Start menu then has three entries:
 
 ## How it works
 
-Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0085). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
+Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0086). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
 
 The platform-neutral cores and their tests build on any system:
 

@@ -294,6 +294,10 @@ void WindowsWallpaper::setState(const WallpaperState &state)
         m_state = state;
         Q_EMIT changed();
     }
+    if (!m_known) {
+        m_known = true;
+        Q_EMIT knownChanged();
+    }
 }
 
 #include "moc_windowswallpaper.cpp"

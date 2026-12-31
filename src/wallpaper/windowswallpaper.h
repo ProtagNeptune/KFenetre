@@ -43,6 +43,7 @@ class WindowsWallpaper : public QObject
     Q_PROPERTY(bool clipped READ clipped NOTIFY changed)
     Q_PROPERTY(QRectF clip READ clip NOTIFY changed)
     Q_PROPERTY(QColor color READ color NOTIFY changed)
+    Q_PROPERTY(bool known READ known NOTIFY knownChanged)
 
 public:
     explicit WindowsWallpaper(QObject *parent = nullptr);
@@ -78,10 +79,16 @@ public:
     {
         return m_state.color;
     }
+    // Windows has answered at least once
+    bool known() const
+    {
+        return m_known;
+    }
 
 Q_SIGNALS:
     void windowChanged();
     void changed();
+    void knownChanged();
 
 private:
     void refresh();
@@ -90,6 +97,7 @@ private:
     QPointer<QQuickWindow> m_window;
     WallpaperState m_state;
     QTimer m_refreshTimer;
+    bool m_known = false;
     bool m_reading = false;
     bool m_readAgain = false;
     std::vector<std::unique_ptr<RegistryWatcher>> m_watchers;

@@ -1,0 +1,317 @@
+From: KFenetre
+Subject: [PATCH] Windows: place the panel by the taskbar of Windows
+
+Hybrid Mode shows both: the first panel of a screen goes to the edge opposite
+the taskbar. In Hidden Mode it takes the place of the taskbar. It follows when
+the mode or the taskbar changes, until someone moves it to another edge.
+
+diff -ruN a/shell/CMakeLists.txt b/shell/CMakeLists.txt
+--- a/shell/CMakeLists.txt	2026-12-31 13:59:16.953723200 +0100
++++ b/shell/CMakeLists.txt	2026-12-31 13:59:17.632219600 +0100
+@@ -145,6 +145,8 @@
+     # colors and icon theme from kdeglobals (no KDE platform theme on Windows)
+     target_sources(plasmashell PRIVATE windowslook.cpp windowslook.h)
+     target_link_libraries(plasmashell PRIVATE KF6::ColorScheme)
++    # the panel next to, opposite or instead of the Windows taskbar
++    target_sources(plasmashell PRIVATE windowspanelplace.cpp windowspanelplace.h)
+     # the keyboard for menus opened from the panel
+     target_sources(plasmashell PRIVATE windowsmenus.cpp windowsmenus.h)
+     # follows the Windows theme by writing KDE's settings like the Colors page does
+diff -ruN a/shell/shellcorona.cpp b/shell/shellcorona.cpp
+--- a/shell/shellcorona.cpp	2026-12-31 13:59:16.935494900 +0100
++++ b/shell/shellcorona.cpp	2026-12-31 13:59:39.164183400 +0100
+@@ -66,6 +66,9 @@
+ #include "screenpool.h"
+ #include "shellcontainmentconfig.h"
+ #include "strutmanager.h"
++#ifdef Q_OS_WIN
++#include "windowspanelplace.h"
++#endif
+ 
+ #if USE_SCRIPTING
+ #include "scripting/scriptengine.h"
+@@ -860,6 +863,10 @@
+         });
+     }
+ 
++#ifdef Q_OS_WIN
++    new WindowsPanelPlace(this);
++#endif
++
+     // NOTE: this is needed in case loadLayout() did *not* call loadDefaultLayout()
+     // it needs to be after of loadLayout() as it would always create new
+     // containments on each startup otherwise
+@@ -2653,6 +2660,13 @@
+         }
+     }
+ 
++#ifdef Q_OS_WIN
++    const bool automaticPlace = availableLocations.size() == 4; // the first panel of this screen
++    if (automaticPlace) {
++        availableLocations.prepend(WindowsPanelPlace::location(wantedScreen));
++    }
++#endif
++
+     Plasma::Types::Location loc;
+     if (availableLocations.isEmpty()) {
+         loc = Plasma::Types::TopEdge;
+@@ -2672,6 +2686,11 @@
+     }
+ 
+     Q_ASSERT(panel);
++#ifdef Q_OS_WIN
++    if (automaticPlace) {
++        WindowsPanelPlace::setAutomatic(panel, true);
++    }
++#endif
+     const int screen = m_screenPool->idForScreen(wantedScreen).value_or(0);
+     panel->setScreen(screen);
+     m_waitingPanels << panel;
+diff -ruN a/shell/windows/layershell/LayerShellQt/window.h b/shell/windows/layershell/LayerShellQt/window.h
+--- a/shell/windows/layershell/LayerShellQt/window.h	2026-12-31 13:59:16.879480600 +0100
++++ b/shell/windows/layershell/LayerShellQt/window.h	2026-12-31 13:59:17.631216700 +0100
+@@ -40,6 +40,7 @@
+ void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx, int screenX, int screenY, bool force, KFenetreAppBarState *state);
+ void kfenetreKeepOnTop(quintptr winId);
+ int kfenetreTaskbarInset(int screenX, int screenY, int edge);
++int kfenetrePanelEdge(int screenX, int screenY);
+ 
+ namespace LayerShellQt
+ {
+diff -ruN a/shell/windows/layershell/LayerShellQt/zorder_win.cpp b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+--- a/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 13:59:16.862772500 +0100
++++ b/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 13:59:17.631216700 +0100
+@@ -480,6 +480,43 @@
+     return inset;
+ }
+ 
++// The edge (1=top 2=bottom 4=left 8=right) that suits a panel on the monitor whose top-left corner is (screenX, screenY):
++// opposite the Windows taskbar in Hybrid Mode, where both are visible, and the same in Hidden Mode.
++int kfenetrePanelEdge(int screenX, int screenY)
++{
++    const HMONITOR wanted = kfenetreMonitorAt(screenX, screenY);
++    int edge = 2; // where Windows has it by default
++    for (const wchar_t *cls : {L"Shell_TrayWnd", L"Shell_SecondaryTrayWnd"}) {
++        const bool primary = wcscmp(cls, L"Shell_TrayWnd") == 0;
++        HWND bar = nullptr;
++        while ((bar = FindWindowExW(nullptr, bar, cls, nullptr)) != nullptr) {
++            wchar_t title[64] = {};
++            GetWindowTextW(bar, title, 64);
++            if (wcscmp(title, L"KFenetreTray") == 0) {
++                continue; // our own tray host
++            }
++            // The main taskbar counts for every screen without its own. Hidden, it lies mostly outside its screen.
++            const HMONITOR monitor = primary ? MonitorFromPoint(POINT{0, 0}, MONITOR_DEFAULTTOPRIMARY) : MonitorFromWindow(bar, MONITOR_DEFAULTTONEAREST);
++            MONITORINFO info{};
++            info.cbSize = sizeof(info);
++            RECT rect{};
++            if ((!primary && monitor != wanted) || !GetMonitorInfoW(monitor, &info) || !GetWindowRect(bar, &rect) || IsRectEmpty(&rect)) {
++                continue;
++            }
++            const RECT &screen = info.rcMonitor;
++            if (rect.right - rect.left >= rect.bottom - rect.top) {
++                edge = rect.top + rect.bottom < screen.top + screen.bottom ? 1 : 2;
++            } else {
++                edge = rect.left + rect.right < screen.left + screen.right ? 4 : 8;
++            }
++        }
++    }
++    if (kfenetreReplaceMode()) {
++        return edge;
++    }
++    return edge == 1 ? 2 : edge == 2 ? 1 : edge == 4 ? 8 : 4;
++}
++
+ // Reserves screen space for a panel with the shell AppBar API so maximized windows stop at the panel.
+ // edge: 1=top 2=bottom 4=left 8=right (LayerShellQt anchor bits); zonePx: exclusive thickness in physical
+ // pixels of the panel's screen (0 = release). (screenX, screenY): top-left corner of the panel's screen.
+diff -ruN a/shell/windowspanelplace.cpp b/shell/windowspanelplace.cpp
+--- a/shell/windowspanelplace.cpp	1970-01-01 01:00:00.000000000 +0100
++++ b/shell/windowspanelplace.cpp	2026-12-31 13:59:39.163180500 +0100
+@@ -0,0 +1,139 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#include "windowspanelplace.h"
++
++#include <QGuiApplication>
++#include <QScreen>
++
++#include <KConfigGroup>
++
++#include <Plasma/Containment>
++#include <Plasma/Corona>
++
++#include <LayerShellQt/Window>
++
++#include <algorithm>
++
++namespace
++{
++constexpr const char *AutomaticKey = "kfenetreAutomaticPlace";
++
++bool isPanel(const Plasma::Containment *containment)
++{
++    return containment->containmentType() == Plasma::Containment::Type::Panel
++        || containment->containmentType() == Plasma::Containment::Type::CustomPanel;
++}
++
++bool isAutomatic(const Plasma::Containment *containment)
++{
++    return containment->config().readEntry(AutomaticKey, false);
++}
++
++QScreen *screenOf(const Plasma::Corona *corona, const Plasma::Containment *containment)
++{
++    if (static_cast<int>(containment->screen()) < 0) {
++        return nullptr; // its screen is not connected
++    }
++    const QPoint origin = corona->screenGeometry(containment->screen()).topLeft();
++    const auto screens = QGuiApplication::screens();
++    const auto it = std::ranges::find_if(screens, [&origin](const QScreen *screen) {
++        return screen->geometry().topLeft() == origin;
++    });
++    return it == screens.cend() ? nullptr : *it;
++}
++}
++
++WindowsPanelPlace::WindowsPanelPlace(Plasma::Corona *corona)
++    : QObject(corona)
++    , m_corona(corona)
++{
++    connect(corona, &Plasma::Corona::containmentAdded, this, &WindowsPanelPlace::watch);
++    const auto containments = corona->containments();
++    for (Plasma::Containment *containment : containments) {
++        watch(containment);
++    }
++    // The mode may have changed since the last time. The panels are not visible yet: move them at once.
++    update();
++    update();
++    m_timer.setInterval(2000);
++    m_timer.setTimerType(Qt::VeryCoarseTimer);
++    connect(&m_timer, &QTimer::timeout, this, &WindowsPanelPlace::update);
++    m_timer.start();
++}
++
++Plasma::Types::Location WindowsPanelPlace::location(const QScreen *screen)
++{
++    // Qt keeps the top-left corner of a screen in physical pixels, so it identifies the monitor
++    const QPoint origin = screen->geometry().topLeft();
++    switch (kfenetrePanelEdge(origin.x(), origin.y())) {
++    case 1:
++        return Plasma::Types::TopEdge;
++    case 4:
++        return Plasma::Types::LeftEdge;
++    case 8:
++        return Plasma::Types::RightEdge;
++    default:
++        return Plasma::Types::BottomEdge;
++    }
++}
++
++void WindowsPanelPlace::setAutomatic(Plasma::Containment *panel, bool automatic)
++{
++    KConfigGroup config = panel->config();
++    config.writeEntry(AutomaticKey, automatic);
++}
++
++void WindowsPanelPlace::watch(Plasma::Containment *containment)
++{
++    connect(containment, &Plasma::Containment::locationChanged, this, [this, containment](Plasma::Types::Location location) {
++        // Only for a panel that was placed by us once. Moved by hand to where it belongs, it is automatic again.
++        if (m_moving || !isPanel(containment) || !containment->config().hasKey(AutomaticKey)) {
++            return;
++        }
++        if (const QScreen *screen = screenOf(m_corona, containment)) {
++            setAutomatic(containment, location == WindowsPanelPlace::location(screen));
++            m_corona->requestConfigSync();
++        }
++    });
++}
++
++void WindowsPanelPlace::update()
++{
++    if (m_corona->isEditMode()) {
++        return;
++    }
++    const auto containments = m_corona->containments();
++    for (Plasma::Containment *panel : containments) {
++        if (panel->destroyed() || !isPanel(panel) || !isAutomatic(panel)) {
++            continue;
++        }
++        const QScreen *screen = screenOf(m_corona, panel);
++        if (!screen) {
++            continue;
++        }
++        const Plasma::Types::Location wanted = location(screen);
++        const auto seen = m_seen.constFind(panel->id());
++        const bool settled = seen != m_seen.constEnd() && *seen == wanted; // not while the taskbar is being moved
++        m_seen[panel->id()] = wanted;
++        if (!settled || panel->location() == wanted) {
++            continue;
++        }
++        const bool occupied = std::ranges::any_of(containments, [panel, wanted](const Plasma::Containment *other) {
++            return other != panel && !other->destroyed() && isPanel(other) && other->screen() == panel->screen() && other->location() == wanted;
++        });
++        if (occupied) {
++            continue;
++        }
++        m_moving = true;
++        panel->setLocation(wanted);
++        panel->setFormFactor(wanted == Plasma::Types::LeftEdge || wanted == Plasma::Types::RightEdge ? Plasma::Types::Vertical : Plasma::Types::Horizontal);
++        m_moving = false;
++        m_corona->requestConfigSync();
++    }
++}
++
++#include "moc_windowspanelplace.cpp"
+diff -ruN a/shell/windowspanelplace.h b/shell/windowspanelplace.h
+--- a/shell/windowspanelplace.h	1970-01-01 01:00:00.000000000 +0100
++++ b/shell/windowspanelplace.h	2026-12-31 13:59:39.163180500 +0100
+@@ -0,0 +1,43 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#pragma once
++
++#include <QHash>
++#include <QObject>
++#include <QTimer>
++
++#include <Plasma/Plasma>
++
++class QScreen;
++
++namespace Plasma
++{
++class Containment;
++class Corona;
++}
++
++// Puts the first panel of a screen where it suits the Windows taskbar: at the opposite edge in Hybrid Mode, where both
++// are visible, and at the same edge in Hidden Mode, where it takes the place of the taskbar. The panel follows when the
++// mode changes or the taskbar moves, until someone moves the panel to another edge.
++class WindowsPanelPlace : public QObject
++{
++    Q_OBJECT
++public:
++    explicit WindowsPanelPlace(Plasma::Corona *corona); // after the layout is loaded, before the panels are shown
++
++    static Plasma::Types::Location location(const QScreen *screen);
++    static void setAutomatic(Plasma::Containment *panel, bool automatic);
++
++private:
++    void watch(Plasma::Containment *containment);
++    void update();
++
++    Plasma::Corona *const m_corona;
++    QTimer m_timer;
++    QHash<uint, Plasma::Types::Location> m_seen; // what the last check wanted, by the id of the panel
++    bool m_moving = false;
++};

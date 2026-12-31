@@ -32,7 +32,7 @@ diff -ruN a/shell/shellcorona.cpp b/shell/shellcorona.cpp
 +    QObject::connect(timer, &QTimer::timeout, view, [view, timer, checks = 0, ready = 0]() mutable {
 +        const Plasma::Containment *containment = view->containment();
 +        const QObject *wallpaper = containment ? containment->property("wallpaperGraphicsObject").value<QObject *>() : nullptr;
-+        if (containment && containment->isUiReady() && !(wallpaper && wallpaper->property("loading").toBool())) {
++        if (containment && containment->isUiReady() && !(wallpaper && wallpaper->property("pictureLoading").toBool())) {
 +            ++ready; // and the time to draw it
 +        } else {
 +            ready = 0;

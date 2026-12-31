@@ -11,8 +11,8 @@ import org.kfenetre.wallpaper as Windows
 WallpaperItem {
     id: root
 
-    // Plasma sets this to false itself when the item is complete, which is too early
-    Component.onCompleted: loading = Qt.binding(() => image.status === Image.Loading)
+    // The desktop stays hidden meanwhile (patch 0083). Not "loading": the panels would wait for a slow drive too.
+    readonly property bool pictureLoading: !wallpaper.known || image.status === Image.Loading
 
     Windows.WindowsWallpaper {
         id: wallpaper
