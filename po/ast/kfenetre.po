@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "Activada agora"
 
+# source: AI 446b09aa
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "Nun se pudo aplicar el tamañu del punteru."
+
 # source: AI 9ebb677d
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

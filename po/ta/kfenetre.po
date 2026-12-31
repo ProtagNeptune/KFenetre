@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "இப்போது இயக்கத்தில்"
 
+# source: AI b00b714d
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "சுட்டிக்காட்டியின் அளவைப் பயன்படுத்த முடியவில்லை."
+
 # source: AI f03d5602
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

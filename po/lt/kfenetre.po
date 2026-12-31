@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "Dabar įjungta"
 
+# source: AI 7c36294b
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "Nepavyko pritaikyti žymeklio dydžio."
+
 # source: AI a6c2d91d
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

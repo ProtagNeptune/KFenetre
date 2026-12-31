@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "現在オン"
 
+# source: AI 459f2fff
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "ポインターのサイズを適用できませんでした。"
+
 # source: AI e9d5e6e2
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

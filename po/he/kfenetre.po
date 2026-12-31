@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "פעילה כעת"
 
+# source: AI 68319a9c
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "לא ניתן להחיל את גודל המצביע."
+
 # source: AI 1d303279
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

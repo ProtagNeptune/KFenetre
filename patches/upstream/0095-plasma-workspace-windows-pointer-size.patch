@@ -1,0 +1,239 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace: size of the Windows pointers in System Settings
+
+Adds the size to the page for pointers, with the numbers 1 to 15 of Windows Settings. Windows has no
+documented function for it, so this uses SystemParametersInfo with the undocumented action 0x2029, which
+resizes the pointers at once and saves CursorBaseSize, and checks the saved value afterwards.
+
+diff -ruN a/kcms/cursortheme/windows/kcmcursortheme_win.cpp b/kcms/cursortheme/windows/kcmcursortheme_win.cpp
+--- a/kcms/cursortheme/windows/kcmcursortheme_win.cpp	2026-12-31 15:01:28.675078600 +0100
++++ b/kcms/cursortheme/windows/kcmcursortheme_win.cpp	2026-12-31 15:01:29.803210200 +0100
+@@ -9,13 +9,60 @@
+ #include "cursorpreview_win.h"
+ #include "cursorschemesmodel_win.h"
+ 
++#include <KLocalizedString>
+ #include <KPluginFactory>
+ #include <QtQml/qqml.h>
+ 
++#include <algorithm>
++
++#include <qt_windows.h>
++
+ using namespace Qt::StringLiterals;
+ 
+ K_PLUGIN_CLASS_WITH_JSON(KCMCursorThemeWindows, "../kcm_cursortheme.json")
+ 
++namespace
++{
++// Windows Settings counts the sizes from 1 to 15. They are 32, 48, 64 ... 256 pixels, before the scaling of the screen.
++constexpr int s_largestSize = 15;
++constexpr DWORD s_firstPixels = 32;
++constexpr DWORD s_stepPixels = 16;
++
++const wchar_t s_cursorsKey[] = L"Control Panel\\Cursors";
++const wchar_t s_pixelsValue[] = L"CursorBaseSize";
++
++DWORD pixelsOf(int size)
++{
++    return s_firstPixels + DWORD(size - 1) * s_stepPixels;
++}
++
++int currentPointerSize()
++{
++    DWORD pixels = 0;
++    DWORD bytes = sizeof(pixels);
++    if (RegGetValueW(HKEY_CURRENT_USER, s_cursorsKey, s_pixelsValue, RRF_RT_REG_DWORD, nullptr, &pixels, &bytes) != ERROR_SUCCESS || pixels < s_firstPixels) {
++        return 1;
++    }
++    return std::min(int((pixels - s_firstPixels) / s_stepPixels) + 1, s_largestSize);
++}
++
++bool applyPointerSize(int size)
++{
++    // Not in Microsoft's documentation: Windows has no official function for the size. This one takes the size in
++    // pixels, resizes the pointers at once and saves CursorBaseSize.
++    constexpr UINT setCursorBaseSize = 0x2029;
++    const DWORD pixels = pixelsOf(size);
++    if (!SystemParametersInfoW(setCursorBaseSize, 0, reinterpret_cast<void *>(static_cast<UINT_PTR>(pixels)), SPIF_UPDATEINIFILE | SPIF_SENDCHANGE)
++        || currentPointerSize() != size) {
++        return false;
++    }
++    // The number that Windows Settings shows
++    const DWORD shown = DWORD(size);
++    RegSetKeyValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Accessibility", L"CursorSize", REG_DWORD, &shown, sizeof(shown));
++    return true;
++}
++}
++
+ KCMCursorThemeWindows::KCMCursorThemeWindows(QObject *parent, const KPluginMetaData &data)
+     : KQuickConfigModule(parent, data)
+     , m_model(new CursorSchemesModel(this))
+@@ -45,6 +92,27 @@
+     updateButtonState();
+ }
+ 
++int KCMCursorThemeWindows::pointerSize() const
++{
++    return m_pointerSize;
++}
++
++void KCMCursorThemeWindows::setPointerSize(int size)
++{
++    size = std::clamp(size, 1, s_largestSize);
++    if (size == m_pointerSize) {
++        return;
++    }
++    m_pointerSize = size;
++    Q_EMIT pointerSizeChanged();
++    updateButtonState();
++}
++
++int KCMCursorThemeWindows::largestPointerSize() const
++{
++    return s_largestSize;
++}
++
+ QString KCMCursorThemeWindows::windowsSettingsUri() const
+ {
+     return u"ms-settings:easeofaccess-mousepointer"_s;
+@@ -55,24 +123,30 @@
+     m_model->reload(m_savedIndex, m_defaultIndex);
+     m_selectedIndex = m_savedIndex;
+     Q_EMIT selectedIndexChanged();
++    m_savedPointerSize = currentPointerSize();
++    m_pointerSize = m_savedPointerSize;
++    Q_EMIT pointerSizeChanged();
+     updateButtonState();
+ }
+ 
+ void KCMCursorThemeWindows::save()
+ {
+-    if (m_selectedIndex == m_savedIndex) {
+-        return;
+-    }
+-
+-    QString error;
+-    if (!m_model->applyScheme(m_selectedIndex, &error)) {
+-        if (!error.isEmpty()) {
+-            Q_EMIT showErrorMessage(error);
++    if (m_selectedIndex != m_savedIndex) {
++        QString error;
++        if (!m_model->applyScheme(m_selectedIndex, &error)) {
++            if (!error.isEmpty()) {
++                Q_EMIT showErrorMessage(error);
++            }
++            return;
+         }
+-        return;
+     }
++    const bool sizeApplied = m_pointerSize == m_savedPointerSize || applyPointerSize(m_pointerSize);
+ 
+     load();
++
++    if (!sizeApplied) {
++        Q_EMIT showErrorMessage(i18nd("kfenetre", "Could not apply the pointer size."));
++    }
+ }
+ 
+ void KCMCursorThemeWindows::defaults()
+@@ -80,12 +154,13 @@
+     if (m_defaultIndex >= 0) {
+         setSelectedIndex(m_defaultIndex);
+     }
++    setPointerSize(1);
+ }
+ 
+ void KCMCursorThemeWindows::updateButtonState()
+ {
+-    setNeedsSave(m_selectedIndex >= 0 && m_selectedIndex != m_savedIndex);
+-    setRepresentsDefaults(m_defaultIndex < 0 || m_selectedIndex == m_defaultIndex);
++    setNeedsSave((m_selectedIndex >= 0 && m_selectedIndex != m_savedIndex) || m_pointerSize != m_savedPointerSize);
++    setRepresentsDefaults((m_defaultIndex < 0 || m_selectedIndex == m_defaultIndex) && m_pointerSize == 1);
+ }
+ 
+ #include "kcmcursortheme_win.moc"
+diff -ruN a/kcms/cursortheme/windows/kcmcursortheme_win.h b/kcms/cursortheme/windows/kcmcursortheme_win.h
+--- a/kcms/cursortheme/windows/kcmcursortheme_win.h	2026-12-31 15:01:28.687085700 +0100
++++ b/kcms/cursortheme/windows/kcmcursortheme_win.h	2026-12-31 15:01:29.802209200 +0100
+@@ -17,6 +17,8 @@
+     Q_OBJECT
+     Q_PROPERTY(CursorSchemesModel *schemesModel READ schemesModel CONSTANT)
+     Q_PROPERTY(int selectedIndex READ selectedIndex WRITE setSelectedIndex NOTIFY selectedIndexChanged)
++    Q_PROPERTY(int pointerSize READ pointerSize WRITE setPointerSize NOTIFY pointerSizeChanged)
++    Q_PROPERTY(int largestPointerSize READ largestPointerSize CONSTANT)
+     Q_PROPERTY(QString windowsSettingsUri READ windowsSettingsUri CONSTANT)
+ 
+ public:
+@@ -25,6 +27,10 @@
+     CursorSchemesModel *schemesModel() const;
+     int selectedIndex() const;
+     void setSelectedIndex(int index);
++    /// As in Windows Settings: 1 is the normal size
++    int pointerSize() const;
++    void setPointerSize(int size);
++    int largestPointerSize() const;
+     QString windowsSettingsUri() const;
+ 
+     void load() override;
+@@ -33,6 +39,7 @@
+ 
+ Q_SIGNALS:
+     void selectedIndexChanged();
++    void pointerSizeChanged();
+     void showErrorMessage(const QString &message);
+ 
+ private:
+@@ -42,4 +49,6 @@
+     int m_selectedIndex = -1;
+     int m_savedIndex = -1;
+     int m_defaultIndex = -1;
++    int m_pointerSize = 1;
++    int m_savedPointerSize = 1;
+ };
+diff -ruN a/kcms/cursortheme/windows/ui/main.qml b/kcms/cursortheme/windows/ui/main.qml
+--- a/kcms/cursortheme/windows/ui/main.qml	2026-12-31 15:01:28.740738900 +0100
++++ b/kcms/cursortheme/windows/ui/main.qml	2026-12-31 15:01:29.803210200 +0100
+@@ -6,6 +6,8 @@
+ */
+ 
+ import QtQuick
++import QtQuick.Controls as QQC2
++import QtQuick.Layouts
+ import org.kde.kirigami as Kirigami
+ import org.kde.kcmutils as KCM
+ 
+@@ -68,6 +70,33 @@
+         }
+     ]
+ 
++    footer: RowLayout {
++        spacing: Kirigami.Units.largeSpacing
++
++        QQC2.Label {
++            id: sizeLabel
++            // KDE's own text for this page
++            text: i18n("Size: %1", sizeSlider.value)
++        }
++
++        QQC2.Slider {
++            id: sizeSlider
++            Layout.fillWidth: true
++            Layout.maximumWidth: Kirigami.Units.gridUnit * 20
++            Accessible.name: sizeLabel.text
++            from: 1
++            to: kcm.largestPointerSize
++            stepSize: 1
++            snapMode: QQC2.Slider.SnapAlways
++            value: kcm.pointerSize
++            onMoved: kcm.pointerSize = value
++        }
++
++        Item {
++            Layout.fillWidth: true
++        }
++    }
++
+     view.delegate: KCM.GridDelegate {
+         id: delegate
+ 

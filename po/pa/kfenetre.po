@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "ਹੁਣੇ ਚਾਲੂ"
 
+# source: AI 1d46996d
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "ਪੁਆਇੰਟਰ ਦਾ ਆਕਾਰ ਲਾਗੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
+
 # source: AI 80c08214
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

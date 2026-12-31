@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "Уключана зараз"
 
+# source: AI d4f27966
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "Не ўдалося ўжыць памер паказальніка."
+
 # source: AI 85d40b5b
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

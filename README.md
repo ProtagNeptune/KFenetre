@@ -36,7 +36,7 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | More System Settings pages, colors that follow Windows | works; live icons not tested |
 | System monitor widgets | the processor works; memory, disks and network not tested |
 | Shortcuts that leave Windows its own keys | works |
-| All 105 languages of KDE. Our own texts (about 200) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
+| All 105 languages of KDE. Our own texts (250) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
 | Dolphin: Recycle Bin, junctions, Windows shortcuts, OneDrive files | not tested |
 | Blur, shadows and sliding animations of panels and popups, live window previews, last picture of minimized windows | not tested |
 | KDE app notifications shown by Plasma | not tested |
@@ -61,7 +61,7 @@ The Windows Start menu then has three entries:
 
 ## How it works
 
-Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0094). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
+Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0095). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
 
 The platform-neutral cores and their tests build on any system:
 

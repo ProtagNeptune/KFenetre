@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "Orain piztuta"
 
+# source: AI 6a6edc42
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "Ezin izan da erakuslearen neurria aplikatu."
+
 # source: AI 274744be
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

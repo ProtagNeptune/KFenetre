@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "Đang bật"
 
+# source: AI 00d11e55
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "Không thể áp dụng cỡ con trỏ."
+
 # source: AI 81469021
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"

@@ -1327,6 +1327,11 @@ msgctxt "@option:check Night Light"
 msgid "On now"
 msgstr "Praegu sees"
 
+# source: AI 86af5419
+#: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
+msgid "Could not apply the pointer size."
+msgstr "Kursori suuruse rakendamine nurjus."
+
 # source: AI bf631974
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
