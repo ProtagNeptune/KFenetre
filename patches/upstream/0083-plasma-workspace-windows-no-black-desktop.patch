@@ -1,0 +1,91 @@
+From: KFenetre
+Subject: [PATCH] Windows: show the desktop when it is ready
+
+Just after signing in, the desktop stayed black for up to 15 seconds, until its
+widgets and wallpaper were loaded. Keep the desktop of Explorer visible until
+then.
+
+diff -ruN a/shell/shellcorona.cpp b/shell/shellcorona.cpp
+--- a/shell/shellcorona.cpp	2026-12-31 13:16:07.305167500 +0100
++++ b/shell/shellcorona.cpp	2026-12-31 13:16:19.975918100 +0100
+@@ -43,6 +43,8 @@
+ #include <PlasmaActivities/Consumer>
+ #include <PlasmaActivities/Controller>
+ 
++#include <LayerShellQt/Window>
++
+ #ifndef Q_OS_WIN
+ #include <KWayland/Client/connection_thread.h>
+ #include <KWayland/Client/plasmashell.h>
+@@ -85,6 +87,33 @@
+ 
+ static const int s_configSyncDelay = 10000; // 10 seconds
+ 
++#ifdef Q_OS_WIN
++// The desktop is black until its widgets and wallpaper are loaded, which takes a while just after signing in.
++// Show the desktop of Explorer until then, for half a minute at most.
++static void cloakUntilReady(DesktopView *view)
++{
++    kfenetreCloak(view->winId(), true);
++    auto *timer = new QTimer(view);
++    timer->setInterval(100ms);
++    QObject::connect(timer, &QTimer::timeout, view, [view, timer, checks = 0, ready = 0]() mutable {
++        const Plasma::Containment *containment = view->containment();
++        const QObject *wallpaper = containment ? containment->property("wallpaperGraphicsObject").value<QObject *>() : nullptr;
++        if (containment && containment->isUiReady() && !(wallpaper && wallpaper->property("loading").toBool())) {
++            ++ready; // and the time to draw it
++        } else {
++            ready = 0;
++        }
++        if (++checks < 300 && ready < 3) {
++            return;
++        }
++        kfenetreCloak(view->winId(), false);
++        timer->stop();
++        timer->deleteLater();
++    });
++    timer->start();
++}
++#endif
++
+ Q_DECLARE_METATYPE(QColor)
+ 
+ QDBusArgument &operator<<(QDBusArgument &argument, const QColor &color)
+@@ -1539,6 +1568,9 @@
+ 
+     m_desktopViewForScreen[insertPosition] = view;
+     view->setContainment(containment);
++#ifdef Q_OS_WIN
++    cloakUntilReady(view);
++#endif
+     view->show();
+ 
+     Q_ASSERT(screen == view->screen());
+diff -ruN a/shell/windows/layershell/LayerShellQt/window.h b/shell/windows/layershell/LayerShellQt/window.h
+--- a/shell/windows/layershell/LayerShellQt/window.h	2026-12-31 13:15:41.538929500 +0100
++++ b/shell/windows/layershell/LayerShellQt/window.h	2026-12-31 13:16:07.724649300 +0100
+@@ -36,6 +36,7 @@
+ 
+ void kfenetreApplyLayerZOrder(quintptr winId, int layer);
+ void kfenetrePlaceDesktop(quintptr winId);
++void kfenetreCloak(quintptr winId, bool cloak);
+ void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx, int screenX, int screenY, bool force, KFenetreAppBarState *state);
+ void kfenetreKeepOnTop(quintptr winId);
+ int kfenetreTaskbarInset(int screenX, int screenY, int edge);
+diff -ruN a/shell/windows/layershell/LayerShellQt/zorder_win.cpp b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+--- a/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 13:15:41.515439300 +0100
++++ b/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 13:16:07.725650100 +0100
+@@ -312,6 +312,13 @@
+     }
+ }
+ 
++// A cloaked window counts as shown and is drawn, but cannot be seen.
++void kfenetreCloak(quintptr winId, bool cloak)
++{
++    const BOOL value = cloak;
++    DwmSetWindowAttribute(reinterpret_cast<HWND>(winId), DWMWA_CLOAK, &value, sizeof(value));
++}
++
+ // Maps a layer-shell layer onto Win32 z-order. Background/Bottom sit below every normal window
+ // (so the Plasma desktop never covers other apps, Explorer's taskbar stays usable); Top/Overlay are topmost.
+ void kfenetreApplyLayerZOrder(quintptr winId, int layer)

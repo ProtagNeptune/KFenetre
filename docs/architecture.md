@@ -39,6 +39,7 @@
 | patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
 | patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Not tested |
 | patch 0062 | Follows the Windows theme, see below. Works in the virtual machine |
+| patch 0083 | At the start, the desktop of Explorer stays visible until the one of Plasma is loaded. Not tested |
 | patch 0082 | Without a window in front, and with Windows+D, the desktop of Plasma gets the keyboard, not the hidden desktop of Explorer. A click on the desktop also gives it the keyboard. Not tested |
 | patches 0063 and 0079 | Popups and the menus of the panel get the keyboard and give it back to the program used before. Not tested |
 | patch 0081 and `src/exitguard` | A KDE program really ends when it is closed. Windows ends the D-Bus thread before the libraries, and some of those wait for it. Tested by `test_exitguard` |

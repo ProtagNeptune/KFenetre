@@ -11,6 +11,9 @@ import org.kfenetre.wallpaper as Windows
 WallpaperItem {
     id: root
 
+    // Plasma sets this to false itself when the item is complete, which is too early
+    Component.onCompleted: loading = Qt.binding(() => image.status === Image.Loading)
+
     Windows.WindowsWallpaper {
         id: wallpaper
         window: root.Window.window
