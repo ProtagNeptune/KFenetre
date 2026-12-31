@@ -2,7 +2,7 @@ name: Release
 
 # Builds KFenetre from scratch and publishes it as a release named after the date in Paris, such as 2026.12.31.
 # Every change in main starts one, except when only the documentation changes. It can also be started by hand.
-# A second release on the same day becomes 2026.12.31.1. While one runs, only the newest change waits for the next.
+# A second release on the same day becomes 2026.12.31-1. While one runs, only the newest change waits for the next.
 on:
   push:
     branches: [main]
@@ -31,7 +31,7 @@ jobs:
           day=$(TZ=Europe/Paris date +%Y.%m.%d)
           version=$day
           n=0
-          while grep -qxF "$version" <<< "$tags"; do n=$((n + 1)); version=$day.$n; done
+          while grep -qxF "$version" <<< "$tags"; do n=$((n + 1)); version=$day-$n; done
           echo "version=$version" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
 
   package:

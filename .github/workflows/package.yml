@@ -58,7 +58,7 @@ jobs:
 
       - name: Check the version
         shell: pwsh
-        run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') { throw "The version needs three or four numbers, such as 2026.12.31" }
+        run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+(-\d+)?$') { throw "The version needs to look like 2026.12.31 or 2026.12.31-1" }
 
       # Three things are kept between runs: Craft's downloads, FFmpeg and the compiled files (the last two not for a release).
       # GitHub deletes the oldest ones when all of them together exceed 10 GB, so the first two are only saved when they change.

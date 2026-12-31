@@ -7,7 +7,7 @@ set(KFENETRE_CMAKE_DIR "${CMAKE_CURRENT_LIST_DIR}")
 # The programs with a project of their own use it too, so it is here. .NET shows no name at all without a version.
 # tools/ci-build.ps1 gives the version of the package in the environment.
 set(KFENETRE_VERSION "0.1.0")
-if("$ENV{KFENETRE_VERSION}" MATCHES "^([0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?)")
+if("$ENV{KFENETRE_VERSION}" MATCHES "^([0-9]+\\.[0-9]+\\.[0-9]+(-[0-9]+)?)$")
     set(KFENETRE_VERSION "${CMAKE_MATCH_1}")
 endif()
 if(WIN32)
@@ -22,7 +22,7 @@ function(kfenetre_add_icon target icon name)
     set(KFENETRE_PROGRAM_NAME "${name}")
     set(KFENETRE_PROGRAM_FILE "${target}.exe")
     # Windows wants four numbers. A leading zero, as in 2027.01.05, would make them octal.
-    string(REPLACE "." ";" numbers "${KFENETRE_VERSION}.0")
+    string(REGEX REPLACE "[.-]" ";" numbers "${KFENETRE_VERSION}.0")
     list(SUBLIST numbers 0 4 numbers)
     list(TRANSFORM numbers REPLACE "^0+([0-9])" "\\1")
     list(JOIN numbers "," KFENETRE_VERSION_NUMBERS)
