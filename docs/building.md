@@ -97,7 +97,6 @@ From a build folder:
 
 ```bat
 tools\launch-plasmashell.cmd
-powershell -File tools\replace-mode-trial.ps1
 tools\run-kapp.cmd dolphin.exe
 ```
 
@@ -122,6 +121,6 @@ The session watchdog gives up and returns to Explorer after 3 crashes in 30 seco
 
 ## Logs
 
-`%LOCALAPPDATA%\kfenetre\logs\` has one file per run of plasmashell. Hidden Mode through the script logs to `%LOCALAPPDATA%\kfenetre\replace-trial.log`. `KFENETRE_EXTRA_LOG` adds logging rules. Do not enable `qt.qml*`: it freezes the shell.
+`%LOCALAPPDATA%\kfenetre\logs\` has one file per run of plasmashell. `KFENETRE_EXTRA_LOG` adds logging rules. Do not enable `qt.qml*`: it freezes the shell.
 
 See also [known-issues.md](known-issues.md) and the old [m1-port-log.md](m1-port-log.md).
