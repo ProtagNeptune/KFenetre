@@ -21,19 +21,25 @@ jobs:
     # KDE's Craft binary cache only exists for MSVC 2026 (no msvc2022 cache), so this needs the VS 2026 image.
     runs-on: windows-2025-vs2026
     timeout-minutes: 360
+    env:
+      RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.sources == true }}
+      SCCACHE_DIR: ${{ github.workspace }}\.sccache
     steps:
       - uses: actions/checkout@v7
 
       # Craft needs a lot of room on C:, which starts with less than 30 GB free. None of this is used here.
+      # It takes four minutes, so it goes on in the background during the next steps.
       - name: Free disk space
         shell: pwsh
         run: |
           Get-PSDrive C, D | Format-Table Name, Free
+          @'
           $unused = "C:\Android", "C:\Miniconda", "C:\ghcup", "C:\Julia", "C:\hostedtoolcache\windows\CodeQL", "C:\hostedtoolcache\windows\PyPy",
             "C:\hostedtoolcache\windows\Ruby", "C:\hostedtoolcache\windows\go", "C:\Program Files\MongoDB", "C:\Program Files\PostgreSQL",
             "$HOME\.rustup", "C:\Program Files\dotnet\sdk\*\Sdks\Microsoft.NET.Sdk.Web"
           foreach ($folder in $unused) { Remove-Item -Recurse -Force $folder -ErrorAction SilentlyContinue }
-          Get-PSDrive C, D | Format-Table Name, Free
+          '@ | Set-Content "$env:RUNNER_TEMP\free-space.ps1"
+          Start-Process pwsh -WindowStyle Hidden -ArgumentList "-NoProfile", "-File", "$env:RUNNER_TEMP\free-space.ps1"
 
       - name: Install Inno Setup
         shell: pwsh
@@ -50,16 +56,59 @@ jobs:
           }
           "version=$v" >> $env:GITHUB_OUTPUT
 
-      # Craft's download cache is reusable between runs (the build tree is not: it would exceed the cache limit).
-      - uses: actions/cache@v6
+      # Three things are kept between runs: Craft's downloads, FFmpeg and the compiled files (the last two not for a release).
+      # GitHub deletes the oldest ones when all of them together exceed 10 GB, so the first two are only saved when they change.
+      - uses: actions/cache/restore@v6
+        id: downloads
         with:
           path: C:\CraftRoot\download
-          key: craft-download-${{ hashFiles('patches/upstream/*.patch', 'tools/ci-build.ps1', 'tools/third-party.json') }}
+          key: craft-download-latest
           restore-keys: craft-download-
 
+      - uses: actions/cache/restore@v6
+        id: ffmpeg
+        if: env.RELEASE != 'true'
+        with:
+          path: C:\kfenetre-ffmpeg
+          key: ffmpeg-latest
+          restore-keys: ffmpeg-
+
+      - name: Set up sccache
+        if: env.RELEASE != 'true'
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          variant: sccache
+          key: package
+          max-size: 1G
+
       - name: Build and package
+        id: build
         shell: pwsh
-        run: tools\ci-build.ps1 -Version ${{ steps.v.outputs.version }} -Release:$${{ startsWith(github.ref, 'refs/tags/v') || inputs.sources == true }}
+        run: tools\ci-build.ps1 -Version ${{ steps.v.outputs.version }} -Release:$${{ env.RELEASE }} -FFmpegCache C:\kfenetre-ffmpeg
+
+      # Also after a failure, as FFmpeg is built early
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() && steps.build.outputs.ffmpeg && steps.ffmpeg.outputs.cache-matched-key != format('ffmpeg-{0}', steps.build.outputs.ffmpeg) }}
+        with:
+          path: C:\kfenetre-ffmpeg
+          key: ffmpeg-${{ steps.build.outputs.ffmpeg }}
+
+      - name: Look for new downloads
+        id: new-downloads
+        shell: pwsh
+        run: |
+          $root = "C:\CraftRoot\download"
+          $files = Get-ChildItem $root -Recurse -File | Where-Object { $_.Name -ne "manifest.json" -and $_.FullName -notmatch '\\\.git\\' }
+          $files | ForEach-Object { "$($_.FullName.Substring($root.Length)) $($_.Length)" } | Sort-Object | Set-Content "$env:RUNNER_TEMP\downloads.txt"
+          "key=craft-download-$((Get-FileHash "$env:RUNNER_TEMP\downloads.txt").Hash.Substring(0, 20).ToLower())" >> $env:GITHUB_OUTPUT
+          $files | Group-Object { $_.FullName.Substring($root.Length + 1).Split("\")[0] } |
+            ForEach-Object { "{0}: {1} files, {2:n0} MB" -f $_.Name, $_.Count, (($_.Group | Measure-Object Length -Sum).Sum / 1MB) }
+
+      - uses: actions/cache/save@v6
+        if: steps.new-downloads.outputs.key != steps.downloads.outputs.cache-matched-key
+        with:
+          path: C:\CraftRoot\download
+          key: ${{ steps.new-downloads.outputs.key }}
 
       # Also after a failure of a small part, for tests: the package then lacks that part. A release needs a build without failures.
       - uses: actions/upload-artifact@v7

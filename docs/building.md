@@ -13,6 +13,8 @@ It starts:
 
 The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-v<version>-Installer.exe`. When a build fails, the Craft logs are uploaded and the errors are listed in the run summary.
 
+To save time, a build reuses three things from earlier builds: Craft's downloads, the built FFmpeg, and the compiled files of unchanged code ([sccache](https://github.com/mozilla/sccache), set up by [ccache-action](https://github.com/hendrikmuhs/ccache-action)). A release build, or one with the source archive, uses only the downloads and compiles the rest from scratch. GitHub deletes caches that nobody used for a week, and the oldest ones above 10 GB. The next build then takes the full time again.
+
 `.github/workflows/ci.yml` is separate and quick: it builds the platform-neutral cores and runs their tests on Linux, macOS and Windows.
 
 ## What `tools/ci-build.ps1` does

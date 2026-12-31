@@ -11,8 +11,10 @@ param(
     [string]$FrameworksTarget = "6.33.0",
     # "fail" stops the build when a shipped file or component has no known license, "warn" only lists it
     [ValidateSet("off", "warn", "fail")][string]$LicenseCheck = "warn",
-    # A package to publish: collect all license texts, however long the downloads take
-    [switch]$Release
+    # A package to publish: collect all license texts, however long the downloads take, and compile everything from scratch
+    [switch]$Release,
+    # Folder that keeps the built FFmpeg for the next build
+    [string]$FFmpegCache = ""
 )
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
@@ -46,7 +48,17 @@ $settings = "$CraftRoot\etc\CraftSettings.ini"
 (Get-Content $settings) -replace '^#?\s*BuildType\s*=.*', 'BuildType = RelWithDebInfo' | Set-Content $settings
 # craftenv.ps1 starts with `cls`, which throws "The handle is invalid" without a console (CI)
 Set-Alias -Name cls -Value Out-Null -Force -Option AllScope -Scope Global
+$sccache = (Get-Command sccache -ErrorAction SilentlyContinue).Source
 . "$CraftRoot\craft\craftenv.ps1" *> $null
+
+# Test builds only compile the files that changed. A release is always compiled from scratch.
+if (-not $Release -and $sccache) {
+    $env:KFENETRE_SCCACHE = $sccache
+    $env:SCCACHE_IGNORE_SERVER_IO_ERROR = "1" # then just compile the file
+    $env:SCCACHE_IDLE_TIMEOUT = "0"           # the statistics at the end cover the whole build
+    $env:CMAKE_TOOLCHAIN_FILE = "$repo\tools\ci-toolchain.cmake"
+    Write-Host "compiler cache: $sccache"
+}
 
 # While KDE rebuilds its binary cache, its list of packages is missing or incomplete. Fill the gaps with the packages that the
 # last successful build left in the download cache
@@ -176,6 +188,8 @@ function Build-OrNote($b) {
 $early = $builds | Select-Object -First 2
 $later = $builds | Select-Object -Skip 2
 foreach ($b in $early) { Build-Patched $b }
+# Shows early in the log whether the compiler cache works
+if ($env:KFENETRE_SCCACHE) { & $sccache --show-stats }
 
 # KDE's prebuilt FFmpeg is configured with --enable-nonfree, so its licence forbids redistribution. blueprint-edits.patch
 # drops that option (OpenSSL >= 3 only needs --enable-version3); build it here, before anything pulls in the cached binary.
@@ -191,7 +205,37 @@ function Assert-FFmpegLicense {
 }
 Step "Build FFmpeg without nonfree code"
 Invoke-Craft --install-deps libs/ffmpeg
-Invoke-Craft --no-cache libs/ffmpeg
+# It takes over ten minutes and rarely changes, so test builds use the one from an earlier build (-FFmpegCache). The name of its
+# folder depends on our edits, on the recipes of FFmpeg and of the libraries it uses, and on the compiler.
+$kept = $null
+if ($FFmpegCache -and -not $Release) {
+    $recipes = @("libs/ffmpeg") + @([regex]::Matches([IO.File]::ReadAllText("$bp\libs\ffmpeg\ffmpeg.py"), 'Dependencies\["(libs/[^"]+)"\]') | ForEach-Object { $_.Groups[1].Value })
+    $parts = @($Abi, (Get-FileHash "$repo\craft\blueprints\blueprint-edits.patch").Hash)
+    foreach ($r in $recipes | Sort-Object -Unique) {
+        $tree = git -C $bp rev-parse "HEAD:$r"
+        if ($LASTEXITCODE) { throw "the recipe $r was not found" }
+        $parts += "$r $tree"
+    }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $key = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($parts -join "`n"))[0..9] | ForEach-Object { $_.ToString("x2") })
+    $kept = "$FFmpegCache\$key"
+    if ($env:GITHUB_OUTPUT) { "ffmpeg=$key" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT }
+}
+$ffmpegBuild = "$CraftRoot\build\libs\ffmpeg"
+if ($kept -and (Test-Path "$kept\image-*")) {
+    Write-Host "using the FFmpeg of an earlier build: $kept"
+    New-Item -ItemType Directory -Force $ffmpegBuild | Out-Null
+    Copy-Item -Recurse -Force "$kept\image-*" $ffmpegBuild
+    Invoke-Craft --qmerge libs/ffmpeg
+} else {
+    Invoke-Craft --no-cache libs/ffmpeg
+    if ($kept) {
+        if (Test-Path $FFmpegCache) { Move-Item $FFmpegCache "$FFmpegCache-old" } # keep only the new one
+        New-Item -ItemType Directory -Force $kept | Out-Null
+        Copy-Item -Recurse -Force "$ffmpegBuild\image-*" $kept
+        if (-not (Test-Path "$kept\image-*")) { throw "the folder with the built FFmpeg was not found" }
+    }
+}
 Assert-FFmpegLicense
 EndStep
 
@@ -388,6 +432,7 @@ $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
 if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
 & $iscc "/DStage=$stage" "/DVersion=$Version" "/O$out" "$repo\installer\kfenetre.iss"
 if ($LASTEXITCODE) { throw "Inno Setup failed" }
+Write-Host ("{0:n1} GB free on the disk" -f ((Get-Item $CraftRoot).PSDrive.Free / 1GB))
 if ($script:failed) { throw "failed: $($script:failed -join ', '). The errors are above" }
 EndStep
 } catch {
