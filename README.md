@@ -7,7 +7,7 @@ It is early software. Try it in a virtual machine first.
 ## Modes
 
 - **Hybrid Mode:** Explorer's taskbar stays. Plasma adds its desktop, and its panel at the opposite edge of the screen.
-- **Hidden Mode:** Plasma's panel takes the place of Explorer's taskbar, which is hidden while Plasma runs and comes back when it ends. Nothing is changed for good.
+- **Hidden Mode:** Plasma's panel takes the place of Explorer's taskbar, which is hidden as soon as the panel is there and comes back when Plasma ends. Nothing is changed for good.
 
 The panel follows when you change the mode or move the Windows taskbar. Once you move it to another edge yourself, it stays there. If you put both at the same edge, the panel sits next to the taskbar.
 
@@ -54,6 +54,8 @@ See [docs/known-issues.md](docs/known-issues.md).
 There is no public release yet. CI produces a zip and an installer: see [docs/building.md](docs/building.md). The installer works per user and needs no administrator rights.
 
 The installer asks which mode to use. Hidden Mode is the default. It can also download and install the latest [UniGetUI](https://github.com/Devolutions/UniGetUI) as the app store of the panel, if you tick that box. The installer of UniGetUI may ask for administrator rights to install the Visual C++ package of Microsoft. UniGetUI is not part of KFenetre and has its own entry in the list of installed programs. Without it, the panel has the Microsoft Store.
+
+The last page has a box to start KFenetre at once.
 
 The Windows Start menu then has three entries:
 

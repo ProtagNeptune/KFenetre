@@ -90,6 +90,8 @@ Name: "{userprograms}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetr
 Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: AppSyncExists
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\gen-start-menu-apps.ps1"""; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: not AppSyncExists
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On"; Flags: runhidden; Tasks: autostart
+; a box on the last page, with the text of Inno Setup in the language of the user
+Filename: "{app}\runtime\bin\kfenetre-session.exe"; Description: "{cm:LaunchProgram,KFenetre}"; WorkingDir: "{app}"; Flags: postinstall nowait skipifsilent
 
 [Code]
 const
