@@ -301,5 +301,7 @@ DWORD run(const std::wstring &id)
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR arguments, int)
 {
-    return int(run(arguments ? arguments : L""));
+    const DWORD result = run(arguments ? arguments : L"");
+    AllowSetForegroundWindow(ASFW_ANY); // the window of the user who asked comes back to the front
+    return int(result);
 }

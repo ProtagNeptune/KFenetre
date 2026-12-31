@@ -9,8 +9,8 @@ like removing an account. Error messages come from Windows, in its language.
 Needs src/core/accountsclient_win.h of KFenetre in a folder kfenetre/ (tools/ci-build.ps1 copies it).
 
 diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_win.cpp
---- a/kcms/users/windows/kcmusers_win.cpp	2026-12-31 15:09:48.395742000 +0100
-+++ b/kcms/users/windows/kcmusers_win.cpp	2026-12-31 15:09:48.990985300 +0100
+--- a/kcms/users/windows/kcmusers_win.cpp	2026-12-31 21:29:02.137213200 +0100
++++ b/kcms/users/windows/kcmusers_win.cpp	2026-12-31 21:29:14.273359600 +0100
 @@ -4,11 +4,14 @@
  */
  
@@ -159,9 +159,21 @@ diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_wi
              {QStringLiteral("provider"), provider},
              {QStringLiteral("picture"), icon},
              {QStringLiteral("current"), isCurrent},
-@@ -311,8 +382,13 @@
+@@ -304,15 +375,21 @@
+             auto provider = connected && connected->usri24_internet_identity
+                 ? QString::fromWCharArray(connected->usri24_internet_provider_name)
+                 : QString{};
+-            if (isCurrent && !profile.displayName.isEmpty()) {
+-                displayName = profile.displayName;
+-            }
+             if (isCurrent && provider.isEmpty()) {
                  provider = profile.provider;
              }
++            const bool local = connected ? !connected->usri24_internet_identity : !isMicrosoftAccount(provider);
++            // The profile keeps the old name of a local account until the next sign-in
++            if (isCurrent && !local && !profile.displayName.isEmpty()) {
++                displayName = profile.displayName;
++            }
              const auto picture = isCurrent && !profile.picture.isEmpty() ? profile.picture : publicPicture(sid, pictureDirectory);
 -            const auto type = isCurrent ? currentAccountType(current, adminSid) : accountType(account, adminName);
 -            appendUser(account, displayName, type, provider, picture, isCurrent);
@@ -170,12 +182,11 @@ diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_wi
 +            if (type == AccountType::Unknown && isCurrent) {
 +                type = currentAccountType(current, adminSid);
 +            }
-+            const bool local = connected ? !connected->usri24_internet_identity : !isMicrosoftAccount(provider);
 +            appendUser(account, displayName, type, provider, picture, isCurrent, sidText(sid), local);
          }
      } while (status == ERROR_MORE_DATA);
  
-@@ -325,7 +401,7 @@
+@@ -325,7 +402,7 @@
              const QString displayAccount = domain.isEmpty() ? account : domain + u'\\' + account;
              const auto provider = profile.provider.isEmpty() ? domain : profile.provider;
              const auto picture = profile.picture.isEmpty() ? publicPicture(current.sid(), pictureDirectory) : profile.picture;
@@ -184,7 +195,7 @@ diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_wi
          }
      }
      return result;
-@@ -338,12 +414,23 @@
+@@ -338,12 +415,23 @@
      Q_PROPERTY(QVariantList users READ users NOTIFY usersChanged)
      Q_PROPERTY(bool partial READ partial NOTIFY usersChanged)
      Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
@@ -208,7 +219,7 @@ diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_wi
          connect(&m_read, &QFutureWatcher<UsersResult>::finished, this, [this] {
              m_result = m_read.result();
              if (m_refreshPending) {
-@@ -373,6 +460,50 @@
+@@ -373,6 +461,50 @@
          refresh();
      }
  
@@ -259,7 +270,7 @@ diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_wi
      QVariantList users() const
      {
          return m_result.users;
-@@ -391,8 +522,23 @@
+@@ -391,8 +523,23 @@
  Q_SIGNALS:
      void usersChanged();
      void busyChanged();
@@ -284,8 +295,8 @@ diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_wi
      UsersResult m_result;
      bool m_busy = false;
 diff -ruN a/kcms/users/windows/ui/main.qml b/kcms/users/windows/ui/main.qml
---- a/kcms/users/windows/ui/main.qml	2026-12-31 15:09:48.501971000 +0100
-+++ b/kcms/users/windows/ui/main.qml	2026-12-31 15:10:23.173808200 +0100
+--- a/kcms/users/windows/ui/main.qml	2026-12-31 21:29:02.152019600 +0100
++++ b/kcms/users/windows/ui/main.qml	2026-12-31 21:29:01.927022000 +0100
 @@ -29,10 +29,302 @@
          }
      }

@@ -193,6 +193,10 @@ inline DWORD changeAccounts(HWND window, const std::wstring &program, const Acco
     if (WaitForSingleObject(process.get(), 60000) != WAIT_OBJECT_0) {
         return ERROR_TIMEOUT;
     }
+    // After its question, Windows may activate the window behind ours. The helper has allowed this.
+    if (window && GetForegroundWindow() != window) {
+        SetForegroundWindow(window);
+    }
     return GetExitCodeProcess(process.get(), &code) ? code : GetLastError();
 }
 }
