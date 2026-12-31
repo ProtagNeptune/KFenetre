@@ -1,2 +1,22 @@
 // Icon of the program (ID 1: Windows uses the first icon for Explorer and the taskbar).
 1 ICON "@KFENETRE_ICON_PATH@"
+
+// What Windows shows for the program (0x409 1200: English, Unicode)
+1 VERSIONINFO
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "@KFENETRE_PROGRAM_NAME@"
+            VALUE "OriginalFilename", "@KFENETRE_PROGRAM_FILE@"
+            VALUE "ProductName", "KFenetre"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

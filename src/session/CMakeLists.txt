@@ -15,7 +15,7 @@ if(WIN32 AND KFENETRE_BUILD_EXPLORER)
     target_link_libraries(kfenetre-session PRIVATE KFenetre::SessionCore KFenetre::Core KFenetre::Explorer user32 shell32 advapi32)
     target_compile_definitions(kfenetre-session PRIVATE UNICODE _UNICODE)
     kfenetre_target_defaults(kfenetre-session)
-    kfenetre_add_icon(kfenetre-session "${PROJECT_SOURCE_DIR}/assets/kfenetre.ico")
+    kfenetre_add_icon(kfenetre-session "${PROJECT_SOURCE_DIR}/assets/kfenetre.ico" "KFenetre")
     install(TARGETS kfenetre-session RUNTIME DESTINATION bin)
     # The texts of its message boxes in all languages (made by tools/update-translations.py), read with plain Win32 calls
     install(FILES "${PROJECT_SOURCE_DIR}/po/session-messages.txt" DESTINATION bin/data/kfenetre)

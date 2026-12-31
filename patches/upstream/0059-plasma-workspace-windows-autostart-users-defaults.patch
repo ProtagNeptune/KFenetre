@@ -1890,7 +1890,7 @@ index 0000000..2ecd261
 +        if (isCurrent) {
 +            foundCurrent = true;
 +        }
-+        if (!name.isEmpty() && name.compare(account, Qt::CaseInsensitive) == 0) {
++        if (name == account) {
 +            name.clear();
 +        }
 +        const QVariantMap row{

@@ -15,7 +15,7 @@ add_executable(kfenetre-options WIN32
     options.qrc
 )
 # the icon of the .exe (Explorer, Start Menu, taskbar); the window icon is in options.qrc
-kfenetre_add_icon(kfenetre-options "${CMAKE_CURRENT_SOURCE_DIR}/../../assets/kfenetre-options.ico")
+kfenetre_add_icon(kfenetre-options "${CMAKE_CURRENT_SOURCE_DIR}/../../assets/kfenetre-options.ico" "KFenetre options")
 target_include_directories(kfenetre-options PRIVATE ../core)
 target_compile_definitions(kfenetre-options PRIVATE UNICODE _UNICODE NOMINMAX QT_NO_KEYWORDS "TRANSLATION_DOMAIN=\"kfenetre\"")
 target_link_libraries(kfenetre-options PRIVATE Qt6::Core Qt6::Gui Qt6::Widgets KF6::I18n user32)
