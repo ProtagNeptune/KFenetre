@@ -26,8 +26,8 @@ namespace
 const GUID kEfficiency = {0x961cc777, 0x2547, 0x4f9d, {0x81, 0x74, 0x7d, 0x86, 0x18, 0x1b, 0x8a, 0x7a}};
 const GUID kBalanced = {0x00000000, 0x0000, 0x0000, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}};
 const GUID kPerformance = {0xded574b5, 0x45a0, 0x4f42, {0x87, 0x37, 0x46, 0x34, 0x5c, 0x09, 0xc2, 0x38}};
-// "Better battery" of Windows 10, which some PCs still report
-const GUID kBetterBattery = {0x3af9b8d9, 0x7c97, 0x431d, {0xad, 0x78, 0x34, 0xa8, 0xbf, 0xea, 0x43, 0x9f}};
+// "Better performance" of Windows 10, the middle position of its slider, which some PCs still report
+const GUID kBetterPerformance = {0x3af9b8d9, 0x7c97, 0x431d, {0xad, 0x78, 0x34, 0xa8, 0xbf, 0xea, 0x43, 0x9f}};
 // GUID_DEVICE_BATTERY
 const GUID kBatteryInterface = {0x72631e54, 0x78a4, 0x11d0, {0xbc, 0xf7, 0x00, 0xaa, 0x00, 0xb7, 0xb3, 0x2a}};
 
@@ -189,9 +189,9 @@ void BatteryWorker::refresh()
     GUID overlay{};
     if (api.get && api.set && api.get(&overlay) == ERROR_SUCCESS) {
         state.powerModeAvailable = true;
-        if (IsEqualGUID(overlay, kEfficiency) || IsEqualGUID(overlay, kBetterBattery)) {
+        if (IsEqualGUID(overlay, kEfficiency)) {
             state.powerMode = 0;
-        } else if (IsEqualGUID(overlay, kBalanced)) {
+        } else if (IsEqualGUID(overlay, kBalanced) || IsEqualGUID(overlay, kBetterPerformance)) {
             state.powerMode = 1;
         } else if (IsEqualGUID(overlay, kPerformance)) {
             state.powerMode = 2;

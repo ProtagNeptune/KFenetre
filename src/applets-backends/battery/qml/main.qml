@@ -86,7 +86,7 @@ PlasmoidItem {
         if (battery.hasBattery) {
             return batteryIcon();
         }
-        return battery.keepAwake ? "system-suspend-inhibited-symbolic" : "speedometer";
+        return battery.keepAwake ? "system-suspend-inhibited" : "speedometer";
     }
 
     toolTipMainText: battery.hasBattery ? stateText() : Plasmoid.title

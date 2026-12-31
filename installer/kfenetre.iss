@@ -49,5 +49,7 @@ begin
 end;
 
 [UninstallRun]
+; end a running session first: it would take the stopped shell for a crash and start it again, and it restores the taskbar
+Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "stop"; Flags: runhidden skipifdoesntexist
 ; stop only processes that run from this installation (never another Plasma instance), then make sure Explorer is back
-Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-Process plasmashell,kfenetre-tray,kfenetre-globalaccel,kfenetre-mprisbridge,dbus-daemon,dolphin,systemsettings -EA 0 | Where-Object {{ $_.Path -and $_.Path.StartsWith('{app}', [StringComparison]::OrdinalIgnoreCase) }} | Stop-Process -Force; if(-not (Get-Process explorer -EA 0)){{ Start-Process explorer }}"""; Flags: runhidden
+Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-Process -EA 0 | Where-Object {{ $_.Path -and $_.Path.StartsWith('{app}\runtime\', [StringComparison]::OrdinalIgnoreCase) }} | Stop-Process -Force; if(-not (Get-Process explorer -EA 0)){{ Start-Process explorer }}"""; Flags: runhidden

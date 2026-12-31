@@ -213,6 +213,7 @@ foreach ($a in "volume", "battery", "network", "bluetooth", "brightness") {
     if (-not $LASTEXITCODE) { cmake --build $build -- -k 0 }
     if (-not $LASTEXITCODE) { cmake --install $build }
     if ($LASTEXITCODE) { Write-Host "::warning::tray widget $a was not built" }
+    elseif (-not (Test-Path "$CraftRoot\plugins\plasma\applets\org.kfenetre.$a.dll")) { Write-Host "::warning::tray widget $a was installed somewhere else" }
 }
 # Only the media widget needs this one: without it, the package is still usable
 cmake -S "$repo\src\mprisbridge" -B "$repo\build\mprisbridge" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"

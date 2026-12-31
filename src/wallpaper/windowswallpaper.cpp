@@ -260,6 +260,10 @@ void WindowsWallpaper::refresh()
     if (!m_window) {
         return;
     }
+    if (!m_window->handle()) {
+        m_refreshTimer.start(); // winId() would create the native window before Plasma has set it up
+        return;
+    }
     if (m_reading) {
         m_readAgain = true;
         return;

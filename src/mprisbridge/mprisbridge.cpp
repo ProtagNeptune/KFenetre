@@ -207,19 +207,23 @@ void MprisBridge::workerLoop()
             g.lock();
         }
     }
+    manager = nullptr; // release it while COM is still there
     winrt::uninit_apartment();
 }
 
 void MprisBridge::apply(const QList<MediaSessionState> &sessions)
 {
     QSet<QString> present;
-    int number = 0;
+    // Never used twice: the number names the bus connection, and two players must not share one.
+    static int number = 0;
     for (const MediaSessionState &st : sessions) {
+        if (present.contains(st.id))
+            continue; // a second session of the same app: command() also takes the first one
         present.insert(st.id);
         if (MprisPlayer *p = m_players.value(st.id))
             p->update(st);
         else
-            m_players.insert(st.id, new MprisPlayer(this, st, ++number + int(m_players.size())));
+            m_players.insert(st.id, new MprisPlayer(this, st, ++number));
     }
     for (auto it = m_players.begin(); it != m_players.end();) {
         if (!present.contains(it.key())) {

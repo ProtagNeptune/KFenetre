@@ -595,6 +595,8 @@ void VolumeWorker::setPercent(int kind, const QString &id, int percent)
         volume->SetMasterVolumeLevelScalar(level, nullptr);
         volume->SetMute(percent <= 0 ? TRUE : FALSE, nullptr);
     }
+    // Always answer, so that the slider and the switch show the real state even if Windows refused.
+    d->sent = false;
     scheduleRefresh();
 }
 
@@ -608,6 +610,8 @@ void VolumeWorker::setMuted(int kind, const QString &id, bool muted)
     } else if (const ComPtr<IAudioEndpointVolume> volume = d->endpoints.value(id).volume) {
         volume->SetMute(mute, nullptr);
     }
+    // Always answer, so that the slider and the switch show the real state even if Windows refused.
+    d->sent = false;
     scheduleRefresh();
 }
 
