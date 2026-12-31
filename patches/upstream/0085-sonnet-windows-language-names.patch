@@ -1,0 +1,42 @@
+From: KFenetre
+Subject: [PATCH] Windows spell checker: use the language names that Sonnet expects
+
+The default language, for example fr_FR, was never found, because Windows calls
+it fr-FR. KDE programs then checked no spelling at all, and the settings page
+listed a language many times under the same country.
+
+diff -ruN a/src/plugins/ispellchecker/ispellcheckerclient.cpp b/src/plugins/ispellchecker/ispellcheckerclient.cpp
+--- a/src/plugins/ispellchecker/ispellcheckerclient.cpp	2026-12-31 13:19:26.919034300 +0100
++++ b/src/plugins/ispellchecker/ispellcheckerclient.cpp	2026-12-31 13:19:27.611376500 +0100
+@@ -10,6 +10,13 @@
+ 
+ using namespace Sonnet;
+ 
++// Windows writes fr-FR. Sonnet expects fr_FR, takes what follows a "-" for a variant of the dictionary, and looks
++// for the name of the locale in the list to find the default language.
++static QString languageCode(QString windowsName)
++{
++    return windowsName.replace(QLatin1Char('-'), QLatin1Char('_'));
++}
++
+ ISpellCheckerClient::ISpellCheckerClient(QObject *parent)
+     : Client(parent)
+ {
+@@ -31,7 +38,7 @@
+                 if (S_OK == hr) {
+                     ISpellChecker *spellChecker = nullptr;
+                     if (SUCCEEDED(spellCheckerFactory->CreateSpellChecker(string, &spellChecker)) && spellChecker) {
+-                        m_languages.insert(QString::fromWCharArray(string), spellChecker);
++                        m_languages.insert(languageCode(QString::fromWCharArray(string)), spellChecker);
+                     }
+                     CoTaskMemFree(string);
+                 }
+@@ -51,7 +58,7 @@
+ {
+     // create requested spellchecker if we know the language
+     qCDebug(SONNET_ISPELLCHECKER) << " SpellerPlugin *ISpellCheckerClient::createSpeller(const QString &language) ;" << language;
+-    const auto it = m_languages.find(language);
++    const auto it = m_languages.find(languageCode(language));
+     if (it != m_languages.end()) {
+         return new ISpellCheckerDict(it.value(), language);
+     }

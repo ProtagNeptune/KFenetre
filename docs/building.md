@@ -33,6 +33,7 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `kstatusnotifieritem` | 0012 |
 | `kiconthemes` | 0076 |
 | `kpackage` | 0077 |
+| `sonnet` | 0085 |
 | `libplasma` | 0002, 0009, 0020, 0028, 0057, 0063, 0074 |
 | `kwindowsystem` | 0019, 0056, 0069 |
 | `knotifications` | 0027, 0049 |
