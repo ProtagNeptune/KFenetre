@@ -4,12 +4,13 @@
 //   kfenetre-toastmirror            run until the session ends or the setting is turned off
 //   kfenetre-toastmirror --status   only report through the exit code whether Windows gives access (toastconfig_win.h)
 
-#include "toastconfig_win.h"
 #include "toastmirror.h"
 
 #include <QCoreApplication>
 #include <QDBusConnection>
 
+// After all Qt headers, see toastmirror.cpp
+#include "toastconfig_win.h"
 #include <windows.h>
 #include <werapi.h>
 

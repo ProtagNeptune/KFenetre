@@ -2,7 +2,6 @@
 // See toastmirror.h for the origin and the privacy rules.
 #include "toastmirror.h"
 
-#include "toastconfig_win.h"
 #include "toastrules.h"
 
 #include <KLocalizedString>
@@ -21,6 +20,8 @@
 #include <QTimer>
 #include <QVariantMap>
 
+// After all Qt headers: Qt D-Bus removes the macro "interface", which the headers of COM need
+#include "toastconfig_win.h"
 #include <windows.h>
 #include <unknwn.h>
 #include <shlobj.h>
