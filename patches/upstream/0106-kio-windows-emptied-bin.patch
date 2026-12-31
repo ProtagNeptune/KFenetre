@@ -1,0 +1,25 @@
+From: KFenetre
+Subject: [PATCH] Windows: show that the Recycle Bin was emptied
+
+Dolphin still listed the old items after "Empty Trash", and its bin still looked full, until the next visit.
+
+diff -ruN a/src/kioworkers/trash/kio_trash_win.cpp b/src/kioworkers/trash/kio_trash_win.cpp
+--- a/src/kioworkers/trash/kio_trash_win.cpp	2026-12-31 23:42:48.205910400 +0100
++++ b/src/kioworkers/trash/kio_trash_win.cpp	2026-12-31 23:42:48.614621200 +0100
+@@ -22,6 +22,7 @@
+ #include <QTimeZone>
+ 
+ #include <KConfigGroup>
++#include <KDirNotify>
+ #include <KLocalizedString>
+ 
+ #include <sddl.h>
+@@ -482,6 +483,8 @@
+             }
+         }
+         updateRecycleBin();
++        // Nothing watches the bin here, so programs that show it have to be told to read it again.
++        org::kde::KDirNotify::emitFilesAdded(QUrl(QStringLiteral("trash:/")));
+         if (!emptied) {
+             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_DELETE, QStringLiteral("trash:/"));
+         }

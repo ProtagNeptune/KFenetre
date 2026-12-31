@@ -1,0 +1,44 @@
+From: KFenetre
+Subject: [PATCH] Windows: notice moved and maximized windows
+
+A floating panel covered the top of a window that was maximized, and stayed there until another window opened.
+"Dodge windows" had the same problem.
+
+diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
+--- a/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 23:45:06.018142200 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 23:45:06.399835200 +0100
+@@ -651,6 +651,7 @@
+         flashing.removeAll(hwnd);
+         identities.remove(hwnd);
+         lastActivated.remove(hwnd);
++        places.remove(hwnd);
+         if (active == hwnd) {
+             active = nullptr;
+         }
+@@ -810,6 +811,18 @@
+             for (HWND hwnd : all) {
+                 if (!IsWindowVisible(hwnd)) {
+                     remove(hwnd);
++                    continue;
++                }
++                // The shell hook does not tell either when a window is moved or maximized. Panels need it to float, to
++                // sit at the edge or to get out of the way. An event hook for it would also run for each mouse move.
++                RECT r{};
++                if (!IsIconic(hwnd) && GetWindowRect(hwnd, &r)) {
++                    const QRect place(r.left, r.top, r.right - r.left, r.bottom - r.top);
++                    QRect &known = places[hwnd];
++                    if (known != place) {
++                        known = place;
++                        changed(hwnd, {AbstractTasksModel::Geometry, AbstractTasksModel::ScreenGeometry, AbstractTasksModel::IsMaximized});
++                    }
+                 }
+             }
+             HWND fg = GetForegroundWindow();
+@@ -857,6 +870,7 @@
+     QList<HWND> windows;
+     QList<HWND> flashing;
+     QHash<HWND, QDateTime> lastActivated;
++    QHash<HWND, QRect> places; // where each window was at the last look, in real pixels
+     QHash<HWND, WindowIdentity> identities;
+     HWINEVENTHOOK cloakHook = nullptr;
+     static inline Private *self = nullptr; // for cloakProc
