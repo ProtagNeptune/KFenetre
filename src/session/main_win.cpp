@@ -21,6 +21,7 @@
 #include <chrono>
 #include <cstdarg>
 #include <cstdio>
+#include <cstdlib>
 #include <initializer_list>
 #include <iterator>
 #include <string>
@@ -260,6 +261,34 @@ bool restoreRequested(const std::wstring &flag)
     return fileExists(flag);
 }
 
+/// Reads the AppBar state that a hide-mode session wrote. False if there is no usable file.
+bool readTaskbarState(const std::wstring &path, unsigned *state)
+{
+    FILE *f = nullptr;
+    if (_wfopen_s(&f, path.c_str(), L"r") != 0 || !f) {
+        return false;
+    }
+    char line[32] = {};
+    const bool got = std::fgets(line, static_cast<int>(sizeof(line)), f) != nullptr;
+    std::fclose(f);
+    if (!got || line[0] < '0' || line[0] > '9') {
+        return false;
+    }
+    *state = static_cast<unsigned>(std::strtoul(line, nullptr, 10)) & 3u; // bit0 auto-hide, bit1 always-on-top
+    return true;
+}
+
+bool writeTaskbarState(const std::wstring &path, unsigned state)
+{
+    FILE *f = nullptr;
+    if (_wfopen_s(&f, path.c_str(), L"w") != 0 || !f) {
+        return false;
+    }
+    std::fprintf(f, "%u\n", state);
+    std::fclose(f);
+    return true;
+}
+
 } // namespace
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
@@ -308,12 +337,27 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 
     kfenetre::explorer::TaskbarHider hider;
     const std::wstring stateFile = state + L"\\taskbar-state.txt"; // lets kfenetre-ctl restore the right AppBar state
+    // The file is still there when an earlier session was killed, or the PC lost power, while the taskbars were
+    // hidden. Auto-hide is then still switched on, so the state in the file is the user's own and the current
+    // state is not.
+    unsigned leftState = 0;
+    const bool haveLeftState = readTaskbarState(stateFile, &leftState);
+    bool stateSaved = false;
     if (hide) {
-        hider.hide();
-        if (FILE *f = nullptr; _wfopen_s(&f, stateFile.c_str(), L"w") == 0 && f) {
-            std::fprintf(f, "%u\n", hider.originalState());
-            std::fclose(f);
+        if (haveLeftState) {
+            logf("taking the user's taskbar state (%u) from an earlier session that did not restore it", leftState);
+            hider.hide(leftState);
+        } else {
+            hider.hide();
         }
+        if (hider.stateKnown()) {
+            stateSaved = writeTaskbarState(stateFile, hider.originalState());
+        }
+    } else if (haveLeftState && kfenetre::explorer::explorerRunning()) {
+        logf("restoring the taskbar state (%u) that an earlier hide-mode session left behind", leftState);
+        kfenetre::explorer::TaskbarHider::applyAppBarState(leftState);
+        kfenetre::explorer::TaskbarHider::showAll();
+        DeleteFileW(stateFile.c_str());
     }
 
     WatchdogPolicy policy(opts.maxCrashes, std::chrono::seconds(opts.windowSeconds));
@@ -358,7 +402,10 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                 GetExitCodeProcess(shell.process, &code);
                 break;
             }
-            hider.tick();
+            hider.tick(); // also hides the taskbar of a screen that was added meanwhile
+            if (hide && !stateSaved && hider.stateKnown()) {
+                stateSaved = writeTaskbarState(stateFile, hider.originalState()); // Explorer started after us
+            }
         }
         if (stop) {
             shell.stopShell();
@@ -383,6 +430,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     }
 
     logf("ending session: %s", reason);
+    const bool userStateKnown = hider.stateKnown();
+    const unsigned userState = hider.originalState();
+    const bool explorerWasRunning = kfenetre::explorer::explorerRunning();
     if (emergency) {
         hider.forceRestore();
     } else {
@@ -390,8 +440,22 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     }
     const bool explorerOk = kfenetre::explorer::ensureExplorerRunning();
     logf("explorer %s", explorerOk ? "running" : "NOT running");
+    if (hide && explorerOk && !explorerWasRunning) {
+        // Explorer had to be started: it read "auto-hide" from its settings, and the restore above had no
+        // taskbar to talk to. Its taskbars, one per screen, are new windows too.
+        if (userStateKnown) {
+            kfenetre::explorer::TaskbarHider::applyAppBarState(userState);
+        }
+        kfenetre::explorer::TaskbarHider::showAll();
+    }
     DeleteFileW(flag.c_str());
-    DeleteFileW(stateFile.c_str());
+    if (hide) {
+        if (explorerOk) {
+            DeleteFileW(stateFile.c_str());
+        } else if (userStateKnown) {
+            logf("keeping taskbar-state.txt: the user's taskbar state could not be given back to Explorer");
+        }
+    }
     if (hotkey) {
         UnregisterHotKey(nullptr, kHotkeyId);
     }

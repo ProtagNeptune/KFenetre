@@ -51,6 +51,7 @@ constexpr WPARAM kWindowCreated = 1;
 constexpr WPARAM kWindowDestroyed = 2;
 constexpr WPARAM kWindowActivated = 4;
 constexpr WPARAM kRedraw = 6;
+constexpr WPARAM kMonitorChanged = 16; // HSHELL_MONITORCHANGED: the window went to another screen
 constexpr WPARAM kRudeAppActivated = 0x8004;
 constexpr WPARAM kFlash = 0x8006;
 
@@ -539,7 +540,8 @@ public:
         if (old && old != hwnd) {
             changed(old, {AbstractTasksModel::IsActive});
         }
-        QList<int> roles{AbstractTasksModel::IsActive, AbstractTasksModel::LastActivated};
+        // The screen too: a window that was moved to another screen is the active one at that moment.
+        QList<int> roles{AbstractTasksModel::IsActive, AbstractTasksModel::LastActivated, AbstractTasksModel::ScreenGeometry};
         if (flashing.removeAll(hwnd)) {
             roles.append(AbstractTasksModel::IsDemandingAttention);
         }
@@ -576,6 +578,10 @@ public:
                 add(hwnd);
             }
             changed(hwnd, {Qt::DisplayRole, AbstractTasksModel::IsMinimized, AbstractTasksModel::IsMaximized});
+            break;
+        case kMonitorChanged:
+            // "Only show tasks from the current screen" filters on this.
+            changed(hwnd, {AbstractTasksModel::Geometry, AbstractTasksModel::ScreenGeometry});
             break;
         case kFlash:
             add(hwnd);
@@ -840,11 +846,20 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
         return GetWindowRect(hwnd, &r) ? QRect(r.left, r.top, r.right - r.left, r.bottom - r.top) : QRect();
     }
     case ScreenGeometry: {
-        RECT r;
-        if (GetWindowRect(hwnd, &r)) {
-            const QPoint center((r.left + r.right) / 2, (r.top + r.bottom) / 2);
-            if (QScreen *screen = QGuiApplication::screenAt(center)) {
-                return screen->geometry();
+        // The monitor comes from Windows: for a minimized window it is the one the window was on before
+        // (its own rectangle is then far outside every screen), and a maximized window belongs to one screen
+        // although its frame reaches into the next. Qt keeps the top-left corner of each screen in physical
+        // pixels, also when the screens have different scale factors, so that corner finds the QScreen. A
+        // window position cannot be given to QGuiApplication::screenAt(): that wants Qt's scaled coordinates.
+        MONITORINFO mi{};
+        mi.cbSize = sizeof(mi);
+        if (GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mi)) {
+            const QPoint corner(mi.rcMonitor.left, mi.rcMonitor.top);
+            const auto screens = QGuiApplication::screens();
+            for (const QScreen *screen : screens) {
+                if (screen->geometry().topLeft() == corner) {
+                    return screen->geometry();
+                }
             }
         }
         return QRect();

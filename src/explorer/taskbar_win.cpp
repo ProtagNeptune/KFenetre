@@ -14,7 +14,11 @@ namespace kfenetre::explorer
 namespace
 {
 constexpr wchar_t kOwnTrayTitle[] = L"KFenetreTray";
+/// tick() runs every 500 ms: wait this many ticks before talking to a taskbar that has just appeared,
+/// so that Explorer has finished starting.
+constexpr int kNewTaskbarTicks = 6;
 
+/// Shell_TrayWnd is the taskbar of the main screen, Shell_SecondaryTrayWnd the one of every other screen.
 template<typename F>
 void eachExplorerTaskbar(F &&f)
 {
@@ -52,9 +56,13 @@ unsigned appBarState()
 
 void setAppBarState(unsigned state)
 {
+    HWND taskbar = primaryExplorerTaskbar();
+    if (!taskbar) {
+        return; // no Explorer taskbar: nothing would receive the state
+    }
     APPBARDATA abd{};
     abd.cbSize = sizeof(abd);
-    abd.hWnd = primaryExplorerTaskbar();
+    abd.hWnd = taskbar;
     abd.lParam = static_cast<LPARAM>(state);
     SHAppBarMessage(ABM_SETSTATE, &abd);
 }
@@ -62,17 +70,55 @@ void setAppBarState(unsigned state)
 
 void TaskbarHider::applyAppBarState(unsigned state)
 {
+    // Hiding only ever adds auto-hide. If it is off now, the taskbar was already put back (or the user
+    // changed the setting since): a state saved earlier is out of date and must not overwrite that.
+    if (!primaryExplorerTaskbar() || !(appBarState() & ABS_AUTOHIDE)) {
+        return;
+    }
     setAppBarState(state);
+}
+
+void TaskbarHider::showAll()
+{
+    eachExplorerTaskbar([](HWND h) {
+        ShowWindow(h, SW_SHOWNA);
+    });
+}
+
+void TaskbarHider::applyAutoHide()
+{
+    // The auto-hide state is one setting for the taskbars of all screens; it goes through the main one.
+    HWND taskbar = primaryExplorerTaskbar();
+    if (!taskbar) {
+        return;
+    }
+    if (!m_stateKnown) {
+        m_originalState = appBarState(); // bit0 = auto-hide, bit1 = always-on-top
+        m_stateKnown = true;
+    }
+    setAppBarState(m_originalState | ABS_AUTOHIDE);
+    m_appliedTo = taskbar;
+    m_pendingTicks = 0;
 }
 
 void TaskbarHider::hide()
 {
-    if (!m_hidden) {
-        m_originalState = appBarState(); // bit0 = auto-hide, bit1 = always-on-top
-        m_hidden = true;
-    }
-    setAppBarState(m_originalState | ABS_AUTOHIDE);
+    m_hidden = true;
+    applyAutoHide();
     tick();
+}
+
+void TaskbarHider::hide(unsigned userState)
+{
+    if (!m_hidden) {
+        // Auto-hide is off now: somebody put the taskbar back since, so the saved state is out of date.
+        const bool outdated = primaryExplorerTaskbar() && !(appBarState() & ABS_AUTOHIDE);
+        if (!outdated) {
+            m_originalState = userState;
+            m_stateKnown = true;
+        }
+    }
+    hide();
 }
 
 void TaskbarHider::tick()
@@ -80,11 +126,22 @@ void TaskbarHider::tick()
     if (!m_hidden) {
         return;
     }
+    // Every screen has its own taskbar window, and Explorer makes a new one when a screen is added.
     eachExplorerTaskbar([](HWND h) {
         if (IsWindowVisible(h)) {
             ShowWindow(h, SW_HIDE);
         }
     });
+    // Explorer started late or was restarted: its new taskbar has not been told to auto-hide, so it would
+    // keep its strip of every screen reserved.
+    HWND taskbar = primaryExplorerTaskbar();
+    if (taskbar && taskbar != m_appliedTo) {
+        if (++m_pendingTicks >= kNewTaskbarTicks) {
+            applyAutoHide();
+        }
+    } else {
+        m_pendingTicks = 0;
+    }
 }
 
 void TaskbarHider::restore()
@@ -96,13 +153,14 @@ void TaskbarHider::restore()
 
 void TaskbarHider::forceRestore()
 {
-    if (m_hidden) {
+    if (m_hidden && m_stateKnown) {
         setAppBarState(m_originalState);
     }
-    eachExplorerTaskbar([](HWND h) {
-        ShowWindow(h, SW_SHOWNA);
-    });
+    showAll();
     m_hidden = false;
+    m_stateKnown = false; // m_originalState stays readable for the caller
+    m_appliedTo = nullptr;
+    m_pendingTicks = 0;
 }
 
 bool explorerRunning()

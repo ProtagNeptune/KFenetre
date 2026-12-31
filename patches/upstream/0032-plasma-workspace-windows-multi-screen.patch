@@ -1,0 +1,560 @@
+plasma-workspace: several screens, mixed scale factors and companion mode (Windows)
+
+Traced for a PC with a 1920x1200 main screen at 125 % and two 1080x1920 screens
+at 100 % to its left (negative coordinates).
+
+shell/windows/layershell (AppBar backend of the panel):
+- Reserve the strip on the monitor of the screen Plasma chose for the panel
+  (LayerShellQt::Window::setScreen), found by the top-left corner of the
+  QScreen, which Qt keeps in physical pixels. MonitorFromWindow() gave the
+  monitor the window was on at that moment, which is the old one while a panel
+  moves to another screen.
+- Scale the exclusive zone with the scale factor of that screen and round it
+  instead of cutting it off (46 px at 125 % is 58 px, not 57).
+- Check twice a second, with window calls only, whether the monitor, the panel
+  window or the wanted zone changed, or whether the reserved strip is back in
+  the work area (screen added or removed, standby, resolution or scale change,
+  Explorer restarted). Only then talk to Explorer again, and for a lost strip
+  at most every five seconds. ABN_POSCHANGED is still not acted on, so two
+  panels cannot keep each other busy. Before, a changed zone or screen was only
+  applied at the next show, expose or activation of the panel.
+- Give the strip back when the panel is hidden or its native window is closed.
+- Measure the zone clamp of patch 0013 from the edge that ABM_QUERYPOS
+  returns, and skip it while the window is still on another monitor.
+- kfenetreTaskbarInset(): the space Explorer's own taskbar takes at one edge of
+  one monitor (Shell_TrayWnd or Shell_SecondaryTrayWnd), 0 in hide mode or when
+  the taskbar hides itself.
+
+shell/panelview.cpp:
+- Companion mode: place the panel next to Explorer's taskbar instead of on top
+  of it (the first VM test showed the panel covering the taskbar), per screen
+  and in the logical pixels of that screen. A two-second timer follows a
+  taskbar that appears, goes away or changes size. Nothing changes in hide mode.
+
+libkworkspace/windows/outputorderwatcher_win.cpp:
+- Order the screens after the primary one by the number in their device name
+  instead of the order in which Windows lists them, so that every screen keeps
+  its number (wallpaper, widgets, panels) from one start to the next.
+
+Credits: KFenetre's own code; nothing was taken from other projects.
+
+diff --git a/libkworkspace/windows/outputorderwatcher_win.cpp b/libkworkspace/windows/outputorderwatcher_win.cpp
+index 0ee1383..21d047f 100644
+--- a/libkworkspace/windows/outputorderwatcher_win.cpp
++++ b/libkworkspace/windows/outputorderwatcher_win.cpp
+@@ -4,14 +4,34 @@
+     SPDX-License-Identifier: LGPL-2.0-or-later
+ */
+ 
+-// Windows backend for OutputOrderWatcher: the output order is QGuiApplication's screen list,
+-// primary screen first (no Wayland kde-output-order protocol here).
++// Windows backend for OutputOrderWatcher: the primary screen first, then the other screens by the
++// number in their Windows device name (\\.\DISPLAY2 before \\.\DISPLAY10). There is no Wayland
++// kde-output-order protocol here. The order in which Windows lists the monitors can differ from one start to
++// the next; the device names stay the same while the screens stay on the same outputs, so each screen keeps
++// its number, and with it its wallpaper, widgets and panels.
+ 
+ #include "outputorderwatcher.h"
+ 
+ #include <QGuiApplication>
+ #include <QScreen>
+ 
++#include <algorithm>
++
++// The number at the end of a screen name such as "\\.\DISPLAY12"; -1 if the name does not end in digits.
++static int trailingNumber(const QString &name)
++{
++    qsizetype start = name.size();
++    while (start > 0 && name.at(start - 1).isDigit()) {
++        --start;
++    }
++    if (start == name.size()) {
++        return -1;
++    }
++    bool ok = false;
++    const int number = name.mid(start).toInt(&ok);
++    return ok ? number : -1;
++}
++
+ class OutputOrderWatcherPrivate
+ {
+ public:
+@@ -28,12 +48,19 @@ public:
+         if (primary) {
+             order << primary->name();
+         }
++        QStringList others;
+         const auto screens = QGuiApplication::screens();
+         for (QScreen *screen : screens) {
+             if (screen != primary) {
+-                order << screen->name();
++                others << screen->name();
+             }
+         }
++        std::sort(others.begin(), others.end(), [](const QString &a, const QString &b) {
++            const int numberA = trailingNumber(a);
++            const int numberB = trailingNumber(b);
++            return numberA != numberB ? numberA < numberB : a < b;
++        });
++        order << others;
+         if (order != m_order) {
+             m_order = order;
+             Q_EMIT q->outputOrderChanged(m_order);
+diff --git a/shell/panelview.cpp b/shell/panelview.cpp
+index b54acc6..4effb3e 100644
+--- a/shell/panelview.cpp
++++ b/shell/panelview.cpp
+@@ -28,6 +28,9 @@
+ #include <QQmlEngine>
+ #include <QRegularExpression>
+ #include <QScreen>
++#ifdef Q_OS_WIN
++#include <QtMath>
++#endif
+ 
+ #include <KLocalizedString>
+ 
+@@ -39,6 +42,36 @@
+ using namespace std::chrono_literals;
+ using namespace Qt::StringLiterals;
+ 
++#ifdef Q_OS_WIN
++// Companion mode on Windows: the height (or width) that Explorer's taskbar takes at the panel's edge of the
++// panel's screen, in logical pixels of that screen. 0 when there is none, and always 0 in hide mode.
++static int explorerTaskbarInset(const QScreen *screen, Plasma::Types::Location location)
++{
++    if (!screen) {
++        return 0;
++    }
++    int edge = 2; // LayerShellQt anchor bits: 1 top, 2 bottom, 4 left, 8 right
++    switch (location) {
++    case Plasma::Types::TopEdge:
++        edge = 1;
++        break;
++    case Plasma::Types::LeftEdge:
++        edge = 4;
++        break;
++    case Plasma::Types::RightEdge:
++        edge = 8;
++        break;
++    default:
++        break;
++    }
++    // Qt keeps the top-left corner of a screen in physical pixels; the taskbar is measured in physical pixels.
++    const QPoint origin = screen->geometry().topLeft();
++    const int physical = kfenetreTaskbarInset(origin.x(), origin.y(), edge);
++    const qreal ratio = screen->devicePixelRatio();
++    return physical > 0 && ratio > 0 ? qCeil(physical / ratio) : 0;
++}
++#endif
++
+ static const int MINSIZE = 10;
+ 
+ PanelView::PanelView(ShellCorona *corona, QScreen *targetScreen, QWindow *parent)
+@@ -87,6 +120,27 @@ PanelView::PanelView(ShellCorona *corona, QScreen *targetScreen, QWindow *parent
+     m_unhideTimer.setInterval(50ms);
+     connect(&m_unhideTimer, &QTimer::timeout, this, &PanelView::restoreAutoHide);
+ 
++#ifdef Q_OS_WIN
++    // Companion mode: Explorer's taskbar can appear, go away or change size (a screen was added, the user
++    // switched its auto-hide on or off). The panel sits next to it, so follow it.
++    auto *taskbarWatch = new QTimer(this);
++    taskbarWatch->setInterval(2s);
++    connect(taskbarWatch, &QTimer::timeout, this, [this, lastInset = -1]() mutable {
++        if (!isVisible() || !containment() || !m_screenToFollow) {
++            return;
++        }
++        const int inset = explorerTaskbarInset(m_screenToFollow, containment()->location());
++        if (inset != lastInset) {
++            const bool first = lastInset < 0;
++            lastInset = inset;
++            if (!first || inset > 0) {
++                positionPanel();
++            }
++        }
++    });
++    taskbarWatch->start();
++#endif
++
+     connect(m_corona, &Plasma::Corona::editModeChanged, this, &PanelView::restoreAutoHide);
+ 
+     m_lastScreen = targetScreen;
+@@ -708,6 +762,10 @@ QRect PanelView::geometryByDistance(int distance) const
+     }
+ 
+     const QRect screenGeometry = m_screenToFollow->geometry();
++#ifdef Q_OS_WIN
++    // Companion mode: Explorer's taskbar is shown too. Sit next to it, not on top of it.
++    distance += explorerTaskbarInset(m_screenToFollow, containment()->location());
++#endif
+     QRect r(QPoint(0, 0),
+             formFactor() == Plasma::Types::Vertical ? QSize(totalThickness(), preferredSize().height()) : QSize(preferredSize().width(), totalThickness()));
+ 
+diff --git a/shell/windows/layershell/LayerShellQt/window.h b/shell/windows/layershell/LayerShellQt/window.h
+index b2030c6..ffc14ae 100644
+--- a/shell/windows/layershell/LayerShellQt/window.h
++++ b/shell/windows/layershell/LayerShellQt/window.h
+@@ -18,11 +18,26 @@
+ #include <QString>
+ #include <QTimer>
+ #include <QEvent>
++#include <QPlatformSurfaceEvent>
+ #include <QWindow>
+ 
++/// What a panel last reserved through the shell AppBar API (physical pixels), kept per window so that
++/// the regular check only talks to Explorer when something changed.
++struct KFenetreAppBarState {
++    quintptr winId = 0;
++    bool registered = false;
++    int edge = 0;
++    int zonePx = 0;
++    long monitor[4] = {0, 0, 0, 0}; ///< left, top, right, bottom of the monitor
++    long window[4] = {0, 0, 0, 0}; ///< the panel window at that time
++    long reserved[4] = {0, 0, 0, 0}; ///< the strip the system granted
++    quint64 appliedAt = 0;
++};
++
+ void kfenetreApplyLayerZOrder(quintptr winId, int layer);
+-void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx);
++void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx, int screenX, int screenY, bool force, KFenetreAppBarState *state);
+ void kfenetreKeepOnTop(quintptr winId);
++int kfenetreTaskbarInset(int screenX, int screenY, int edge);
+ 
+ namespace LayerShellQt
+ {
+@@ -189,6 +204,9 @@ private:
+         connect(keepOnTop, &QTimer::timeout, this, [this]() {
+             if (m_window && m_window->isVisible() && m_layer >= LayerTop) {
+                 kfenetreKeepOnTop(static_cast<quintptr>(m_window->winId()));
++                // A screen was added, removed, resized or rescaled, the panel moved, or its zone changed:
++                // reserve the right strip of the right monitor again. Does nothing when all is as before.
++                applyAppBar(false);
+             }
+         });
+         keepOnTop->start();
+@@ -198,6 +216,12 @@ private:
+     {
+         if (watched == m_window && (event->type() == QEvent::Show || event->type() == QEvent::Expose || event->type() == QEvent::WindowActivate)) {
+             applyZOrder();
++        } else if (watched == m_window
++                   && (event->type() == QEvent::Hide
++                       || (event->type() == QEvent::PlatformSurface
++                           && static_cast<QPlatformSurfaceEvent *>(event)->surfaceEventType() == QPlatformSurfaceEvent::SurfaceAboutToBeDestroyed))) {
++            // A hidden or closed panel must give its strip back, or the old screen keeps an empty band.
++            releaseAppBar();
+         }
+         return QObject::eventFilter(watched, event);
+     }
+@@ -206,14 +230,36 @@ private:
+     {
+         if (m_window && m_window->isVisible()) {
+             kfenetreApplyLayerZOrder(static_cast<quintptr>(m_window->winId()), int(m_layer));
+-            if (m_layer >= LayerTop) {
+-                const qreal dpr = m_window->devicePixelRatio();
+-                kfenetreApplyAppBar(static_cast<quintptr>(m_window->winId()), int(m_exclusiveEdge), int(m_exclusiveZone * dpr));
+-            }
++            applyAppBar(true);
++        }
++    }
++
++    void applyAppBar(bool force)
++    {
++        if (!m_window || !m_window->isVisible() || m_layer < LayerTop) {
++            return;
++        }
++        // The screen Plasma chose for the panel; the window may not have arrived there yet.
++        QScreen *target = m_screen ? m_screen.data() : m_window->screen();
++        if (!target) {
++            return;
++        }
++        // Plasma counts in logical pixels of that screen, the AppBar API in physical pixels. Qt keeps the
++        // top-left corner of a screen in physical pixels, so it identifies the monitor.
++        const QPoint origin = target->geometry().topLeft();
++        const int zonePx = m_exclusiveZone > 0 ? qRound(m_exclusiveZone * target->devicePixelRatio()) : 0;
++        kfenetreApplyAppBar(static_cast<quintptr>(m_window->winId()), int(m_exclusiveEdge), zonePx, origin.x(), origin.y(), force, &m_appBar);
++    }
++
++    void releaseAppBar()
++    {
++        if (m_window && m_appBar.registered && m_window->handle()) {
++            kfenetreApplyAppBar(static_cast<quintptr>(m_window->winId()), 0, 0, 0, 0, true, &m_appBar);
+         }
+     }
+ 
+     QPointer<QWindow> m_window;
++    KFenetreAppBarState m_appBar;
+ 
+     Anchors m_anchors;
+     int m_exclusiveZone = 0;
+diff --git a/shell/windows/layershell/LayerShellQt/zorder_win.cpp b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+index 38dcd97..1b3f0df 100644
+--- a/shell/windows/layershell/LayerShellQt/zorder_win.cpp
++++ b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+@@ -2,11 +2,50 @@
+     SPDX-FileCopyrightText: 2026 KFenetre contributors
+     SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
+ */
++#include "window.h"
++
+ #include <cwchar>
++#include <initializer_list>
+ #include <QtGlobal>
+ #include <windows.h>
+ #include <shellapi.h>
+ 
++namespace
++{
++// Hide mode ("replace"): Explorer's taskbars are hidden. Companion mode: they stay visible.
++bool kfenetreReplaceMode()
++{
++    static const bool replace = []() {
++        wchar_t buf[16] = {};
++        const DWORD n = GetEnvironmentVariableW(L"KFENETRE_MODE", buf, 16);
++        return n > 0 && n < 16 && wcscmp(buf, L"replace") == 0;
++    }();
++    return replace;
++}
++
++// The monitor of the Qt screen whose top-left corner is (x, y). Qt keeps the top-left corner of every
++// screen in physical pixels whatever its scale factor, so that point names the monitor even when the
++// screens have different scale factors or negative coordinates.
++HMONITOR kfenetreMonitorAt(int x, int y)
++{
++    const POINT pt{x, y};
++    return MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST);
++}
++
++bool kfenetreSameRect(const long a[4], const RECT &r)
++{
++    return a[0] == r.left && a[1] == r.top && a[2] == r.right && a[3] == r.bottom;
++}
++
++void kfenetreStoreRect(long a[4], const RECT &r)
++{
++    a[0] = r.left;
++    a[1] = r.top;
++    a[2] = r.right;
++    a[3] = r.bottom;
++}
++} // namespace
++
+ // Maps a layer-shell layer onto Win32 z-order. Background/Bottom sit below every normal window
+ // (so the Plasma desktop never covers other apps, Explorer's taskbar stays usable); Top/Overlay are topmost.
+ void kfenetreApplyLayerZOrder(quintptr winId, int layer)
+@@ -46,62 +85,170 @@ void kfenetreKeepOnTop(quintptr winId)
+     }
+ }
+ 
++// Companion mode: how many physical pixels Explorer's taskbar takes at `edge` (1=top 2=bottom 4=left 8=right)
++// of the monitor whose top-left corner is (screenX, screenY). 0 in hide mode, when that monitor has no
++// taskbar at that edge, or when the taskbar hides itself. Only looks at windows: it never waits for Explorer.
++int kfenetreTaskbarInset(int screenX, int screenY, int edge)
++{
++    if (kfenetreReplaceMode()) {
++        return 0;
++    }
++    // Called whenever a panel works out its place: remember the last answers for a second.
++    struct Cached {
++        int x;
++        int y;
++        int edge;
++        int inset;
++        ULONGLONG at;
++    };
++    static Cached cache[8] = {};
++    static int next = 0;
++    const ULONGLONG now = GetTickCount64();
++    for (const Cached &c : cache) {
++        if (c.at != 0 && c.x == screenX && c.y == screenY && c.edge == edge && now - c.at < 1000) {
++            return c.inset;
++        }
++    }
++
++    int inset = 0;
++    HMONITOR mon = kfenetreMonitorAt(screenX, screenY);
++    MONITORINFO mi{};
++    mi.cbSize = sizeof(mi);
++    if (mon && GetMonitorInfoW(mon, &mi)) {
++        for (const wchar_t *cls : {L"Shell_TrayWnd", L"Shell_SecondaryTrayWnd"}) {
++            HWND h = nullptr;
++            while ((h = FindWindowExW(nullptr, h, cls, nullptr)) != nullptr) {
++                wchar_t title[64] = {};
++                GetWindowTextW(h, title, 64);
++                if (wcscmp(title, L"KFenetreTray") == 0 || !IsWindowVisible(h) || MonitorFromWindow(h, MONITOR_DEFAULTTONULL) != mon) {
++                    continue; // our own tray host, a hidden taskbar, or the taskbar of another screen
++                }
++                RECT bar{};
++                RECT shown{};
++                RECT inWorkArea{};
++                if (!GetWindowRect(h, &bar) || !IntersectRect(&shown, &bar, &mi.rcMonitor)) {
++                    continue;
++                }
++                const bool horizontal = shown.right - shown.left >= shown.bottom - shown.top;
++                // A taskbar that is always shown keeps its strip out of the work area. One that hides itself
++                // lies over the work area: let the panel cover it instead of jumping whenever it slides in.
++                // A pixel or two of overlap does not count.
++                if (IntersectRect(&inWorkArea, &shown, &mi.rcWork)) {
++                    const long over = horizontal ? inWorkArea.bottom - inWorkArea.top : inWorkArea.right - inWorkArea.left;
++                    const long whole = horizontal ? shown.bottom - shown.top : shown.right - shown.left;
++                    if (over * 2 > whole) {
++                        continue;
++                    }
++                }
++                int barEdge = 0;
++                int thickness = 0;
++                int limit = 0;
++                if (horizontal) {
++                    const bool atTop = shown.top - mi.rcMonitor.top < mi.rcMonitor.bottom - shown.bottom;
++                    barEdge = atTop ? 1 : 2;
++                    thickness = atTop ? shown.bottom - mi.rcMonitor.top : mi.rcMonitor.bottom - shown.top;
++                    limit = (mi.rcMonitor.bottom - mi.rcMonitor.top) / 3;
++                } else {
++                    const bool atLeft = shown.left - mi.rcMonitor.left < mi.rcMonitor.right - shown.right;
++                    barEdge = atLeft ? 4 : 8;
++                    thickness = atLeft ? shown.right - mi.rcMonitor.left : mi.rcMonitor.right - shown.left;
++                    limit = (mi.rcMonitor.right - mi.rcMonitor.left) / 3;
++                }
++                if (barEdge == edge && thickness > inset && thickness <= limit) {
++                    inset = thickness;
++                }
++            }
++        }
++    }
++    cache[next] = Cached{screenX, screenY, edge, inset, now == 0 ? 1 : now};
++    next = (next + 1) % 8;
++    return inset;
++}
++
+ // Reserves screen space for a panel with the shell AppBar API so maximized windows stop at the panel.
+-// edge: 1=top 2=bottom 4=left 8=right (LayerShellQt anchor bits); zonePx: exclusive thickness in pixels (0 = release).
+-void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx)
++// edge: 1=top 2=bottom 4=left 8=right (LayerShellQt anchor bits); zonePx: exclusive thickness in physical
++// pixels of the panel's screen (0 = release). (screenX, screenY): top-left corner of the panel's screen.
++// force: apply now (the window was shown or exposed). Otherwise this is the regular check: it only talks to
++// Explorer when the monitor, the panel or the wanted zone changed, or when the reserved strip went back
++// into the work area (screen added or removed, standby, Explorer restarted).
++void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx, int screenX, int screenY, bool force, KFenetreAppBarState *state)
+ {
+     static const UINT callback = RegisterWindowMessageW(L"KFenetreAppBarCallback");
+     HWND hwnd = reinterpret_cast<HWND>(winId);
+-    if (!hwnd) {
++    if (!hwnd || !state) {
+         return;
+     }
++    if (state->winId != winId) {
++        // A new native window: whatever the old one had reserved went away with it.
++        *state = KFenetreAppBarState();
++        state->winId = winId;
++    }
+     APPBARDATA abd{};
+     abd.cbSize = sizeof(abd);
+     abd.hWnd = hwnd;
+     abd.uCallbackMessage = callback;
+     if (zonePx <= 0 || !(edge == 1 || edge == 2 || edge == 4 || edge == 8)) {
+-        SHAppBarMessage(ABM_REMOVE, &abd);
++        if (state->registered) {
++            SHAppBarMessage(ABM_REMOVE, &abd);
++            state->registered = false;
++        }
+         return;
+     }
+     RECT win{};
+     GetWindowRect(hwnd, &win);
+-    HMONITOR mon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTOPRIMARY);
+-    MONITORINFO mi{sizeof(mi)};
+-    GetMonitorInfoW(mon, &mi);
+-    // Plasma's exclusive zone can exceed the panel itself (floating margin etc.); never reserve more
+-    // than the window actually covers from the screen edge, or maximized windows stop short of the panel.
+-    int extent = 0;
+-    switch (edge) {
+-    case 1:
+-        extent = win.bottom - mi.rcMonitor.top;
+-        break;
+-    case 2:
+-        extent = mi.rcMonitor.bottom - win.top;
+-        break;
+-    case 4:
+-        extent = win.right - mi.rcMonitor.left;
+-        break;
+-    default:
+-        extent = mi.rcMonitor.right - win.left;
+-        break;
++    // The monitor Plasma put the panel on, not the one the window happens to be on at this moment.
++    HMONITOR mon = kfenetreMonitorAt(screenX, screenY);
++    MONITORINFO mi{};
++    mi.cbSize = sizeof(mi);
++    if (!mon || !GetMonitorInfoW(mon, &mi)) {
++        return;
+     }
+-    if (extent > 0 && extent < zonePx) {
+-        zonePx = extent;
++    const ULONGLONG now = GetTickCount64();
++    if (!force && state->registered) {
++        const bool same = state->edge == edge && state->zonePx == zonePx && kfenetreSameRect(state->monitor, mi.rcMonitor)
++            && kfenetreSameRect(state->window, win);
++        const RECT reserved{state->reserved[0], state->reserved[1], state->reserved[2], state->reserved[3]};
++        RECT overlap{};
++        const bool lost = IntersectRect(&overlap, &reserved, &mi.rcWork) != 0;
++        // Nothing changed. A lost strip is asked for again at most every five seconds, and the answer of
++        // other AppBars (ABN_POSCHANGED) is never acted on, so two panels cannot keep each other busy.
++        if (same && (!lost || now - state->appliedAt < 5000)) {
++            return;
++        }
+     }
+-    RECT rc = mi.rcMonitor;
++    const int wantedZone = zonePx;
+     abd.uEdge = edge == 1 ? ABE_TOP : edge == 2 ? ABE_BOTTOM : edge == 4 ? ABE_LEFT : ABE_RIGHT;
+-    SHAppBarMessage(ABM_NEW, &abd);
+-    abd.rc = rc;
++    SHAppBarMessage(ABM_NEW, &abd); // does nothing when this window is already an AppBar
++    abd.rc = mi.rcMonitor;
+     // In replacement mode Explorer's taskbar is hidden but may still be registered as an appbar:
+     // do not let ABM_QUERYPOS carve its space out of ours.
+-    static const bool replaceMode = GetEnvironmentVariableW(L"KFENETRE_MODE", nullptr, 0) > 0 && []() {
+-        wchar_t buf[16] = {};
+-        GetEnvironmentVariableW(L"KFENETRE_MODE", buf, 16);
+-        return wcscmp(buf, L"replace") == 0;
+-    }();
+-    if (!replaceMode) {
++    if (!kfenetreReplaceMode()) {
+         SHAppBarMessage(ABM_QUERYPOS, &abd);
+     }
++    // Plasma's exclusive zone can exceed the panel itself (floating margin etc.); never reserve more
++    // than the window actually covers from the edge of the usable area, or maximized windows stop short
++    // of the panel. Skipped while the window is still on another monitor.
++    RECT onMonitor{};
++    if (IntersectRect(&onMonitor, &win, &mi.rcMonitor)) {
++        int extent = 0;
++        switch (edge) {
++        case 1:
++            extent = win.bottom - abd.rc.top;
++            break;
++        case 2:
++            extent = abd.rc.bottom - win.top;
++            break;
++        case 4:
++            extent = win.right - abd.rc.left;
++            break;
++        default:
++            extent = abd.rc.right - win.left;
++            break;
++        }
++        if (extent > 0 && extent < zonePx) {
++            zonePx = extent;
++        }
++    }
+     switch (abd.uEdge) {
+     case ABE_TOP:
+         abd.rc.bottom = abd.rc.top + zonePx;
+@@ -117,4 +264,11 @@ void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx)
+         break;
+     }
+     SHAppBarMessage(ABM_SETPOS, &abd);
++    state->registered = true;
++    state->edge = edge;
++    state->zonePx = wantedZone;
++    kfenetreStoreRect(state->monitor, mi.rcMonitor);
++    kfenetreStoreRect(state->window, win);
++    kfenetreStoreRect(state->reserved, abd.rc);
++    state->appliedAt = now;
+ }

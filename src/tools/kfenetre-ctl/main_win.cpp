@@ -244,17 +244,29 @@ int restore()
     }
     // 2. whatever happened, put the taskbar back ourselves
     const std::wstring stateFile = stateDir() + L"\\taskbar-state.txt";
+    const bool explorerWasRunning = kfenetre::explorer::explorerRunning();
+    unsigned st = 0;
+    bool haveState = false;
     if (std::ifstream f{stateFile}) {
-        unsigned st = 0;
         if (f >> st) {
+            haveState = true;
             kfenetre::explorer::TaskbarHider::applyAppBarState(st);
         }
         f.close();
-        DeleteFileW(stateFile.c_str());
     }
     kfenetre::explorer::TaskbarHider h;
-    h.forceRestore();
+    h.forceRestore(); // shows the taskbars of all screens
     const bool ok = kfenetre::explorer::ensureExplorerRunning();
+    if (ok && !explorerWasRunning) {
+        // Explorer had to be started: only now is there a taskbar that can take the saved state back.
+        if (haveState) {
+            kfenetre::explorer::TaskbarHider::applyAppBarState(st);
+        }
+        kfenetre::explorer::TaskbarHider::showAll();
+    }
+    if (ok) {
+        DeleteFileW(stateFile.c_str()); // otherwise keep it for the next attempt
+    }
     DeleteFileW((stateDir() + L"\\restore-explorer.flag").c_str());
     std::printf("Explorer taskbar restored (%s)\n", ok ? "Explorer running" : "Explorer NOT running");
     return ok ? 0 : 1;

@@ -6,7 +6,7 @@ State as of 31 December 2026.
 
 | Problem | State |
 | --- | --- |
-| In companion mode, Plasma's panel covers Explorer's taskbar and both show through | open; use hide mode |
+| In companion mode, Plasma's panel covers Explorer's taskbar and both show through | changed (patch 0032 puts the panel next to it); not tested |
 | System Settings had one page and no icons | changed (patches 0018, 0021); not tested |
 | Few widgets; "show desktop", spacer and pager failed to load | changed (0017, 0024, 0026, tray widgets); not tested |
 | No blur, so text behind the launcher showed through | changed (0019, 0020); not tested |
@@ -45,7 +45,7 @@ State as of 31 December 2026.
 
 **Windows and desktop**
 - Peek at Desktop and Minimize All cannot minimize programs run as administrator.
-- Panels with different display scaling on several screens may filter tasks wrongly.
+- Screens are numbered by their Windows device name. Moving a cable to another port, or choosing another main screen, renumbers them, and with them their wallpapers and widgets.
 - Tray icons may lose their "always show" setting between sessions.
 - Blur needs Windows 11 22H2 or later with transparency effects on. Without it, popups are opaque. `KWINDOWSYSTEM_NO_BLUR=1` turns it off; `PLASMA_NO_DWM_THUMBNAILS=1` turns previews off.
 

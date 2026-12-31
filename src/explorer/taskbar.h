@@ -6,14 +6,21 @@
 namespace kfenetre::explorer
 {
 
-/// Hides Explorer's taskbar without killing Explorer (Winlogon would respawn it anyway) and puts
-/// everything back afterwards. Never touches the taskbar window owned by kfenetre-tray (title "KFenetreTray").
+/// Hides Explorer's taskbars without killing Explorer (Winlogon would respawn it anyway) and puts
+/// everything back afterwards. Covers the taskbar of the main screen (Shell_TrayWnd) and those of the
+/// other screens (Shell_SecondaryTrayWnd). Never touches the taskbar window owned by kfenetre-tray
+/// (title "KFenetreTray").
 class TaskbarHider
 {
 public:
     /// Remembers the current AppBar state, sets auto-hide so the work area is released, hides the windows.
     void hide();
-    /// Explorer re-shows its taskbar now and then: call this periodically while hidden.
+    /// Same, but the user's AppBar state is the one given: a session that ended without restoring left
+    /// auto-hide switched on, so the current state is no longer the user's own. If auto-hide is off now,
+    /// the given state is out of date and the current one is taken as usual.
+    void hide(unsigned userState);
+    /// Explorer re-shows its taskbars now and then, and makes a new one when a screen is added: call this
+    /// periodically while hidden. Only looks at windows, apart from one AppBar call after Explorer (re)started.
     void tick();
     /// Undoes hide(): restores the remembered state and shows the taskbar windows. No-op if hide() was not called.
     void restore();
@@ -23,16 +30,29 @@ public:
     {
         return m_hidden;
     }
-    /// AppBar state (bit0 auto-hide, bit1 always-on-top) saved by hide(); valid while hidden().
+    /// False while hidden() if Explorer had no taskbar yet when hide() was called; tick() fills it in later.
+    bool stateKnown() const
+    {
+        return m_stateKnown;
+    }
+    /// AppBar state (bit0 auto-hide, bit1 always-on-top) saved by hide(); meaningful once stateKnown() was true.
     unsigned originalState() const
     {
         return m_originalState;
     }
     /// For a separate process (kfenetre-ctl) that only knows the state the session saved on disk.
+    /// Does nothing unless auto-hide is on now: hiding only adds auto-hide, so there is nothing else to undo.
     static void applyAppBarState(unsigned state);
+    /// Shows every Explorer taskbar window, on all screens. Safe to call at any time.
+    static void showAll();
 private:
+    void applyAutoHide();
+
     unsigned m_originalState = 0;
     bool m_hidden = false;
+    bool m_stateKnown = false;
+    void *m_appliedTo = nullptr; ///< Primary taskbar window (HWND) that last received the auto-hide state.
+    int m_pendingTicks = 0;
 };
 
 bool explorerRunning();
