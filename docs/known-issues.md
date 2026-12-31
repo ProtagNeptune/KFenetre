@@ -1,25 +1,56 @@
-# Known issues / dev-host notes
+# Known issues
 
-## Dev host: interactive session vs. tooling session
+State as of 31 December 2026.
 
-Automation shells (including Claude Code's Bash tool on the dev PC) may run in Windows **session 0**,
-while Explorer and the visible desktop live in session 1. Consequences:
+## Seen in the test of 30 December (virtual machine)
 
-- `SHAppBarMessage(ABM_NEW)` returns 0 from session 0; no work area is reserved and no window is visible.
-- Anything that must appear on the desktop (plasmashell, AppBar panel, Win-key hook) has to be launched
-  in the user's interactive session (Terminal panel, or a scheduled task with "run only when user is logged on").
-- Compiling and unit tests are unaffected.
+| Problem | State |
+| --- | --- |
+| In companion mode, Plasma's panel covers Explorer's taskbar and both show through | open; use hide mode |
+| System Settings had one page and no icons | changed (patches 0018, 0021); not tested |
+| Few widgets; "show desktop", spacer and pager failed to load | changed (0017, 0024, 0026, tray widgets); not tested |
+| No blur, so text behind the launcher showed through | changed (0019, 0020); not tested |
+| Window previews were empty | changed (0020, 0022); not tested |
+| A Store app opened behind other windows and had no panel icon | changed (0023); not tested |
+| A tray popup opened at the top left, partly off screen | changed (tray host); not tested |
+| The recovery hotkey also closed apps started from Plasma | changed; not tested. **Save your work before using it** |
+| Some launcher text in English on French Windows | partly addressed; not tested |
+| Clicking the panel button of a minimized window sometimes did nothing | cause not found |
 
-Check with: `(Get-Process -Id $PID).SessionId` vs. `(Get-Process explorer).SessionId`.
+## Missing
 
-## Craft binary cache has no KDE packages (checked 2026-12-11)
+- Replacing Explorer as the Windows shell.
+- Sleep, hibernate and switch user in the Lock/Logout widget.
+- Settings pages for application style, cursors, fonts, sounds, notifications, night light, default apps, autostart, users, region and language.
+- Window shadows from Plasma, sliding popup animations.
+- Previews of minimized windows.
+- Notification sounds. Notifications from non-KDE Windows apps stay Windows notifications.
+- Nothing starts `kfenetre-appsync --watch`: apps installed later appear after `kfenetre-appsync` runs again.
 
-`https://files.kde.org/craft/Qt6/26.12/windows/cl/msvc2026/x86_64/Release/` only contains `dev-utils/` and `libs/`.
-KF6, libplasma, plasma-workspace and plasma-desktop must be built from source (M1). Craft currently uses
-`msvc2026`, not `msvc2022` as assumed in the plan.
+## Limits of the new features (from reading the code, none tested)
 
-## Dev host resources
+**Widgets**
+- Lock/Logout: one click on Log out, Restart or Shut down acts at once.
+- Volume: no level above 100 %, cannot move an app to another device.
+- Network: connects only to networks Windows has saved. Listing Wi-Fi networks needs Windows location access on recent versions.
+- Bluetooth: shows paired devices. Pairing and connecting open the Windows settings.
+- Brightness: some monitors do not answer over DDC/CI and are not listed.
+- The five tray widgets are mostly in English.
+- Choosing the default audio device and the power mode uses undocumented Windows calls.
 
-C: is the only drive; ~23 GB free and <1 GB free RAM at the time of writing. A from-source KF6 + Plasma
-build needs substantially more headroom; free space or add a drive before M1.
-- Dolphin selected item labels vanished with Qt's default windows11 style (selection not painted, text white). `QT_STYLE_OVERRIDE=windowsvista` is set in launch-plasmashell.cmd and run-kapp.cmd; the same issue explains the blank Dolphin status bar tile.
+**Clipboard history**
+- Kept in memory only, unless "Save history" is turned on. That takes effect at the next start of Plasma.
+- Content that apps mark as private is not recorded. An app that does not mark passwords is recorded.
+- No Meta+V shortcut by default. "Clear History" also empties the Windows clipboard.
+
+**Windows and desktop**
+- Peek at Desktop and Minimize All cannot minimize programs run as administrator.
+- Panels with different display scaling on several screens may filter tasks wrongly.
+- Tray icons may lose their "always show" setting between sessions.
+- Blur needs Windows 11 22H2 or later with transparency effects on. Without it, popups are opaque. `KWINDOWSYSTEM_NO_BLUR=1` turns it off; `PLASMA_NO_DWM_THUMBNAILS=1` turns previews off.
+
+## Development notes
+
+- A tool that runs in Windows session 0 cannot show anything on the desktop or reserve screen space. Start Plasma in the logged-in user's session.
+- KDE's Craft binary cache has no libplasma, plasma-workspace or plasma-desktop. They are built from source.
+- With Qt's default Windows 11 style, selected items in Dolphin became invisible. `tools\run-kapp.cmd` sets `QT_STYLE_OVERRIDE=windowsvista`. Do not set it for plasmashell: every widget then fails to load.

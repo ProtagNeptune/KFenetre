@@ -1,60 +1,54 @@
 # KFenetre architecture
 
-## Guiding rules
+## Rules
 
-1. **Don't fork Plasma.** Reuse QML UIs as-is; Windows logic goes into KFenetre as plugins/processes. Upstream gets only small "pick backend by platform" patches.
-2. **C++17 / Qt6 / KF6, CMake + ECM.** No C#/.NET. Cairo (GPL-3) and ManagedShell are design references only — no code copying.
-3. **Thin Win32 layer, testable core.** Each module splits into a platform-neutral core with unit tests that run anywhere, and a thin `*_win.cpp` layer.
-4. **Private APIs are quarantined** in `src/private-api/` with build-number dispatch and a "degrade, never crash" contract.
-5. **Companion mode first.** Everything works with explorer.exe running; replacement-only paths are gated behind `KFENETRE_MODE=replace`.
+1. **Stay close to upstream.** Plasma is built from the official sources. Changes are patches in `patches/upstream/`, guarded for Windows where practical. New Windows code goes into `src/` or into new files added by a patch.
+2. **C++ with Qt 6 and KDE Frameworks 6, CMake.** No .NET. No code from GPL-3.0-only projects.
+3. **Testable core.** Logic that does not need Windows is separate and has unit tests in `tests/`.
+4. **Companion mode first.** Explorer keeps running in every mode that exists today.
 
-## Modules (`src/`)
+## Processes
 
-| Dir | Purpose |
-|---|---|
-| `core` | `libKFenetreCore`: mode flags, Windows build detection, (later) logging, HWND/COM RAII |
-| `session` | `kfenetre-session.exe`: launcher, watchdog, autostart runner, recovery hotkey. Pure `WatchdogPolicy` state machine |
-| `explorer` | Companion-mode hide/restore of `Shell_TrayWnd`/`Shell_SecondaryTrayWnd`, Win-key interception |
-| `appbar` | `SHAppBarMessage` registration + work area, panel placement for plasmashell |
-| `windowsystem` | KWindowSystem Windows plugin (if the KF6 plugin interface allows) |
-| `taskmanager` | libtaskmanager `WindowsTasksModel`, virtual desktop info, thumbnails |
-| `private-api` | `IVirtualDesktopManagerInternal` & co., per-build GUID tables, capability probe |
-| `apps` | `kfenetre-appsync`: Start Menu + `shell:AppsFolder` → `.desktop` files for KService |
-| `tray` | `kfenetre-trayhost`: `Shell_TrayWnd` host → StatusNotifierItem over DBus (highest risk) |
-| `notifications` | Toast bridge (sparse MSIX for `UserNotificationListener`; P1+) |
-| `runners/windowssearch` | KRunner plugin over Windows Search |
-| `applets-backends` | Volume, network, battery/brightness QML backends |
-| `tools/kfenetre-ctl` | CLI: switch mode, restore Explorer, dump state for bug reports |
+| Process | Source | Role |
+| --- | --- | --- |
+| `kfenetre-session` | `src/session` | Starts the launcher script, restarts a crashed shell, returns to Explorer after repeated crashes, recovery hotkey Ctrl+Alt+Shift+E |
+| `plasmashell` | plasma-workspace with patches | Desktop, panel, widgets |
+| `kfenetre-tray` | `src/tray` | Receives Windows tray icons and publishes them as StatusNotifierItems; also runs the watcher (`--watcher`) |
+| `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
+| `kfenetre-mprisbridge` | `src/mprisbridge` | Publishes Windows media sessions as MPRIS players |
+| `kfenetre-appsync` | `src/apps` | Turns Start menu and Store apps into `.desktop` files; starts Store apps |
+| `kfenetre-ctl` | `src/tools/kfenetre-ctl` | Status, start, stop, restore Explorer, dump |
+| `dbus-daemon` | D-Bus | Private session bus used by all of the above |
 
-## Safety net (session)
+`tools/launch-plasmashell.cmd` sets the environment and starts the helpers and `plasmashell`.
 
-- Starts plasmashell (+ trayhost, appsync); watchdog restarts on crash.
-- **3 crashes within N seconds → start explorer.exe and restore its taskbar** (target < 5 s).
-- Global recovery hotkey via `RegisterHotKey` works without plasmashell.
-- Full mode only: HKCU `Winlogon\Shell` (never HKLM), Run/RunOnce + Startup folders, shell-ready signal, `TaskbarCreated` broadcast.
+## Plugins
 
-## Upstream patches (`patches/upstream/`, applied by Craft until merged)
+| Source | What |
+| --- | --- |
+| `src/wallpaper` | Wallpaper type `org.kfenetre.windowswallpaper`: shows the wallpaper set in Windows and follows changes. Default for new desktops. Not tested |
+| `src/applets-backends` | Tray widgets for volume, battery, network, Bluetooth, brightness. One plugin each; slow Windows calls run on worker threads. Not tested |
+| patch 0019 | KWindowSystem plugin for Windows: blur behind windows. Not tested |
+| patch 0020 | Live window previews through DWM, opaque fallback without blur. Not tested |
+| patch 0026 | Clipboard history without Wayland. Not tested |
+| patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
 
-1. `plasma-workspace/shell`: panel placement abstraction (PanelView) + Windows build fixes.
-2. `plasma-workspace/libtaskmanager`: platform backend selection for tasks model and virtual desktop info.
-3. Applet backend switches (volume/network/battery) — only if needed.
+## Other folders in `src/`
 
-Each patch must leave Linux code paths untouched (`#ifdef Q_OS_WIN` or runtime factory).
+| Folder | State |
+| --- | --- |
+| `core` | Mode, Windows build number, Windows key logic |
+| `explorer` | Hides and restores Explorer's taskbar |
+| `appbar` | A demo program and the LayerShellQt stand-in header. The panel's screen reservation is done in the patched plasma-workspace |
+| `taskmanager` | Windows task model. The build uses the copy inside patches 0003 and 0023: keep them equal |
+| `windowsystem`, `private-api`, `notifications`, `runners` | Empty placeholders |
 
-## Build & CI
+## Modes
 
-- Craft (Qt6, MSVC 2022 — confirm the cache that ships `plasma` packages; the restart plan's URL points at the gcc/MinGW tree).
-- GitHub Actions: neutral cores on Linux/macOS/Windows now; Craft build on `windows-2022` from M1; Insider/ARM64 later.
-- `-Werror` on KFenetre code only (`KFENETRE_WERROR`).
+`kfenetre-session --mode companion|hide`. In hide mode Explorer keeps running; its taskbar is set to auto-hide and its windows are hidden, then restored at the end. `KFENETRE_MODE` is `companion` by default.
 
-## Milestones
+Full replacement (Plasma as the per-user Winlogon shell, in `HKCU` only) is planned and not started. It would also need autostart handling and virtual desktop support.
 
-| Milestone | Code delivered |
-|---|---|
-| M0 skeleton | Layout, CMake, README, CI for `core` + tests, Craft stub |
-| M1 plasmashell builds | Patched plasma-workspace/libplasma on Craft; build-error log in `docs/` |
-| M2 first panel | AppBar placement + `appbar/`, clock-only panel; session watchdog + recovery hotkey; measurements |
-| P0 companion MVP | `explorer/`, `taskmanager/`, `apps/` → Kickoff works; `kfenetre-ctl` |
-| P1 alpha | `tray/`, windowssearch runner, volume/network/battery, installer + signing, Sentry |
-| P2 full replacement | HKCU Winlogon shell, autostart runner, shell-ready, `private-api/` virtual desktops |
-| 1.0 | Multi-monitor/high-DPI, Insider CI, ARM64, notification mirror |
+## Build
+
+`tools/ci-build.ps1` builds everything with KDE Craft and MSVC 2026. `tools/package.ps1` copies the needed DLLs, all plugins, QML modules and data into one folder, and Inno Setup turns it into an installer. See [building.md](building.md).

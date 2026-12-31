@@ -1,49 +1,53 @@
 # KFenetre
 
-Run the **KDE Plasma 6 shell on Windows 11** in place of the Explorer shell.
+KFenetre runs the **KDE Plasma 6 desktop on Windows 11**. Explorer keeps running underneath.
 
-- **Companion mode** (first): `explorer.exe` keeps running; Plasma owns the visible shell (panel, launcher, tray, task switcher).
-- **Full replacement mode** (later): Plasma is the per-user Winlogon shell (HKCU only, never HKLM).
+It is early software. Try it in a virtual machine first.
 
-KFenetre does **not** fork Plasma. Plasma's QML UIs are reused as-is; Windows-specific logic lives here as plugins and helper processes, and upstream Plasma only receives small "pick backend by platform" patches (kept in `patches/upstream/` until merged).
+## Modes
 
-## Status
+- **Companion mode:** Explorer's taskbar stays. Plasma adds its desktop and panel. Today Plasma's panel covers Explorer's taskbar and both show through, so hide mode looks better.
+- **Hide mode:** Explorer's taskbar is hidden while Plasma runs, and comes back when it ends. Nothing is changed for good.
 
-The Plasma 6 desktop runs on Windows 11 from a Craft-built tree (`C:\CraftRoot`): panel, wallpaper, desktop icons, kickoff launcher (populated from the Start Menu), task manager, clock, system tray, global shortcuts, plus Dolphin and System Settings launched from the panel.
+Replacing Explorer as the Windows shell is not done.
+
+**To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "Restore Explorer taskbar" in the Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
+
+## Status (31 December 2026)
+
+Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
+
+"Tested" means one run of an early package in a Windows 11 virtual machine on 30 December 2026. Nothing has been tested on a real PC with this package.
 
 | Piece | State |
-|-------|-------|
-| Companion mode (Explorer visible) | works |
-| "Hide mode" (`KFENETRE_MODE=replace`): Explorer keeps running, its taskbar is hidden and auto-hidden, restored on exit | works; no registry change |
-| Session watchdog (`kfenetre-session.exe`): restarts a crashed shell, falls back to Explorer after 3 crashes in 30 s, recovery hotkey **Ctrl+Alt+Shift+E**; apps opened from Plasma stay open | works; keeping the apps open is untested |
-| `kfenetre-appsync` (Start Menu + Store/UWP apps -> `.desktop`, icons, `applications.menu`) | works; 163 entries on the dev PC |
-| `kfenetre-ctl` (`status`, `start`, `stop`, `restore`, `dump`) | works; `restore` forces Explorer's taskbar back even without a session |
-| Winlogon shell replacement | not done (needs an explicit HKCU opt-in) |
-| Panel as AppBar (work area, maximized windows stop at the panel) | works |
-| Tray bridge (`src/tray`, `Shell_NotifyIcon` -> StatusNotifierItem, with its own watcher) | works; left-click and icon removal on app quit still being verified |
-| Desktop wallpaper: the one set in Windows, per screen or spanned, followed live (`src/wallpaper`) | written, untested |
-| Tray widgets for volume, battery, network, Bluetooth and brightness (`src/applets-backends`) | written, untested |
-| Clipboard history, in memory only by default; content marked as private is skipped | written, untested |
-| Launcher search, window shadows, Plasma KCMs in System Settings | missing |
+| --- | --- |
+| Panel, clock, application launcher with search, Windows key | tested |
+| Task manager for Windows apps, Dolphin, system tray with Windows tray icons | tested |
+| Maximized windows stop at the panel; hide mode; recovery hotkey; restart after a crash | tested |
+| Apps opened from Plasma stay open when the session ends | not tested |
+| Fixes for Store apps (focus, icon), tray popup position | not tested |
+| Wallpaper set in Windows, shown on the desktop | not tested |
+| Tray widgets: volume, battery, network, Bluetooth, brightness | not tested |
+| More widgets: clipboard history, notifications, media player, clocks, lock and log out, and others | not tested |
+| More System Settings pages, live colors and icons | not tested |
+| Blur behind panels and popups, live window previews | not tested |
+| KDE app notifications shown by Plasma | not tested |
+| Several screens, real graphics cards, sleep and wake, full-screen games | not tested |
+| Uninstalling and updating | not tested |
 
-Upstream changes live in [patches/upstream/](patches/upstream/) (0001-0030); Craft blueprint overlays in `craft/blueprints/`. See [docs/m1-port-log.md](docs/m1-port-log.md) for what was ported and why, [docs/known-issues.md](docs/known-issues.md), and [docs/architecture.md](docs/architecture.md) for module boundaries and milestones.
+"Not tested" work may not even build yet. See [docs/known-issues.md](docs/known-issues.md).
 
-## Building and running it (Windows)
+## Install
 
-Full steps (Craft setup, blueprint overlays, patch order, helper processes): [docs/building.md](docs/building.md) (not yet replayed on a clean machine).
+There is no public release yet. CI produces a zip and an installer: see [docs/building.md](docs/building.md). The installer works per user and needs no administrator rights.
 
+The Start menu then has a "KFenetre" folder. "KFenetre session (hide Explorer taskbar, watchdog)" is the one to try.
 
-```bat
-tools\launch-plasmashell.cmd                 :: companion mode
-powershell -File tools\replace-mode-trial.ps1 :: hide mode, restores Explorer on exit
-tools\run-kapp.cmd dolphin.exe               :: run a Craft app with the shell environment
-```
+## How it works
 
-One-time setup: `kfenetre-appsync.exe` (Start Menu and Store/UWP apps for the launcher; `tools\gen-start-menu-apps.ps1` is the older script) and `tools\first-run-config.ps1` (icon theme, wallpaper, pinned launchers; run with plasmashell stopped). To get Explorer back at any time, create `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
+Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (0001 to 0030). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
 
-Do not set `QT_STYLE_OVERRIDE` for plasmashell: it also hits QtQuick Controls and every applet fails to load.
-
-## Building the platform-neutral cores (any OS)
+The platform-neutral cores and their tests build on any system:
 
 ```sh
 cmake -B build
@@ -51,16 +55,10 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Win32/Qt modules are gated by `KFENETRE_BUILD_*` options and only enabled on Windows. The full Windows build goes through [KDE Craft](https://community.kde.org/Craft) (see `craft/`).
-
-## Safety
-
-Every feature must work with Explorer running. Replacement-only code paths are gated behind `KFENETRE_MODE=replace`. The session watchdog restores Explorer after repeated Plasma crashes.
-
 ## Credits
 
-KFenetre was started by [Inokinoki](https://github.com/Inokinoki/KFenetre). This fork also uses code from other Plasma ports for Windows: see [CREDITS.md](CREDITS.md).
+KFenetre was started by [Inokinoki](https://github.com/Inokinoki/KFenetre). This fork also uses code from other Plasma ports for Windows: see [CREDITS.md](CREDITS.md). Plasma, KDE Frameworks and the applications are made by the [KDE community](https://kde.org).
 
 ## License
 
-GPL-2.0-or-later (application code) / LGPL-2.1-or-later (libraries), REUSE-compliant. See [LICENSES/](LICENSES/README.md).
+Each file names its license in an SPDX line. KFenetre's own programs are mostly GPL-2.0-or-later. One file is GPL-2.0-only. See [LICENSES/](LICENSES/README.md). The other software in a built package is listed in [docs/third-party.md](docs/third-party.md).

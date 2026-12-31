@@ -1,111 +1,96 @@
-# Building and running KFenetre on Windows 11
+# Building and running KFenetre
 
-> **Status: written from the development log, not yet replayed on a clean machine.** Package order and flags are what worked on the dev PC (Plasma 6.8.3, KDE Frameworks 6.32, Qt 6.10, MSVC from Visual Studio 2026). Expect to fix small things; please send them back.
+The normal way to build is GitHub Actions. A local build takes hours and much disk space.
 
-Everything runs in the logged-in user's own session. Nothing here writes the Winlogon shell value or anything under HKLM.
+## Build with CI
 
-## 0. Prerequisites
+`.github/workflows/package.yml` runs `tools/ci-build.ps1` on a `windows-2025-vs2026` runner (limit: 6 hours).
 
-- Windows 11, Visual Studio with the "Desktop development with C++" workload, Git, PowerShell 7 or Windows PowerShell.
-- About 15 GB free on the Craft drive (Qt, frameworks, Plasma and their build trees).
-- Craft needs a clean `PATH`: Git's `usr\bin\sh` on the PATH breaks it (set `PATH` explicitly in `CraftSettings.ini`).
+It starts:
+- by hand (**Actions**, "Package (Windows)", **Run workflow**, optional version number);
+- on a push to the `ci-packaging` branch;
+- on a `v*` tag, which also attaches the packages to a release. Read [third-party.md](third-party.md) before publishing one.
 
-## 1. Install Craft (KDE's Windows build tool)
+The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>-setup.exe`. When a build fails, the Craft logs are uploaded and the errors are listed in the run summary.
 
-Follow <https://community.kde.org/Craft> and install to `C:\CraftRoot`. In `C:\CraftRoot\etc\CraftSettings.ini` set the ABI to the compiler you have, for example `ABI = windows-cl-msvc2026-x86_64` (or `msvc2022`). Open a Craft shell with:
+`.github/workflows/ci.yml` is separate and quick: it builds the platform-neutral cores and runs their tests on Linux, macOS and Windows.
 
-```powershell
-. C:\CraftRoot\craft\craftenv.ps1
-```
+## What `tools/ci-build.ps1` does
 
-Most Qt and KF6 packages come from KDE's binary cache; Plasma packages are built from source.
+1. Installs Craft, with `ABI = windows-cl-msvc2026-x86_64` and `RelWithDebInfo`. KDE publishes its binary cache only for this compiler.
+2. Copies the blueprints from `craft/blueprints/kde/`, applies `craft/blueprints/blueprint-edits.patch`, selects Plasma 6.8.4 and checks that Craft uses KDE Frameworks 6.33.0.
+3. Builds the patched packages in order. FFmpeg is built without nonfree code and checked. Packages named in `craft/preinstall.txt` come from the binary cache.
+4. Builds Dolphin, System Settings and the Breeze color schemes.
+5. Builds KFenetre's programs and plugins. A tray widget or the media bridge that fails to build is left out with a warning.
+6. Runs the unit tests, then `tools/package.ps1` and Inno Setup.
 
-## 2. Add the KFenetre blueprint overlays
+### Patch order
 
-`craft/blueprints/kde/**` contains Windows-enabled versions of blueprints (kauth, krunner, kstatusnotifieritem, breeze-icons, kglobalacceld, plasma-desktop, plasma5support, kactivitymanagerd, knighttime, ...). Copy them over Craft's blueprint clone, keeping the directory layout:
-
-```powershell
-Copy-Item -Recurse -Force craft\blueprints\kde\* C:\CraftRoot\etc\blueprints\locations\craft-blueprints-kde\
-Copy-Item -Recurse -Force craft\overlay-files\* C:\CraftRoot\etc\blueprints\locations\craft-blueprints-kde\
-```
-
-Also needed locally (not an overlay yet): add `-DCMAKE_DISABLE_FIND_PACKAGE_KF6UserFeedback=ON` to the plasma-workspace blueprint's configure arguments, because KUserFeedback enables a shell file that does not compile with MSVC.
-
-Environment for every Craft call: `$env:KF_IGNORE_PLATFORM_CHECK = 'ON'` (the platform check in ECM otherwise refuses the Unix-only frameworks).
-
-## 3. Build the Plasma packages from source
-
-Fetch and unpack each package, apply its upstream patch(es) from `patches/upstream/` to the source tree with `patch -p1` (they are `diff -u` against the unpacked source), then build in steps. Do **not** use `craft -i` (it rebuilds every dependency) and do not run a plain `craft <pkg>` after patching (it re-unpacks and drops the patch).
-
-```powershell
-craft --no-cache --fetch --unpack <pkg>
-# apply the patch(es) in C:\CraftRoot\build\kde\<category>\<pkg>\work\<pkg>-<version>
-craft --configure --make --install --qmerge <pkg>
-```
-
-Order and patches:
-
-| Package | Patch(es) |
-|---|---|
+| Package | Patches |
+| --- | --- |
+| `kconfig` | 0010 |
 | `kglobalaccel` | 0001 |
-| `libplasma` | 0002, 0009 |
-| `krunner` (overlay allows Windows) | 0014 |
+| `kstatusnotifieritem` | 0012 |
+| `libplasma` | 0002, 0009, 0020, 0028 |
+| `kwindowsystem` | 0019 |
+| `knotifications` | 0027 |
+| `krunner` | 0014 |
 | `plasma-activities-stats` | 0004 |
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
 | `kglobalacceld` | 0008 |
-| `kconfig` (build from source, the cache has no patch) | 0010 |
-| `kstatusnotifieritem` (overlay enables `USE_DBUS`) | 0012 |
-| `plasma-workspace` | 0003, 0011, 0013 |
-| `plasma-desktop` | 0007 |
+| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029 |
+| `plasma-desktop` | 0007, 0017, 0022, 0030 |
+| `systemsettings` | 0021 |
 
-Also install from the overlays or the cache: `kauth` (FAKE backend), `krunner`, `breeze-icons`, `knighttime`. For Dolphin and System Settings: `craft dolphin systemsettings`.
+The list in `tools/ci-build.ps1` is the reference. Patches are applied to the unpacked sources with `patch -p1 --binary -N`. Parts that would create dotfiles are dropped.
 
-Patches that target several files of one package are applied in the order of their number; 0011 and 0013 touch the same files as 0003, so apply 0003 first.
+## Build on your own PC
 
-## 4. Build the KFenetre helper processes
+This has not been tried on a clean machine.
 
-The global-shortcut host and the tray bridge are standalone CMake projects built against the Craft tree:
-
-```powershell
-. C:\CraftRoot\craft\craftenv.ps1
-foreach ($p in 'globalaccel','tray') {
-  cmake -S src\$p -B build\$p -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH=C:\CraftRoot
-  cmake --build build\$p
-}
-Copy-Item build\globalaccel\kfenetre-globalaccel.exe, build\tray\kfenetre-tray.exe C:\CraftRoot\bin\
-```
-
-The platform-neutral cores and tests (any OS): `cmake -B build; cmake --build build; ctest --test-dir build`.
-
-## 5. First-run setup
+You need Windows 11, Visual Studio 2026 with "Desktop development with C++", Git, Python, Inno Setup 6, and tens of GB of free disk space. Then:
 
 ```powershell
-powershell -File tools\gen-start-menu-apps.ps1   # Start Menu -> .desktop entries + applications.menu for the launcher
-powershell -File tools\first-run-config.ps1      # icon theme, wallpaper, pinned Dolphin/System Settings (plasmashell stopped)
+powershell -File tools\ci-build.ps1 -CraftRoot C:\CraftRoot
 ```
 
-## 6. Run
+Craft needs a clean `PATH`: Git's `usr\bin` on it breaks the build.
+
+To rebuild one patched package by hand, use `craft --no-cache --fetch --unpack <pkg>`, apply its patches in the work folder, then `craft --configure --make --install --qmerge <pkg>`. A plain `craft <pkg>` unpacks again and drops the patches.
+
+The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
+
+## Run
+
+After installing the package, use the "KFenetre" folder in the Start menu:
+
+| Entry | What it does |
+| --- | --- |
+| KFenetre session (companion, watchdog) | Plasma beside Explorer; restarts Plasma if it crashes |
+| KFenetre session (hide Explorer taskbar, watchdog) | the same, with Explorer's taskbar hidden |
+| KFenetre status and recovery | shows the state |
+| Restore Explorer taskbar | brings the Windows taskbar back |
+
+From a build folder:
 
 ```bat
-tools\launch-plasmashell.cmd                 :: companion mode: Explorer's taskbar stays visible
+tools\launch-plasmashell.cmd
+powershell -File tools\replace-mode-trial.ps1
+tools\run-kapp.cmd dolphin.exe
 ```
-```powershell
-powershell -File tools\replace-mode-trial.ps1  # hide mode: Explorer keeps running, its taskbar is hidden; restored on exit
-```
 
-`launch-plasmashell.cmd` starts the D-Bus session, `kfenetre-globalaccel`, the tray watcher and host, and plasmashell. If something goes wrong in hide mode and the taskbar does not come back, create `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`, or just start `explorer.exe`.
+The session watchdog gives up and returns to Explorer after 3 crashes in 30 seconds (`--max-crashes`, `--window`). Its recovery hotkey is Ctrl+Alt+Shift+E.
 
-Logs: `%LOCALAPPDATA%\kfenetre\logs\` (one file per plasmashell run) and `%LOCALAPPDATA%\kfenetre\replace-trial.log`. Extra logging rules can be appended with `KFENETRE_EXTRA_LOG`; never enable `qt.qml*`, it floods the log and freezes the shell.
+`kfenetre-ctl` has the commands `status`, `start`, `stop`, `restore` and `dump`.
 
-## Pitfalls
+## First run
 
-- Do not set `QT_STYLE_OVERRIDE` for plasmashell (it breaks every QML applet); `tools\run-kapp.cmd` sets `windowsvista` for apps like Dolphin only.
-- Stale `CMakeCache.txt` in a work tree must be deleted when flipping options.
-- Disk fills up quickly; clean old build trees under `C:\CraftRoot\build` when done.
-- More background: [m1-port-log.md](m1-port-log.md), [known-issues.md](known-issues.md).
+1. Run `kfenetre-appsync.exe` to list Windows and Store apps in the launcher. The installers do this.
+2. Start Plasma once, close it, then run `tools\first-run-config.ps1` (icon theme and pinned apps; `-Wallpaper <file>` to set a picture). Without it, the desktop uses the Windows wallpaper (not tested).
 
-## Packages and CI
+## Logs
 
-- `tools/package.ps1` stages a relocatable runtime (only the DLL closure of the shell and apps, not Craft's clang/python) and writes `KFenetre-<ver>.zip`; `installer/install.ps1` / `uninstall.ps1` install it per user (no admin, no HKLM). `installer/kfenetre.iss` builds `KFenetre-<ver>-setup.exe` with Inno Setup.
-- `.github/workflows/package.yml` runs `tools/ci-build.ps1`: Craft bootstrap, overlays, patched builds in the order of section 3, helpers, then both packages. It is **untested on a fresh runner** (Plasma from source takes hours; run it manually with *workflow_dispatch* first). Pushing a `v*` tag attaches the artifacts to a release.
+`%LOCALAPPDATA%\kfenetre\logs\` has one file per run of plasmashell. Hide mode through the script logs to `%LOCALAPPDATA%\kfenetre\replace-trial.log`. `KFENETRE_EXTRA_LOG` adds logging rules. Do not enable `qt.qml*`: it freezes the shell.
+
+See also [known-issues.md](known-issues.md) and the old [m1-port-log.md](m1-port-log.md).
