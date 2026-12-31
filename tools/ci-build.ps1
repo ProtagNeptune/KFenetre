@@ -213,7 +213,7 @@ foreach ($b in $later) {
 # Applications (their dependencies are all installed by now)
 Step "KAuth"; Invoke-Craft kde/frameworks/tier2/kauth; EndStep
 Build-OrNote @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050"); platformTheme = $true }
-Build-OrNote @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021", "0052"); platformTheme = $true }
+Build-OrNote @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021", "0052", "0071"); platformTheme = $true }
 # Breeze has the widget style and the color schemes that the Colors and Global Theme pages offer. The rest works without them.
 try { Build-Patched @{ pkg = "breeze"; target = $PlasmaTarget; patches = @("0051") } }
 catch { EndStep; Write-Host "::warning::Breeze was not built, its style is missing and the Colors page will be empty: $_" }

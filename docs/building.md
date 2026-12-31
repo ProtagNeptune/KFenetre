@@ -44,7 +44,7 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `libksysguard` | 0044 |
 | `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042, 0055 |
 | `dolphin` | 0040, 0050 |
-| `systemsettings` | 0021, 0052 |
+| `systemsettings` | 0021, 0052, 0071 |
 | `breeze` | 0051 |
 
 The list in `tools/ci-build.ps1` is the reference. Patches are applied to the unpacked sources with `patch -p1 --binary -N`. Parts that would create dotfiles are dropped.

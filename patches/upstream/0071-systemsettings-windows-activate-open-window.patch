@@ -1,0 +1,46 @@
+From: KFenetre
+Subject: [PATCH] systemsettings 6.8.4: an open window comes to the front
+
+Goes on top of 0021 and 0052.
+
+Opening a page while System Settings was open already only changed the page and
+made its taskbar button flash. The second process now passes its right to come
+to the front to the first one. A minimized window is restored.
+
+diff -ruN a/app/main.cpp b/app/main.cpp
+--- a/app/main.cpp	2026-12-31 10:53:16.708205600 +0100
++++ b/app/main.cpp	2026-12-31 10:54:10.542491400 +0100
+@@ -30,6 +30,11 @@
+ #include <QStringList>
+ 
+ #include "../kfenetreplatformtheme.h"
++
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
+ #endif
+ 
+ int main(int argc, char *argv[])
+@@ -180,6 +185,11 @@
+         return -1;
+     }
+ 
++#ifdef Q_OS_WIN
++    // If System Settings is open already, that window has to come to the front. Windows gave the right to do so to
++    // this process, because the user started it.
++    AllowSetForegroundWindow(ASFW_ANY);
++#endif
+     KDBusService service(KDBusService::Unique);
+ 
+     KCrash::initialize();
+@@ -208,6 +218,9 @@
+             mainWindow->reloadStartupModule();
+         }
+ 
++#ifdef Q_OS_WIN
++        mainWindow->setWindowState(mainWindow->windowState() & ~Qt::WindowMinimized);
++#endif
+         KWindowSystem::updateStartupId(mainWindow->windowHandle());
+         KWindowSystem::activateWindow(mainWindow->windowHandle());
+     });

@@ -50,7 +50,7 @@ Source: the upstream tarball plus the patches in `patches/upstream/`.
 | kactivitymanagerd | 6.8.4 | 0006 | GPL, LGPL | same |
 | libksysguard | 6.8.4 | 0044 | LGPL, GPL | same |
 | kglobalacceld | 6.8.4 | 0008, 0045 | LGPL | same |
-| systemsettings | 6.8.4 | 0021, 0052 | GPL | same |
+| systemsettings | 6.8.4 | 0021, 0052, 0071 | GPL | same |
 | Breeze (style and color schemes) | 6.8.4 | 0051 | GPL, LGPL | same |
 | Dolphin | 26.12.0 | 0040, 0050 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
 | KConfig, KGlobalAccel, KStatusNotifierItem, KWindowSystem, KNotifications, KIO, KRunner | 6.33.0 | 0010 and 0064, 0001, 0012, 0019 and 0056 and 0069, 0027 and 0049, 0041, 0014 | mostly LGPL; the KWindowSystem plugin for Windows is GPL-2.0-or-later (0056) | <https://download.kde.org/stable/frameworks/6.33/> |

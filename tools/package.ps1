@@ -91,6 +91,8 @@ foreach ($f in $keep) { Copy-Item -LiteralPath $f -Destination "$rt\bin\" }
 # non-binary runtime data next to the executables
 # (the other .bat files start Perl, Clang and Qt build scripts that are not in the package)
 foreach ($pat in "dbus-*.bat", "*.conf", "*.manifest") { Get-ChildItem $bin -File -Filter $pat -ErrorAction SilentlyContinue | Copy-Item -Destination "$rt\bin\" }
+# Lets Dolphin and the other programs find Qt's plugins when Windows starts them itself, for example from a pin on its taskbar.
+[IO.File]::WriteAllText("$rt\bin\qt.conf", "[Paths]`nPrefix=..`nPlugins=plugins`nQmlImports=qml`n")
 
 function Copy-Tree($rel, [string[]]$excludeFiles = @()) {
     $src = Join-Path $CraftRoot $rel
