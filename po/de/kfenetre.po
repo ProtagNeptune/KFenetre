@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Der Modus ändert sich beim nächsten Start von Plasma. Plasma jetzt neu starten?"
 
+# source: AI bdb01db4
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Plasma konnte nicht neu gestartet werden."
+
 # source: KDE 66cea8ee
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Eine Datei kann nur in den Papierkorb verschoben, nicht dorthin kopiert 
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows konnte %1 nicht in den Papierkorb verschieben. Das Element wurde daher behalten. Möglicherweise ist das Element in Gebrauch, geschützt oder zu groß für den Papierkorb."
+
+# source: AI bc1c93dd
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Wie in Windows: %1"
+
+# source: AI 5b7b3b76
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formate"
+
+# source: AI 9f3a14e2
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Wie in Windows"
+
+# source: AI bde55905
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Windows-Einstellungen öffnen …"
+
+# source: AI 9c335c06
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Änderungen werden beim nächsten Start von Plasma wirksam."
 
 # source: AI fb7e6016
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

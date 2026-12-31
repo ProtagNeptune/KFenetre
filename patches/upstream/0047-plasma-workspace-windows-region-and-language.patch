@@ -18,7 +18,7 @@ LANG is saved as "de-DE", not "de_DE.UTF-8". Windows does not know the second
 form, and Qt then keeps the formats of Windows without a warning. The hyphen also
 keeps KI18n from taking the language of the texts from LANG.
 
-The French texts that are new here are added to po/fr/kcm_regionandlang.po.
+The texts that are new here are in the catalog of KFenetre (po/*/kfenetre.po).
 
 Credits: the pages and the language names are adapted from the original page by
 Han Young, Sebastian Kügler, Kevin Ottens, Marco Martin, Eike Hein and Harald
@@ -210,7 +210,7 @@ index 0000000..1cc94fa
 +QString FormatsModel::displayName(const QString &name) const
 +{
 +    if (name.isEmpty()) {
-+        return i18nc("@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)",
++        return i18ndc("kfenetre", "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)",
 +                     "Same as Windows: %1",
 +                     nativeDisplayName(QString()));
 +    }
@@ -456,7 +456,7 @@ index 0000000..8656143
 +{
 +    const QStringList languages = m_selectedLanguages->languages();
 +    if (languages.isEmpty()) {
-+        return i18nc("@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)",
++        return i18ndc("kfenetre", "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)",
 +                     "Same as Windows: %1",
 +                     windowsLanguage());
 +    }
@@ -1032,7 +1032,7 @@ index 0000000..4c420bb
 +KCM.ScrollViewKCM {
 +    id: formatPage
 +
-+    title: i18nc("@info:title", "Formats")
++    title: i18ndc("kfenetre", "@info:title", "Formats")
 +
 +    header: Kirigami.SearchField {
 +        id: searchField
@@ -1238,7 +1238,7 @@ index 0000000..85cb873
 +        }
 +        QQC2.Button {
 +            enabled: !kcm.languageFromWindows
-+            text: i18nc("@action:button", "Same as Windows")
++            text: i18ndc("kfenetre", "@action:button", "Same as Windows")
 +            icon.name: "edit-undo"
 +            onClicked: kcm.useWindowsLanguage()
 +        }
@@ -1370,7 +1370,7 @@ index 0000000..e4808e9
 +    actions: [
 +        Kirigami.Action {
 +            icon.name: "preferences-desktop-locale"
-+            text: i18nc("@action:button", "Open the Windows Settings…")
++            text: i18ndc("kfenetre", "@action:button", "Open the Windows Settings…")
 +            onTriggered: Qt.openUrlExternally("ms-settings:regionlanguage")
 +        }
 +    ]
@@ -1383,7 +1383,7 @@ index 0000000..e4808e9
 +        position: Kirigami.InlineMessage.Position.Header
 +        showCloseButton: true
 +
-+        text: i18nc("@info", "Changes will take effect the next time Plasma starts.")
++        text: i18ndc("kfenetre", "@info", "Changes will take effect the next time Plasma starts.")
 +    }
 +
 +    Connections {
@@ -1402,7 +1402,7 @@ index 0000000..e4808e9
 +                page: "LanguagePage.qml"
 +            },
 +            {
-+                title: i18nc("@info:title", "Formats"),
++                title: i18ndc("kfenetre", "@info:title", "Formats"),
 +                summary: kcm.formatSummary,
 +                page: "FormatPage.qml"
 +            },
@@ -1453,48 +1453,3 @@ index 0000000..e4808e9
 +        }
 +    }
 +}
-diff --git a/po/fr/kcm_regionandlang.po b/po/fr/kcm_regionandlang.po
-index 509a20c..e09c063 100644
---- a/po/fr/kcm_regionandlang.po
-+++ b/po/fr/kcm_regionandlang.po
-@@ -665,6 +665,40 @@ msgctxt "@info:usagetip"
- msgid "Try searching for a nearby region."
- msgstr "Essayez de rechercher une région à proximité."
- 
-+#. KFenetre: texts of the Windows version of this page
-+#: windows/formatsmodel_win.cpp windows/kcmregionandlang_win.cpp
-+#, kde-format
-+msgctxt ""
-+"@info the setting follows Windows, %1 is a language such as Français or a "
-+"format such as Français (France)"
-+msgid "Same as Windows: %1"
-+msgstr "Identique à Windows : %1"
-+
-+#: windows/ui/LanguagePage.qml
-+#, kde-format
-+msgctxt "@action:button"
-+msgid "Same as Windows"
-+msgstr "Identique à Windows"
-+
-+#: windows/ui/main.qml windows/ui/FormatPage.qml
-+#, kde-format
-+msgctxt "@info:title"
-+msgid "Formats"
-+msgstr "Formats"
-+
-+#: windows/ui/main.qml
-+#, kde-format
-+msgctxt "@action:button"
-+msgid "Open the Windows Settings…"
-+msgstr "Ouvrir les Paramètres de Windows…"
-+
-+#: windows/ui/main.qml
-+#, kde-format
-+msgctxt "@info"
-+msgid "Changes will take effect the next time Plasma starts."
-+msgstr ""
-+"Les modifications seront prises en compte au prochain démarrage de Plasma."
-+
- #~ msgid ""
- #~ "You can configure the formats used for time, dates, money and other "
- #~ "numbers here."

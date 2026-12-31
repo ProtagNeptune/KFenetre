@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Az üzemmód a Plasma következő indításakor változik meg. Újraindítja most a Plasmát?"
 
+# source: AI 568f4e9c
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "A Plasmát nem sikerült újraindítani."
+
 # source: KDE aa88f883
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Egy fájlt csak áthelyezni lehet a Kukába, másolni nem."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "A Windows nem tudta áthelyezni a Lomtárba a következőt: %1, ezért az megmaradt. Lehet, hogy használatban van, védett, vagy túl nagy a Lomtárhoz."
+
+# source: AI 39dd234f
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Ugyanaz, mint a Windowsban: %1"
+
+# source: AI 5fbe27fe
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formátumok"
+
+# source: AI 051d283d
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Ugyanaz, mint a Windowsban"
+
+# source: AI 91f344fc
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "A Windows Gépház megnyitása…"
+
+# source: AI e7e48900
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "A módosítások a Plasma következő indításakor lépnek életbe."
 
 # source: AI e5ad4a12
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

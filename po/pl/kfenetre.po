@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Tryb zmieni się po ponownym uruchomieniu środowiska Plasma. Uruchomić je ponownie teraz?"
 
+# source: AI 62c99e9b
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Nie udało się ponownie uruchomić środowiska Plasma."
+
 # source: KDE b7382827
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Plik można tylko przenieść do kosza, nie można go tam skopiować."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "System Windows nie mógł przenieść %1 do Kosza, więc plik pozostał na swoim miejscu. Może być w użyciu, chroniony lub zbyt duży, aby zmieścić się w Koszu."
+
+# source: AI f3712e3e
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Jak w systemie Windows: %1"
+
+# source: AI b5553866
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formaty"
+
+# source: AI b3e42f28
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Jak w systemie Windows"
+
+# source: AI 6ea8eaa1
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Otwórz ustawienia systemu Windows…"
+
+# source: AI 07413840
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Zmiany zostaną zastosowane przy następnym uruchomieniu środowiska Plasma."
 
 # source: AI b4acf125
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

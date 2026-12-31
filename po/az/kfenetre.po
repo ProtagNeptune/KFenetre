@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Rejim Plasma yenidən başladıqda dəyişir. Plasma indi yenidən başladılsın?"
 
+# source: AI 50428b41
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Plasma-nı yenidən başlatmaq mümkün olmadı."
+
 # source: KDE b080f9ce
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Fayl səbətə yalnız köçürülə bilər, kopyalana bilməz."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows %1 faylını Zibil qutusuna köçürə bilmədi, ona görə də fayl yerində saxlanıldı. O, istifadədə, qorunan və ya Zibil qutusu üçün çox böyük ola bilər."
+
+# source: AI 40a21fd1
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Windows-dakı kimi: %1"
+
+# source: AI 4daccbac
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formatlar"
+
+# source: AI 79ba85a1
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Windows-dakı kimi"
+
+# source: AI 1a5685b0
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Windows parametrlərini açın…"
+
+# source: AI 6295e91f
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Dəyişikliklər Plasma növbəti dəfə başladıqda qüvvəyə minəcək."
 
 # source: AI 227ea09d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

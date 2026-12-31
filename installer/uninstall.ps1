@@ -15,7 +15,16 @@ if (Test-Path -LiteralPath $stop) { & $stop -Dest $Dest } else {
 }
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer }
 $sm = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
-Remove-Item "$sm\KFenetre (Start Plasma).lnk", "$sm\KFenetre (Options).lnk", "$sm\KFenetre (Restore Taskbar).lnk" -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath "$sm\KFenetre (Start Plasma).lnk", "$sm\KFenetre (Options).lnk", "$sm\KFenetre (Restore Taskbar).lnk" -ErrorAction SilentlyContinue
+# Remove the shortcuts shipped by older versions and keep other entries in the folder.
+$legacy = Join-Path $sm "KFenetre"
+if (Test-Path -LiteralPath $legacy -PathType Container) {
+    $oldLinks = "KFenetre (companion mode).lnk", "KFenetre (companion mode, simple).lnk", "KFenetre (hide Explorer taskbar).lnk",
+        "KFenetre session (companion, watchdog).lnk", "KFenetre session (hide Explorer taskbar, watchdog).lnk",
+        "KFenetre status and recovery.lnk", "Restore Explorer taskbar.lnk", "Uninstall KFenetre.lnk"
+    foreach ($name in $oldLinks) { Remove-Item -LiteralPath (Join-Path $legacy $name) -ErrorAction SilentlyContinue }
+    if (-not (Get-ChildItem -LiteralPath $legacy -Force)) { Remove-Item -LiteralPath $legacy }
+}
 if ($RemoveUserData) {
     # Only what KFenetre and its Plasma shell wrote. kdeglobals and other files shared with KDE apps (Kate, Okular...) are kept.
     $l = $env:LOCALAPPDATA
@@ -25,5 +34,7 @@ if ($RemoveUserData) {
         if ((Test-Path $d) -and -not (Get-ChildItem -Force $d)) { Remove-Item -Force $d -ErrorAction SilentlyContinue }
     }
 }
-Start-Process cmd -ArgumentList "/c ping -n 3 127.0.0.1 >nul & rmdir /s /q `"$Dest`"" -WindowStyle Hidden
+# The name of the folder goes through a variable: cmd would replace a %NAME% in it
+$env:KFENETRE_REMOVE = $Dest
+Start-Process cmd -ArgumentList '/c ping -n 3 127.0.0.1 >nul & rmdir /s /q "%KFENETRE_REMOVE%"' -WorkingDirectory $env:TEMP -WindowStyle Hidden
 Write-Host "Removed $Dest (user settings kept unless -RemoveUserData)."

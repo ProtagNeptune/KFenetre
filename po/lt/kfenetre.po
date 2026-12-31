@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Veiksena pasikeis iš naujo paleidus Plasma. Paleisti Plasma iš naujo dabar?"
 
+# source: AI 49503381
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Nepavyko iš naujo paleisti Plasma."
+
 # source: corrected
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Failą į šiukšlinę galima tik perkelti, o ne kopijuoti."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows nepavyko perkelti %1 į šiukšlinę, todėl failas paliktas. Gali būti, kad jis naudojamas, apsaugotas arba per didelis šiukšlinei."
+
+# source: AI d30afb81
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Toks pat kaip sistemoje Windows: %1"
+
+# source: AI 2ae2e85d
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formatai"
+
+# source: AI 8d1448c0
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Toks pat kaip sistemoje Windows"
+
+# source: AI d2a2ff27
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Atverti Windows parametrus…"
+
+# source: AI 689cbbf5
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Pakeitimai įsigalios kitą kartą paleidus Plasma."
 
 # source: AI 46f64475
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

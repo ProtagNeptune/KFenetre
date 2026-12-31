@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Plasma ਦੇ ਮੁੜ ਸ਼ੁਰੂ ਹੋਣ ਉੱਤੇ ਮੋਡ ਬਦਲਦਾ ਹੈ। ਕੀ Plasma ਹੁਣੇ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਹੈ?"
 
+# source: AI 3dadd046
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Plasma ਨੂੰ ਮੁੜ-ਚਾਲੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
+
 # source: KDE c4f1b0c9
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "ਫਾਈਲ ਨੂੰ ਰੱਦੀ ਵਿੱਚ ਸਿਰਫ਼ ਭੇ�
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows %1 ਨੂੰ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਨਹੀਂ ਭੇਜ ਸਕਿਆ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਉੱਥੇ ਹੀ ਰਹਿਣ ਦਿੱਤਾ ਗਿਆ। ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਇਹ ਵਰਤੋਂ ਵਿੱਚ ਹੋਵੇ, ਸੁਰੱਖਿਅਤ ਹੋਵੇ ਜਾਂ ਰੀਸਾਈਕਲ ਬਿਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੋਵੇ।"
+
+# source: AI 6f68ef6c
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Windows ਵਾਲਾ ਹੀ: %1"
+
+# source: AI 6b8d5dea
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "ਫਾਰਮੈਟ"
+
+# source: AI 8fab9987
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Windows ਵਾਲਾ ਹੀ"
+
+# source: AI 104b8889
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Windows ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ…"
+
+# source: AI a3d3db0b
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "ਤਬਦੀਲੀਆਂ ਅਗਲੀ ਵਾਰ Plasma ਸ਼ੁਰੂ ਹੋਣ ਉੱਤੇ ਲਾਗੂ ਹੋਣਗੀਆਂ।"
 
 # source: AI 4745d89d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

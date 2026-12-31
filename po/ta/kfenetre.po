@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Plasma மீண்டும் தொடங்கும்போது பயன்முறை மாறும். Plasma-வை இப்போது மறுதொடக்கம் செய்யவா?"
 
+# source: AI bc0a6503
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Plasma-வை மறுதொடக்கம் செய்ய முடியவில்லை."
+
 # source: KDE 93076316
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "கோப்பை அகற்றிடத்துக்கு நக�
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "%1 என்பதை மறுசுழற்சித் தொட்டிக்கு Windows-ஆல் நகர்த்த முடியவில்லை; எனவே அது இருந்த இடத்திலேயே விடப்பட்டது. அது பயன்பாட்டில் இருக்கலாம், பாதுகாக்கப்பட்டிருக்கலாம், அல்லது மறுசுழற்சித் தொட்டிக்கு மிகப் பெரியதாக இருக்கலாம்."
+
+# source: AI e6d22a16
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Windows-இல் உள்ளதைப் போலவே: %1"
+
+# source: AI 506ca58c
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "வடிவங்கள்"
+
+# source: AI 569a99a5
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Windows-இல் உள்ளதைப் போலவே"
+
+# source: AI db3a5920
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Windows அமைப்புகளைத் திற…"
+
+# source: AI 2f3a45f8
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Plasma அடுத்த முறை தொடங்கும்போது மாற்றங்கள் நடைமுறைக்கு வரும்."
 
 # source: AI ca03362c
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

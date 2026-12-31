@@ -15,12 +15,9 @@
 #include <QMessageBox>
 #include <QProcess>
 #include <QRadioButton>
-#include <QTimer>
 #include <QVBoxLayout>
 
 #include <windows.h>
-
-#include <memory>
 
 namespace
 {
@@ -67,7 +64,7 @@ OptionsDialog::OptionsDialog()
         m_autostartKnown = code == 0;
         m_autostartBefore = output.startsWith(QLatin1String("on"));
         m_autostart->setChecked(m_autostartBefore);
-        m_autostart->setEnabled(m_autostartKnown);
+        m_autostart->setEnabled(m_autostartKnown && !m_saving);
     });
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
@@ -92,9 +89,9 @@ void OptionsDialog::run(const QString &program, const QStringList &arguments, co
     process->setCreateProcessArgumentsModifier([](QProcess::CreateProcessArguments *a) {
         a->flags |= CREATE_NO_WINDOW;
     });
-    connect(process, &QProcess::finished, this, [process, done](int code) {
+    connect(process, &QProcess::finished, this, [process, done](int code, QProcess::ExitStatus status) {
         process->deleteLater();
-        done(code, QString::fromLocal8Bit(process->readAll()).trimmed());
+        done(status == QProcess::NormalExit ? code : -1, QString::fromLocal8Bit(process->readAll()).trimmed());
     });
     connect(process, &QProcess::errorOccurred, this, [process, done](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart) { // the other errors also end with finished()
@@ -109,7 +106,7 @@ void OptionsDialog::autostart(const QString &action, const std::function<void(in
 {
     const QString script = QDir::toNativeSeparators(QDir::cleanPath(program("../../tools/autostart.ps1")));
     run(qEnvironmentVariable("SystemRoot") + QStringLiteral("\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"),
-        {QStringLiteral("-NoProfile"), QStringLiteral("-ExecutionPolicy"), QStringLiteral("Bypass"), QStringLiteral("-File"), script, QStringLiteral("-Action"), action},
+        {QStringLiteral("-NoProfile"), QStringLiteral("-NonInteractive"), QStringLiteral("-ExecutionPolicy"), QStringLiteral("Bypass"), QStringLiteral("-File"), script, QStringLiteral("-Action"), action},
         done);
 }
 
@@ -118,30 +115,31 @@ void OptionsDialog::accept()
     if (m_saving) {
         return;
     }
-    m_saving = true;
-    m_modeChanged = m_hybrid->isChecked() != kfenetre::SessionConfig::hybrid();
-    if (m_modeChanged && !kfenetre::SessionConfig::setHybrid(m_hybrid->isChecked())) {
-        QMessageBox::warning(this, windowTitle(), i18nc("options", "The settings could not be saved."));
-        m_saving = false;
-        return;
+    setSaving(true);
+    if (m_hybrid->isChecked() != kfenetre::SessionConfig::hybrid()) {
+        if (!kfenetre::SessionConfig::setHybrid(m_hybrid->isChecked())) {
+            setSaving(false);
+            QMessageBox::warning(this, windowTitle(), i18nc("options", "The settings could not be saved."));
+            return;
+        }
+        m_modeChanged = true;
     }
     const bool notifications = m_notifications->isChecked();
     if (notifications == kfenetre::ToastConfig::read().enabled) {
         saveAutostart();
         return;
     }
-    // It also starts or stops the program that shows them. Turning it off takes a few seconds, so this does not wait.
-    auto config = kfenetre::ToastConfig::read();
-    config.enabled = notifications;
-    config.write();
-    QProcess control;
-    control.setProgram(program("kfenetre-ctl.exe"));
-    control.setArguments({QStringLiteral("notifications"), notifications ? QStringLiteral("on") : QStringLiteral("off")});
-    control.setCreateProcessArgumentsModifier([](QProcess::CreateProcessArguments *a) {
-        a->flags |= CREATE_NO_WINDOW;
-    });
-    control.startDetached();
-    saveAutostart();
+    run(program("kfenetre-ctl.exe"), {QStringLiteral("notifications"), notifications ? QStringLiteral("on") : QStringLiteral("off")},
+        [this](int code, const QString &output) {
+            if (code != 0) {
+                setSaving(false);
+                QMessageBox box(QMessageBox::Warning, windowTitle(), i18nc("options", "The settings could not be saved."), QMessageBox::Ok, this);
+                box.setInformativeText(output);
+                box.exec();
+                return;
+            }
+            saveAutostart();
+        });
 }
 
 void OptionsDialog::reject()
@@ -149,6 +147,15 @@ void OptionsDialog::reject()
     if (!m_saving) { // closing now would stop the script halfway
         QDialog::reject();
     }
+}
+
+void OptionsDialog::setSaving(bool saving)
+{
+    m_saving = saving;
+    m_hidden->setEnabled(!saving);
+    m_hybrid->setEnabled(!saving);
+    m_autostart->setEnabled(!saving && m_autostartKnown);
+    m_notifications->setEnabled(!saving);
 }
 
 void OptionsDialog::saveAutostart()
@@ -159,9 +166,11 @@ void OptionsDialog::saveAutostart()
     }
     autostart(m_autostart->isChecked() ? QStringLiteral("On") : QStringLiteral("Off"), [this](int code, const QString &output) {
         if (code != 0) {
+            setSaving(false);
             QMessageBox box(QMessageBox::Warning, windowTitle(), i18nc("options", "The settings could not be saved."), QMessageBox::Ok, this);
             box.setInformativeText(output);
             box.exec();
+            return;
         }
         offerRestart();
     });
@@ -179,18 +188,14 @@ void OptionsDialog::offerRestart()
 
 void OptionsDialog::restartPlasma()
 {
-    // Apps that were opened from Plasma stay open, and so does this program
-    run(program("kfenetre-ctl.exe"), {QStringLiteral("restore")}, [this](int, const QString &) {
-        auto *timer = new QTimer(this);
-        auto tries = std::make_shared<int>(0);
-        connect(timer, &QTimer::timeout, this, [this, timer, tries] {
-            if (sessionRunning() && ++*tries < 60) {
-                return;
+    run(program("kfenetre-ctl.exe"), {QStringLiteral("stop")}, [this](int code, const QString &output) {
+        if (code != 0 || !QProcess::startDetached(program("kfenetre-session.exe"), {})) {
+            QMessageBox box(QMessageBox::Warning, windowTitle(), i18nc("options", "Plasma could not be restarted."), QMessageBox::Ok, this);
+            if (code != 0) {
+                box.setInformativeText(output);
             }
-            timer->stop();
-            QProcess::startDetached(program("kfenetre-session.exe"), {});
-            QDialog::accept();
-        });
-        timer->start(250);
+            box.exec();
+        }
+        QDialog::accept();
     });
 }

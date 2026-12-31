@@ -238,6 +238,10 @@ struct Shell {
     bool start(const std::wstring &launcher)
     {
         job = CreateJobObjectW(nullptr, nullptr);
+        if (!job) {
+            logf("could not create the Plasma job (%lu)", GetLastError());
+            return false;
+        }
         std::wstring cmd = L"cmd.exe /c \"\"" + launcher + L"\"\"";
         STARTUPINFOW si{};
         si.cb = sizeof(si);
@@ -247,17 +251,49 @@ struct Shell {
             // some parents forbid breakaway: retry without
             if (!CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW | CREATE_SUSPENDED, nullptr, dirOf(launcher).c_str(), &si, &pi)) {
                 logf("CreateProcess failed (%lu): %s", GetLastError(), narrow(cmd).c_str());
+                CloseHandle(job);
+                job = nullptr;
                 return false;
             }
         }
-        if (job) {
-            AssignProcessToJobObject(job, pi.hProcess);
+        if (!AssignProcessToJobObject(job, pi.hProcess)) {
+            logf("could not assign the shell launcher to its job (%lu)", GetLastError());
+            TerminateProcess(pi.hProcess, 1);
+            CloseHandle(pi.hThread);
+            CloseHandle(pi.hProcess);
+            CloseHandle(job);
+            job = nullptr;
+            return false;
         }
         ResumeThread(pi.hThread);
         CloseHandle(pi.hThread);
         process = pi.hProcess;
         logf("started shell launcher pid %lu", pi.dwProcessId);
         return true;
+    }
+
+    /// Returns an open handle to this job's plasmashell, if it has started.
+    HANDLE plasmaProcess() const
+    {
+        if (!job) {
+            return nullptr;
+        }
+        for (const DWORD id : jobProcessIds(job)) {
+            HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, id);
+            if (!h) {
+                continue;
+            }
+            BOOL inJob = FALSE;
+            if (IsProcessInJob(h, job, &inJob) && inJob && WaitForSingleObject(h, 0) == WAIT_TIMEOUT) {
+                const std::wstring path = processPath(h);
+                const auto separator = path.find_last_of(L"\\/");
+                if (separator != std::wstring::npos && lstrcmpiW(path.c_str() + separator + 1, L"plasmashell.exe") == 0) {
+                    return h;
+                }
+            }
+            CloseHandle(h);
+        }
+        return nullptr;
     }
 
     /// Paths of the running processes that must all be there for Plasma to work.
@@ -430,18 +466,15 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         return opts.error.empty() ? 0 : 2;
     }
 
-    const std::wstring launcher = findLauncher(opts);
-    if (launcher.empty() || !fileExists(launcher)) {
-        logf("launch-plasmashell.cmd not found");
-        MessageBoxW(nullptr, L"launch-plasmashell.cmd not found. Pass --launcher <path>.", L"kfenetre-session", MB_OK | MB_ICONERROR);
-        return 3;
-    }
-
     // One session per desktop. A second one would take the taskbar that the first one hid for the user's own
     // setting, remove the first one's restore flag and start a second Plasma. "Local\\" = this logon session only,
     // so each user keeps a session of their own with fast user switching. The handle is held until the process ends.
     const HANDLE single = CreateMutexW(nullptr, FALSE, L"Local\\KFenetreSession");
-    if (single && GetLastError() == ERROR_ALREADY_EXISTS) {
+    if (!single) {
+        logf("could not create the session mutex (%lu)", GetLastError());
+        return 6;
+    }
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
         logf("another kfenetre-session is already running in this logon session: leaving");
         return 6;
     }
@@ -462,12 +495,21 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     writeNumber(failuresFile, guard.whileStarting());
     g_endSession.failuresFile = failuresFile;
     g_endSession.failuresAfterNormalEnd = guard.afterNormalEnd();
-    const auto sessionStart = std::chrono::steady_clock::now();
+    const std::wstring launcher = findLauncher(opts);
+    if (launcher.empty() || !fileExists(launcher)) {
+        logf("launch-plasmashell.cmd not found");
+        if (!opts.autostart) {
+            MessageBoxW(nullptr, L"launch-plasmashell.cmd not found. Pass --launcher <path>.", L"kfenetre-session", MB_OK | MB_ICONERROR);
+        }
+        return 3;
+    }
 
     const bool hide = opts.mode == SessionOptions::Mode::Hidden;
     SetEnvironmentVariableW(L"KFENETRE_MODE", hide ? L"hidden" : L"hybrid");
     const std::wstring flag = state + L"\\restore-explorer.flag";
+    const std::wstring stopFlag = state + L"\\stop-session.flag";
     DeleteFileW(flag.c_str());
+    DeleteFileW(stopFlag.c_str());
 
     // The recovery hotkey must work no matter what the shell is doing.
     const bool hotkey = RegisterHotKey(nullptr, kHotkeyId, MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_NOREPEAT, 'E') != 0;
@@ -493,6 +535,16 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     unsigned leftState = 0;
     const bool haveLeftState = readTaskbarState(stateFile, &leftState);
     bool stateSaved = false;
+    bool restorePending = !hide && haveLeftState;
+    const auto restoreHybridTaskbar = [&]() {
+        if (restorePending && kfenetre::explorer::explorerRunning()) {
+            logf("restoring the taskbar state (%u) that an earlier Hidden Mode session left behind", leftState);
+            kfenetre::explorer::TaskbarHider::applyAppBarState(leftState);
+            kfenetre::explorer::TaskbarHider::showAll();
+            DeleteFileW(stateFile.c_str());
+            restorePending = false;
+        }
+    };
     if (hide) {
         if (haveLeftState) {
             logf("taking the user's taskbar state (%u) from an earlier session that did not restore it", leftState);
@@ -503,11 +555,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         if (hider.stateKnown()) {
             stateSaved = writeNumber(stateFile, hider.originalState());
         }
-    } else if (haveLeftState && kfenetre::explorer::explorerRunning()) {
-        logf("restoring the taskbar state (%u) that an earlier Hidden Mode session left behind", leftState);
-        kfenetre::explorer::TaskbarHider::applyAppBarState(leftState);
-        kfenetre::explorer::TaskbarHider::showAll();
-        DeleteFileW(stateFile.c_str());
+    } else {
+        restoreHybridTaskbar();
     }
 
     WatchdogPolicy policy(opts.maxCrashes, std::chrono::seconds(opts.windowSeconds));
@@ -536,6 +585,10 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             reason = "restore flag";
             stop = true;
             emergency = true;
+        } else if (!stop && !windowsSessionEnding() && fileExists(stopFlag)) {
+            logf("normal stop flag found");
+            reason = "normal stop flag";
+            stop = true;
         }
         if (g_endSession.ended) {
             reason = "end of the Windows session";
@@ -550,6 +603,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             break;
         }
         const auto startedAt = std::chrono::steady_clock::now();
+        HANDLE plasma = nullptr;
+        auto goodStart = startedAt;
         DWORD code = 0;
         bool shellExited = false;
         bool endingSeen = false;
@@ -567,13 +622,25 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                 shellExited = true;
                 break;
             }
-            if (!g_endSession.failuresFile.empty() && StartGuard::isGood(std::chrono::steady_clock::now() - sessionStart)) {
-                g_endSession.failuresFile.clear();
-                DeleteFileW(failuresFile.c_str());
+            if (!g_endSession.failuresFile.empty() && !windowsSessionEnding()) {
+                const auto now = std::chrono::steady_clock::now();
+                if (opts.launcher.empty() && !plasma) {
+                    plasma = shell.plasmaProcess();
+                    goodStart = now;
+                }
+                // A custom launcher can stand in for Plasma, for example in the start-guard test.
+                const bool running = !opts.launcher.empty() || (plasma && WaitForSingleObject(plasma, 0) == WAIT_TIMEOUT);
+                if (running && StartGuard::isGood(now - goodStart)
+                    && (DeleteFileW(failuresFile.c_str()) || GetLastError() == ERROR_FILE_NOT_FOUND)) {
+                    g_endSession.failuresFile.clear();
+                }
             }
-            hider.tick(); // also hides the taskbar of a screen that was added meanwhile
-            if (hide && !stateSaved && hider.stateKnown()) {
-                stateSaved = writeNumber(stateFile, hider.originalState()); // Explorer started after us
+            if (!windowsSessionEnding()) {
+                restoreHybridTaskbar();
+                hider.tick(); // also hides the taskbar of a screen that was added meanwhile
+                if (hide && !stateSaved && hider.stateKnown()) {
+                    stateSaved = writeNumber(stateFile, hider.originalState()); // Explorer started after us
+                }
             }
 
             // A shutdown that is cancelled halfway may have ended a part of Plasma, such as D-Bus or the tray.
@@ -585,9 +652,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                 endingSeen = false;
                 g_endSession.cancelled = false;
                 nextLook = now + std::chrono::seconds(3); // processes that were ending are gone by then
-                if (!lasting.empty()) {
-                    checkAfterCancel = true;
-                }
+                checkAfterCancel = true;
             } else if (now >= nextLook) {
                 nextLook = now + std::chrono::seconds(10);
                 std::vector<std::string> running = shell.lastingProcesses();
@@ -599,6 +664,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                 lasting = std::move(running);
             }
         }
+        if (plasma) {
+            CloseHandle(plasma);
+        }
         // Windows may end the launcher before it tells us that the session ends: wait a moment before calling it a crash.
         const auto graceEnd = std::chrono::steady_clock::now() + std::chrono::seconds(2);
         while (code != 0 && !stop && !windowsSessionEnding() && std::chrono::steady_clock::now() < graceEnd) {
@@ -609,7 +677,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             shell.stopShell();
             break;
         }
-        if (!shellExited || windowsSessionEnding() || endingSeen || g_endSession.cancelled) {
+        if (!shellExited || windowsSessionEnding() || endingSeen || g_endSession.cancelled || checkAfterCancel) {
             // Not a crash. Wait until Windows ends us, or start Plasma again if the shutdown is cancelled.
             if (shellExited) {
                 logf("Plasma ended with the Windows session");
@@ -673,6 +741,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         kfenetre::explorer::TaskbarHider::showAll();
     }
     DeleteFileW(flag.c_str());
+    DeleteFileW(stopFlag.c_str());
     if (hide) {
         if (explorerOk) {
             DeleteFileW(stateFile.c_str());

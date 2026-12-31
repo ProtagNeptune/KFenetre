@@ -24,6 +24,7 @@ private:
     void run(const QString &program, const QStringList &arguments, const std::function<void(int, const QString &)> &done);
     /// tools\autostart.ps1
     void autostart(const QString &action, const std::function<void(int, const QString &)> &done);
+    void setSaving(bool saving);
     void saveAutostart();
     void offerRestart();
     void restartPlasma();

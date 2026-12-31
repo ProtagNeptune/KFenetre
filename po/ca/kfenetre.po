@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "El mode canvia quan el Plasma es torna a iniciar. Voleu reiniciar el Plasma ara?"
 
+# source: AI 80a36616
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "No s'ha pogut reiniciar el Plasma."
+
 # source: KDE 15e2c21a
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Un fitxer només es pot moure a la paperera, no s'hi pot copiar."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "El Windows no ha pogut moure %1 a la Paperera de reciclatge i, per tant, s'ha conservat. Pot ser que estigui en ús, que estigui protegit o que sigui massa gran per a la Paperera de reciclatge."
+
+# source: AI c5183a05
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Igual que al Windows: %1"
+
+# source: AI 9f01769a
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formats"
+
+# source: AI e857a3e3
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Igual que al Windows"
+
+# source: AI 3cc571ce
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Obre la configuració del Windows…"
+
+# source: AI 93606596
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Els canvis tindran efecte la propera vegada que s'iniciï el Plasma."
 
 # source: AI 7a2a8821
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

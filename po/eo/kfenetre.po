@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "La reĝimo ŝanĝiĝos kiam Plasma denove lanĉiĝos. Ĉu relanĉi Plasma nun?"
 
+# source: AI 2c600e35
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Ne eblis relanĉi Plasma."
+
 # source: KDE 28dea076
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Dosieron eblas nur movi al la rubujo, ne kopii tien."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows ne povis movi %1 al la rubujo, do ĝi estis konservita. Eble ĝi estas uzata, protektita aŭ tro granda por la rubujo."
+
+# source: AI f291ee9b
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Same kiel en Windows: %1"
+
+# source: AI 80bf576a
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formatoj"
+
+# source: AI 3189ac37
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Same kiel en Windows"
+
+# source: AI e1699574
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Malfermi la agordojn de Windows…"
+
+# source: AI 1b075c42
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Ŝanĝoj efektiviĝos la venontan fojon kiam Plasma lanĉiĝos."
 
 # source: AI 675b877a
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

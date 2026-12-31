@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "De modus verandert wanneer Plasma opnieuw start. Plasma nu herstarten?"
 
+# source: AI be7bb9d8
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Plasma kon niet worden herstart."
+
 # source: KDE b2eafd5d
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Een bestand kan alleen naar de prullenbak worden verplaatst, niet ernaar
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows kon %1 niet naar de Prullenbak verplaatsen, dus het is behouden. Mogelijk is het in gebruik, beveiligd of te groot voor de Prullenbak."
+
+# source: AI b753dad9
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Hetzelfde als in Windows: %1"
+
+# source: AI ab127ad5
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Indelingen"
+
+# source: AI fb5f6992
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Hetzelfde als in Windows"
+
+# source: AI 4987989d
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Windows-instellingen openen…"
+
+# source: AI d66d5a2e
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Wijzigingen worden van kracht de volgende keer dat Plasma start."
 
 # source: AI c1d405a2
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

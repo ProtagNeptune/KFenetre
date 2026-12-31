@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Režim sa zmení po opätovnom spustení prostredia Plasma. Reštartovať ho teraz?"
 
+# source: AI d9b97b0e
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Prostredie Plasma sa nepodarilo reštartovať."
+
 # source: KDE d3831dec
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Súbor možno do koša iba presunúť, nie skopírovať."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Systému Windows sa nepodarilo presunúť %1 do koša, preto súbor zostal na svojom mieste. Možno sa používa, je chránený alebo je na kôš príliš veľký."
+
+# source: AI eae7c675
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Rovnaké ako vo Windowse: %1"
+
+# source: AI f08cbe43
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Formáty"
+
+# source: AI 3de9b674
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Rovnaké ako vo Windowse"
+
+# source: AI ef3435ce
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Otvoriť nastavenia Windowsu…"
+
+# source: AI bc66b25b
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Zmeny sa prejavia pri ďalšom spustení prostredia Plasma."
 
 # source: AI 33e0b197
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

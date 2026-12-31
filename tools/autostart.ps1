@@ -21,19 +21,23 @@ function Get-RunEntry { (Get-ItemProperty $run -ErrorAction SilentlyContinue).KF
 
 if ($Action -eq "Status") {
     $task = Get-Task
-    if ($task) { "on: scheduled task, $($task.State), $($task.Actions[0].Execute) $($task.Actions[0].Arguments)" }
+    if ($task -and $task.State -ne "Disabled") { "on: scheduled task, $($task.State), $($task.Actions[0].Execute) $($task.Actions[0].Arguments)" }
     elseif (Get-RunEntry) { "on: startup list of Windows, $(Get-RunEntry)" }
     else { "off" }
     return
 }
 
-if (Get-Task) { Unregister-ScheduledTask -TaskName $name -TaskPath "\" -Confirm:$false }
-if (Get-RunEntry) { Remove-ItemProperty $run -Name KFenetre }
-if ($Action -eq "Off") { "off"; return }
+$task = Get-Task
+if ($Action -eq "Off") {
+    if ($task) { Unregister-ScheduledTask -TaskName $name -TaskPath "\" -Confirm:$false }
+    if (Get-RunEntry) { Remove-ItemProperty $run -Name KFenetre }
+    "off"
+    return
+}
 
 if (-not (Test-Path -LiteralPath $exe)) { throw "$exe does not exist" }
-# Failures of an earlier version do not count
-Remove-Item -LiteralPath "$env:LOCALAPPDATA\kfenetre\failed-starts.txt" -ErrorAction SilentlyContinue
+# The user asks for it again: three earlier failures must not keep it off
+$failures = "$env:LOCALAPPDATA\kfenetre\failed-starts.txt"
 try {
     $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
     $register = @{
@@ -47,9 +51,14 @@ try {
         # The defaults of Windows would not start it on battery, end it after three days and give it a low priority
         Settings    = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -Priority 5 -MultipleInstances IgnoreNew
     }
-    Register-ScheduledTask @register | Out-Null
-    "on: scheduled task"
+    Register-ScheduledTask @register -Force | Out-Null
+    Remove-Item -LiteralPath $failures -ErrorAction SilentlyContinue
 } catch {
+    if ($task) { throw }
     New-ItemProperty $run -Name KFenetre -PropertyType String -Value "`"$exe`" $arguments" -Force | Out-Null
+    Remove-Item -LiteralPath $failures -ErrorAction SilentlyContinue
     "on: startup list of Windows, because the scheduled task was refused: $($_.Exception.Message)"
+    return
 }
+if (Get-RunEntry) { Remove-ItemProperty $run -Name KFenetre }
+"on: scheduled task"

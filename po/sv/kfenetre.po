@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Läget ändras när Plasma startar igen. Starta om Plasma nu?"
 
+# source: AI effcd8f0
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Plasma kunde inte startas om."
+
 # source: KDE c6f2d8a9
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "En fil kan bara flyttas till papperskorgen, inte kopieras dit."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows kunde inte flytta %1 till Papperskorgen, så objektet behölls. Det kan användas, vara skyddat eller vara för stort för Papperskorgen."
+
+# source: AI a98e91cc
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Samma som i Windows: %1"
+
+# source: AI 2f343666
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Format"
+
+# source: AI 4072581e
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Samma som i Windows"
+
+# source: AI 055a1591
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Öppna Windows-inställningarna…"
+
+# source: AI 5a67ca5c
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Ändringarna träder i kraft nästa gång Plasma startar."
 
 # source: AI 4b7bf407
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

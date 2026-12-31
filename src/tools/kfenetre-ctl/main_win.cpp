@@ -112,7 +112,12 @@ std::vector<Proc> processes(const std::vector<std::wstring> &names)
 
 bool sessionRunning()
 {
-    return !processes({L"kfenetre-session.exe"}).empty();
+    const HANDLE session = OpenMutexW(SYNCHRONIZE, FALSE, L"Local\\KFenetreSession");
+    if (!session) {
+        return false;
+    }
+    CloseHandle(session);
+    return true;
 }
 
 std::string tail(const std::wstring &path, int lines)
@@ -221,7 +226,7 @@ int stop()
         std::printf("no kfenetre-session is running\n");
         return 0;
     }
-    touch(stateDir() + L"\\restore-explorer.flag"); // the session stops Plasma and restores Explorer by itself
+    touch(stateDir() + L"\\stop-session.flag"); // a normal stop does not count as a failed start
     for (int i = 0; i < 150; ++i) {
         if (!sessionRunning()) {
             std::printf("session stopped, Explorer restored\n");

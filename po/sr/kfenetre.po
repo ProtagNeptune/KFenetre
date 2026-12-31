@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Режим се мења када се окружење Plasma поново покрене. Поново га покренути сада?"
 
+# source: AI b455c0fd
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Окружење Plasma није могло да се поново покрене."
+
 # source: KDE 6fb0cec1
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Фајл се може само преместити у смеће, не
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows није могао да премести %1 у корпу за отпатке, па је фајл остао на свом месту. Можда је у употреби, заштићен или превелик за корпу за отпатке."
+
+# source: AI a9e865d3
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Као у систему Windows: %1"
+
+# source: AI a22b3bb0
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Формати"
+
+# source: AI 3e7d4023
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Као у систему Windows"
+
+# source: AI 88d6e846
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Отвори подешавања система Windows…"
+
+# source: AI ecac5fc9
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Измене ће ступити на снагу при следећем покретању окружења Plasma."
 
 # source: AI 30c890d6
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

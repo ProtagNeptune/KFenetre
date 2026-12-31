@@ -39,6 +39,7 @@ Name: "autostart"; Description: "{cm:StartAtSignIn}"; Flags: unchecked; Check: F
 [INI]
 Filename: "{localappdata}\kfenetre\session.ini"; Section: "Session"; Key: "Mode"; String: "hidden"; Tasks: hidden
 Filename: "{localappdata}\kfenetre\session.ini"; Section: "Session"; Key: "Mode"; String: "hybrid"; Tasks: hybrid
+Filename: "{localappdata}\kfenetre\session.ini"; Section: "Session"; Key: "Mode"; String: "hidden"; Flags: createkeyifdoesntexist
 
 [Files]
 Source: "{#Stage}\runtime\*"; DestDir: "{app}\runtime"; Flags: recursesubdirs createallsubdirs ignoreversion
@@ -67,7 +68,14 @@ Type: filesandordirs; Name: "{localappdata}\plasmashell\cache\qmlcache"
 ; failures of the older version do not count
 Type: files; Name: "{localappdata}\kfenetre\failed-starts.txt"
 ; folder of Start Menu entries that older versions made
-Type: files; Name: "{group}\*.lnk"
+Type: files; Name: "{group}\KFenetre (companion mode).lnk"
+Type: files; Name: "{group}\KFenetre (companion mode, simple).lnk"
+Type: files; Name: "{group}\KFenetre (hide Explorer taskbar).lnk"
+Type: files; Name: "{group}\KFenetre session (companion, watchdog).lnk"
+Type: files; Name: "{group}\KFenetre session (hide Explorer taskbar, watchdog).lnk"
+Type: files; Name: "{group}\KFenetre status and recovery.lnk"
+Type: files; Name: "{group}\Restore Explorer taskbar.lnk"
+Type: files; Name: "{group}\Uninstall KFenetre.lnk"
 Type: dirifempty; Name: "{group}"
 
 [Icons]
@@ -84,6 +92,7 @@ Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile
 [Code]
 var
   FirstInstallKnown, FirstInstallValue: Boolean;
+  PreviousStartShortcut, PreviousOptionsShortcut, PreviousRestoreShortcut: String;
 
 // Asked once: the file exists as soon as the installation has written it.
 function FirstInstall: Boolean;
@@ -94,6 +103,13 @@ begin
     FirstInstallKnown := True;
   end;
   Result := FirstInstallValue;
+end;
+
+procedure RegisterPreviousData(PreviousDataKey: Integer);
+begin
+  SetPreviousData(PreviousDataKey, 'StartShortcut', CustomMessage('StartPlasma'));
+  SetPreviousData(PreviousDataKey, 'OptionsShortcut', CustomMessage('OpenOptions'));
+  SetPreviousData(PreviousDataKey, 'RestoreShortcut', CustomMessage('RestoreTaskbar'));
 end;
 
 // The package is still usable if this program could not be built.
@@ -113,11 +129,33 @@ begin
   Result := FileExists(ExpandConstant('{app}\runtime\bin\plasmashell.exe'));
 end;
 
+procedure RemoveOldShortcut(const PreviousName, NewName: String);
+begin
+  if (PreviousName <> '') and (CompareText(PreviousName, NewName) <> 0) then
+    DeleteFile(ExpandConstant('{userprograms}\') + PreviousName + '.lnk');
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+  begin
+    RemoveOldShortcut(PreviousStartShortcut, CustomMessage('StartPlasma'));
+    if OptionsExist then
+      RemoveOldShortcut(PreviousOptionsShortcut, CustomMessage('OpenOptions'))
+    else
+      RemoveOldShortcut(PreviousOptionsShortcut, '');
+    RemoveOldShortcut(PreviousRestoreShortcut, CustomMessage('RestoreTaskbar'));
+  end;
+end;
+
 // Update in place: stop the older version and give Explorer's taskbar back before its files are replaced.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   ResultCode: Integer;
 begin
+  PreviousStartShortcut := GetPreviousData('StartShortcut', '');
+  PreviousOptionsShortcut := GetPreviousData('OptionsShortcut', '');
+  PreviousRestoreShortcut := GetPreviousData('RestoreShortcut', '');
   Result := '';
   if OldVersionExists then
   begin
@@ -143,6 +181,7 @@ Type: filesandordirs; Name: "{app}\tools"
 Type: dirifempty; Name: "{app}"
 Type: files; Name: "{localappdata}\applications\kfenetre-*.desktop"
 Type: files; Name: "{localappdata}\kfenetre\restore-explorer.flag"
+Type: files; Name: "{localappdata}\kfenetre\stop-session.flag"
 Type: files; Name: "{localappdata}\kfenetre\taskbar-state.txt"
 Type: files; Name: "{localappdata}\kfenetre\failed-starts.txt"
 Type: files; Name: "{localappdata}\kfenetre\session.ini"

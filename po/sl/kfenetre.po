@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Način se spremeni ob naslednjem zagonu Plasme. Ali želite Plasmo znova zagnati zdaj?"
 
+# source: AI 90623393
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Plasme ni bilo mogoče znova zagnati."
+
 # source: KDE 6da9ad53
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Datoteko je mogoče le premakniti v smeti, ne pa kopirati vanje."
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Sistem Windows ni mogel premakniti %1 v koš, zato je datoteka ostala na svojem mestu. Morda je v uporabi, zaščitena ali prevelika za koš."
+
+# source: AI 2b6deb71
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Enako kot v sistemu Windows: %1"
+
+# source: AI c8ab714d
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Oblike"
+
+# source: AI cda5f4bc
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Enako kot v sistemu Windows"
+
+# source: AI 54c02cea
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Odpri nastavitve sistema Windows…"
+
+# source: AI 6d7d39ad
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Spremembe bodo začele veljati ob naslednjem zagonu Plasme."
 
 # source: AI e5c7e6f5
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch

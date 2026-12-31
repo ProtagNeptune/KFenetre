@@ -546,6 +546,12 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Режим изменится после перезапуска Plasma. Перезапустить Plasma сейчас?"
 
+# source: AI 694eaf35
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Plasma could not be restarted."
+msgstr "Не удалось перезапустить Plasma."
+
 # source: KDE de9fb5a9
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -591,6 +597,37 @@ msgstr "Файл можно только переместить в корзин�
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows не удалось переместить %1 в корзину, поэтому файл оставлен на месте. Возможно, он используется, защищён или слишком велик для корзины."
+
+# source: AI 654feea8
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+#, kde-format
+msgctxt "@info the setting follows Windows, %1 is a language such as Français or a format such as Français (France)"
+msgid "Same as Windows: %1"
+msgstr "Как в Windows: %1"
+
+# source: AI 7152fbb4
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info:title"
+msgid "Formats"
+msgstr "Форматы"
+
+# source: AI a8d9bce7
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Same as Windows"
+msgstr "Как в Windows"
+
+# source: AI ba68f47c
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@action:button"
+msgid "Open the Windows Settings…"
+msgstr "Открыть параметры Windows…"
+
+# source: AI 41c9fa86
+#: patches/upstream/0047-plasma-workspace-windows-region-and-language.patch
+msgctxt "@info"
+msgid "Changes will take effect the next time Plasma starts."
+msgstr "Изменения вступят в силу при следующем запуске Plasma."
 
 # source: AI 587f4ace
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
