@@ -45,7 +45,7 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | Several screens, real graphics cards, sleep and wake, full-screen games | not tested |
 | Start at sign-in | works |
 | Updating, also while Plasma runs | works |
-| Uninstalling | not tested |
+| Uninstalling, also while Plasma runs: the Windows taskbar comes back, the settings files stay | works |
 
 See [docs/known-issues.md](docs/known-issues.md).
 
@@ -53,7 +53,7 @@ See [docs/known-issues.md](docs/known-issues.md).
 
 There is no public release yet. CI produces a zip and an installer: see [docs/building.md](docs/building.md). The installer works per user and needs no administrator rights.
 
-The installer asks which mode to use. Hidden Mode is the default. It can also download and install the latest [UniGetUI](https://github.com/Devolutions/UniGetUI) as the app store of the panel, if you tick that box. UniGetUI is not part of KFenetre and has its own entry in the list of installed programs. Without it, the panel has the Microsoft Store.
+The installer asks which mode to use. Hidden Mode is the default. It can also download and install the latest [UniGetUI](https://github.com/Devolutions/UniGetUI) as the app store of the panel, if you tick that box. The installer of UniGetUI may ask for administrator rights to install the Visual C++ package of Microsoft. UniGetUI is not part of KFenetre and has its own entry in the list of installed programs. Without it, the panel has the Microsoft Store.
 
 The Windows Start menu then has three entries:
 
