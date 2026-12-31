@@ -31,7 +31,8 @@ try {
     # Now it only shows a message, and stays until someone closes it
     $p = Start-Session "bad.cmd"
     Start-Sleep 4
-    Check "the fourth start is skipped" ((Get-Content $log -Tail 1) -match "not starting at sign-in")
+    $last = @(Get-Content $log -Tail 2) # skipped, then the language of the message
+    Check "the fourth start is skipped" ($last[0] -match "not starting at sign-in" -and $last[1] -match "message session/failed-starts")
     Check "a message is shown" (-not $p.HasExited)
     if (-not $p.HasExited) { $p.Kill() }
 } finally {
