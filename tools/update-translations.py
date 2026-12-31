@@ -144,6 +144,7 @@ def literal(arg):
 def extract():
     """{(context, text, plural): [places]} in the order of the files."""
     found = {}
+    installed = re.search(r"set\(domains([^)]*)\)", (PO / "CMakeLists.txt").read_text(encoding="utf-8")).group(1).split()
     files = sorted(p for p in (ROOT / "src").rglob("*") if p.suffix in (".qml", ".js", ".cpp", ".h"))
     patches = sorted((ROOT / "patches" / "upstream").glob("*.patch"))
     for path in files + patches:
@@ -160,6 +161,13 @@ def extract():
             args = arguments(source, call.end())
             if path in patches and (not domain or literal(args[0]) != "kfenetre"):
                 continue  # a text of KDE's own catalog
+            if domain and path not in patches:
+                name = literal(args[0])
+                if name is None:  # a constant
+                    value = re.search(r"\b%s\s*[=:]\s*\"([^\"]+)\"" % re.escape(args[0].strip().split(".")[-1]), source)
+                    name = value.group(1) if value else args[0].strip()
+                if name not in installed:
+                    sys.exit("%s: po/CMakeLists.txt does not install the domain %s" % (path.relative_to(ROOT).as_posix(), name))
             args = args[int(domain):]
             texts = [literal(a) for a in args[: 1 + context + plural]]
             place = path.relative_to(ROOT).as_posix()

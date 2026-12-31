@@ -12,7 +12,7 @@ set(KFENETRE_LOCALE_DIR "bin/data/locale" CACHE STRING "Folder of the catalogs, 
 
 # One .po file per language holds all texts, but KI18n looks up each text in the catalog of its domain:
 # "kfenetre", the default domain of each widget, and the domains of the KDE widgets that ours take texts from.
-# Those KDE widgets (plasma-pa, powerdevil, plasma-nm and bluedevil) are not in the package, so nothing is overwritten.
+# Those KDE packages (plasma-pa, powerdevil, plasma-nm, bluedevil and ksystemstats) are not in the package, so nothing is overwritten.
 set(domains
     kfenetre
     plasma_applet_org.kfenetre.battery
@@ -25,6 +25,7 @@ set(domains
     plasma_applet_org.kde.plasma.brightness
     plasma_applet_org.kde.plasma.networkmanagement
     plasma_applet_org.kde.plasma.volume
+    ksystemstats_plugins
 )
 
 file(GLOB po_files RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*/kfenetre.po")
