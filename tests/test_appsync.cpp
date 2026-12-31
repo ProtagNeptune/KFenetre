@@ -98,6 +98,33 @@ int main()
     CHECK(merged.size() == 1);
     CHECK(merged[0].kind == AppEntry::Kind::Exe);
 
+    // app store: UniGetUI wins over the Microsoft Store wherever it is in the list, look-alikes do not count
+    {
+        AppEntry store, uniget, listed, other, installer;
+        store.kind = AppEntry::Kind::Packaged;
+        store.name = "Microsoft Store";
+        store.appId = "Microsoft.WindowsStore_8wekyb3d8bbwe!App";
+        uniget.name = "UniGetUI";
+        uniget.target = "C:\\Program Files\\UniGetUI\\UniGetUI.exe";
+        listed.kind = AppEntry::Kind::Packaged;
+        listed.name = "UniGetUI";
+        listed.appId = "Devolutions.UniGetUI";
+        other.name = "Notepad";
+        other.target = "C:\\Windows\\notepad.exe";
+        installer.name = "Setup";
+        installer.target = "C:\\x\\UniGetUI.Installer.exe";
+        CHECK(appStoreKind(store) == AppStore::MicrosoftStore);
+        CHECK(appStoreKind(uniget) == AppStore::UniGetUI);
+        CHECK(appStoreKind(listed) == AppStore::UniGetUI);
+        CHECK(appStoreKind(other) == AppStore::None);
+        CHECK(appStoreKind(installer) == AppStore::None);
+        CHECK(findAppStore({other, store, uniget}) == 2);
+        CHECK(findAppStore({uniget, store}) == 0);
+        CHECK(findAppStore({other, store, installer}) == 1);
+        CHECK(findAppStore({other, installer}) == 2);
+        CHECK(findAppStore({}) == 0);
+    }
+
     const std::string menu = buildApplicationsMenu("C:\\Users\\a&b\\applications", "C:\\KF\\runtime\\bin\\data\\applications");
     CHECK(menu.find("<AppDir>C:/Users/a&amp;b/applications</AppDir>") != std::string::npos);
     CHECK(menu.find("<AppDir>C:/KF/runtime/bin/data/applications</AppDir>") != std::string::npos);

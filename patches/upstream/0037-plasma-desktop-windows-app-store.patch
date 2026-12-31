@@ -1,0 +1,78 @@
+From: KFenetre
+Subject: [PATCH] plasma-desktop 6.8.4: pin the app store of Windows in place of Discover
+
+Goes on top of 0017, which removed Discover from the default favorites and
+launchers because it does not run on Windows.
+
+kfenetre-appsync now writes kfenetre-appstore.desktop for the app store that it
+finds: UniGetUI (github.com/Devolutions/UniGetUI) if the user has installed it,
+else the Microsoft Store. This patch pins that entry by default:
+
+- Kickoff and Kicker: a default favorite. Defaults are read once, for a new
+  widget, so a favorite that the user removes does not come back. A favorite
+  without a program is not shown.
+- Task manager of the default panel: pinned by the layout script, only if the
+  entry exists, because a launcher without a program would show a blank icon.
+
+Kicker also gets the file search of KFenetre (krunner_windowssearch), next to
+Baloo, which does not exist on Windows. Kickoff uses every runner anyway.
+
+Other systems have neither, so nothing changes there.
+
+diff --git a/applets/kicker/main.xml b/applets/kicker/main.xml
+index 21cc503..ab9191a 100644
+--- a/applets/kicker/main.xml
++++ b/applets/kicker/main.xml
+@@ -38,7 +38,7 @@
+     </entry>
+     <entry name="favoriteApps" type="StringList">
+       <label>List of general favorites. Supported values are menu id's (usually .desktop file names), special URLs that expand into default applications (e.g. preferred://browser), document URLs and KPeople contact URIs.</label>
+-      <default>preferred://browser,systemsettings.desktop,org.kde.dolphin.desktop</default>
++      <default>preferred://browser,systemsettings.desktop,org.kde.dolphin.desktop,applications:kfenetre-appstore.desktop</default>
+     </entry>
+     <entry name="favoriteSystemActions" type="StringList">
+       <label>List of system action favorites.</label>
+@@ -72,7 +72,7 @@
+     </entry>
+     <entry name="extraRunners" type="StringList">
+       <label>The plugin id's of additional KRunner plugins to use. Only used if useExtraRunners is true.</label>
+-      <default>krunner_shell,krunner_bookmarksrunner,baloosearch,locations</default>
++      <default>krunner_shell,krunner_bookmarksrunner,baloosearch,krunner_windowssearch,locations</default>
+     </entry>
+     <entry name="alignResultsToBottom" type="Bool">
+       <label>Whether to align search results to the bottom of the menu representation (e.g. panel popup) instead of the top.</label>
+diff --git a/applets/kickoff/main.xml b/applets/kickoff/main.xml
+index a108851..684d173 100644
+--- a/applets/kickoff/main.xml
++++ b/applets/kickoff/main.xml
+@@ -19,7 +19,7 @@
+         </entry>
+         <entry name="favorites" type="StringList">
+             <label>List of general favorites. Supported values are menu id's (usually .desktop file names), special URLs that expand into default applications (e.g. preferred://browser), document URLs and KPeople contact URIs.</label>
+-            <default>preferred://browser,systemsettings.desktop,org.kde.dolphin.desktop</default>
++            <default>preferred://browser,systemsettings.desktop,org.kde.dolphin.desktop,applications:kfenetre-appstore.desktop</default>
+         </entry>
+         <entry name="systemFavorites" type="StringList">
+             <label>List of system action favorites.</label>
+diff --git a/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js b/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
+index 10324ff..6c50b79 100644
+--- a/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
++++ b/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
+@@ -24,7 +24,16 @@ if (panel.formFactor === "horizontal") {
+ panel.addWidget("org.kde.plasma.kickoff")
+ //panel.addWidget("org.kde.plasma.showActivityManager")
+ panel.addWidget("org.kde.plasma.pager")
+-panel.addWidget("org.kde.plasma.icontasks")
++const tasks = panel.addWidget("org.kde.plasma.icontasks")
++
++// The app store on Windows: UniGetUI or the Microsoft Store. Unlike a favorite, a launcher stays visible when its
++// program is missing, so it is not one of the widget's defaults, and only pinned if it exists.
++if (tasks && tasks.writeConfig && applicationExists("kfenetre-appstore.desktop")) {
++    tasks.currentConfigGroup = ["General"]
++    tasks.writeConfig("launchers", ["applications:systemsettings.desktop",
++                                    "applications:kfenetre-appstore.desktop",
++                                    "preferred://filemanager"])
++}
+ panel.addWidget("org.kde.plasma.marginsseparator")
+ 
+ /* Next up is determining whether to add the Input Method Panel

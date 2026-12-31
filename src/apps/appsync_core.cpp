@@ -289,6 +289,38 @@ std::vector<AppEntry> mergeUnique(const std::vector<AppEntry> &first, const std:
     return out;
 }
 
+AppStore appStoreKind(const AppEntry &app)
+{
+    if (app.kind == AppEntry::Kind::Exe) {
+        std::string program = lower(app.target);
+        const size_t slash = program.find_last_of("\\/");
+        if (slash != std::string::npos) {
+            program = program.substr(slash + 1);
+        }
+        return program == "unigetui.exe" ? AppStore::UniGetUI : AppStore::None;
+    }
+    const std::string id = lower(app.appId);
+    if (id == lower(kUniGetUIAppId)) {
+        return AppStore::UniGetUI;
+    }
+    return id == "microsoft.windowsstore_8wekyb3d8bbwe!app" ? AppStore::MicrosoftStore : AppStore::None;
+}
+
+std::size_t findAppStore(const std::vector<AppEntry> &apps)
+{
+    std::size_t found = apps.size();
+    for (std::size_t i = 0; i < apps.size(); ++i) {
+        const AppStore kind = appStoreKind(apps[i]);
+        if (kind == AppStore::UniGetUI) {
+            return i;
+        }
+        if (kind == AppStore::MicrosoftStore && found == apps.size()) {
+            found = i;
+        }
+    }
+    return found;
+}
+
 std::string buildApplicationsMenu(const std::string &userAppsDir, const std::string &runtimeAppsDir)
 {
     std::string s;

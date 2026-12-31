@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -49,6 +50,25 @@ std::string buildDesktopEntry(const AppEntry &app, const std::string &appsyncExe
 
 /// Merges two lists, dropping uninstallers and entries whose lower-cased name was seen before (first wins).
 std::vector<AppEntry> mergeUnique(const std::vector<AppEntry> &first, const std::vector<AppEntry> &second);
+
+/// The program that takes the place of Discover, KDE's software centre, which does not run on Windows.
+enum class AppStore {
+    None,
+    UniGetUI, ///< front end for winget and other package managers, used when the user has installed it
+    MicrosoftStore,
+};
+
+/// The AppUserModelID that UniGetUI's installer puts on its Start Menu shortcut.
+inline constexpr char kUniGetUIAppId[] = "Devolutions.UniGetUI";
+
+/// File name (without "kfenetre-" and ".desktop") of the app store's entry. The default favorites and launchers of
+/// the Plasma widgets name "kfenetre-appstore.desktop", so it must not depend on which store was found.
+inline constexpr char kAppStoreSlug[] = "appstore";
+
+AppStore appStoreKind(const AppEntry &app);
+
+/// Index of the app store in `apps`: UniGetUI, else the Microsoft Store, else apps.size().
+std::size_t findAppStore(const std::vector<AppEntry> &apps);
 
 /// applications.menu that lists every app in `userAppsDir` and `runtimeAppsDir` (Qt's ApplicationsLocation on
 /// Windows is the Start Menu, so the directories are named explicitly).

@@ -1,0 +1,53 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: "Uninstall or Manage Add-Ons" for Windows programs
+
+The launcher offers this action through Discover, which does not run on
+Windows. There it now starts "kfenetre-appsync --manage-apps", which opens the
+list of installed programs in UniGetUI if it is installed, else in the Settings
+app of Windows. Only entries written by kfenetre-appsync have the action: KDE
+programs belong to the KFenetre package.
+
+diff --git a/applets/kicker/actionlist.cpp b/applets/kicker/actionlist.cpp
+index db486ea..edb14e5 100644
+--- a/applets/kicker/actionlist.cpp
++++ b/applets/kicker/actionlist.cpp
+@@ -13,6 +13,9 @@
+ #include <QApplication>
+ #include <QDesktopServices>
+ #include <QDir>
++#ifdef Q_OS_WIN
++#include <QProcess>
++#endif
+ #include <QStandardPaths>
+ 
+ #include <KApplicationTrader>
+@@ -414,7 +417,15 @@ Q_GLOBAL_STATIC(AppStream::Pool, appstreamPool)
+ QVariantList appstreamActions(const KService::Ptr &service)
+ {
+     Q_UNUSED(service)
+-#ifdef HAVE_APPSTREAMQT
++#ifdef Q_OS_WIN
++    // Only for Windows programs, whose entries kfenetre-appsync writes: the KDE programs are part of KFenetre.
++    if (!service || service->property<QString>(QStringLiteral("X-KFenetre-Source")).isEmpty()) {
++        return {};
++    }
++    return {Kicker::createActionItem(i18nc("@action opens a software center with the application", "Uninstall or Manage Add-Ons…"),
++                                     QStringLiteral("edit-delete"),
++                                     QStringLiteral("manageApplication"))};
++#elif defined(HAVE_APPSTREAMQT)
+     const KService::Ptr appStreamHandler = KApplicationTrader::preferredService(QStringLiteral("x-scheme-handler/appstream"));
+ 
+     // Don't show action if we can't find any app to handle appstream:// URLs.
+@@ -436,7 +447,11 @@ bool handleAppstreamActions(const QString &actionId, const KService::Ptr &servic
+     if (actionId != QLatin1String("manageApplication")) {
+         return false;
+     }
+-#ifdef HAVE_APPSTREAMQT
++#ifdef Q_OS_WIN
++    Q_UNUSED(service)
++    // Opens the list of installed programs, in UniGetUI or in the Settings app of Windows.
++    return QProcess::startDetached(QCoreApplication::applicationDirPath() + QStringLiteral("/kfenetre-appsync.exe"), {QStringLiteral("--manage-apps")});
++#elif defined(HAVE_APPSTREAMQT)
+     if (!appstreamPool.exists()) {
+         appstreamPool->load();
+     }

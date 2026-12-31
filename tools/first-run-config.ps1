@@ -50,7 +50,14 @@ if (Test-Path $applets) {
         if ($l -match '^\[(Containments\]\[\d+\]\[Applets\]\[\d+)\]$') { $cur = $Matches[1] }
         elseif ($l -eq 'plugin=org.kde.plasma.icontasks' -and $cur) { $tm = $cur; break }
     }
-    if ($tm) { Set-IniValue $applets "$tm][Configuration][General" "launchers" "file:///$craftApps/org.kde.dolphin.desktop,file:///$craftApps/systemsettings.desktop" }
+    if ($tm) {
+        $launchers = "file:///$craftApps/org.kde.dolphin.desktop,file:///$craftApps/systemsettings.desktop"
+        # Keep the app store that the default panel pinned (UniGetUI or the Microsoft Store), but not if the user unpinned it.
+        $current = @($lines | Where-Object { $_ -like 'launchers=*' })
+        $wanted = -not $current -or ($current -match 'kfenetre-appstore\.desktop')
+        if ($wanted -and (Test-Path "$dir\applications\kfenetre-appstore.desktop")) { $launchers += ",applications:kfenetre-appstore.desktop" }
+        Set-IniValue $applets "$tm][Configuration][General" "launchers" $launchers
+    }
 } else { Write-Warning "No Plasma layout yet: start plasmashell once, stop it, then re-run for wallpaper/desktop folder." }
 
 # activate default global shortcuts registered by plasmashell (none,<default> -> <default>,<default>)

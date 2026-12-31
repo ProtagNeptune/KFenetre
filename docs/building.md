@@ -39,8 +39,8 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
 | `kglobalacceld` | 0008 |
-| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034 |
-| `plasma-desktop` | 0007, 0017, 0022, 0030 |
+| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0046 |
+| `plasma-desktop` | 0007, 0017, 0022, 0030, 0037 |
 | `systemsettings` | 0021 |
 
 The list in `tools/ci-build.ps1` is the reference. Patches are applied to the unpacked sources with `patch -p1 --binary -N`. Parts that would create dotfiles are dropped.
@@ -59,7 +59,7 @@ Craft needs a clean `PATH`: Git's `usr\bin` on it breaks the build.
 
 To rebuild one patched package by hand, use `craft --no-cache --fetch --unpack <pkg>`, apply its patches in the work folder, then `craft --configure --make --install --qmerge <pkg>`. A plain `craft <pkg>` unpacks again and drops the patches.
 
-The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `toastmirror`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
+The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `toastmirror`, `runners/windowssearch`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
 
 ## Run
 

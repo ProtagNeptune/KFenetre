@@ -5,6 +5,9 @@
 //   sources:  Start Menu shortcuts (all users + current user)  and  shell:AppsFolder (Store/UWP apps and the rest)
 //   output:   <apps-dir>\kfenetre-<slug>.desktop, <icons-dir>\<slug>.png, <menu-dir>\applications.menu
 //   launch:   kfenetre-appsync --launch <AppUserModelID>   (used by the Exec= line of packaged apps)
+//   app store: UniGetUI if it is installed, else the Microsoft Store, always gets the name kfenetre-appstore.desktop,
+//             which the default favorites and launchers of Plasma use in place of Discover
+//   uninstall: kfenetre-appsync --manage-apps   (used by the launcher's context menu)
 #include "appsync_core.h"
 #include "watch_core.h"
 
@@ -201,6 +204,43 @@ void scanStartMenu(const std::wstring &root, std::vector<Found> &out)
     }
 }
 
+/// UniGetUI.exe as registered by its installer for unigetui:// links, or empty. Portable copies do not register it.
+std::wstring registeredUniGetUI()
+{
+    wchar_t command[MAX_PATH * 2] = {};
+    DWORD size = sizeof(command);
+    if (RegGetValueW(HKEY_CLASSES_ROOT, L"unigetui\\shell\\open\\command", nullptr, RRF_RT_REG_SZ, nullptr, command, &size) != ERROR_SUCCESS) {
+        return {};
+    }
+    int argc = 0;
+    wchar_t **argv = CommandLineToArgvW(command, &argc);
+    const std::wstring exe = argv && argc > 0 ? argv[0] : L"";
+    LocalFree(argv);
+    std::error_code ec;
+    return lowerW(fs::path(exe).filename().wstring()) == L"unigetui.exe" && fs::exists(exe, ec) ? exe : std::wstring();
+}
+
+/// The Start Menu shortcut is an option of UniGetUI's installer: without it, list the program itself.
+void addUniGetUI(std::vector<Found> &startMenu)
+{
+    for (const Found &f : startMenu) {
+        if (appStoreKind(f.app) == AppStore::UniGetUI) {
+            return;
+        }
+    }
+    const std::wstring exe = registeredUniGetUI();
+    if (exe.empty()) {
+        return;
+    }
+    Found f;
+    f.app.kind = AppEntry::Kind::Exe;
+    f.app.name = "UniGetUI";
+    f.app.target = narrow(exe);
+    f.app.workingDir = narrow(fs::path(exe).parent_path().wstring());
+    f.iconSource = exe;
+    startMenu.push_back(std::move(f));
+}
+
 void scanAppsFolder(std::vector<Found> &out)
 {
     ComPtr<IShellItem> folder;
@@ -342,13 +382,71 @@ int launch(const std::wstring &id)
     return r > 32 ? 0 : 1;
 }
 
+/// Runs a program without a console window. Returns its exit code, or -1 if it did not start or took too long.
+int runHidden(const std::wstring &program, const wchar_t *arguments, DWORD timeoutMs)
+{
+    std::wstring cmd = L"\"" + program + L"\" " + arguments;
+    STARTUPINFOW si{};
+    si.cb = sizeof(si);
+    PROCESS_INFORMATION pi{};
+    if (!CreateProcessW(program.c_str(), cmd.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) {
+        return -1;
+    }
+    DWORD code = 1;
+    if (WaitForSingleObject(pi.hProcess, timeoutMs) != WAIT_OBJECT_0) {
+        TerminateProcess(pi.hProcess, 1);
+        code = static_cast<DWORD>(-1);
+    } else {
+        GetExitCodeProcess(pi.hProcess, &code);
+    }
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return static_cast<int>(code);
+}
+
+bool shellOpen(const std::wstring &target)
+{
+    return reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", target.c_str(), nullptr, nullptr, SW_SHOWNORMAL)) > 32;
+}
+
+/// Opens the list of installed programs: in UniGetUI if it is installed, else in the Settings app of Windows.
+/// Nothing is uninstalled from here.
+int manageApps()
+{
+    std::vector<Found> startMenu;
+    scanStartMenu(knownFolder(FOLDERID_CommonPrograms), startMenu);
+    scanStartMenu(knownFolder(FOLDERID_Programs), startMenu);
+    addUniGetUI(startMenu);
+    for (const Found &f : startMenu) {
+        if (appStoreKind(f.app) != AppStore::UniGetUI) {
+            continue;
+        }
+        const std::wstring program = widen(f.app.target);
+        AllowSetForegroundWindow(ASFW_ANY); // a running UniGetUI shows its own window when it is started again
+        if (!shellOpen(program)) {
+            break;
+        }
+        // Ask for its "Installed Packages" page. That only works once UniGetUI is ready, and older versions do
+        // not have this program: then it simply stays on its first page.
+        const fs::path cli = fs::path(program).parent_path() / L"uniget.exe";
+        std::error_code ec;
+        if (fs::exists(cli, ec)) {
+            const ULONGLONG end = GetTickCount64() + 20000;
+            while (runHidden(cli.wstring(), L"app navigate --page installed", 10000) != 0 && GetTickCount64() < end) {
+                Sleep(1000);
+            }
+        }
+        return 0;
+    }
+    return shellOpen(L"ms-settings:appsfeatures") ? 0 : 1;
+}
 
 // ---- command line -----------------------------------------------------------------------------------------------
 struct Options {
     std::wstring launchId;
     std::wstring appsDir, iconsDir, menuDir, craftRoot;
     std::wstring rescanMinutes; ///< --rescan-interval, raw text
-    bool noMenu = false, noPackaged = false, list = false, help = false, watch = false, noSycoca = false;
+    bool noMenu = false, noPackaged = false, list = false, help = false, watch = false, noSycoca = false, manageApps = false;
     std::string error;
 };
 
@@ -368,6 +466,8 @@ Options parseArgs(int argc, wchar_t **argv)
             o.help = true;
         } else if (a == L"--launch") {
             value(o.launchId);
+        } else if (a == L"--manage-apps") {
+            o.manageApps = true;
         } else if (a == L"--apps-dir") {
             value(o.appsDir);
         } else if (a == L"--icons-dir") {
@@ -409,6 +509,7 @@ void help()
                 "  --no-menu            do not write applications.menu\n"
                 "  --no-packaged        skip shell:AppsFolder (Store/UWP) entries\n"
                 "  --launch <id>        start a packaged app by AppUserModelID\n"
+                "  --manage-apps        open the list of installed programs (UniGetUI, else the Settings app)\n"
                 "  --watch              keep running: rescan when the Start Menu or the installed packages change\n"
                 "  --rescan-interval <minutes>\n"
                 "                       with --watch: safety-net rescan every N minutes (default %d, 0 = events only;\n"
@@ -456,6 +557,7 @@ SyncResult sync(const Settings &s, bool refreshIcons)
     std::vector<Found> startMenu, packaged;
     scanStartMenu(knownFolder(FOLDERID_CommonPrograms), startMenu);
     scanStartMenu(knownFolder(FOLDERID_Programs), startMenu);
+    addUniGetUI(startMenu);
     if (!s.noPackaged) {
         scanAppsFolder(packaged);
     }
@@ -485,9 +587,11 @@ SyncResult sync(const Settings &s, bool refreshIcons)
     }
 
     SyncResult r;
-    std::set<std::string> usedSlugs;
+    std::set<std::string> usedSlugs{kAppStoreSlug}; // no other program may take the name that Plasma pins by default
     std::set<std::wstring> keep; // file names written in this pass
-    for (AppEntry &app : apps) {
+    const size_t store = findAppStore(apps);
+    for (size_t i = 0; i < apps.size(); ++i) {
+        AppEntry &app = apps[i];
         std::string slug = slugify(app.name);
         for (int n = 2; !usedSlugs.insert(slug).second; ++n) {
             slug = slugify(app.name) + "-" + std::to_string(n);
@@ -511,7 +615,8 @@ SyncResult sync(const Settings &s, bool refreshIcons)
                 }
             }
         }
-        const std::wstring fileName = L"kfenetre-" + widen(slug) + L".desktop";
+        // Only the .desktop file gets the fixed name. The icon keeps the program's own: existing icons are not drawn again.
+        const std::wstring fileName = L"kfenetre-" + widen(i == store ? std::string(kAppStoreSlug) : slug) + L".desktop";
         keep.insert(fileName);
         r.changed |= writeIfChanged(s.appsDir / fileName, buildDesktopEntry(app, narrow(s.exe.wstring())));
         ++r.entries;
@@ -537,6 +642,7 @@ void listApps(const Settings &s)
     std::vector<Found> startMenu, packaged;
     scanStartMenu(knownFolder(FOLDERID_CommonPrograms), startMenu);
     scanStartMenu(knownFolder(FOLDERID_Programs), startMenu);
+    addUniGetUI(startMenu);
     if (!s.noPackaged) {
         scanAppsFolder(packaged);
     }
@@ -548,12 +654,15 @@ void listApps(const Settings &s)
         a2.push_back(f.app);
     }
     int nExe = 0, nPackaged = 0;
-    for (const AppEntry &app : mergeUnique(a1, a2)) {
+    const std::vector<AppEntry> apps = mergeUnique(a1, a2);
+    for (const AppEntry &app : apps) {
         app.kind == AppEntry::Kind::Exe ? ++nExe : ++nPackaged;
         std::printf("%-9s %-40s %s\n", app.kind == AppEntry::Kind::Exe ? "startmenu" : "packaged", app.name.c_str(),
                     (app.kind == AppEntry::Kind::Exe ? app.target : app.appId).c_str());
     }
     std::printf("\n%d entries (%d Start Menu, %d packaged)\n", nExe + nPackaged, nExe, nPackaged);
+    const size_t store = findAppStore(apps);
+    std::printf("app store: %s\n", store < apps.size() ? apps[store].name.c_str() : "none");
 }
 
 // ---- watch mode -------------------------------------------------------------------------------------------------
@@ -819,6 +928,9 @@ int wmain(int argc, wchar_t **argv)
 
     if (!o.launchId.empty()) {
         return launch(o.launchId);
+    }
+    if (o.manageApps) {
+        return manageApps();
     }
 
     wchar_t exeBuf[MAX_PATH] = {};
