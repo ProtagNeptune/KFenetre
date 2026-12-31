@@ -84,3 +84,27 @@ diff -ruN a/shell/windowslook.h b/shell/windowslook.h
  private Q_SLOTS:
      void notifyChange(int type, int arg);
      void iconChanged(int group);
+diff -ruN a/logout-greeter/CMakeLists.txt b/logout-greeter/CMakeLists.txt
+--- a/logout-greeter/CMakeLists.txt	2026-12-31 22:20:35.740878600 +0100
++++ b/logout-greeter/CMakeLists.txt	2026-12-31 22:20:36.295446200 +0100
+@@ -26,7 +26,8 @@
+     # icon theme and colors from kdeglobals, as in plasmashell (no KDE platform theme on Windows)
+     target_sources(ksmserver-logout-greeter PRIVATE ../shell/windowslook.cpp ../shell/windowslook.h)
+     target_include_directories(ksmserver-logout-greeter PRIVATE ../shell)
+-    target_link_libraries(ksmserver-logout-greeter KF6::ColorScheme)
++    find_package(Qt6 CONFIG REQUIRED COMPONENTS QuickControls2)
++    target_link_libraries(ksmserver-logout-greeter KF6::ColorScheme Qt6::QuickControls2)
+ else()
+     target_link_libraries(ksmserver-logout-greeter X11::X11 LayerShellQt::Interface)
+ endif()
+diff -ruN a/logout-greeter/main.cpp b/logout-greeter/main.cpp
+--- a/logout-greeter/main.cpp	2026-12-31 22:20:35.758859500 +0100
++++ b/logout-greeter/main.cpp	2026-12-31 22:20:36.296483300 +0100
+@@ -58,6 +58,7 @@
+     QQuickWindow::setDefaultAlphaBuffer(true);
+ #ifdef Q_OS_WIN
+     // Qt Quick uses Direct3D here, which always has a software fallback: OpenGL says nothing about it.
++    WindowsLook::prepare();
+     QApplication app(argc, argv);
+     WindowsLook::apply();
+ #else
