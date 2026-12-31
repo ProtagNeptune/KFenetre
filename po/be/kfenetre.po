@@ -389,6 +389,7 @@ msgstr "&Наладжванне сеткавых злучэнняў…"
 
 # source: AI 8976de8e
 #: src/applets-backends/volume/qml/AudioItem.qml
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
 msgid "Notification Sounds"
 msgstr "Гукі апавяшчэнняў"
 
@@ -522,6 +523,12 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Паказваць апавяшчэнні Windows у Plasma"
 
+# source: AI 8d1039ae
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Follow the Windows theme"
+msgstr "Прытрымлівацца тэмы Windows"
+
 # source: AI 8f94f0e2
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -533,6 +540,12 @@ msgstr "KFenetre (Параметры)"
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows таксама паказвае іх. Гэта можна выключыць у наладах Windows."
+
+# source: AI ea48a288
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgstr "Выкарыстоўвае светлы або цёмны рэжым і колер акцэнту Windows. Аўтаматычна адключаецца, калі вы выбераце колеры або агульную тэму ў «Сістэмных наладах»."
 
 # source: AI 6fdfb338
 #: src/options/optionsdialog.cpp
@@ -1091,11 +1104,15 @@ msgstr "Перазапусціце адкрытыя праграмы KDE, каб
 
 # source: AI 0e4d6b57
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "These settings are managed by Windows."
 msgstr "Гэтымі наладамі кіруе Windows."
 
 # source: AI f3f304b6
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "Open Windows Settings"
 msgstr "Адкрыць налады Windows"
 
@@ -1108,6 +1125,207 @@ msgstr "Перазапусціце адкрытыя праграмы KDE, каб
 #: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
 msgid "Application style:"
 msgstr "Стыль праграм:"
+
+# source: AI 6a84e0c1
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user (registry)"
+msgstr "Бягучы карыстальнік (рэестр)"
+
+# source: AI 020c8ee7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (registry)"
+msgstr "Усе карыстальнікі (рэестр)"
+
+# source: AI 81ff2e05
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (32-bit registry)"
+msgstr "Усе карыстальнікі (32-разрадны рэестр)"
+
+# source: AI 4613da0c
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Startup folder"
+msgstr "Папка аўтазапуску"
+
+# source: AI 37637298
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Common Startup folder"
+msgstr "Агульная папка аўтазапуску"
+
+# source: AI 3a7dfcda
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Packaged app"
+msgstr "Упакаваная праграма"
+
+# source: AI a5eb5c3b
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Managed in KFenetre Options"
+msgstr "Кіруецца ў параметрах KFenetre"
+
+# source: AI 89cf75e8
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Enabled"
+msgstr "Уключана"
+
+# source: KDE 3f92b804
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Disabled"
+msgstr "Адключана"
+
+# source: AI 18104e82
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Status unavailable"
+msgstr "Стан недаступны"
+
+# source: AI b4aaf1c6
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Could not update the startup entry."
+msgstr "Не ўдалося абнавіць запіс аўтазапуску."
+
+# source: AI 36f1a220
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some startup apps could not be listed."
+msgstr "Не ўдалося атрымаць спіс некаторых праграм аўтазапуску."
+
+# source: AI ecc86484
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Windows applications (*.exe)"
+msgstr "Праграмы Windows (*.exe)"
+
+# source: AI a4350074
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#, kde-format
+msgid "Remove %1 from startup?"
+msgstr "Выдаліць %1 з аўтазапуску?"
+
+# source: AI 3995d5bb
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "No default application"
+msgstr "Няма прадвызначанай праграмы"
+
+# source: AI b3329e32
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Change"
+msgstr "Змяніць"
+
+# source: AI 6e0f2a60
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Account type unavailable"
+msgstr "Тып уліковага запісу недаступны"
+
+# source: AI 8cdde329
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Microsoft account"
+msgstr "Уліковы запіс Microsoft"
+
+# source: AI d96c2eb3
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some user accounts could not be listed."
+msgstr "Не ўдалося атрымаць спіс некаторых уліковых запісаў."
+
+# source: AI 74dd05de
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user"
+msgstr "Бягучы карыстальнік"
+
+# source: AI 338871ee
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Edit Your Info"
+msgstr "Змяніць вашы звесткі"
+
+# source: AI 247bfa29
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgctxt "Built-in Windows pointer scheme with no custom cursor files"
+msgid "None (Windows default)"
+msgstr "Няма (прадвызначаная ў Windows)"
+
+# source: AI 91ad757a
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (custom)"
+msgstr "Бягучая (карыстальніцкая)"
+
+# source: AI 8b416afd
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows pointer scheme"
+msgid "%1 (custom)"
+msgstr "%1 (карыстальніцкая)"
+
+# source: AI c190652b
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the pointer scheme."
+msgstr "Не ўдалося ўжыць схему паказальнікаў."
+
+# source: AI cab2ea09
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not play the preview sound."
+msgstr "Не ўдалося прайграць пробны гук."
+
+# source: AI 22b93c11
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "No notification sound themes installed."
+msgstr "Не ўсталявана ніводнай тэмы гукаў апавяшчэнняў."
+
+# source: AI 04257ac8
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows Sounds"
+msgstr "Гукі Windows"
+
+# source: AI d5d9ce60
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Sound scheme:"
+msgstr "Гукавая схема:"
+
+# source: AI a941dba9
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows sound schemes could not be read."
+msgstr "Не ўдалося прачытаць гукавыя схемы Windows."
+
+# source: AI 1e66bb5b
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows sound scheme"
+msgid "%1 (modified)"
+msgstr "%1 (змененая)"
+
+# source: AI 80bbba2c
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (modified)"
+msgstr "Бягучая (змененая)"
+
+# source: AI 6daea1bb
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the Windows sound scheme."
+msgstr "Не ўдалося ўжыць гукавую схему Windows."
+
+# source: AI af0d113e
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows did not accept the change."
+msgstr "Windows не прыняла змену."
+
+# source: AI 9eff541c
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Turn on Night light once in Windows Settings. After that, you can change it here."
+msgstr "Уключыце «Начное святло» адзін раз у наладах Windows. Пасля гэтага вы зможаце змяняць яго тут."
+
+# source: AI e29ab490
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows reports that Night light is not available on this computer."
+msgstr "Windows паведамляе, што «Начное святло» недаступна на гэтым камп'ютары."
+
+# source: AI bf4455da
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows needs location access for this. Without it, Windows uses the custom times."
+msgstr "Для гэтага Windows патрэбны доступ да месцазнаходжання. Без яго Windows выкарыстоўвае зададзены ўручную час."
+
+# source: AI f5349014
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@option:check Night Light"
+msgid "On now"
+msgstr "Уключана зараз"
 
 # source: AI 85d40b5b
 #: src/applets-backends/battery/metadata.json

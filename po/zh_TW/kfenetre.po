@@ -389,6 +389,7 @@ msgstr "設定網路連線…(&C)"
 
 # source: KDE aa6d49cb
 #: src/applets-backends/volume/qml/AudioItem.qml
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
 msgid "Notification Sounds"
 msgstr "通知音效"
 
@@ -522,6 +523,12 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "在 Plasma 中顯示 Windows 通知"
 
+# source: AI a6ffd8ca
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Follow the Windows theme"
+msgstr "跟隨 Windows 主題"
+
 # source: AI d1743209
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -533,6 +540,12 @@ msgstr "KFenetre（選項）"
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows 本身也會顯示這些通知。您可以在 Windows 設定中關閉。"
+
+# source: AI 941c5ea6
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgstr "使用 Windows 的淺色或深色模式與輔色。當您在系統設定中選擇色彩或全域主題時，此選項會自動關閉。"
 
 # source: AI 22e0bdae
 #: src/options/optionsdialog.cpp
@@ -1091,11 +1104,15 @@ msgstr "請重新啟動已開啟的 KDE 應用程式以套用工具列變更。"
 
 # source: AI c82795e6
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "These settings are managed by Windows."
 msgstr "這些設定由 Windows 管理。"
 
 # source: AI 7e8c5a77
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "Open Windows Settings"
 msgstr "開啟 Windows 設定"
 
@@ -1108,6 +1125,207 @@ msgstr "請重新啟動已開啟的 KDE 應用程式以套用變更。"
 #: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
 msgid "Application style:"
 msgstr "應用程式樣式："
+
+# source: AI 03b8ac2a
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user (registry)"
+msgstr "目前使用者（登錄）"
+
+# source: AI 8c510d37
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (registry)"
+msgstr "所有使用者（登錄）"
+
+# source: AI 02cb54e6
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (32-bit registry)"
+msgstr "所有使用者（32 位元登錄）"
+
+# source: AI 8886a008
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Startup folder"
+msgstr "「啟動」資料夾"
+
+# source: AI 6f7d0414
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Common Startup folder"
+msgstr "共用「啟動」資料夾"
+
+# source: AI 40f887c8
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Packaged app"
+msgstr "封裝應用程式"
+
+# source: AI c18903a6
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Managed in KFenetre Options"
+msgstr "在 KFenetre 選項中管理"
+
+# source: KDE af5eb224
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Enabled"
+msgstr "已啟用"
+
+# source: KDE 075493f7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Disabled"
+msgstr "已關閉"
+
+# source: AI 732f07f2
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Status unavailable"
+msgstr "無法取得狀態"
+
+# source: AI 6fbfdcea
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Could not update the startup entry."
+msgstr "無法更新啟動項目。"
+
+# source: AI 3317928b
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some startup apps could not be listed."
+msgstr "無法列出部分啟動應用程式。"
+
+# source: AI bc65fa80
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Windows applications (*.exe)"
+msgstr "Windows 應用程式 (*.exe)"
+
+# source: AI f8c0e503
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#, kde-format
+msgid "Remove %1 from startup?"
+msgstr "要從啟動項目中移除 %1 嗎？"
+
+# source: AI f64dd948
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "No default application"
+msgstr "沒有預設應用程式"
+
+# source: AI 52f74c78
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Change"
+msgstr "變更"
+
+# source: AI 3eba714c
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Account type unavailable"
+msgstr "無法取得帳戶類型"
+
+# source: AI b5087461
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Microsoft account"
+msgstr "Microsoft 帳戶"
+
+# source: AI ea6ead24
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some user accounts could not be listed."
+msgstr "無法列出部分使用者帳戶。"
+
+# source: AI c1e37c26
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user"
+msgstr "目前使用者"
+
+# source: AI 8878daab
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Edit Your Info"
+msgstr "編輯您的資訊"
+
+# source: AI b6f8202b
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgctxt "Built-in Windows pointer scheme with no custom cursor files"
+msgid "None (Windows default)"
+msgstr "無（Windows 預設）"
+
+# source: AI 5077760e
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (custom)"
+msgstr "目前（自訂）"
+
+# source: AI 6e2cd286
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows pointer scheme"
+msgid "%1 (custom)"
+msgstr "%1（自訂）"
+
+# source: AI cf61261f
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the pointer scheme."
+msgstr "無法套用指標配置。"
+
+# source: AI 2eb6d3ee
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not play the preview sound."
+msgstr "無法播放預覽音效。"
+
+# source: AI 10f9f9a9
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "No notification sound themes installed."
+msgstr "未安裝通知音效主題。"
+
+# source: AI b0123f90
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows Sounds"
+msgstr "Windows 音效"
+
+# source: AI e678cf81
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Sound scheme:"
+msgstr "音效配置："
+
+# source: AI 50e9bf3d
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows sound schemes could not be read."
+msgstr "無法讀取 Windows 音效配置。"
+
+# source: AI 318df54f
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows sound scheme"
+msgid "%1 (modified)"
+msgstr "%1（已修改）"
+
+# source: AI e98c706b
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (modified)"
+msgstr "目前（已修改）"
+
+# source: AI 0de9c6f2
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the Windows sound scheme."
+msgstr "無法套用 Windows 音效配置。"
+
+# source: AI 44e44911
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows did not accept the change."
+msgstr "Windows 未接受此變更。"
+
+# source: AI bf346105
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Turn on Night light once in Windows Settings. After that, you can change it here."
+msgstr "請先在 Windows 設定中開啟一次夜間光線。之後就可以在這裡變更。"
+
+# source: AI d4b04a42
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows reports that Night light is not available on this computer."
+msgstr "Windows 回報這台電腦無法使用夜間光線。"
+
+# source: AI a75f553d
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows needs location access for this. Without it, Windows uses the custom times."
+msgstr "此功能需要允許 Windows 存取位置。否則，Windows 會使用自訂時間。"
+
+# source: AI c5f8b854
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@option:check Night Light"
+msgid "On now"
+msgstr "現在開啟"
 
 # source: AI 86d2180a
 #: src/applets-backends/battery/metadata.json

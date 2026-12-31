@@ -389,6 +389,7 @@ msgstr "பிணைய இணைப்புகளை &அமை…"
 
 # source: KDE d88c7b75
 #: src/applets-backends/volume/qml/AudioItem.qml
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
 msgid "Notification Sounds"
 msgstr "அறிவிப்பு ஒலிகள்"
 
@@ -522,6 +523,12 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Windows அறிவிப்புகளை Plasma-வில் காட்டு"
 
+# source: AI 31cd9c60
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Follow the Windows theme"
+msgstr "Windows தோற்றத்திட்டத்தைப் பின்பற்று"
+
 # source: AI e071e3b6
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -533,6 +540,12 @@ msgstr "KFenetre (விருப்பங்கள்)"
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows-உம் அவற்றைக் காட்டுகிறது. Windows அமைப்புகளில் அதை அணைக்கலாம்."
+
+# source: AI 212cf532
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgstr "Windows-இன் வெளிர் அல்லது இருண்ட பயன்முறையையும் சிறப்பு நிறத்தையும் பயன்படுத்தும். கணினி அமைப்புகளில் நிறங்களை அல்லது முழுத் தோற்றத்திட்டத்தைத் தேர்ந்தெடுத்தால் இது தானாகவே அணைந்துவிடும்."
 
 # source: AI 19f50a00
 #: src/options/optionsdialog.cpp
@@ -1091,11 +1104,15 @@ msgstr "கருவிப்பட்டை மாற்றங்களைப�
 
 # source: AI 428ece25
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "These settings are managed by Windows."
 msgstr "இந்த அமைப்புகளை Windows நிர்வகிக்கிறது."
 
 # source: AI b9b7af7e
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "Open Windows Settings"
 msgstr "Windows அமைப்புகளைத் திற"
 
@@ -1108,6 +1125,207 @@ msgstr "மாற்றங்களைப் பயன்படுத்த, த
 #: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
 msgid "Application style:"
 msgstr "செயலி நடை:"
+
+# source: AI 6b1ab267
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user (registry)"
+msgstr "தற்போதைய பயனர் (பதிவகம்)"
+
+# source: AI 54b91ab2
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (registry)"
+msgstr "அனைத்துப் பயனர்கள் (பதிவகம்)"
+
+# source: AI f59dc9fc
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (32-bit registry)"
+msgstr "அனைத்துப் பயனர்கள் (32-பிட் பதிவகம்)"
+
+# source: AI ece31f33
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Startup folder"
+msgstr "தொடக்கக் கோப்புறை"
+
+# source: AI 611ba9e2
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Common Startup folder"
+msgstr "பொதுத் தொடக்கக் கோப்புறை"
+
+# source: AI 07aa3d41
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Packaged app"
+msgstr "தொகுக்கப்பட்ட செயலி"
+
+# source: AI 9c6bf1f9
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Managed in KFenetre Options"
+msgstr "KFenetre விருப்பங்களில் நிர்வகிக்கப்படுகிறது"
+
+# source: KDE a6a1dacd
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Enabled"
+msgstr "இயக்கப்பட்டது"
+
+# source: KDE 791a574a
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Disabled"
+msgstr "முடக்கப்பட்டுள்ளது"
+
+# source: AI fc036592
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Status unavailable"
+msgstr "நிலை கிடைக்கவில்லை"
+
+# source: AI c13df620
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Could not update the startup entry."
+msgstr "தொடக்கப் பதிவைப் புதுப்பிக்க முடியவில்லை."
+
+# source: AI 571707cd
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some startup apps could not be listed."
+msgstr "சில தொடக்கச் செயலிகளைப் பட்டியலிட முடியவில்லை."
+
+# source: AI 9c89e24e
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Windows applications (*.exe)"
+msgstr "Windows செயலிகள் (*.exe)"
+
+# source: AI e88751ff
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#, kde-format
+msgid "Remove %1 from startup?"
+msgstr "%1-ஐத் தொடக்கத்திலிருந்து நீக்கவா?"
+
+# source: AI 730eb26f
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "No default application"
+msgstr "இயல்புநிலைச் செயலி இல்லை"
+
+# source: AI a17490a6
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Change"
+msgstr "மாற்று"
+
+# source: AI 0e290fd1
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Account type unavailable"
+msgstr "கணக்கு வகை கிடைக்கவில்லை"
+
+# source: AI 83439719
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Microsoft account"
+msgstr "Microsoft கணக்கு"
+
+# source: AI 4b9945bd
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some user accounts could not be listed."
+msgstr "சில பயனர் கணக்குகளைப் பட்டியலிட முடியவில்லை."
+
+# source: AI 4b5226fc
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user"
+msgstr "தற்போதைய பயனர்"
+
+# source: AI d49cf8e2
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Edit Your Info"
+msgstr "உங்கள் தகவலைத் திருத்து"
+
+# source: AI 1c0d1a5a
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgctxt "Built-in Windows pointer scheme with no custom cursor files"
+msgid "None (Windows default)"
+msgstr "ஏதுமில்லை (Windows இயல்புநிலை)"
+
+# source: AI 386e38a7
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (custom)"
+msgstr "தற்போதையது (தனிப்பயன்)"
+
+# source: AI 3ebcfb12
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows pointer scheme"
+msgid "%1 (custom)"
+msgstr "%1 (தனிப்பயன்)"
+
+# source: AI 147c2194
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the pointer scheme."
+msgstr "சுட்டிக்காட்டித் திட்டத்தைப் பயன்படுத்த முடியவில்லை."
+
+# source: AI 78e830d6
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not play the preview sound."
+msgstr "முன்னோட்ட ஒலியை இயக்க முடியவில்லை."
+
+# source: AI 046a3014
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "No notification sound themes installed."
+msgstr "அறிவிப்பு ஒலித் திட்டங்கள் எதுவும் நிறுவப்படவில்லை."
+
+# source: AI 72095e25
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows Sounds"
+msgstr "Windows ஒலிகள்"
+
+# source: AI 9f0e48ae
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Sound scheme:"
+msgstr "ஒலித் திட்டம்:"
+
+# source: AI cee56438
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows sound schemes could not be read."
+msgstr "Windows ஒலித் திட்டங்களைப் படிக்க முடியவில்லை."
+
+# source: AI 2f7e1594
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows sound scheme"
+msgid "%1 (modified)"
+msgstr "%1 (மாற்றப்பட்டது)"
+
+# source: AI 0995fcd4
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (modified)"
+msgstr "தற்போதையது (மாற்றப்பட்டது)"
+
+# source: AI 018aac81
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the Windows sound scheme."
+msgstr "Windows ஒலித் திட்டத்தைப் பயன்படுத்த முடியவில்லை."
+
+# source: AI ba2ca191
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows did not accept the change."
+msgstr "மாற்றத்தை Windows ஏற்கவில்லை."
+
+# source: AI 72504142
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Turn on Night light once in Windows Settings. After that, you can change it here."
+msgstr "Windows அமைப்புகளில் இரவு வெளிச்சத்தை ஒருமுறை இயக்குங்கள். அதன்பிறகு, அதை இங்கிருந்து மாற்றலாம்."
+
+# source: AI 94573a03
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows reports that Night light is not available on this computer."
+msgstr "இந்தக் கணினியில் இரவு வெளிச்சம் கிடைக்கவில்லை என Windows தெரிவிக்கிறது."
+
+# source: AI 492fdc4f
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows needs location access for this. Without it, Windows uses the custom times."
+msgstr "இதற்கு Windows-க்கு இருப்பிட அணுகல் தேவை. அது இல்லையென்றால், தனிப்பயன் நேரங்களை Windows பயன்படுத்தும்."
+
+# source: AI 4225385b
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@option:check Night Light"
+msgid "On now"
+msgstr "இப்போது இயக்கத்தில்"
 
 # source: AI f03d5602
 #: src/applets-backends/battery/metadata.json

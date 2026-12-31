@@ -389,6 +389,7 @@ msgstr "…ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨਾਂ ਦੀ ਸੰਰਚਨ
 
 # source: KDE 71359382
 #: src/applets-backends/volume/qml/AudioItem.qml
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
 msgid "Notification Sounds"
 msgstr "ਨੋਟੀਫਿਕੇਸ਼ਨ ਸਾਊਂਡ"
 
@@ -522,6 +523,12 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Plasma ਵਿੱਚ Windows ਨੋਟੀਫਿਕੇਸ਼ਨ ਵੇਖਾਓ"
 
+# source: AI 2bed128d
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Follow the Windows theme"
+msgstr "Windows ਥੀਮ ਦੀ ਪਾਲਣਾ ਕਰੋ"
+
 # source: AI c8fdf7c5
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -533,6 +540,12 @@ msgstr "KFenetre (ਚੋਣਾਂ)"
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows ਵੀ ਇਹਨਾਂ ਨੂੰ ਆਪ ਵੇਖਾਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਇਸ ਨੂੰ Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।"
+
+# source: AI be8700d7
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgstr "Windows ਦੇ ਹਲਕੇ ਜਾਂ ਗੂੜ੍ਹੇ ਮੋਡ ਅਤੇ ਐਕਸੈਂਟ ਰੰਗ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਜਦੋਂ ਤੁਸੀਂ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਰੰਗ ਜਾਂ ਗਲੋਬਲ ਥੀਮ ਚੁਣਦੇ ਹੋ, ਤਾਂ ਇਹ ਆਪਣੇ-ਆਪ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ।"
 
 # source: AI b978095c
 #: src/options/optionsdialog.cpp
@@ -1091,11 +1104,15 @@ msgstr "ਟੂਲਬਾਰ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰਨ ਲ�
 
 # source: AI 2a0c6ebc
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "These settings are managed by Windows."
 msgstr "ਇਹ ਸੈਟਿੰਗਾਂ Windows ਵੱਲੋਂ ਪ੍ਰਬੰਧਿਤ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।"
 
 # source: AI 74df0dd5
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "Open Windows Settings"
 msgstr "Windows ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ"
 
@@ -1108,6 +1125,207 @@ msgstr "ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰਨ ਲਈ ਖੁੱਲ੍�
 #: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
 msgid "Application style:"
 msgstr "ਐਪਲੀਕੇਸ਼ਨ ਸਟਾਈਲ:"
+
+# source: AI 132b13ae
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user (registry)"
+msgstr "ਮੌਜੂਦਾ ਵਰਤੋਂਕਾਰ (ਰਜਿਸਟਰੀ)"
+
+# source: AI ecd7c090
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (registry)"
+msgstr "ਸਾਰੇ ਵਰਤੋਂਕਾਰ (ਰਜਿਸਟਰੀ)"
+
+# source: AI 3f938251
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (32-bit registry)"
+msgstr "ਸਾਰੇ ਵਰਤੋਂਕਾਰ (32-ਬਿੱਟ ਰਜਿਸਟਰੀ)"
+
+# source: AI 9c3b7002
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Startup folder"
+msgstr "ਸਟਾਰਟਅੱਪ ਫੋਲਡਰ"
+
+# source: AI 0fbaec97
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Common Startup folder"
+msgstr "ਸਾਂਝਾ ਸਟਾਰਟਅੱਪ ਫੋਲਡਰ"
+
+# source: AI 6b0fb36d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Packaged app"
+msgstr "ਪੈਕੇਜ ਕੀਤੀ ਐਪ"
+
+# source: AI 4a58f759
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Managed in KFenetre Options"
+msgstr "KFenetre ਚੋਣਾਂ ਵਿੱਚ ਪ੍ਰਬੰਧਿਤ"
+
+# source: KDE 5bef03fe
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Enabled"
+msgstr "ਸਮਰੱਥ ਹੈ"
+
+# source: KDE 20e0204e
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Disabled"
+msgstr "ਅਸਮਰੱਥ ਹੈ"
+
+# source: AI cd365023
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Status unavailable"
+msgstr "ਸਥਿਤੀ ਉਪਲਬਧ ਨਹੀਂ"
+
+# source: AI 3d97517d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Could not update the startup entry."
+msgstr "ਸਟਾਰਟਅੱਪ ਐਂਟਰੀ ਨੂੰ ਅੱਪਡੇਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
+
+# source: AI 1ff7aa6a
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some startup apps could not be listed."
+msgstr "ਕੁਝ ਸਟਾਰਟਅੱਪ ਐਪਾਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਬਣਾਈ ਜਾ ਸਕੀ।"
+
+# source: AI 9b2da434
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Windows applications (*.exe)"
+msgstr "Windows ਐਪਲੀਕੇਸ਼ਨਾਂ (*.exe)"
+
+# source: AI 73714257
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#, kde-format
+msgid "Remove %1 from startup?"
+msgstr "ਕੀ %1 ਨੂੰ ਸਟਾਰਟਅੱਪ ਤੋਂ ਹਟਾਉਣਾ ਹੈ?"
+
+# source: AI 32b32d79
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "No default application"
+msgstr "ਕੋਈ ਡਿਫਾਲਟ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ"
+
+# source: AI 8585213e
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Change"
+msgstr "ਬਦਲੋ"
+
+# source: AI bbb82ddb
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Account type unavailable"
+msgstr "ਖਾਤੇ ਦੀ ਕਿਸਮ ਉਪਲਬਧ ਨਹੀਂ"
+
+# source: AI 00d07231
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Microsoft account"
+msgstr "Microsoft ਖਾਤਾ"
+
+# source: AI 1e2b53d2
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some user accounts could not be listed."
+msgstr "ਕੁਝ ਵਰਤੋਂਕਾਰ ਖਾਤਿਆਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਬਣਾਈ ਜਾ ਸਕੀ।"
+
+# source: AI 7493f2ae
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user"
+msgstr "ਮੌਜੂਦਾ ਵਰਤੋਂਕਾਰ"
+
+# source: AI db275a25
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Edit Your Info"
+msgstr "ਆਪਣੀ ਜਾਣਕਾਰੀ ਸੋਧੋ"
+
+# source: AI d80c40a9
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgctxt "Built-in Windows pointer scheme with no custom cursor files"
+msgid "None (Windows default)"
+msgstr "ਕੋਈ ਨਹੀਂ (Windows ਡਿਫਾਲਟ)"
+
+# source: AI d1843836
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (custom)"
+msgstr "ਮੌਜੂਦਾ (ਕਸਟਮ)"
+
+# source: AI 1a662827
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows pointer scheme"
+msgid "%1 (custom)"
+msgstr "%1 (ਕਸਟਮ)"
+
+# source: AI 58f54277
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the pointer scheme."
+msgstr "ਪੁਆਇੰਟਰ ਸਕੀਮ ਲਾਗੂ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।"
+
+# source: AI 5cbe927a
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not play the preview sound."
+msgstr "ਝਲਕ ਆਵਾਜ਼ ਨਹੀਂ ਚਲਾਈ ਜਾ ਸਕੀ।"
+
+# source: AI 8a8a313a
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "No notification sound themes installed."
+msgstr "ਕੋਈ ਨੋਟੀਫਿਕੇਸ਼ਨ ਸਾਊਂਡ ਥੀਮ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ।"
+
+# source: AI b0cfb5b4
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows Sounds"
+msgstr "Windows ਆਵਾਜ਼ਾਂ"
+
+# source: AI afa59328
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Sound scheme:"
+msgstr "ਧੁਨੀ ਸਕੀਮ:"
+
+# source: AI 0653972b
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows sound schemes could not be read."
+msgstr "Windows ਧੁਨੀ ਸਕੀਮਾਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।"
+
+# source: AI 68077814
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows sound scheme"
+msgid "%1 (modified)"
+msgstr "%1 (ਸੋਧੀ ਹੋਈ)"
+
+# source: AI 904e63cf
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (modified)"
+msgstr "ਮੌਜੂਦਾ (ਸੋਧੀ ਹੋਈ)"
+
+# source: AI c0da004e
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the Windows sound scheme."
+msgstr "Windows ਧੁਨੀ ਸਕੀਮ ਲਾਗੂ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।"
+
+# source: AI a11f60f3
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows did not accept the change."
+msgstr "Windows ਨੇ ਤਬਦੀਲੀ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੀ।"
+
+# source: AI d4d082dc
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Turn on Night light once in Windows Settings. After that, you can change it here."
+msgstr "Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇੱਕ ਵਾਰ ਨਾਈਟ ਲਾਈਟ ਚਾਲੂ ਕਰੋ। ਉਸ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਇਸ ਨੂੰ ਇੱਥੇ ਬਦਲ ਸਕਦੇ ਹੋ।"
+
+# source: AI 800ac225
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows reports that Night light is not available on this computer."
+msgstr "Windows ਮੁਤਾਬਕ ਇਸ ਕੰਪਿਊਟਰ ਉੱਤੇ ਨਾਈਟ ਲਾਈਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+
+# source: AI 8a6990ad
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows needs location access for this. Without it, Windows uses the custom times."
+msgstr "ਇਸ ਲਈ Windows ਨੂੰ ਟਿਕਾਣੇ ਤੱਕ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ। ਇਸ ਤੋਂ ਬਿਨਾਂ, Windows ਕਸਟਮ ਸਮੇਂ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।"
+
+# source: AI b22f88c5
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@option:check Night Light"
+msgid "On now"
+msgstr "ਹੁਣੇ ਚਾਲੂ"
 
 # source: AI 80c08214
 #: src/applets-backends/battery/metadata.json

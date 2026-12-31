@@ -389,6 +389,7 @@ msgstr "&Konfigurēt tīklu savienojumus..."
 
 # source: KDE 56507884
 #: src/applets-backends/volume/qml/AudioItem.qml
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
 msgid "Notification Sounds"
 msgstr "Paziņojumu skaņas"
 
@@ -522,6 +523,12 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Rādīt „Windows“ paziņojumus „Plasma“ vidē"
 
+# source: AI 47c47a63
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Follow the Windows theme"
+msgstr "Sekot „Windows“ motīvam"
+
 # source: AI 0c75d01d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -533,6 +540,12 @@ msgstr "KFenetre (Opcijas)"
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Arī pati „Windows“ tos rāda. To var izslēgt „Windows“ iestatījumos."
+
+# source: AI 065a0a70
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgstr "Izmanto „Windows“ gaišo vai tumšo režīmu un akcenta krāsu. Automātiski izslēdzas, kad Sistēmas iestatījumos izvēlaties krāsas vai globālo motīvu."
 
 # source: AI 431d28c0
 #: src/options/optionsdialog.cpp
@@ -1091,11 +1104,15 @@ msgstr "Pārstartējiet atvērtās KDE programmas, lai lietotu rīkjoslu izmaiņ
 
 # source: AI e842a6ed
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "These settings are managed by Windows."
 msgstr "Šos iestatījumus pārvalda „Windows“."
 
 # source: AI 7c37946d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "Open Windows Settings"
 msgstr "Atvērt „Windows“ iestatījumus"
 
@@ -1108,6 +1125,207 @@ msgstr "Pārstartējiet atvērtās KDE programmas, lai lietotu izmaiņas."
 #: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
 msgid "Application style:"
 msgstr "Programmu stils:"
+
+# source: AI f99b9b88
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user (registry)"
+msgstr "Pašreizējais lietotājs (reģistrs)"
+
+# source: AI c2a6cb28
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (registry)"
+msgstr "Visi lietotāji (reģistrs)"
+
+# source: AI ca3ff9a0
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (32-bit registry)"
+msgstr "Visi lietotāji (32 bitu reģistrs)"
+
+# source: AI 1714bab9
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Startup folder"
+msgstr "Startēšanas mape"
+
+# source: AI 679a41a7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Common Startup folder"
+msgstr "Kopīgā startēšanas mape"
+
+# source: AI 235bb88c
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Packaged app"
+msgstr "Pakotnes programma"
+
+# source: AI 1d9055f8
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Managed in KFenetre Options"
+msgstr "Pārvaldīts KFenetre opcijās"
+
+# source: KDE 1b6cba97
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Enabled"
+msgstr "Ieslēgts"
+
+# source: KDE 99e8efde
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Disabled"
+msgstr "Izslēgts"
+
+# source: AI 278c6a84
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Status unavailable"
+msgstr "Statuss nav pieejams"
+
+# source: AI 1494a8bb
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Could not update the startup entry."
+msgstr "Neizdevās atjaunināt startēšanas ierakstu."
+
+# source: AI 6cac3efd
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some startup apps could not be listed."
+msgstr "Dažas startēšanas programmas neizdevās parādīt sarakstā."
+
+# source: AI 3be81400
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Windows applications (*.exe)"
+msgstr "„Windows“ programmas (*.exe)"
+
+# source: AI e3ba4689
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#, kde-format
+msgid "Remove %1 from startup?"
+msgstr "Vai noņemt %1 no startēšanas?"
+
+# source: AI e2063e59
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "No default application"
+msgstr "Nav noklusējuma programmas"
+
+# source: AI 35fbc540
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Change"
+msgstr "Mainīt"
+
+# source: AI a64619b7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Account type unavailable"
+msgstr "Konta veids nav pieejams"
+
+# source: AI ddac03e4
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Microsoft account"
+msgstr "„Microsoft“ konts"
+
+# source: AI 8e00364f
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some user accounts could not be listed."
+msgstr "Dažus lietotāju kontus neizdevās parādīt sarakstā."
+
+# source: AI bda0a985
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user"
+msgstr "Pašreizējais lietotājs"
+
+# source: AI b1132973
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Edit Your Info"
+msgstr "Rediģēt savu informāciju"
+
+# source: AI 47a739d2
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgctxt "Built-in Windows pointer scheme with no custom cursor files"
+msgid "None (Windows default)"
+msgstr "Nav („Windows“ noklusējums)"
+
+# source: AI 8fc7a4d7
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (custom)"
+msgstr "Pašreizējā (pielāgota)"
+
+# source: AI f6ec0a28
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows pointer scheme"
+msgid "%1 (custom)"
+msgstr "%1 (pielāgota)"
+
+# source: AI 7949e9fe
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the pointer scheme."
+msgstr "Neizdevās lietot rādītāja shēmu."
+
+# source: AI 8a96409e
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not play the preview sound."
+msgstr "Neizdevās atskaņot pārbaudes skaņu."
+
+# source: AI 9faf3f54
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "No notification sound themes installed."
+msgstr "Nav instalēts neviens paziņojumu skaņu motīvs."
+
+# source: AI 2358c74f
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows Sounds"
+msgstr "„Windows“ skaņas"
+
+# source: AI 0d124b20
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Sound scheme:"
+msgstr "Skaņu shēma:"
+
+# source: AI dd37379d
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows sound schemes could not be read."
+msgstr "Neizdevās nolasīt „Windows“ skaņu shēmas."
+
+# source: AI ad84e6ea
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows sound scheme"
+msgid "%1 (modified)"
+msgstr "%1 (mainīta)"
+
+# source: AI 7b7d5344
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (modified)"
+msgstr "Pašreizējā (mainīta)"
+
+# source: AI 7d5645d2
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the Windows sound scheme."
+msgstr "Neizdevās lietot „Windows“ skaņu shēmu."
+
+# source: AI 052df414
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows did not accept the change."
+msgstr "„Windows“ nepieņēma izmaiņas."
+
+# source: AI dc383071
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Turn on Night light once in Windows Settings. After that, you can change it here."
+msgstr "Vienreiz ieslēdziet nakts gaismu „Windows“ iestatījumos. Pēc tam to varēsiet mainīt šeit."
+
+# source: AI 400b279a
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows reports that Night light is not available on this computer."
+msgstr "„Windows“ ziņo, ka nakts gaisma šajā datorā nav pieejama."
+
+# source: AI 1b301974
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows needs location access for this. Without it, Windows uses the custom times."
+msgstr "Tam „Windows“ ir nepieciešama piekļuve atrašanās vietai. Bez tās „Windows“ izmanto pielāgotus laikus."
+
+# source: AI b55fb78f
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@option:check Night Light"
+msgid "On now"
+msgstr "Tagad ieslēgta"
 
 # source: AI 3d200fdc
 #: src/applets-backends/battery/metadata.json

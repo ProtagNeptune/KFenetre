@@ -389,6 +389,7 @@ msgstr "&Cumraigh Ceangail Líonra…"
 
 # source: AI fde25a5b
 #: src/applets-backends/volume/qml/AudioItem.qml
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
 msgid "Notification Sounds"
 msgstr "Fuaimeanna Fógartha"
 
@@ -522,6 +523,12 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Taispeáin fógraí Windows in Plasma"
 
+# source: AI b3d3315e
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Follow the Windows theme"
+msgstr "Lean téama Windows"
+
 # source: AI 537fd48f
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -533,6 +540,12 @@ msgstr "KFenetre (Roghanna)"
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Taispeánann Windows féin iad freisin. Is féidir leat é sin a mhúchadh i socruithe Windows."
+
+# source: AI 3c124e66
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgstr "Úsáideann sé seo mód geal nó dorcha Windows agus an dath béime atá ann. Múchann sé é féin nuair a roghnaíonn tú dathanna nó Téama Domhanda i Socruithe an Chórais."
 
 # source: AI e0d6d291
 #: src/options/optionsdialog.cpp
@@ -1091,11 +1104,15 @@ msgstr "Atosaigh feidhmchláir KDE atá oscailte chun athruithe ar an mbarra uir
 
 # source: AI 0e284cd0
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "These settings are managed by Windows."
 msgstr "Bainistíonn Windows na socruithe seo."
 
 # source: AI cdf7b10d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "Open Windows Settings"
 msgstr "Oscail Socruithe Windows"
 
@@ -1108,6 +1125,207 @@ msgstr "Atosaigh feidhmchláir KDE atá oscailte chun athruithe a chur i bhfeidh
 #: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
 msgid "Application style:"
 msgstr "Stíl na bhfeidhmchlár:"
+
+# source: AI 6e5e13b5
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user (registry)"
+msgstr "Úsáideoir reatha (clárlann)"
+
+# source: AI 4d037980
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (registry)"
+msgstr "Gach úsáideoir (clárlann)"
+
+# source: AI cf3884be
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (32-bit registry)"
+msgstr "Gach úsáideoir (clárlann 32 giotán)"
+
+# source: AI f14a4d7a
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Startup folder"
+msgstr "Fillteán tosaithe"
+
+# source: AI 01f1fc9d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Common Startup folder"
+msgstr "Fillteán tosaithe coiteann"
+
+# source: AI 6028bc3d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Packaged app"
+msgstr "Feidhmchlár pacáistithe"
+
+# source: AI bb6a0376
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Managed in KFenetre Options"
+msgstr "Bainistithe i Roghanna KFenetre"
+
+# source: AI 75d5e588
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Enabled"
+msgstr "Cumasaithe"
+
+# source: KDE 70bf163e
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Disabled"
+msgstr "Díchumasaithe"
+
+# source: AI 8609e57e
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Status unavailable"
+msgstr "Níl an stádas ar fáil"
+
+# source: AI 30d06633
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Could not update the startup entry."
+msgstr "Níorbh fhéidir an iontráil tosaithe a nuashonrú."
+
+# source: AI d382a4c7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some startup apps could not be listed."
+msgstr "Níorbh fhéidir roinnt feidhmchlár tosaithe a liostú."
+
+# source: AI 480374d7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Windows applications (*.exe)"
+msgstr "Feidhmchláir Windows (*.exe)"
+
+# source: AI 7ecc55f8
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#, kde-format
+msgid "Remove %1 from startup?"
+msgstr "Bain %1 de na feidhmchláir thosaithe?"
+
+# source: AI d1bf9214
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "No default application"
+msgstr "Níl aon fheidhmchlár réamhshocraithe ann"
+
+# source: AI 258f7cd1
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Change"
+msgstr "Athraigh"
+
+# source: AI 9a69e8f4
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Account type unavailable"
+msgstr "Níl cineál an chuntais ar fáil"
+
+# source: AI 10b7452e
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Microsoft account"
+msgstr "Cuntas Microsoft"
+
+# source: AI 461ab73d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some user accounts could not be listed."
+msgstr "Níorbh fhéidir roinnt cuntas úsáideora a liostú."
+
+# source: AI 913a06b7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user"
+msgstr "Úsáideoir reatha"
+
+# source: AI a10a870b
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Edit Your Info"
+msgstr "Cuir do chuid faisnéise in eagar"
+
+# source: AI 7d062a81
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgctxt "Built-in Windows pointer scheme with no custom cursor files"
+msgid "None (Windows default)"
+msgstr "Gan scéim (réamhshocrú Windows)"
+
+# source: AI ea80d8f2
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (custom)"
+msgstr "Reatha (saincheaptha)"
+
+# source: AI 107dda8f
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows pointer scheme"
+msgid "%1 (custom)"
+msgstr "%1 (saincheaptha)"
+
+# source: AI 053e8514
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the pointer scheme."
+msgstr "Níorbh fhéidir an scéim pointeora a chur i bhfeidhm."
+
+# source: AI 77168c62
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not play the preview sound."
+msgstr "Níorbh fhéidir an fhuaim réamhamhairc a sheinm."
+
+# source: AI 873032a6
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "No notification sound themes installed."
+msgstr "Níl aon téama d'fhuaimeanna fógartha suiteáilte."
+
+# source: AI 69ebcafc
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows Sounds"
+msgstr "Fuaimeanna Windows"
+
+# source: AI 5f20b864
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Sound scheme:"
+msgstr "Scéim fuaime:"
+
+# source: AI 909a1dca
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows sound schemes could not be read."
+msgstr "Níorbh fhéidir scéimeanna fuaime Windows a léamh."
+
+# source: AI 919413ff
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows sound scheme"
+msgid "%1 (modified)"
+msgstr "%1 (athraithe)"
+
+# source: AI 12618fe3
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (modified)"
+msgstr "Reatha (athraithe)"
+
+# source: AI 661843dc
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the Windows sound scheme."
+msgstr "Níorbh fhéidir scéim fuaime Windows a chur i bhfeidhm."
+
+# source: AI 39571b9f
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows did not accept the change."
+msgstr "Níor ghlac Windows leis an athrú."
+
+# source: AI ad8c0c37
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Turn on Night light once in Windows Settings. After that, you can change it here."
+msgstr "Cuir Solas Oíche ar siúl uair amháin i Socruithe Windows. Ina dhiaidh sin, is féidir leat é a athrú anseo."
+
+# source: AI d874e910
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows reports that Night light is not available on this computer."
+msgstr "Tuairiscíonn Windows nach bhfuil Solas Oíche ar fáil ar an ríomhaire seo."
+
+# source: AI 49cc3119
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows needs location access for this. Without it, Windows uses the custom times."
+msgstr "Teastaíonn rochtain ar shuíomh ó Windows chuige seo. Gan an rochtain sin, úsáideann Windows na hamanna saincheaptha."
+
+# source: AI cf861062
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@option:check Night Light"
+msgid "On now"
+msgstr "Ar siúl anois"
 
 # source: AI 52061faf
 #: src/applets-backends/battery/metadata.json

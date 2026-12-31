@@ -389,6 +389,7 @@ msgstr "&Configurare conexiuni de rețea…"
 
 # source: KDE 89b04bd5
 #: src/applets-backends/volume/qml/AudioItem.qml
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
 msgid "Notification Sounds"
 msgstr "Sunete de notificare"
 
@@ -522,6 +523,12 @@ msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Arată notificările Windows în Plasma"
 
+# source: AI 649cab75
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Follow the Windows theme"
+msgstr "Urmează tema Windows"
+
 # source: AI 55e44cbc
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -533,6 +540,12 @@ msgstr "KFenetre (Opțiuni)"
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows le arată și el. Puteți dezactiva acest lucru în setările Windows."
+
+# source: AI d50f955c
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."
+msgstr "Folosește modul luminos sau întunecat și culoarea de accent din Windows. Opțiunea se dezactivează automat când alegi culori sau o temă globală în Configurările de sistem."
 
 # source: AI 3866c0b9
 #: src/options/optionsdialog.cpp
@@ -1091,11 +1104,15 @@ msgstr "Reporniți aplicațiile KDE deschise pentru a aplica modificările barel
 
 # source: AI c501e33b
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "These settings are managed by Windows."
 msgstr "Aceste setări sunt gestionate de Windows."
 
 # source: AI 1692f6b3
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
 msgid "Open Windows Settings"
 msgstr "Deschide setările Windows"
 
@@ -1108,6 +1125,207 @@ msgstr "Reporniți aplicațiile KDE deschise pentru a aplica modificările."
 #: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
 msgid "Application style:"
 msgstr "Stilul aplicațiilor:"
+
+# source: AI 6651df32
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user (registry)"
+msgstr "Utilizator curent (registru)"
+
+# source: AI 2a16a250
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (registry)"
+msgstr "Toți utilizatorii (registru)"
+
+# source: AI 6607ea33
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "All users (32-bit registry)"
+msgstr "Toți utilizatorii (registru pe 32 de biți)"
+
+# source: AI eda15970
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Startup folder"
+msgstr "Dosar Pornire"
+
+# source: AI 3be43336
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Common Startup folder"
+msgstr "Dosar Pornire comun"
+
+# source: AI c4b1b422
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Packaged app"
+msgstr "Aplicație împachetată"
+
+# source: AI c0bbdb1d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Managed in KFenetre Options"
+msgstr "Gestionat în KFenetre (Opțiuni)"
+
+# source: KDE 10c78798
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Enabled"
+msgstr "Activat"
+
+# source: KDE 05e2342d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Disabled"
+msgstr "Dezactivat"
+
+# source: AI fcd20290
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Status unavailable"
+msgstr "Stare indisponibilă"
+
+# source: AI f6eddb8d
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Could not update the startup entry."
+msgstr "Intrarea de pornire nu a putut fi actualizată."
+
+# source: AI c6e10a58
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some startup apps could not be listed."
+msgstr "Unele aplicații de pornire nu au putut fi afișate."
+
+# source: AI 1ae68eb4
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Windows applications (*.exe)"
+msgstr "Aplicații Windows (*.exe)"
+
+# source: AI 307d3865
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#, kde-format
+msgid "Remove %1 from startup?"
+msgstr "Elimini %1 de la pornire?"
+
+# source: AI 44df6733
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "No default application"
+msgstr "Nicio aplicație implicită"
+
+# source: AI 8944cd47
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Change"
+msgstr "Schimbă"
+
+# source: AI d551c2b7
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Account type unavailable"
+msgstr "Tip de cont indisponibil"
+
+# source: AI 730743da
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Microsoft account"
+msgstr "Cont Microsoft"
+
+# source: AI 25dc2752
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Some user accounts could not be listed."
+msgstr "Unele conturi de utilizator nu au putut fi afișate."
+
+# source: AI 62c08242
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Current user"
+msgstr "Utilizator curent"
+
+# source: AI acb372dd
+#: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+msgid "Edit Your Info"
+msgstr "Editează informațiile tale"
+
+# source: AI 257fe6a0
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgctxt "Built-in Windows pointer scheme with no custom cursor files"
+msgid "None (Windows default)"
+msgstr "Niciuna (valoare implicită în Windows)"
+
+# source: AI 1c2305a1
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (custom)"
+msgstr "Curentă (personalizată)"
+
+# source: AI 01644049
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows pointer scheme"
+msgid "%1 (custom)"
+msgstr "%1 (personalizată)"
+
+# source: AI 14b2a406
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the pointer scheme."
+msgstr "Schema de indicatoare nu a putut fi aplicată."
+
+# source: AI 014a496a
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not play the preview sound."
+msgstr "Sunetul de probă nu a putut fi redat."
+
+# source: AI d5fadd66
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "No notification sound themes installed."
+msgstr "Nu este instalată nicio temă de sunete pentru notificări."
+
+# source: AI 88655326
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows Sounds"
+msgstr "Sunete Windows"
+
+# source: AI b7565a30
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Sound scheme:"
+msgstr "Schemă de sunete:"
+
+# source: AI 817c35bb
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Windows sound schemes could not be read."
+msgstr "Schemele de sunete din Windows nu au putut fi citite."
+
+# source: AI ec6fd063
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+#, kde-format
+msgctxt "%1 is the name of a Windows sound scheme"
+msgid "%1 (modified)"
+msgstr "%1 (modificată)"
+
+# source: AI af2fff8f
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Current (modified)"
+msgstr "Curentă (modificată)"
+
+# source: AI 45d4a0b2
+#: patches/upstream/0060-plasma-workspace-windows-pointers-and-sounds.patch
+msgid "Could not apply the Windows sound scheme."
+msgstr "Schema de sunete Windows nu a putut fi aplicată."
+
+# source: AI 4468f8b7
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows did not accept the change."
+msgstr "Windows nu a acceptat modificarea."
+
+# source: AI 79b0b2d6
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Turn on Night light once in Windows Settings. After that, you can change it here."
+msgstr "Activează lumina nocturnă o dată din setările Windows. Apoi o poți regla aici."
+
+# source: AI 51976a8b
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows reports that Night light is not available on this computer."
+msgstr "Windows indică faptul că lumina nocturnă nu este disponibilă pe acest computer."
+
+# source: AI 4671fb89
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@info"
+msgid "Windows needs location access for this. Without it, Windows uses the custom times."
+msgstr "Pentru aceasta, Windows are nevoie de acces la locație. Fără acest acces, Windows folosește orele alese manual."
+
+# source: AI e31c21a5
+#: patches/upstream/0061-plasma-workspace-windows-night-light.patch
+msgctxt "@option:check Night Light"
+msgid "On now"
+msgstr "Activată acum"
 
 # source: AI e147ebf0
 #: src/applets-backends/battery/metadata.json
