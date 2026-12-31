@@ -407,6 +407,46 @@ msgstr "Opna volummiksar"
 msgid "&Configure Audio Devices…"
 msgstr "&Set opp lydeiningar …"
 
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Gøymd modus (erstattar oppgåvelinja i Windows)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hybridmodus (saman med oppgåvelinja i Windows)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Start KFenetre når eg loggar på"
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Show Windows notifications in Plasma"
+msgstr "Vis Windows-varslingar i Plasma"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (Options)"
+msgstr "KFenetre (Val)"
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows also shows them itself. You can turn that off in the Windows settings."
+msgstr "Windows viser dei òg sjølv. Du kan slå det av i Windows-innstillingane."
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "The settings could not be saved."
+msgstr "Klarte ikkje lagra innstillingane."
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "The mode changes when Plasma starts again. Restart Plasma now?"
+msgstr "Modusen vert endra når Plasma startar igjen. Vil du starta Plasma på nytt no?"
+
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Opna foreldermappa"
@@ -527,16 +567,6 @@ msgstr "KFenetre (Gjenopprett oppgåvelinja i Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Hidden Mode (replaces the Windows taskbar)"
-msgstr "Gøymd modus (erstattar oppgåvelinja i Windows)"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Hybrid Mode (next to the Windows taskbar)"
-msgstr "Hybridmodus (saman med oppgåvelinja i Windows)"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Finn installerte program til programstartaren …"
 
@@ -544,8 +574,3 @@ msgstr "Finn installerte program til programstartaren …"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stoppar KFenetre …"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Start KFenetre when I sign in"
-msgstr "Start KFenetre når eg loggar på"

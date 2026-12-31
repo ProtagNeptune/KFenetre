@@ -407,6 +407,46 @@ msgstr "Ava helitugevuse mikser"
 msgid "&Configure Audio Devices…"
 msgstr "Heliseadmete &seadistamine…"
 
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Peidetud režiim (Windowsi tegumiriba asemel)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hübriidrežiim (Windowsi tegumiriba kõrval)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "KFenetre käivitamine sisselogimisel"
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Show Windows notifications in Plasma"
+msgstr "Windowsi märguannete näitamine Plasmas"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (Options)"
+msgstr "KFenetre (Valikud)"
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows also shows them itself. You can turn that off in the Windows settings."
+msgstr "Windows näitab neid ka ise. Selle saab välja lülitada Windowsi sätetes."
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "The settings could not be saved."
+msgstr "Seadistuste salvestamine nurjus."
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "The mode changes when Plasma starts again. Restart Plasma now?"
+msgstr "Režiim muutub Plasma järgmisel käivitamisel. Kas käivitada Plasma kohe uuesti?"
+
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Ava sisaldav kataloog"
@@ -527,16 +567,6 @@ msgstr "KFenetre (Taasta Windowsi tegumiriba)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Hidden Mode (replaces the Windows taskbar)"
-msgstr "Peidetud režiim (Windowsi tegumiriba asemel)"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Hybrid Mode (next to the Windows taskbar)"
-msgstr "Hübriidrežiim (Windowsi tegumiriba kõrval)"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Paigaldatud rakenduste otsimine käivitaja jaoks…"
 
@@ -544,8 +574,3 @@ msgstr "Paigaldatud rakenduste otsimine käivitaja jaoks…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre peatamine…"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Start KFenetre when I sign in"
-msgstr "KFenetre käivitamine sisselogimisel"

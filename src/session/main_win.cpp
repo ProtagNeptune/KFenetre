@@ -12,6 +12,7 @@
 //                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
 //   - end of the Windows session: Explorer's taskbar is put back before Windows ends us, because Explorer saves its
 //                 auto-hide setting for the next session. Nothing is touched while the shutdown can still be cancelled
+#include "sessionconfig_win.h"
 #include "sessionoptions.h"
 #include "shellprocesses.h"
 #include "startguard.h"
@@ -417,7 +418,10 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     const std::wstring logPath = state + L"\\session.log";
     g_log = _wfsopen(logPath.c_str(), L"a", _SH_DENYNO); // can be read while the session runs
 
-    const SessionOptions opts = SessionOptions::parse(args);
+    SessionOptions opts = SessionOptions::parse(args);
+    if (!opts.modeGiven && kfenetre::SessionConfig::hybrid()) {
+        opts.mode = SessionOptions::Mode::Hybrid;
+    }
     if (opts.help || !opts.error.empty()) {
         const std::wstring msg = opts.error.empty() ? L"kfenetre-session [--mode hybrid|hidden] [--launcher <launch-plasmashell.cmd>] "
                                                       L"[--max-crashes N] [--window SECONDS] [--autostart]\n\nRecovery hotkey: Ctrl+Alt+Shift+E"

@@ -192,7 +192,7 @@ int start(const CtlCommand &c)
         std::fprintf(stderr, "kfenetre-session.exe not found next to kfenetre-ctl\n");
         return 1;
     }
-    std::wstring cmd = L"\"" + session + L"\" --mode " + widen(c.mode);
+    std::wstring cmd = L"\"" + session + L"\"" + (c.mode.empty() ? std::wstring() : L" --mode " + widen(c.mode));
     STARTUPINFOW si{};
     si.cb = sizeof(si);
     PROCESS_INFORMATION pi{};
@@ -202,7 +202,7 @@ int start(const CtlCommand &c)
     }
     CloseHandle(pi.hThread);
     CloseHandle(pi.hProcess);
-    std::printf("started kfenetre-session (pid %lu, %s mode)\n", pi.dwProcessId, c.mode.c_str());
+    std::printf("started kfenetre-session (pid %lu)\n", pi.dwProcessId);
     return 0;
 }
 

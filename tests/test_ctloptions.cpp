@@ -14,7 +14,7 @@ int main()
     CHECK(CtlCommand::parse({"restore"}).verb == Verb::Restore);
     {
         const auto c = CtlCommand::parse({"start"});
-        CHECK(c.verb == Verb::Start && c.error.empty() && c.mode == "hybrid");
+        CHECK(c.verb == Verb::Start && c.error.empty() && c.mode.empty());
     }
     {
         const auto c = CtlCommand::parse({"start", "--mode", "hidden"});

@@ -30,9 +30,10 @@ CALLS = {"i18n" + d + c + p: (bool(d), bool(c), bool(p)) for d in ("", "d") for 
 CALL = re.compile(r"\b(i18nd?c?p?)\s*\(")
 STRING = re.compile(r'"((?:[^"\\\n]|\\.)*)"' + r"|'((?:[^'\\\n]|\\.)*)'")
 COMMENT = re.compile(r'("(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`(?:[^`\\]|\\.)*`)|//[^\n]*|/\*.*?\*/', re.S)
-# Name of the message in the installer -> English text. The first two are also file names in the Start Menu.
+# Name of the message in the installer -> English text. The first three are also file names in the Start Menu.
 SETUP = {
     "StartPlasma": "KFenetre (Start Plasma)",
+    "OpenOptions": "KFenetre (Options)",
     "RestoreTaskbar": "KFenetre (Restore Taskbar)",
     "HiddenMode": "Hidden Mode (replaces the Windows taskbar)",
     "HybridMode": "Hybrid Mode (next to the Windows taskbar)",

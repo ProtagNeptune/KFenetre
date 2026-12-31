@@ -11,7 +11,7 @@ It is early software. Try it in a virtual machine first.
 
 KFenetre always runs on top of Windows. It does not replace Explorer as the Windows shell.
 
-**Start at sign-in:** tick "Start KFenetre when I sign in" in the installer. It uses the mode chosen there. After three failed starts in a row, KFenetre no longer starts by itself, and you get the normal Windows desktop.
+**Start at sign-in:** tick "Start KFenetre when I sign in" in the installer or in the options. After three failed starts in a row, KFenetre no longer starts by itself, and you get the normal Windows desktop.
 
 **To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "KFenetre (Restore Taskbar)" in the Windows Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
 
@@ -48,11 +48,12 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 
 There is no public release yet. CI produces a zip and an installer: see [docs/building.md](docs/building.md). The installer works per user and needs no administrator rights.
 
-The installer asks which mode to use. Hidden Mode is the default. To change the mode later, run the installer again.
+The installer asks which mode to use. Hidden Mode is the default.
 
-The Windows Start menu then has two entries:
+The Windows Start menu then has three entries:
 
 - **KFenetre (Start Plasma)** starts Plasma in the mode you chose. While it runs, the Windows key opens Plasma's own launcher.
+- **KFenetre (Options)** changes the mode, the start at sign-in and whether Plasma shows the notifications of Windows programs.
 - **KFenetre (Restore Taskbar)** ends Plasma and brings the Windows taskbar back.
 
 ## How it works

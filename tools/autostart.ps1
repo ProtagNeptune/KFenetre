@@ -1,13 +1,12 @@
 <#
  Starts KFenetre when this user signs in to Windows, or stops doing so.
-   powershell -NoProfile -ExecutionPolicy Bypass -File autostart.ps1 -Action On|Off|Status [-Mode hidden|hybrid]
+   powershell -NoProfile -ExecutionPolicy Bypass -File autostart.ps1 -Action On|Off|Status
  On uses a scheduled task of this user: it starts sooner than the programs in the startup list of Windows, which wait for
  Explorer. If Windows refuses the task, On uses that startup list (HKCU\...\Run). Neither needs administrator rights.
  Off removes both. Explorer stays the shell of Windows in every case.
  kfenetre-session --autostart does not start Plasma if the last three starts failed.
 #>
 param([Parameter(Mandatory = $true)][ValidateSet("On", "Off", "Status")][string]$Action,
-    [ValidateSet("hidden", "hybrid")][string]$Mode = "hidden",
     [string]$Dest)
 $ErrorActionPreference = "Stop"
 # Not as a default value: Windows PowerShell 5.1 does not know $PSScriptRoot there yet
@@ -15,7 +14,7 @@ if (-not $Dest) { $Dest = Split-Path -Parent $PSScriptRoot }
 $name = "KFenetre at sign-in ($env:USERNAME)"
 $run = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
 $exe = Join-Path $Dest "runtime\bin\kfenetre-session.exe"
-$arguments = "--mode $Mode --autostart"
+$arguments = "--autostart" # the mode is in %LOCALAPPDATA%\kfenetre\session.ini
 
 function Get-Task { Get-ScheduledTask -TaskName $name -TaskPath "\" -ErrorAction SilentlyContinue }
 function Get-RunEntry { (Get-ItemProperty $run -ErrorAction SilentlyContinue).KFenetre }

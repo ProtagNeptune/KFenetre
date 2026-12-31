@@ -27,6 +27,7 @@ SessionOptions SessionOptions::parse(const std::vector<std::string> &args)
             if (!v) {
                 break;
             }
+            o.modeGiven = true;
             if (*v == "hybrid") {
                 o.mode = Mode::Hybrid;
             } else if (*v == "hidden") {

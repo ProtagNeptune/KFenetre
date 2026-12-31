@@ -17,6 +17,7 @@
 | `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
 | `kfenetre-mprisbridge` | `src/mprisbridge` | Publishes Windows media sessions as MPRIS players |
 | `kfenetre-sysstats` | `src/sysstats` | Processor, memory, disk and network numbers for the system monitor widgets |
+| `kfenetre-options` | `src/options` | Window for the mode, the start at sign-in and the notifications of Windows programs |
 | `kfenetre-toastmirror` | `src/toastmirror` | Shows notifications of Windows programs in Plasma (off by default) |
 | `kfenetre-appsync` | `src/apps` | Turns Start menu and Store apps into `.desktop` files; starts Store apps |
 | `kfenetre-ctl` | `src/tools/kfenetre-ctl` | Status, start, stop, restore Explorer, dump |
@@ -47,11 +48,11 @@
 
 ## Modes
 
-`kfenetre-session --mode hybrid|hidden`. In Hidden Mode Explorer keeps running; its taskbar is set to auto-hide and its windows are hidden, then restored at the end. `KFENETRE_MODE` is `hybrid` by default.
+`kfenetre-session [--mode hybrid|hidden]`. Without `--mode`, it reads `Mode` from `%LOCALAPPDATA%\kfenetre\session.ini`, which the installer and `kfenetre-options` write. In Hidden Mode Explorer keeps running; its taskbar is set to auto-hide and its windows are hidden, then restored at the end. `KFENETRE_MODE` is `hybrid` by default.
 
 Explorer stays the Windows shell in both modes. Registering Plasma as the shell is not a goal: the user would see the same desktop, and Windows notifications, startup programs, virtual desktops and parts of Store apps would have to be replaced.
 
-`tools/autostart.ps1 -Action On|Off|Status [-Mode hidden|hybrid]` starts KFenetre at sign-in, with a scheduled task of the user, or the startup list of Windows if the task is refused. The installer has a box for it. Every start counts as failed in `%LOCALAPPDATA%\kfenetre\failed-starts.txt` until Plasma has run for two minutes. A sign-out does not count. After three failures, `kfenetre-session --autostart` shows a message and does not start Plasma. A start by hand that lasts two minutes resets the count.
+`tools/autostart.ps1 -Action On|Off|Status` starts KFenetre at sign-in, with a scheduled task of the user, or the startup list of Windows if the task is refused. The installer has a box for it. Every start counts as failed in `%LOCALAPPDATA%\kfenetre\failed-starts.txt` until Plasma has run for two minutes. A sign-out does not count. After three failures, `kfenetre-session --autostart` shows a message and does not start Plasma. A start by hand that lasts two minutes resets the count.
 
 ## Build
 

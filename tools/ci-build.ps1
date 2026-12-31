@@ -266,6 +266,11 @@ cmake -S "$repo\src\toastmirror" -B "$repo\build\toastmirror" -G Ninja -DCMAKE_B
 if (-not $LASTEXITCODE) { cmake --build "$repo\build\toastmirror" }
 if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-toastmirror was not built, Windows notifications cannot be shown in Plasma" }
 else { Copy-Item "$repo\build\toastmirror\kfenetre-toastmirror.exe" "$CraftRoot\bin\" -Force }
+# Options window. The installer makes its Start menu entry only if it is there
+cmake -S "$repo\src\options" -B "$repo\build\options" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
+if (-not $LASTEXITCODE) { cmake --build "$repo\build\options" }
+if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-options was not built, the options can only be changed with commands" }
+else { Copy-Item "$repo\build\options\kfenetre-options.exe" "$CraftRoot\bin\" -Force }
 # kfenetre-session (watchdog / Hidden Mode / recovery hotkey), kfenetre-ctl and kfenetre-appsync come from the repository's own CMake build
 cmake -S $repo -B "$repo\build\repo" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DKFENETRE_BUILD_TESTS=ON
 cmake --build "$repo\build\repo"

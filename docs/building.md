@@ -62,15 +62,16 @@ Craft needs a clean `PATH`: Git's `usr\bin` on it breaks the build.
 
 To rebuild one patched package by hand, use `craft --no-cache --fetch --unpack <pkg>`, apply its patches in the work folder, then `craft --configure --make --install --qmerge <pkg>`. A plain `craft <pkg>` unpacks again and drops the patches.
 
-The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `sysstats`, `toastmirror`, `runners/windowssearch`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
+The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `options`, `sysstats`, `toastmirror`, `runners/windowssearch`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
 
 ## Run
 
-After installing the package, use the two entries in the Windows Start menu:
+After installing the package, use the three entries in the Windows Start menu:
 
 | Entry | What it does |
 | --- | --- |
-| KFenetre (Start Plasma) | starts Plasma in the mode chosen in the installer, and restarts it if it crashes |
+| KFenetre (Start Plasma) | starts Plasma in the chosen mode, and restarts it if it crashes |
+| KFenetre (Options) | mode, start at sign-in, notifications of Windows programs |
 | KFenetre (Restore Taskbar) | ends Plasma and brings the Windows taskbar back |
 
 `runtime\bin\kfenetre-session.exe --mode hybrid|hidden` starts either mode. `runtime\bin\kfenetre-ctl.exe status` shows the state.

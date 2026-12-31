@@ -29,7 +29,6 @@ State as of 31 December 2026.
 **Start at sign-in**
 
 - The Windows taskbar may show for a moment after signing in.
-- To turn it on or off later, run the installer again, or `tools\autostart.ps1 -Action On` or `Off`.
 - The message after three failed starts is in English.
 
 **Languages**

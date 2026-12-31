@@ -14,7 +14,8 @@ struct SessionOptions {
         Hidden, ///< Explorer keeps running, its taskbar is hidden (KFENETRE_MODE=hidden for Plasma).
     };
 
-    Mode mode = Mode::Hybrid;
+    Mode mode = Mode::Hidden;
+    bool modeGiven = false; ///< otherwise the mode comes from the options of the user
     std::string launcher; ///< launch-plasmashell.cmd; empty = discover next to the executable
     std::size_t maxCrashes = 3;
     int windowSeconds = 30;

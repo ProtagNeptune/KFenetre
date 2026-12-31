@@ -11,7 +11,7 @@ kfenetre_target_defaults(KFenetreSessionCore)
 # Win32 launcher/watchdog (plain Win32, no Qt, so it survives whatever breaks the shell).
 if(WIN32 AND KFENETRE_BUILD_EXPLORER)
     add_executable(kfenetre-session WIN32 main_win.cpp)
-    target_link_libraries(kfenetre-session PRIVATE KFenetre::SessionCore KFenetre::Explorer user32 shell32)
+    target_link_libraries(kfenetre-session PRIVATE KFenetre::SessionCore KFenetre::Core KFenetre::Explorer user32 shell32)
     target_compile_definitions(kfenetre-session PRIVATE UNICODE _UNICODE)
     kfenetre_target_defaults(kfenetre-session)
     install(TARGETS kfenetre-session RUNTIME DESTINATION bin)

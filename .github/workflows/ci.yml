@@ -58,6 +58,7 @@ jobs:
           Copy-Item tools\*.cmd, tools\*.ps1 "$stage\tools\"
           Copy-Item README.md, CREDITS.md $stage
           Copy-Item "$env:SystemRoot\System32\where.exe" "$stage\runtime\bin\kfenetre-session.exe"
+          Copy-Item "$env:SystemRoot\System32\where.exe" "$stage\runtime\bin\kfenetre-options.exe"
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DStage=$stage" "/DVersion=0.0.0" "/O$PWD\out" installer\kfenetre.iss
           if ($LASTEXITCODE) { exit 1 }
       - name: Install and remove it in several languages
@@ -66,6 +67,7 @@ jobs:
           $setup = "$PWD\out\KFenetre-0.0.0-setup.exe"
           $menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs"
           $app = "$env:LOCALAPPDATA\Programs\KFenetre"
+          $ini = "$env:LOCALAPPDATA\kfenetre\session.ini"
           foreach ($language in "en", "de", "ja", "ar") {
             Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LANG=$language /TASKS=$(@{ en = 'hidden'; de = 'hidden,autostart'; ja = 'hybrid,autostart'; ar = 'hidden,autostart' }[$language])" -Wait
             $start = powershell -NoProfile -ExecutionPolicy Bypass -File "$app\tools\autostart.ps1" -Action Status
@@ -73,10 +75,16 @@ jobs:
             if (($start -eq "off") -ne ($language -eq "en")) { throw "$language`: start at sign-in is $start" }
             $links = @(Get-ChildItem $menu -Filter KFenetre*.lnk)
             Write-Host "$language`: $($links.BaseName -join ' | ')"
-            if ($links.Count -ne 2) { throw "$language`: $($links.Count) Start Menu entries instead of 2" }
-            $modes = @($links | ForEach-Object { (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).Arguments } | Where-Object { $_ -match "--mode" }) + @($start | Where-Object { $_ -match "--mode" })
-            $wanted = if ($language -eq "ja") { "hybrid" } else { "hidden" }
-            if (-not $modes -or ($modes -notmatch "--mode $wanted")) { throw "$language`: wrong mode: $modes" }
+            if ($links.Count -ne 3) { throw "$language`: $($links.Count) Start Menu entries instead of 3" }
+            $wanted = if ($language -eq "ja") { "Mode=hybrid" } else { "Mode=hidden" }
+            if ((Get-Content $ini) -notcontains $wanted) { throw "$language`: wrong mode: $(Get-Content $ini)" }
+            # An update keeps the choices, whatever the command line says
+            if ($language -eq "ja") {
+              Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LANG=$language /TASKS=hidden" -Wait
+              $after = powershell -NoProfile -ExecutionPolicy Bypass -File "$app\tools\autostart.ps1" -Action Status
+              if ((Get-Content $ini) -notcontains $wanted -or $after -ne $start) { throw "the update changed the options: $(Get-Content $ini), $after" }
+              Write-Host "ja: the update kept the options"
+            }
             Start-Process "$app\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
             for ($i = 0; $i -lt 30 -and (Test-Path "$app\unins000.exe"); $i++) { Start-Sleep 1 }
             if (Test-Path "$menu\KFenetre*") { throw "$language`: Start Menu entries are still there" }

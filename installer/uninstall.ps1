@@ -15,7 +15,7 @@ if (Test-Path -LiteralPath $stop) { & $stop -Dest $Dest } else {
 }
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer }
 $sm = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
-Remove-Item "$sm\KFenetre (Start Plasma).lnk", "$sm\KFenetre (Restore Taskbar).lnk" -ErrorAction SilentlyContinue
+Remove-Item "$sm\KFenetre (Start Plasma).lnk", "$sm\KFenetre (Options).lnk", "$sm\KFenetre (Restore Taskbar).lnk" -ErrorAction SilentlyContinue
 if ($RemoveUserData) {
     # Only what KFenetre and its Plasma shell wrote. kdeglobals and other files shared with KDE apps (Kate, Okular...) are kept.
     $l = $env:LOCALAPPDATA

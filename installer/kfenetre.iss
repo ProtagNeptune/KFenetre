@@ -29,10 +29,14 @@ ShowLanguageDialog=auto
 #include "languages.iss"
 
 [Tasks]
-; one of the two
-Name: "hidden"; Description: "{cm:HiddenMode}"; Flags: exclusive
-Name: "hybrid"; Description: "{cm:HybridMode}"; Flags: exclusive unchecked
-Name: "autostart"; Description: "{cm:StartAtSignIn}"; Flags: unchecked
+; Only the first time: an update keeps what the user chose here or in the options of KFenetre. The first two exclude each other.
+Name: "hidden"; Description: "{cm:HiddenMode}"; Flags: exclusive; Check: FirstInstall
+Name: "hybrid"; Description: "{cm:HybridMode}"; Flags: exclusive unchecked; Check: FirstInstall
+Name: "autostart"; Description: "{cm:StartAtSignIn}"; Flags: unchecked; Check: FirstInstall
+
+[INI]
+Filename: "{localappdata}\kfenetre\session.ini"; Section: "Session"; Key: "Mode"; String: "hidden"; Tasks: hidden
+Filename: "{localappdata}\kfenetre\session.ini"; Section: "Session"; Key: "Mode"; String: "hybrid"; Tasks: hybrid
 
 [Files]
 Source: "{#Stage}\runtime\*"; DestDir: "{app}\runtime"; Flags: recursesubdirs createallsubdirs ignoreversion
@@ -58,25 +62,44 @@ Type: files; Name: "{localappdata}\cache\ksycoca6*"
 Type: files; Name: "{localappdata}\cache\plasma_theme_*"
 Type: files; Name: "{localappdata}\cache\plasma-svgelements*"
 Type: filesandordirs; Name: "{localappdata}\plasmashell\cache\qmlcache"
+; failures of the older version do not count
+Type: files; Name: "{localappdata}\kfenetre\failed-starts.txt"
 ; folder of Start Menu entries that older versions made
 Type: files; Name: "{group}\*.lnk"
 Type: dirifempty; Name: "{group}"
 
 [Icons]
-Name: "{userprograms}\{cm:StartPlasma}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hidden"; WorkingDir: "{app}"; Tasks: hidden
-Name: "{userprograms}\{cm:StartPlasma}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hybrid"; WorkingDir: "{app}"; Tasks: hybrid
+Name: "{userprograms}\{cm:StartPlasma}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; WorkingDir: "{app}"
+Name: "{userprograms}\{cm:OpenOptions}"; Filename: "{app}\tools\options.cmd"; WorkingDir: "{app}"; Flags: runminimized; Check: OptionsExist
 ; works with or without a running session, and after a crash: asks the session to stop, then forces the taskbar back
 Name: "{userprograms}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; WorkingDir: "{app}"; Flags: runminimized
 
 [Run]
 Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: AppSyncExists
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\gen-start-menu-apps.ps1"""; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: not AppSyncExists
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hidden"; Flags: runhidden; Tasks: autostart and hidden
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hybrid"; Flags: runhidden; Tasks: autostart and hybrid
-; the box was unticked. Not in a silent update: it may have been turned on with the script since
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action Off"; Flags: runhidden; Tasks: not autostart; Check: not WizardSilent
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On"; Flags: runhidden; Tasks: autostart
 
 [Code]
+var
+  FirstInstallKnown, FirstInstallValue: Boolean;
+
+// Asked once: the file exists as soon as the installation has written it.
+function FirstInstall: Boolean;
+begin
+  if not FirstInstallKnown then
+  begin
+    FirstInstallValue := not FileExists(ExpandConstant('{localappdata}\kfenetre\session.ini'));
+    FirstInstallKnown := True;
+  end;
+  Result := FirstInstallValue;
+end;
+
+// The package is still usable if this program could not be built.
+function OptionsExist: Boolean;
+begin
+  Result := FileExists(ExpandConstant('{app}\runtime\bin\kfenetre-options.exe'));
+end;
+
 function AppSyncExists: Boolean;
 begin
   Result := FileExists(ExpandConstant('{app}\runtime\bin\kfenetre-appsync.exe'));
@@ -120,5 +143,6 @@ Type: files; Name: "{localappdata}\applications\kfenetre-*.desktop"
 Type: files; Name: "{localappdata}\kfenetre\restore-explorer.flag"
 Type: files; Name: "{localappdata}\kfenetre\taskbar-state.txt"
 Type: files; Name: "{localappdata}\kfenetre\failed-starts.txt"
+Type: files; Name: "{localappdata}\kfenetre\session.ini"
 Type: filesandordirs; Name: "{localappdata}\kfenetre\logs"
 Type: filesandordirs; Name: "{localappdata}\kfenetre\icons"
