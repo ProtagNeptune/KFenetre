@@ -1,29 +1,37 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <KColorScheme>
+#include <KColorSchemeManager>
 #include <KConfigGroup>
 #include <KSharedConfig>
 
+#include <QAccessibilityHints>
 #include <QCoreApplication>
+#include <QDBusConnection>
 #include <QDir>
 #include <QFileInfo>
 #include <QFont>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QKeySequence>
+#include <QMetaObject>
+#include <QObject>
 #include <QPalette>
 #include <QPixmap>
 #include <QSize>
 #include <QStandardPaths>
 #include <QStringList>
+#include <QStyleHints>
 #include <QVariant>
 #include <private/qguiapplication_p.h>
 #include <qpa/qplatformintegration.h>
 #include <qpa/qplatformtheme.h>
 #include <qpa/qplatformthemeplugin.h>
+#include <qpa/qwindowsysteminterface.h>
 
 #include <array>
 #include <cstring>
+#include <functional>
 #include <initializer_list>
 #include <iterator>
 #include <memory>
@@ -32,6 +40,41 @@
 #include <windows.h>
 
 using namespace Qt::StringLiterals;
+
+// Calls back when KDE's colors change, and when KColorSchemeManager has replaced them after a change of the Windows theme.
+class ColorWatcher final : public QObject
+{
+    Q_OBJECT
+
+public:
+    explicit ColorWatcher(std::function<void()> changed)
+        : m_changed(std::move(changed))
+    {
+        // The theme is created inside the constructor of the application: connect once that is done.
+        QMetaObject::invokeMethod(this, &ColorWatcher::start, Qt::QueuedConnection);
+    }
+
+private Q_SLOTS:
+    void notifyChange(int type, int arg)
+    {
+        Q_UNUSED(arg)
+        if (type == 0) { // PaletteChanged, see kcms/kcms-common_p.h in plasma-workspace
+            m_changed();
+        }
+    }
+
+private:
+    void start()
+    {
+        QDBusConnection::sessionBus().connect(QString(), u"/KGlobalSettings"_s, u"org.kde.KGlobalSettings"_s, u"notifyChange"_s,
+                                              this, SLOT(notifyChange(int,int)));
+        const auto *hints = QGuiApplication::styleHints();
+        connect(hints, &QStyleHints::colorSchemeChanged, this, [this] { m_changed(); }, Qt::QueuedConnection);
+        connect(hints->accessibility(), &QAccessibilityHints::contrastPreferenceChanged, this, [this] { m_changed(); }, Qt::QueuedConnection);
+    }
+
+    const std::function<void()> m_changed;
+};
 
 namespace
 {
@@ -102,28 +145,7 @@ public:
             m_toolbarStyle = Qt::ToolButtonIconOnly;
         }
 
-        QString colorPath;
-        if (globals->hasGroup("Colors:View")) {
-            colorPath = u"kdeglobals"_s;
-            m_palette = KColorScheme::createApplicationPalette(globals);
-        } else {
-            const QString scheme = general.readEntry("ColorScheme", QString());
-            if (!scheme.isEmpty() && scheme == QFileInfo(scheme).fileName()) {
-                const QString relativePath = u"color-schemes/"_s + scheme + u".colors"_s;
-                const QString bundledPath = QCoreApplication::applicationDirPath() + u"/data/"_s + relativePath;
-                colorPath = QStandardPaths::locate(QStandardPaths::GenericDataLocation, relativePath);
-                if (colorPath.isEmpty() && QFileInfo(bundledPath).isFile()) {
-                    colorPath = bundledPath;
-                }
-                if (!colorPath.isEmpty()) {
-                    m_palette = KColorScheme::createApplicationPalette(KSharedConfig::openConfig(colorPath, KConfig::SimpleConfig));
-                }
-            }
-        }
-        // Keep KColorSchemeManager from replacing the selected colours with its Windows default.
-        if (!colorPath.isEmpty()) {
-            QCoreApplication::instance()->setProperty("KDE_COLOR_SCHEME_PATH", colorPath);
-        }
+        readColors();
         QCoreApplication::instance()->setProperty("kfenetrePlatformTheme", true);
     }
 
@@ -218,6 +240,51 @@ public:
     QString standardButtonText(int button) const override { return m_native->standardButtonText(button); }
 
 private:
+    void readColors()
+    {
+        const auto globals = KSharedConfig::openConfig(u"kdeglobals"_s);
+        QString colorPath;
+        m_palette.reset();
+        if (globals->hasGroup("Colors:View")) {
+            colorPath = u"kdeglobals"_s;
+            m_palette = KColorScheme::createApplicationPalette(globals);
+        } else {
+            const QString scheme = KConfigGroup(globals, "General").readEntry("ColorScheme", QString());
+            if (!scheme.isEmpty() && scheme == QFileInfo(scheme).fileName()) {
+                const QString relativePath = u"color-schemes/"_s + scheme + u".colors"_s;
+                const QString bundledPath = QCoreApplication::applicationDirPath() + u"/data/"_s + relativePath;
+                colorPath = QStandardPaths::locate(QStandardPaths::GenericDataLocation, relativePath);
+                if (colorPath.isEmpty() && QFileInfo(bundledPath).isFile()) {
+                    colorPath = bundledPath;
+                }
+                if (!colorPath.isEmpty()) {
+                    m_palette = KColorScheme::createApplicationPalette(KSharedConfig::openConfig(colorPath, KConfig::SimpleConfig));
+                }
+            }
+        }
+        // Keep KColorSchemeManager from replacing the selected colours with its Windows default.
+        if (!colorPath.isEmpty()) {
+            QCoreApplication::instance()->setProperty("KDE_COLOR_SCHEME_PATH", colorPath);
+        }
+    }
+
+    // KDE's colors changed while the program runs.
+    void updateColors()
+    {
+        if (!KColorSchemeManager::instance()->activeSchemeId().isEmpty()) {
+            return; // this program has a color scheme of its own (Dolphin: Configure > Window Color Scheme)
+        }
+        KSharedConfig::openConfig(u"kdeglobals"_s)->reparseConfiguration();
+        KSharedConfig::openConfig()->reparseConfiguration(); // includes kdeglobals
+        readColors();
+        if (!m_palette) {
+            return; // nothing chosen in KDE: KColorSchemeManager follows Windows
+        }
+        // An empty palette stands for the one of this theme; KColorSchemeManager may have set another one.
+        QGuiApplication::setPalette(QPalette());
+        QWindowSystemInterface::handleThemeChange(); // tooltips
+    }
+
     void readFont(const KConfigGroup &group, const char *key, std::initializer_list<Font> roles)
     {
         const QString serialized = group.readEntry(key, QString());
@@ -244,6 +311,8 @@ private:
     int m_toolbarIcons = 0;
     bool m_menuIcons = true;
     bool m_buttonIcons = true;
+    // Last: it calls updateColors()
+    ColorWatcher m_colorWatcher{[this] { updateColors(); }};
 };
 }
 

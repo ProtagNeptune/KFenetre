@@ -42,6 +42,7 @@ OptionsDialog::OptionsDialog()
     , m_hybrid(new QRadioButton(i18nc("setup", "Hybrid Mode (next to the Windows taskbar)"), this))
     , m_autostart(new QCheckBox(i18nc("setup", "Start KFenetre when I sign in"), this))
     , m_notifications(new QCheckBox(i18nc("options", "Show Windows notifications in Plasma"), this))
+    , m_theme(new QCheckBox(i18nc("options", "Follow the Windows theme"), this))
 {
     setWindowTitle(i18nc("setup", "KFenetre (Options)"));
     QIcon icon;
@@ -57,6 +58,10 @@ OptionsDialog::OptionsDialog()
     m_notifications->setChecked(kfenetre::ToastConfig::read().enabled);
 
     m_notifications->setToolTip(i18nc("options", "Windows also shows them itself. You can turn that off in the Windows settings."));
+
+    m_themeBefore = kfenetre::SessionConfig::followsWindowsTheme();
+    m_theme->setChecked(m_themeBefore);
+    m_theme->setToolTip(i18nc("options", "Uses the light or dark mode and the accent color of Windows. Turns itself off when you choose colors or a Global Theme in System Settings."));
 
     // PowerShell needs a moment: the box can be used once the answer is there
     m_autostart->setEnabled(false);
@@ -78,6 +83,7 @@ OptionsDialog::OptionsDialog()
     layout->addSpacing(12);
     layout->addWidget(m_autostart);
     layout->addWidget(m_notifications);
+    layout->addWidget(m_theme);
     layout->addSpacing(12);
     layout->addWidget(buttons);
 }
@@ -124,6 +130,16 @@ void OptionsDialog::accept()
         }
         m_modeChanged = true;
     }
+    // Compared with what this window showed: Plasma may have turned the option off meanwhile
+    if (m_theme->isChecked() != m_themeBefore) {
+        if (!kfenetre::SessionConfig::setFollowTheme(m_theme->isChecked())) {
+            setSaving(false);
+            QMessageBox::warning(this, windowTitle(), i18nc("options", "The settings could not be saved."));
+            return;
+        }
+        m_themeBefore = m_theme->isChecked();
+        PostMessageW(HWND_BROADCAST, kfenetre::SessionConfig::followThemeMessage(), 0, 0); // a running Plasma changes at once
+    }
     const bool notifications = m_notifications->isChecked();
     if (notifications == kfenetre::ToastConfig::read().enabled) {
         saveAutostart();
@@ -156,6 +172,7 @@ void OptionsDialog::setSaving(bool saving)
     m_hybrid->setEnabled(!saving);
     m_autostart->setEnabled(!saving && m_autostartKnown);
     m_notifications->setEnabled(!saving);
+    m_theme->setEnabled(!saving);
 }
 
 void OptionsDialog::saveAutostart()

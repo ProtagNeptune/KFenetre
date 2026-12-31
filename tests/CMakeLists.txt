@@ -21,5 +21,6 @@ kfenetre_add_test(test_globalkeys KFenetre::Core)
 kfenetre_add_test(test_windowsbuild KFenetre::Core)
 kfenetre_add_test(test_toastrules KFenetre::Core)
 kfenetre_add_test(test_nightlight KFenetre::NightLight)
+kfenetre_add_test(test_themepolicy KFenetre::Core)
 
 # Windows-only integration tests live in tests/win/ (added from M2).

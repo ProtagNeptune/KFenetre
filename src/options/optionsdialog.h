@@ -33,7 +33,9 @@ private:
     QRadioButton *const m_hybrid;
     QCheckBox *const m_autostart;
     QCheckBox *const m_notifications;
+    QCheckBox *const m_theme;
     bool m_autostartBefore = false;
+    bool m_themeBefore = false;
     bool m_autostartKnown = false;
     bool m_modeChanged = false;
     bool m_saving = false;

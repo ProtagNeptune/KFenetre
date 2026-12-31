@@ -40,7 +40,7 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
 | `kglobalacceld` | 0008, 0045 |
-| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046, 0047, 0048, 0053, 0054 |
+| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046, 0047, 0048, 0053, 0054, 0059, 0060, 0061, 0062 |
 | `libksysguard` | 0044 |
 | `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042, 0055 |
 | `dolphin` | 0040, 0050 |
@@ -71,7 +71,7 @@ powershell -File tools\ci-build.ps1 -CraftRoot C:\CraftRoot
 
 Craft needs a clean `PATH`: Git's `usr\bin` on it breaks the build.
 
-To rebuild one patched package by hand, use `craft --no-cache --fetch --unpack <pkg>`, apply its patches in the work folder, then `craft --configure --make --install --qmerge <pkg>`. A plain `craft <pkg>` unpacks again and drops the patches.
+To rebuild one patched package by hand, use `craft --no-cache --fetch --unpack <pkg>`, apply its patches in the work folder, then `craft --configure --make --install --qmerge <pkg>`. A plain `craft <pkg>` unpacks again and drops the patches. For plasma-workspace, first copy `sessionconfig_win.h` and `themepolicy.h` from `src/core` to a folder `kfenetre` in the work folder.
 
 The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `options`, `sysstats`, `toastmirror`, `runners/windowssearch`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
 
@@ -82,7 +82,7 @@ After installing the package, use the three entries in the Windows Start menu:
 | Entry | What it does |
 | --- | --- |
 | KFenetre (Start Plasma) | starts Plasma in the chosen mode, and restarts it if it crashes |
-| KFenetre (Options) | mode, start at sign-in, notifications of Windows programs |
+| KFenetre (Options) | mode, start at sign-in, notifications of Windows programs, Windows theme |
 | KFenetre (Restore Taskbar) | ends Plasma and brings the Windows taskbar back |
 
 `runtime\bin\kfenetre-session.exe --mode hybrid|hidden` starts either mode. `runtime\bin\kfenetre-ctl.exe status` shows the state.

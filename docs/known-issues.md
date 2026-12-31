@@ -19,7 +19,13 @@ State as of 31 December 2026.
 
 ## Missing
 
-- The pages for fonts and the widget style (patch 0053) are not tested. They work for Dolphin and System Settings after a restart of the program. Night light, sounds, users, default applications, autostart and pointers have a page that opens the Windows settings. The notifications page has no sounds.
+- The pages for fonts and the widget style (patch 0053) are not tested. They work for Dolphin and System Settings after a restart of the program. The notifications page has no sounds.
+- The pages for night light, pointers, system sounds, autostart, users and default applications (patches 0059 to 0061) change the settings of Windows itself. They are not tested. Each has a button for the Windows page, because some things can only be changed there:
+  - Night light: only on Windows versions where it is known to work, 26H2 included. Elsewhere the page shows the state. It must have been turned on once in Windows Settings.
+  - Pointers: the size. Sounds: the sound of a single event.
+  - Autostart: entries for all users and of Store apps are only shown.
+  - Users: name, picture, password, and adding or removing an account.
+  - Default applications: Windows lets only its own page change them. "Change" opens it at the right program.
 - Window shadows from Plasma and sliding popup animations: changed (patch 0056), not tested. The shadows are for the panel and popups of Plasma, and only while there is no blur behind them, because Windows draws one with the blur. Menus of Dolphin have none. `KWINDOWSYSTEM_NO_SLIDE=1` and `KWINDOWSYSTEM_NO_SHADOW=1` turn them off.
 - Previews of minimized windows: changed (patch 0057), not tested. A window has one only if it was used or previewed before it was minimized, otherwise its icon is shown. Protected windows, programs run as administrator and some Store apps always show the icon.
 - Sounds of notifications: changed (patch 0049), not tested. The volume widget makes no sound. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
@@ -64,6 +70,12 @@ State as of 31 December 2026.
 - Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not in the build yet). Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
+
+**Windows theme**
+- Plasma uses Breeze colors with the light or dark mode and the accent color of Windows. Background colors, sounds, fonts and pointers of a Windows theme are not taken over.
+- High contrast: Breeze Light or Breeze Dark, whichever is closer, not the exact colors of the contrast theme.
+- Turning transparency effects on or off reaches Plasma after up to five seconds.
+- Turned off without an earlier choice of KDE colors, Plasma keeps the colors it has at that moment.
 
 **Windows and desktop**
 - Peek at Desktop and Minimize All cannot minimize programs run as administrator.

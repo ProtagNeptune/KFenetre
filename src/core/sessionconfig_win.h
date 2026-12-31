@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include "themepolicy.h"
+
 #include <windows.h>
 
 #include <iterator>
@@ -13,6 +15,7 @@ namespace kfenetre
 /// %LOCALAPPDATA%\kfenetre\session.ini, section [Session]
 ///   Mode=hidden        the Windows taskbar is hidden while Plasma runs (default)
 ///   Mode=hybrid        the Windows taskbar stays
+///   FollowWindowsTheme=1 or 0   Plasma takes light or dark and the accent color from Windows. Without the key: see followsByDefault()
 struct SessionConfig {
     static std::wstring file()
     {
@@ -36,6 +39,50 @@ struct SessionConfig {
         }
         CreateDirectoryW(path.substr(0, path.find_last_of(L'\\')).c_str(), nullptr);
         return WritePrivateProfileStringW(L"Session", L"Mode", hybrid ? L"hybrid" : L"hidden", path.c_str());
+    }
+
+    static FollowTheme followTheme()
+    {
+        switch (GetPrivateProfileIntW(L"Session", L"FollowWindowsTheme", -1, file().c_str())) {
+        case 0: return FollowTheme::Off;
+        case 1: return FollowTheme::On;
+        default: return FollowTheme::Unset;
+        }
+    }
+
+    static bool setFollowTheme(bool follow)
+    {
+        const std::wstring path = file();
+        if (path.empty()) {
+            return false;
+        }
+        CreateDirectoryW(path.substr(0, path.find_last_of(L'\\')).c_str(), nullptr);
+        return WritePrivateProfileStringW(L"Session", L"FollowWindowsTheme", follow ? L"1" : L"0", path.c_str());
+    }
+
+    /// What Plasma does, or will do at its next start if nothing was decided yet.
+    static bool followsWindowsTheme()
+    {
+        const FollowTheme option = followTheme();
+        if (option != FollowTheme::Unset) {
+            return option == FollowTheme::On;
+        }
+        // KDE keeps its settings in %LOCALAPPDATA%\kdeglobals
+        const std::wstring own = file();
+        const std::wstring local = own.substr(0, own.rfind(L"\\kfenetre\\"));
+        const auto has = [&local](const wchar_t *name, const wchar_t *key) {
+            wchar_t value[8] = {};
+            return GetPrivateProfileStringW(L"General", key, L"", value, static_cast<DWORD>(std::size(value)), (local + name).c_str()) > 0;
+        };
+        wchar_t active[8] = {}; // written by Plasma while it follows, also left there by a removed installation
+        GetPrivateProfileStringW(L"General", L"Active", L"", active, static_cast<DWORD>(std::size(active)), (local + L"\\kfenetre\\windows-theme.ini").c_str());
+        return followsByDefault(lstrcmpiW(active, L"true") == 0, has(L"\\kdeglobals", L"ColorScheme"), has(L"\\kdeglobals", L"AccentColor"));
+    }
+
+    /// Posted to all windows by kfenetre-options after a change of FollowWindowsTheme; plasmashell then reads it again.
+    static UINT followThemeMessage()
+    {
+        return RegisterWindowMessageW(L"KFenetreFollowTheme");
     }
 };
 

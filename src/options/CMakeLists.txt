@@ -1,4 +1,4 @@
-# kfenetre-options: a small window for the mode, the start at sign-in and the notifications of Windows.
+# kfenetre-options: a small window for the mode, the start at sign-in, the notifications of Windows and its theme.
 cmake_minimum_required(VERSION 3.16)
 project(kfenetre-options CXX)
 set(CMAKE_CXX_STANDARD 20)
@@ -11,7 +11,7 @@ find_package(KF6I18n REQUIRED)
 add_executable(kfenetre-options WIN32
     main.cpp
     optionsdialog.cpp optionsdialog.h
-    ../core/toastrules.cpp ../core/toastrules.h ../core/toastconfig_win.h ../core/sessionconfig_win.h
+    ../core/toastrules.cpp ../core/toastrules.h ../core/toastconfig_win.h ../core/sessionconfig_win.h ../core/themepolicy.h
     options.qrc
 )
 # the icon of the .exe (Explorer, Start Menu, taskbar); the window icon is in options.qrc

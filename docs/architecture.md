@@ -17,7 +17,7 @@
 | `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
 | `kfenetre-mprisbridge` | `src/mprisbridge` | Publishes Windows media sessions as MPRIS players |
 | `kfenetre-sysstats` | `src/sysstats` | Processor, memory, disk and network numbers for the system monitor widgets |
-| `kfenetre-options` | `src/options` | Window for the mode, the start at sign-in and the notifications of Windows programs |
+| `kfenetre-options` | `src/options` | Window for the mode, the start at sign-in, the notifications of Windows programs and the Windows theme |
 | `kfenetre-toastmirror` | `src/toastmirror` | Shows notifications of Windows programs in Plasma (off by default) |
 | `kfenetre-appsync` | `src/apps` | Turns Start menu and Store apps into `.desktop` files; starts Store apps |
 | `kfenetre-ctl` | `src/tools/kfenetre-ctl` | Status, start, stop, restore Explorer, dump |
@@ -37,12 +37,14 @@
 | patch 0057 | A small picture of the last windows used, kept in memory only, shown while they are minimized. Not tested |
 | patch 0026 | Clipboard history without Wayland. Not tested |
 | patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
+| patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Not tested |
+| patch 0062 | Follows the Windows theme, see below. Not tested |
 
 ## Other folders in `src/`
 
 | Folder | State |
 | --- | --- |
-| `core` | Mode, Windows build number, Windows key logic |
+| `core` | Mode, Windows build number, Windows key logic, rules for the Windows theme |
 | `explorer` | Hides and restores Explorer's taskbar |
 | `appbar` | A demo program and the LayerShellQt stand-in header. The panel's screen reservation is done in the patched plasma-workspace |
 | `taskmanager` | Windows task model. The build uses the copy inside patches 0003 and 0023: keep them equal |
@@ -55,6 +57,12 @@
 Explorer stays the Windows shell in both modes. Registering Plasma as the shell is not a goal: the user would see the same desktop, and Windows notifications, startup programs, virtual desktops and parts of Store apps would have to be replaced.
 
 `tools/autostart.ps1 -Action On|Off|Status` starts KFenetre at sign-in, with a scheduled task of the user, or the startup list of Windows if the task is refused. The installer has a box for it. Every start counts as failed in `%LOCALAPPDATA%\kfenetre\failed-starts.txt` until Plasma has run for two minutes. A sign-out does not count. After three failures, `kfenetre-session --autostart` shows a message and does not start Plasma. A start by hand that lasts two minutes resets the count.
+
+## Windows theme
+
+The option is `FollowWindowsTheme` in `session.ini`. If it was never set, it is on, unless the user already chose KDE colors. `plasmashell` (patch 0062) listens to the theme messages of Windows and writes KDE's normal settings: Breeze Light or Breeze Dark, the accent color, and a dark or light Plasma style if the Windows taskbar differs from the apps. Icons and Plasma style change only while they are Breeze. The rules are in `src/core/themepolicy.h`.
+
+The user's own settings are kept in `%LOCALAPPDATA%\kfenetre\windows-theme.ini` and come back when the option is turned off. If they had no colors, Plasma stays as it looks. That file also says what was written last: if the color scheme, accent color or Global Theme is something else, the user chose it, and the option turns itself off.
 
 ## Build
 

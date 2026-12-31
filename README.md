@@ -53,12 +53,12 @@ The installer asks which mode to use. Hidden Mode is the default.
 The Windows Start menu then has three entries:
 
 - **KFenetre (Start Plasma)** starts Plasma in the mode you chose. While it runs, the Windows key opens Plasma's own launcher.
-- **KFenetre (Options)** changes the mode, the start at sign-in and whether Plasma shows the notifications of Windows programs.
+- **KFenetre (Options)** changes the mode, the start at sign-in, whether Plasma shows the notifications of Windows programs, and whether it follows the Windows theme (light or dark, accent color).
 - **KFenetre (Restore Taskbar)** ends Plasma and brings the Windows taskbar back.
 
 ## How it works
 
-Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0057). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
+Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0062). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
 
 The platform-neutral cores and their tests build on any system:
 

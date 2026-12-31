@@ -1,0 +1,473 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: follow the Windows theme
+
+The option "Follow the Windows theme" of KFenetre (Options): while it is on,
+plasmashell writes the light or dark mode and the accent color of Windows into
+KDE's own settings, the way the Colors page does (applyScheme(), then
+KGlobalSettings notifyChange), so running KDE programs update too.
+
+- Windows: Breeze Light or Breeze Dark from AppsUseLightTheme. If the Windows
+  taskbar is dark and the apps are light, or the reverse, the Plasma style is
+  "breeze-dark" or "breeze-light", as in Breeze Twilight; otherwise "default".
+- Icons and Plasma style change only while they are Breeze.
+- High contrast: the Breeze scheme of the same lightness, no accent color.
+- The user's settings are saved before the first change and come back when the
+  option is turned off; without any, the look stays as it is. A color scheme, accent color or Global Theme chosen in
+  System Settings differs from what was written last: it stays, and the option
+  turns itself off.
+- One native event filter, no polling. Changes are applied 300 ms after the
+  last message, and files are written only if something differs.
+
+windowslook (patch 0025) also applies the colors again when high contrast is
+switched, because KColorSchemeManager resets them then.
+
+Needs src/core/sessionconfig_win.h and src/core/themepolicy.h of KFenetre in a
+folder "kfenetre" of the source tree: tools/ci-build.ps1 copies them.
+
+diff --git a/shell/CMakeLists.txt b/shell/CMakeLists.txt
+index a2c3103..ff666c7 100644
+--- a/shell/CMakeLists.txt
++++ b/shell/CMakeLists.txt
+@@ -145,6 +145,13 @@ if(WIN32)
+     # colors and icon theme from kdeglobals (no KDE platform theme on Windows)
+     target_sources(plasmashell PRIVATE windowslook.cpp windowslook.h)
+     target_link_libraries(plasmashell PRIVATE KF6::ColorScheme)
++    # follows the Windows theme by writing KDE's settings like the Colors page does
++    target_sources(plasmashell PRIVATE
++        windowsthemefollower.cpp windowsthemefollower.h
++        ../kcms/colors/colorsapplicator.cpp
++        ../kcms/kcms-common.cpp
++    )
++    target_link_libraries(plasmashell PRIVATE KF6::IconThemes advapi32)
+ else()
+     target_link_libraries(plasmashell PRIVATE LayerShellQt::Interface Plasma::KWaylandClient Qt::WaylandClient Wayland::Client)
+ endif()
+diff --git a/shell/main.cpp b/shell/main.cpp
+index 3bbe06a..b9d2cad 100644
+--- a/shell/main.cpp
++++ b/shell/main.cpp
+@@ -12,6 +12,7 @@
+ #include "softwarerendernotifier.h"
+ #ifdef Q_OS_WIN
+ #include "windowslook.h"
++#include "windowsthemefollower.h"
+ 
+ // from windows.h, whose macros are not wanted here
+ extern "C" __declspec(dllimport) int __stdcall SetProcessShutdownParameters(unsigned long level, unsigned long flags);
+@@ -139,6 +140,8 @@ int main(int argc, char *argv[])
+ 
+     app.setQuitOnLastWindowClosed(false);
+ #ifdef Q_OS_WIN
++    // First, so that Plasma starts in the right colors: may write kdeglobals and plasmarc.
++    new WindowsThemeFollower(&app);
+     // No KDE QPA platform theme on Windows: apply the icon theme and the colors here, and follow System Settings.
+     WindowsLook::apply();
+     // When Windows shuts down, end after the other programs (0x280): one of them may still cancel it.
+diff --git a/shell/windowslook.cpp b/shell/windowslook.cpp
+index be1d66a..61e71ba 100644
+--- a/shell/windowslook.cpp
++++ b/shell/windowslook.cpp
+@@ -11,6 +11,7 @@
+ #include <KConfigGroup>
+ #include <KSharedConfig>
+ 
++#include <QAccessibilityHints>
+ #include <QApplication>
+ #include <QDBusConnection>
+ #include <QIcon>
+@@ -141,8 +142,10 @@ void WindowsLook::apply()
+     // KIconThemes creates the KColorSchemeManager from a zero timer that was
+     // queued by the QApplication constructor: apply again after it.
+     QTimer::singleShot(0, qApp, applyAll);
+-    // The manager also resets the colors when Windows switches between light and dark mode.
++    // The manager also resets the colors when Windows switches between light and dark mode,
++    // or high contrast on or off.
+     QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, qApp, applyAll, Qt::QueuedConnection);
++    QObject::connect(QGuiApplication::styleHints()->accessibility(), &QAccessibilityHints::contrastPreferenceChanged, qApp, applyAll, Qt::QueuedConnection);
+ }
+ 
+ void WindowsLook::notifyChange(int type, int arg)
+diff --git a/shell/windowsthemefollower.cpp b/shell/windowsthemefollower.cpp
+new file mode 100644
+index 0000000..3377c2f
+--- /dev/null
++++ b/shell/windowsthemefollower.cpp
+@@ -0,0 +1,337 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowsthemefollower.h"
++
++#include "../kcms/colors/colorsapplicator.h"
++#include "../kcms/kcms-common_p.h"
++#include "debug.h"
++
++#include <KConfig>
++#include <KConfigGroup>
++#include <KIconLoader>
++#include <KSharedConfig>
++
++#include <QColor>
++#include <QCoreApplication>
++#include <QDBusConnection>
++#include <QStandardPaths>
++
++#include <cwchar>
++#include <optional>
++#include <string>
++
++#include <qt_windows.h>
++
++#include "../kfenetre/sessionconfig_win.h"
++#include "../kfenetre/themepolicy.h"
++
++using kfenetre::FollowState;
++using kfenetre::KdeTheme;
++using kfenetre::SessionConfig;
++using kfenetre::ThemePlan;
++using kfenetre::WindowsTheme;
++
++namespace
++{
++std::string colorText(const QColor &color)
++{
++    // Transparent means "no accent color" in KDE's settings
++    if (!color.isValid() || color.alpha() == 0) {
++        return {};
++    }
++    return std::to_string(color.red()) + ',' + std::to_string(color.green()) + ',' + std::to_string(color.blue());
++}
++
++QColor colorFromText(const std::string &text)
++{
++    const QStringList parts = QString::fromStdString(text).split(QLatin1Char(','));
++    return parts.size() == 3 ? QColor(parts.at(0).toInt(), parts.at(1).toInt(), parts.at(2).toInt()) : QColor(Qt::transparent);
++}
++
++std::optional<DWORD> registryNumber(const wchar_t *key, const wchar_t *value)
++{
++    DWORD number = 0;
++    DWORD size = sizeof(number);
++    if (RegGetValueW(HKEY_CURRENT_USER, key, value, RRF_RT_REG_DWORD, nullptr, &number, &size) != ERROR_SUCCESS) {
++        return std::nullopt;
++    }
++    return number;
++}
++
++WindowsTheme readWindowsTheme()
++{
++    WindowsTheme theme;
++
++    const wchar_t *personalize = L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize";
++    theme.appsDark = registryNumber(personalize, L"AppsUseLightTheme").value_or(1) == 0;
++    theme.systemDark = registryNumber(personalize, L"SystemUsesLightTheme").value_or(1) == 0;
++
++    const wchar_t *dwm = L"Software\\Microsoft\\Windows\\DWM";
++    if (const auto accent = registryNumber(dwm, L"AccentColor")) { // 0xAABBGGRR, also read by Qt
++        theme.accent = colorText(QColor(GetRValue(*accent), GetGValue(*accent), GetBValue(*accent)));
++    } else if (const auto color = registryNumber(dwm, L"ColorizationColor")) { // 0xAARRGGBB
++        theme.accent = colorText(QColor::fromRgb(*color & 0xffffff));
++    }
++
++    HIGHCONTRASTW contrast{};
++    contrast.cbSize = sizeof(contrast);
++    if (SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0) && (contrast.dwFlags & HCF_HIGHCONTRASTON)) {
++        const COLORREF window = GetSysColor(COLOR_WINDOW);
++        theme.highContrast = true;
++        theme.highContrastDark = qGray(GetRValue(window), GetGValue(window), GetBValue(window)) < 128;
++    }
++    return theme;
++}
++
++std::string text(const KConfigGroup &group, const char *key)
++{
++    return group.readEntry(key, QString()).toStdString();
++}
++
++KdeTheme readKdeTheme(const KSharedConfigPtr &globals, const KSharedConfigPtr &plasmarc)
++{
++    const KConfigGroup general(globals, QStringLiteral("General"));
++    KdeTheme theme;
++    theme.scheme = text(general, "ColorScheme");
++    theme.accent = colorText(general.readEntry("AccentColor", QColor()));
++    theme.accentFromWallpaper = general.readEntry("accentColorFromWallpaper", false);
++    theme.icons = text(KConfigGroup(globals, QStringLiteral("Icons")), "Theme");
++    theme.style = text(KConfigGroup(plasmarc, QStringLiteral("Theme")), "name");
++    theme.globalTheme = text(KConfigGroup(globals, QStringLiteral("KDE")), "LookAndFeelPackage");
++    return theme;
++}
++
++// The saved settings of the user: %LOCALAPPDATA%\kfenetre\windows-theme.ini
++QString stateFile()
++{
++    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/kfenetre/windows-theme.ini");
++}
++
++KdeTheme readSavedTheme(const KConfigGroup &group)
++{
++    KdeTheme theme;
++    theme.scheme = text(group, "ColorScheme");
++    theme.accent = text(group, "AccentColor");
++    theme.accentFromWallpaper = group.readEntry("AccentColorFromWallpaper", false);
++    theme.icons = text(group, "Icons");
++    theme.style = text(group, "PlasmaStyle");
++    theme.globalTheme = text(group, "GlobalTheme");
++    return theme;
++}
++
++void writeSavedTheme(KConfigGroup group, const KdeTheme &theme)
++{
++    group.writeEntry("ColorScheme", QString::fromStdString(theme.scheme));
++    group.writeEntry("AccentColor", QString::fromStdString(theme.accent));
++    group.writeEntry("AccentColorFromWallpaper", theme.accentFromWallpaper);
++    group.writeEntry("Icons", QString::fromStdString(theme.icons));
++    group.writeEntry("PlasmaStyle", QString::fromStdString(theme.style));
++    group.writeEntry("GlobalTheme", QString::fromStdString(theme.globalTheme));
++}
++
++FollowState readState()
++{
++    const KConfig file(stateFile(), KConfig::SimpleConfig);
++    const KConfigGroup general(&file, QStringLiteral("General"));
++    FollowState state;
++    state.active = general.readEntry("Active", false);
++    if (state.active) {
++        state.followIcons = general.readEntry("FollowIcons", false);
++        state.followStyle = general.readEntry("FollowPlasmaStyle", false);
++        state.before = readSavedTheme(KConfigGroup(&file, QStringLiteral("Before")));
++        state.written = readSavedTheme(KConfigGroup(&file, QStringLiteral("Written")));
++    }
++    return state;
++}
++
++bool writeState(const FollowState &state)
++{
++    KConfig file(stateFile(), KConfig::SimpleConfig);
++    KConfigGroup general(&file, QStringLiteral("General"));
++    general.writeEntry("Active", state.active);
++    if (state.active) {
++        general.writeEntry("FollowIcons", state.followIcons);
++        general.writeEntry("FollowPlasmaStyle", state.followStyle);
++        writeSavedTheme(KConfigGroup(&file, QStringLiteral("Before")), state.before);
++        writeSavedTheme(KConfigGroup(&file, QStringLiteral("Written")), state.written);
++    } else {
++        file.deleteGroup(QStringLiteral("Before"));
++        file.deleteGroup(QStringLiteral("Written"));
++    }
++    return file.sync();
++}
++
++QString schemePath(const std::string &scheme)
++{
++    return QStandardPaths::locate(QStandardPaths::GenericDataLocation,
++                                  QStringLiteral("color-schemes/%1.colors").arg(QString::fromStdString(scheme)));
++}
++
++// An empty value means that the key was not there.
++void writeOrDelete(KConfigGroup group, const char *key, const std::string &value, KConfig::WriteConfigFlags flags = KConfig::Normal)
++{
++    if (value.empty()) {
++        group.deleteEntry(key, flags);
++    } else {
++        group.writeEntry(key, QString::fromStdString(value), flags);
++    }
++}
++
++// Like KCMColors::save()
++void writeColors(const KSharedConfigPtr &globals, const KdeTheme &theme, const QString &path)
++{
++    const QColor accent = colorFromText(theme.accent);
++    applyScheme(path, globals.data(), KConfig::Normal, accent);
++
++    KConfigGroup general(globals, QStringLiteral("General"));
++    general.writeEntry("ColorScheme", QString::fromStdString(theme.scheme));
++    if (theme.accent.empty()) {
++        general.deleteEntry("AccentColor");
++    } else {
++        general.writeEntry("AccentColor", accent);
++    }
++    if (theme.accentFromWallpaper) {
++        general.writeEntry("accentColorFromWallpaper", true);
++    } else {
++        general.deleteEntry("accentColorFromWallpaper");
++    }
++}
++}
++
++WindowsThemeFollower::WindowsThemeFollower(QObject *parent)
++    : QObject(parent)
++    , m_optionMessage(SessionConfig::followThemeMessage())
++{
++    // Windows sends several messages per change, to every window: act once, after the last one.
++    // System Settings writes a Global Theme step by step, which this also waits for.
++    m_updateTimer.setSingleShot(true);
++    m_updateTimer.setInterval(300);
++    connect(&m_updateTimer, &QTimer::timeout, this, &WindowsThemeFollower::update);
++
++    update();
++
++    QCoreApplication::instance()->installNativeEventFilter(this);
++    // Choices made in System Settings. Our own changes come back here too and then change nothing.
++    QDBusConnection bus = QDBusConnection::sessionBus();
++    bus.connect(QString(),
++                QStringLiteral("/KGlobalSettings"),
++                QStringLiteral("org.kde.KGlobalSettings"),
++                QStringLiteral("notifyChange"),
++                this,
++                SLOT(notifyChange(int, int)));
++    bus.connect(QString(), QStringLiteral("/KIconLoader"), QStringLiteral("org.kde.KIconLoader"), QStringLiteral("iconChanged"), this, SLOT(iconChanged(int)));
++}
++
++bool WindowsThemeFollower::nativeEventFilter(const QByteArray &eventType, void *message, qintptr *result)
++{
++    Q_UNUSED(result)
++    if (eventType != "windows_generic_MSG") {
++        return false;
++    }
++    const MSG *msg = static_cast<const MSG *>(message);
++    bool changed = false;
++    switch (msg->message) {
++    case WM_SETTINGCHANGE:
++        // light or dark mode, accent color, transparency; high contrast
++        changed = msg->wParam == SPI_SETHIGHCONTRAST
++            || (msg->wParam == 0 && msg->lParam != 0 && wcscmp(reinterpret_cast<const wchar_t *>(msg->lParam), L"ImmersiveColorSet") == 0);
++        break;
++    case WM_SYSCOLORCHANGE:
++    case WM_THEMECHANGED:
++    case WM_DWMCOLORIZATIONCOLORCHANGED:
++        changed = true;
++        break;
++    default:
++        changed = m_optionMessage != 0 && msg->message == m_optionMessage;
++        break;
++    }
++    if (changed) {
++        m_updateTimer.start();
++    }
++    return false;
++}
++
++void WindowsThemeFollower::notifyChange(int type, int arg)
++{
++    Q_UNUSED(arg)
++    if (type == GlobalChangeType::PaletteChanged || type == GlobalChangeType::StyleChanged) {
++        m_updateTimer.start();
++    }
++}
++
++void WindowsThemeFollower::iconChanged(int group)
++{
++    Q_UNUSED(group)
++    m_updateTimer.start();
++}
++
++void WindowsThemeFollower::update()
++{
++    const KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
++    const KSharedConfigPtr plasmarc = KSharedConfig::openConfig(QStringLiteral("plasmarc"));
++    globals->reparseConfiguration();
++    plasmarc->reparseConfiguration();
++
++    const FollowState state = readState();
++    ThemePlan plan = kfenetre::planTheme(SessionConfig::followTheme(), readWindowsTheme(), readKdeTheme(globals, plasmarc), state);
++
++    QString path;
++    if (plan.writeColors) {
++        path = schemePath(plan.settings.scheme);
++        if (path.isEmpty() && !plan.state.active) { // the user's own scheme was removed meanwhile
++            plan.settings.scheme = kfenetre::theme::light;
++            path = schemePath(plan.settings.scheme);
++        }
++        if (path.isEmpty()) {
++            qCWarning(PLASMASHELL) << "Color scheme not found, the Windows theme is not followed:" << QString::fromStdString(plan.settings.scheme);
++            return;
++        }
++    }
++
++    if (plan.setOption && !SessionConfig::setFollowTheme(*plan.setOption)) {
++        qCWarning(PLASMASHELL) << "Could not save whether the Windows theme is followed";
++    }
++    // Remember the user's settings before the first change, and forget them only when they are back.
++    if (plan.state.active && plan.state != state && !writeState(plan.state)) {
++        qCWarning(PLASMASHELL) << "Could not save the KDE theme, the Windows theme is not followed";
++        return;
++    }
++
++    if (plan.writeColors) {
++        writeColors(globals, plan.settings, path);
++    }
++    if (plan.writeIcons) {
++        writeOrDelete(KConfigGroup(globals, QStringLiteral("Icons")), "Theme", plan.settings.icons);
++    }
++    if (plan.writeStyle) {
++        // libplasma follows this notification
++        writeOrDelete(KConfigGroup(plasmarc, QStringLiteral("Theme")), "name", plan.settings.style, KConfig::Notify);
++    }
++    bool saved = true;
++    if (plan.writeColors || plan.writeIcons) {
++        saved = globals->sync();
++    }
++    if (plan.writeStyle) {
++        saved = plasmarc->sync() && saved;
++    }
++    if (!saved) {
++        qCWarning(PLASMASHELL) << "Could not write the theme to KDE's settings";
++    } else if (!plan.state.active && state.active) {
++        writeState(plan.state);
++    }
++
++    if (plan.writeColors) {
++        notifyKcmChange(GlobalChangeType::PaletteChanged);
++    }
++    if (plan.writeIcons) {
++        for (int group = 0; group < KIconLoader::LastGroup; ++group) {
++            KIconLoader::emitChange(KIconLoader::Group(group));
++        }
++    }
++}
++
++#include "moc_windowsthemefollower.cpp"
+diff --git a/shell/windowsthemefollower.h b/shell/windowsthemefollower.h
+new file mode 100644
+index 0000000..c9149e6
+--- /dev/null
++++ b/shell/windowsthemefollower.h
+@@ -0,0 +1,35 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QAbstractNativeEventFilter>
++#include <QObject>
++#include <QTimer>
++
++// "Follow the Windows theme" of KFenetre (Options): writes light or dark, the
++// accent color of Windows, and where they fit the Breeze icons and Plasma style,
++// into KDE's own settings, the way the pages of System Settings do. The rules are
++// in KFenetre's src/core/themepolicy.h, copied to kfenetre/ before the build.
++class WindowsThemeFollower : public QObject, public QAbstractNativeEventFilter
++{
++    Q_OBJECT
++public:
++    // Applies the current theme at once: create it before anything reads kdeglobals.
++    explicit WindowsThemeFollower(QObject *parent = nullptr);
++
++    bool nativeEventFilter(const QByteArray &eventType, void *message, qintptr *result) override;
++
++private Q_SLOTS:
++    void notifyChange(int type, int arg);
++    void iconChanged(int group);
++
++private:
++    void update();
++
++    QTimer m_updateTimer;
++    unsigned m_optionMessage = 0;
++};
