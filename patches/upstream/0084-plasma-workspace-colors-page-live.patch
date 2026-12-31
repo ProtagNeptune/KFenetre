@@ -1,0 +1,56 @@
+From: KFenetre
+Subject: [PATCH] Colors page: show a change made elsewhere
+
+Plasma follows the light or dark mode of Windows. An open Colors page kept the
+old scheme selected.
+
+diff -ruN a/kcms/colors/colors.cpp b/kcms/colors/colors.cpp
+--- a/kcms/colors/colors.cpp	2026-12-31 13:18:02.140697300 +0100
++++ b/kcms/colors/colors.cpp	2026-12-31 13:18:14.922371200 +0100
+@@ -128,6 +128,13 @@
+             colorsSettings()->load();
+         }
+     });
++
++    QDBusConnection::sessionBus().connect(QString(),
++                                          QStringLiteral("/KGlobalSettings"),
++                                          QStringLiteral("org.kde.KGlobalSettings"),
++                                          QStringLiteral("notifyChange"),
++                                          this,
++                                          SLOT(colorsChangedElsewhere(int, int)));
+ }
+ 
+ KCMColors::~KCMColors()
+@@ -135,6 +142,21 @@
+     m_config->markAsClean();
+ }
+ 
++// Plasma follows the light or dark mode of Windows, also while this page is open
++void KCMColors::colorsChangedElsewhere(int type, int argument)
++{
++    Q_UNUSED(argument)
++    if (type != GlobalChangeType::PaletteChanged || isSaveNeeded()) {
++        return; // keep what was chosen here and not applied yet
++    }
++    const KConfig current(QStringLiteral("kdeglobals"));
++    const KConfigGroup general = current.group(QStringLiteral("General"));
++    if (general.readEntry("ColorScheme", colorsSettings()->defaultColorSchemeValue()) != colorsSettings()->colorScheme()
++        || general.readEntry("AccentColor", QColor(Qt::transparent)) != colorsSettings()->accentColor()) {
++        load();
++    }
++}
++
+ ColorsModel *KCMColors::model() const
+ {
+     return m_model;
+diff -ruN a/kcms/colors/colors.h b/kcms/colors/colors.h
+--- a/kcms/colors/colors.h	2026-12-31 13:18:02.189360200 +0100
++++ b/kcms/colors/colors.h	2026-12-31 13:18:14.922371200 +0100
+@@ -93,6 +93,7 @@
+ 
+ private Q_SLOTS:
+     void wallpaperAccentColorArrivedSlot(QDBusPendingCallWatcher *call);
++    void colorsChangedElsewhere(int type, int argument);
+ 
+ Q_SIGNALS:
+     void downloadingFileChanged();
