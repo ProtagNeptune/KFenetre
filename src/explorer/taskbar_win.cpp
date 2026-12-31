@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "taskbar.h"
 
+#include "freearea.h"
+
 #ifdef _WIN32
 
 #include <windows.h>
@@ -65,6 +67,98 @@ void setAppBarState(unsigned state)
     abd.hWnd = taskbar;
     abd.lParam = static_cast<LPARAM>(state);
     SHAppBarMessage(ABM_SETSTATE, &abd);
+}
+
+/// Thickness of Plasma's panels at one edge of a screen. plasmashell writes it on its panel windows as
+/// "KFenetrePanel" = thickness * 16 + edge (1 top, 2 bottom, 4 left, 8 right).
+int panelThickness(HMONITOR monitor, int edge)
+{
+    struct Search {
+        HMONITOR monitor;
+        int edge;
+        int thickness;
+    } search{monitor, edge, 0};
+    EnumWindows([](HWND h, LPARAM lp) -> BOOL {
+        auto &s = *reinterpret_cast<Search *>(lp);
+        const auto value = static_cast<int>(reinterpret_cast<INT_PTR>(GetPropW(h, L"KFenetrePanel")));
+        if (value > 0 && (value & 15) == s.edge && MonitorFromWindow(h, MONITOR_DEFAULTTONULL) == s.monitor && value / 16 > s.thickness) {
+            s.thickness = value / 16;
+        }
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(&search));
+    return search.thickness;
+}
+
+/// Windows does not move maximized windows when the free area changes without a message.
+void moveMaximizedWindows(HMONITOR monitor, const RECT &before, const RECT &after)
+{
+    struct Change {
+        HMONITOR monitor;
+        RECT before;
+        RECT after;
+    } change{monitor, before, after};
+    EnumWindows([](HWND h, LPARAM lp) -> BOOL {
+        const auto &c = *reinterpret_cast<const Change *>(lp);
+        RECT r{};
+        if (!IsWindowVisible(h) || !IsZoomed(h) || IsIconic(h) || MonitorFromWindow(h, MONITOR_DEFAULTTONULL) != c.monitor
+            || !GetWindowRect(h, &r)) {
+            return TRUE;
+        }
+        // The frame of a maximized window lies a few pixels outside of the free area. A window that is further
+        // away from it, such as a full-screen program, stays where it is.
+        RECT moved = r;
+        const auto follow = [](LONG &side, LONG from, LONG to, LONG outside) {
+            if (from != to && outside >= 0 && outside <= 32) {
+                side += to - from;
+            }
+        };
+        follow(moved.left, c.before.left, c.after.left, c.before.left - r.left);
+        follow(moved.top, c.before.top, c.after.top, c.before.top - r.top);
+        follow(moved.right, c.before.right, c.after.right, r.right - c.before.right);
+        follow(moved.bottom, c.before.bottom, c.after.bottom, r.bottom - c.before.bottom);
+        if (!EqualRect(&moved, &r)) {
+            SetWindowPos(h, nullptr, moved.left, moved.top, moved.right - moved.left, moved.bottom - moved.top,
+                         SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
+        }
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(&change));
+}
+
+/// Windows 11 can only hide a taskbar at the bottom by itself. At another edge its strip stays out of the free area, and
+/// maximized windows leave a gap. Without SPIF_SENDCHANGE, because Explorer answers that message by taking the strip
+/// back. It also does so when a panel changes, so this is checked again on every tick. Explorer corrects the free area
+/// when the taskbar is restored.
+void releaseStrip(HWND taskbar)
+{
+    HMONITOR monitor = MonitorFromWindow(taskbar, MONITOR_DEFAULTTONULL);
+    MONITORINFO mi{};
+    mi.cbSize = sizeof(mi);
+    RECT bar{};
+    RECT shown{};
+    if (!monitor || !GetMonitorInfoW(monitor, &mi) || !GetWindowRect(taskbar, &bar) || !IntersectRect(&shown, &bar, &mi.rcMonitor)) {
+        return;
+    }
+    const RECT &screen = mi.rcMonitor;
+    const RECT before = mi.rcWork;
+    RECT after = before;
+    if (shown.right - shown.left >= shown.bottom - shown.top) {
+        const int thickness = shown.bottom - shown.top;
+        if (shown.top == screen.top) {
+            after.top = screen.top + freeAreaInset(before.top - screen.top, thickness, panelThickness(monitor, 1));
+        } else if (shown.bottom == screen.bottom) {
+            after.bottom = screen.bottom - freeAreaInset(screen.bottom - before.bottom, thickness, panelThickness(monitor, 2));
+        }
+    } else {
+        const int thickness = shown.right - shown.left;
+        if (shown.left == screen.left) {
+            after.left = screen.left + freeAreaInset(before.left - screen.left, thickness, panelThickness(monitor, 4));
+        } else if (shown.right == screen.right) {
+            after.right = screen.right - freeAreaInset(screen.right - before.right, thickness, panelThickness(monitor, 8));
+        }
+    }
+    if (!EqualRect(&after, &before) && SystemParametersInfoW(SPI_SETWORKAREA, 0, &after, 0)) {
+        moveMaximizedWindows(monitor, before, after);
+    }
 }
 } // namespace
 
@@ -132,6 +226,12 @@ void TaskbarHider::tick()
             ShowWindow(h, SW_HIDE);
         }
     });
+    // In real pixels: this program does not scale, and rounded values would not fit.
+    const DPI_AWARENESS_CONTEXT dpi = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    eachExplorerTaskbar(releaseStrip);
+    if (dpi) {
+        SetThreadDpiAwarenessContext(dpi);
+    }
     // Explorer started late or was restarted: its new taskbar has not been told to auto-hide, so it would
     // keep its strip of every screen reserved.
     HWND taskbar = primaryExplorerTaskbar();

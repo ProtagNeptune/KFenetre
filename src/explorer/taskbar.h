@@ -20,7 +20,8 @@ public:
     /// the given state is out of date and the current one is taken as usual.
     void hide(unsigned userState);
     /// Explorer re-shows its taskbars now and then, and makes a new one when a screen is added: call this
-    /// periodically while hidden. Only looks at windows, apart from one AppBar call after Explorer (re)started.
+    /// periodically while hidden. Only looks at windows, apart from one AppBar call after Explorer (re)started
+    /// and giving back the strip of a taskbar that is not at the bottom.
     void tick();
     /// Undoes hide(): restores the remembered state and shows the taskbar windows. No-op if hide() was not called.
     void restore();

@@ -1,0 +1,53 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: whole screen in Hidden Mode
+
+Goes on top of 0032 and 0072.
+
+Windows 11 only hides a taskbar by itself at the bottom. With the taskbar at
+another edge, its strip stayed empty in Hidden Mode. kfenetre-session now gives
+it back; it needs the thickness of a panel at the same edge.
+
+diff -ruN a/shell/shellcorona.cpp b/shell/shellcorona.cpp
+--- a/shell/shellcorona.cpp	2026-12-31 12:02:11.707274500 +0100
++++ b/shell/shellcorona.cpp	2026-12-31 12:02:12.438376800 +0100
+@@ -1200,8 +1200,10 @@
+ static QRect usableGeometry(const QScreen *screen)
+ {
+ #ifdef Q_OS_WIN
++    // In Hidden Mode the taskbar is not there. Windows may still count its space, and does not tell Qt when that ends.
++    static const bool hiddenMode = qEnvironmentVariable("KFENETRE_MODE") == QLatin1String("hidden");
+     const QRect usable = screen->geometry() & screen->availableGeometry();
+-    if (!usable.isEmpty()) {
++    if (!hiddenMode && !usable.isEmpty()) {
+         return usable;
+     }
+ #endif
+diff -ruN a/shell/windows/layershell/LayerShellQt/zorder_win.cpp b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+--- a/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 12:02:11.950151200 +0100
++++ b/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 12:02:24.782830800 +0100
+@@ -407,6 +407,7 @@
+     if (zonePx <= 0 || !(edge == 1 || edge == 2 || edge == 4 || edge == 8)) {
+         if (state->registered) {
+             SHAppBarMessage(ABM_REMOVE, &abd);
++            RemovePropW(hwnd, L"KFenetrePanel");
+             state->registered = false;
+         }
+         return;
+@@ -480,12 +481,16 @@
+         abd.rc.left = abd.rc.right - zonePx;
+         break;
+     }
++    const RECT asked = abd.rc;
+     SHAppBarMessage(ABM_SETPOS, &abd);
++    // For kfenetre-session, which gives back the space of a hidden Windows taskbar at the same edge.
++    SetPropW(hwnd, L"KFenetrePanel", reinterpret_cast<HANDLE>(static_cast<INT_PTR>(zonePx * 16 + edge)));
+     state->registered = true;
+     state->edge = edge;
+     state->zonePx = wantedZone;
+     kfenetreStoreRect(state->monitor, mi.rcMonitor);
+     kfenetreStoreRect(state->window, win);
+-    kfenetreStoreRect(state->reserved, abd.rc);
++    // Explorer may answer with a place next to its hidden taskbar. The panel is at the edge.
++    kfenetreStoreRect(state->reserved, kfenetreReplaceMode() ? asked : abd.rc);
+     state->appliedAt = now;
+ }
