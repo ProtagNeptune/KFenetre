@@ -9,6 +9,7 @@ Goes on top of 0003, 0023, 0054 and 0066.
 - Find the screen of minimized windows and of windows on a screen with another
   scaling, and notice when a window goes to another screen. This was written
   with patch 0032, but only in a copy of the file that was never built.
+- Remove the button of a closed Store app: its window is only hidden.
 
 diff -ruN a/libtaskmanager/tasktools.cpp b/libtaskmanager/tasktools.cpp
 --- a/libtaskmanager/tasktools.cpp	2026-12-31 10:45:45.969665200 +0100
@@ -36,7 +37,7 @@ diff -ruN a/libtaskmanager/tasktools.cpp b/libtaskmanager/tasktools.cpp
              KActivities::ResourceInstance::notifyAccessed(QUrl(QString(u"applications:" + service->storageId())), QStringLiteral("org.kde.libtaskmanager"));
 diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
 --- a/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 10:45:46.021303500 +0100
-+++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 10:45:46.447100500 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 10:57:26.821112000 +0100
 @@ -54,6 +54,7 @@
  constexpr WPARAM kWindowDestroyed = 2;
  constexpr WPARAM kWindowActivated = 4;
@@ -140,7 +141,21 @@ diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/window
          case kFlash:
              add(hwnd);
              if (!flashing.contains(hwnd)) {
-@@ -866,11 +925,20 @@
+@@ -687,6 +746,13 @@
+         auto *poll = new QTimer(q);
+         poll->setInterval(500);
+         QObject::connect(poll, &QTimer::timeout, q, [this]() {
++            // Store apps only hide their window when it is closed, and the shell hook does not always tell.
++            const QList<HWND> all = windows;
++            for (HWND hwnd : all) {
++                if (!IsWindowVisible(hwnd)) {
++                    remove(hwnd);
++                }
++            }
+             HWND fg = GetForegroundWindow();
+             if (!fg) {
+                 return;
+@@ -866,11 +932,20 @@
          return GetWindowRect(hwnd, &r) ? QRect(r.left, r.top, r.right - r.left, r.bottom - r.top) : QRect();
      }
      case ScreenGeometry: {
