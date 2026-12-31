@@ -131,6 +131,7 @@ function Build-Patched($b) {
     $work = Get-ChildItem "$CraftRoot\build" -Recurse -Directory -Depth 5 -Filter $b.pkg |
         ForEach-Object { Get-ChildItem "$($_.FullName)\work" -Directory -Filter "$($b.pkg)-*" -ErrorAction SilentlyContinue } | Select-Object -First 1
     if (-not $work) { throw "work tree for $($b.pkg) not found" }
+    if ($b.platformTheme) { Copy-Item "$repo\src\platformtheme\kfenetreplatformtheme.h" "$($work.FullName)\" }
     foreach ($n in $b.patches) {
         $p = (Get-ChildItem "$repo\patches\upstream" -Filter "$n-*.patch").FullName
         Write-Host "applying $p in $($work.FullName)"
@@ -194,12 +195,11 @@ foreach ($b in $later) {
 }
 # Applications (their dependencies are all installed by now)
 Step "KAuth"; Invoke-Craft kde/frameworks/tier2/kauth; EndStep
-Build-Patched @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040") }
-Build-Patched @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021") }
-# Breeze has the color schemes that the Colors and Global Theme pages offer. The rest works without them.
-Step "Breeze color schemes"
-try { Invoke-Craft kde/plasma/breeze } catch { Write-Host "::warning::Breeze was not built, the Colors page will be empty: $_" }
-EndStep
+Build-Patched @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050"); platformTheme = $true }
+Build-Patched @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021", "0052"); platformTheme = $true }
+# Breeze has the widget style and the color schemes that the Colors and Global Theme pages offer. The rest works without them.
+try { Build-Patched @{ pkg = "breeze"; target = $PlasmaTarget; patches = @("0051") } }
+catch { EndStep; Write-Host "::warning::Breeze was not built, its style is missing and the Colors page will be empty: $_" }
 # Not patched but built from the overlays
 foreach ($pkg in "kauth", "krunner", "breeze-icons", "knighttime") { Step "Build $pkg"; Invoke-Craft $pkg; EndStep }
 
@@ -220,6 +220,13 @@ if ($LASTEXITCODE) { throw "build of the wallpaper type failed" }
 foreach ($f in "qml\org\kfenetre\wallpaper\qmldir", "bin\data\plasma\wallpapers\org.kfenetre.windowswallpaper\metadata.json") {
     if (-not (Test-Path "$CraftRoot\$f")) { throw "the wallpaper type did not install $f" }
 }
+# KDE's fonts, style, icons and colors in Dolphin and System Settings. Without it, they look like other Windows programs.
+$build = "$repo\build\platformtheme"
+cmake -S "$repo\src\platformtheme" -B $build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot"
+if (-not $LASTEXITCODE) { cmake --build $build -- -k 0 }
+if (-not $LASTEXITCODE) { cmake --install $build }
+if ($LASTEXITCODE) { Write-Host "::warning::the platform theme was not built, KDE's fonts and style have no effect" }
+elseif (-not (Test-Path "$CraftRoot\plugins\kfenetre-apps\platformthemes\kfenetre-platformtheme.dll")) { Write-Host "::warning::the platform theme was installed somewhere else" }
 # File search in the launcher: without it, the package is still usable
 $build = "$repo\build\windowssearch"
 cmake -S "$repo\src\runners\windowssearch" -B $build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot" -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF

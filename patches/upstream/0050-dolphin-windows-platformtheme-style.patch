@@ -1,0 +1,68 @@
+Dolphin 26.12.0: discover KFenetre's platform theme and use its widget style.
+
+Expose the private plugin directory before QApplication starts. Let the theme
+select the widget style when it loads. If it is unavailable on Windows, try
+Breeze and then WindowsVista so selected items remain readable.
+
+diff --git a/src/main.cpp b/src/main.cpp
+index 6768b6f..8cfcf2f 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -38,6 +38,7 @@
+ #include <QDBusConnectionInterface>
+ #include <QSessionManager>
+ #include <QTimer>
++#include <QVariant>
+ 
+ #if HAVE_X11
+ #include <private/qtx11extras_p.h>
+@@ -84,6 +85,10 @@ private:
+ };
+ #endif
+ 
++#ifdef Q_OS_WIN
++#include "../kfenetreplatformtheme.h"
++#endif
++
+ constexpr auto dolphinTranslationDomain{"dolphin"};
+ 
+ int main(int argc, char **argv)
+@@ -103,27 +108,24 @@ int main(int argc, char **argv)
+     }
+ #endif
+ 
+-    /**
+-     * trigger initialisation of proper icon theme
+-     */
++#ifdef Q_OS_WIN
++    KFenetre::addPlatformThemePath();
++#endif
+     KIconTheme::initTheme();
+ 
+     QApplication app(argc, argv);
+     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.kde.dolphin"), app.windowIcon()));
+ 
+ #if HAVE_STYLE_MANAGER
+-    /**
+-     * trigger initialisation of proper application style
+-     */
+-    KStyleManager::initStyle();
+-#else
+-    /**
+-     * For Windows and macOS: use Breeze if available
+-     * Of all tested styles that works the best for us
+-     */
+-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
++    if (!app.property("kfenetrePlatformTheme").toBool()) {
++        KStyleManager::initStyle();
++    }
++#elif defined(Q_OS_WIN)
++    if (!app.property("kfenetrePlatformTheme").toBool() && !QApplication::setStyle(QStringLiteral("breeze"))) {
++        QApplication::setStyle(QStringLiteral("windowsvista"));
++    }
++#elif defined(Q_OS_MACOS)
+     QApplication::setStyle(QStringLiteral("breeze"));
+-#endif
+ #endif
+ 
+     KLocalizedString::setApplicationDomain(dolphinTranslationDomain);

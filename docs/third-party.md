@@ -50,8 +50,9 @@ Source: the upstream tarball plus the patches in `patches/upstream/`.
 | kactivitymanagerd | 6.8.4 | 0006 | GPL, LGPL | same |
 | libksysguard | 6.8.4 | 0044 | LGPL, GPL | same |
 | kglobalacceld | 6.8.4 | 0008, 0045 | LGPL | same |
-| systemsettings | 6.8.4 | 0021 | GPL | same |
-| Dolphin | 26.12.0 | 0040 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
+| systemsettings | 6.8.4 | 0021, 0052 | GPL | same |
+| Breeze (style and color schemes) | 6.8.4 | 0051 | GPL, LGPL | same |
+| Dolphin | 26.12.0 | 0040, 0050 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
 | KConfig, KGlobalAccel, KStatusNotifierItem, KWindowSystem, KNotifications, KIO, KRunner | 6.33.0 | 0010, 0001, 0012, 0019, 0027 and 0049, 0041, 0014 | mostly LGPL | <https://download.kde.org/stable/frameworks/6.33/> |
 | Ocean sound theme (`bin/data/sounds/ocean`) | 6.8.4 | none; converted from `.oga` to `.wav` by `tools/ci-build.ps1` | CC-BY-SA-4.0 | <https://download.kde.org/stable/plasma/6.8.4/> |
 | FFmpeg | 9.1 | build options changed by `craft/blueprints/blueprint-edits.patch` | GPL-3.0-or-later | <https://ffmpeg.org/releases/> |
@@ -67,7 +68,7 @@ Craft may apply its own patches. They are part of the source. Craft's blueprints
 | Qt (base, declarative, multimedia, location, positioning, speech, SVG, image formats, tools, translations, WebSockets, Qt5 compatibility) | 6.12.1 | LGPL-3.0 or GPL; bundled third-party code has its own licenses | <https://download.qt.io/official_releases/qt/6.12/6.12.1/> |
 | Qt Shader Tools runtime | 6.12.1 | LGPL-3.0 or GPL-2.0; bundles glslang and SPIRV-Cross | same |
 | Other KDE Frameworks, Breeze icons | 6.33.0 | mostly LGPL | <https://download.kde.org/stable/frameworks/6.33/> |
-| Plasma Activities, KNightTime, Breeze | 6.8.4 | GPL, LGPL | <https://download.kde.org/stable/plasma/6.8.4/> |
+| Plasma Activities, KNightTime | 6.8.4 | GPL, LGPL | <https://download.kde.org/stable/plasma/6.8.4/> |
 | Dolphin, kio-extras, ffmpegthumbs, libkexiv2, mobipocket | 26.12.0 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
 | Kirigami Addons, QCoro, QCA | 1.16.2, 0.12.0, 2.3.12 | LGPL; QCoro is MIT | KDE and project pages |
 | Poppler | 26.12.0 | GPL-2.0-only or GPL-3.0-only | <https://poppler.freedesktop.org/> |

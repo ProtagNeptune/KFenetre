@@ -12,8 +12,10 @@ set "XDG_DATA_DIRS=%CRAFTROOT%\bin\data;%CRAFTROOT%\share"
 rem Language: Plasma follows the languages and the regional format of Windows, unless plasma-localerc has a choice made in Plasma.
 call "%~dp0language.cmd"
 set QSG_RHI_PREFER_SOFTWARE_RENDERER=1
-rem Qt 6.10 windows11 style does not paint Dolphin's item selection (selected labels vanish); windowsvista does.
-set QT_STYLE_OVERRIDE=windowsvista
+rem Qt's windows11 style does not paint Dolphin's item selection (selected labels vanish); windowsvista does.
+rem Dolphin and System Settings take their style from the KDE settings if our platform theme is there.
+set "QT_STYLE_OVERRIDE=windowsvista"
+if exist "%CRAFTROOT%\plugins\kfenetre-apps\platformthemes\kfenetre-platformtheme.dll" for %%E in (dolphin systemsettings) do if /i "%~n1"=="%%E" set "QT_STYLE_OVERRIDE="
 set "QT_FORCE_STDERR_LOGGING=1"
 set "QT_ASSUME_STDERR_HAS_CONSOLE=1"
 set "QT_LOGGING_TO_CONSOLE=1"

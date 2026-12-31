@@ -1,0 +1,21 @@
+Breeze 6.8.4: read the platform theme's dialog-button icon setting in KFenetre.
+
+Breeze normally shows an icon on every standard dialog button. Use Qt's common
+style hint when the application has loaded KFenetre's platform theme.
+
+diff --git a/kstyle/breezestyle.cpp b/kstyle/breezestyle.cpp
+index f0d4dfe..32b9fd6 100644
+--- a/kstyle/breezestyle.cpp
++++ b/kstyle/breezestyle.cpp
+@@ -938,6 +938,11 @@ int Style::styleHint(StyleHint hint, const QStyleOption *option, const QWidget *
+         return StyleConfigData::animationsEnabled() ? StyleConfigData::animationsDuration() : 0;
+ 
+     case SH_DialogButtonBox_ButtonsHaveIcons:
++#ifdef Q_OS_WIN
++        if (qApp && qApp->property("kfenetrePlatformTheme").toBool()) {
++            return QCommonStyle::styleHint(hint, option, widget, returnData);
++        }
++#endif
+         return true;
+ 
+     case SH_GroupBox_TextLabelVerticalAlignment:

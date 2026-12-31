@@ -1,0 +1,29 @@
+System Settings 6.8.4: discover KFenetre's private platform theme plugin.
+
+Add the private directory before QApplication starts. Qt keeps the native
+Windows theme when the directory or the plugin is unavailable.
+
+diff --git a/app/main.cpp b/app/main.cpp
+index 7f47c17..fd88563 100644
+--- a/app/main.cpp
++++ b/app/main.cpp
+@@ -28,15 +28,15 @@
+ #include <KSharedConfig>
+ #include <QIcon>
+ #include <QStringList>
++
++#include "../kfenetreplatformtheme.h"
+ #endif
+ 
+ int main(int argc, char *argv[])
+ {
+ #ifdef Q_OS_WIN
+-    // Windows has no KDE platform theme, so nothing selects an icon theme for Qt: every
+-    // QIcon::fromTheme() was empty (window icon, sidebar, search field, toolbar).
+-    // Like Dolphin and Kate: load the Breeze icons and the KDE icon engine.
+-    // Must be called before the application object is created.
++    KFenetre::addPlatformThemePath();
++    // Load the bundled Breeze icons and prepare the KDE icon engine before Qt starts.
+     KIconTheme::initTheme();
+ #endif
+ 

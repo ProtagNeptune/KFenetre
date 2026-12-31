@@ -73,4 +73,4 @@ State as of 31 December 2026.
 
 - A tool that runs in Windows session 0 cannot show anything on the desktop or reserve screen space. Start Plasma in the logged-in user's session.
 - KDE's Craft binary cache has no libplasma, plasma-workspace or plasma-desktop. They are built from source.
-- With Qt's default Windows 11 style, selected items in Dolphin became invisible. `tools\run-kapp.cmd` sets `QT_STYLE_OVERRIDE=windowsvista`. Do not set it for plasmashell: every widget then fails to load.
+- With Qt's default Windows 11 style, selected items in Dolphin became invisible. `tools\run-kapp.cmd` sets `QT_STYLE_OVERRIDE=windowsvista`, except for Dolphin and System Settings: they load `src/platformtheme`, which takes fonts, style, icons and colors from KDE's settings (not tested). Do not set it for plasmashell: every widget then fails to load.
