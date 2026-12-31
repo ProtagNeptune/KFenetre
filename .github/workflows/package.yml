@@ -24,12 +24,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Craft needs a lot of room; the repository checkout and Craft live on the big drive.
+      # Craft needs a lot of room on C:, which starts with less than 30 GB free. None of this is used here.
       - name: Free disk space
         shell: pwsh
         run: |
           Get-PSDrive C, D | Format-Table Name, Free
-          Remove-Item -Recurse -Force "C:\Android", "C:\Program Files\dotnet\sdk\*\Sdks\Microsoft.NET.Sdk.Web" -ErrorAction SilentlyContinue
+          $unused = "C:\Android", "C:\Miniconda", "C:\ghcup", "C:\Julia", "C:\hostedtoolcache\windows\CodeQL", "C:\hostedtoolcache\windows\PyPy",
+            "C:\hostedtoolcache\windows\Ruby", "C:\hostedtoolcache\windows\go", "C:\Program Files\MongoDB", "C:\Program Files\PostgreSQL",
+            "$HOME\.rustup", "C:\Program Files\dotnet\sdk\*\Sdks\Microsoft.NET.Sdk.Web"
+          foreach ($folder in $unused) { Remove-Item -Recurse -Force $folder -ErrorAction SilentlyContinue }
+          Get-PSDrive C, D | Format-Table Name, Free
 
       - name: Install Inno Setup
         shell: pwsh

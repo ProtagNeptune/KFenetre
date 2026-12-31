@@ -43,7 +43,8 @@ def kde_packages(build_type):
     return {package["name"] for packages in data["packages"].values() for package in packages if package["build"]}
 
 
-def saved_packages(root, listed):
+def saved_packages(root, listed, manifest_type):
+    """Entries for the list in the folder of `manifest_type`. The files stay in the folder of the build type KDE built them with."""
     entries = {}
     for build_type in BUILD_TYPES:
         for file in sorted((root / build_type).rglob("*.7z")):
@@ -62,9 +63,8 @@ def saved_packages(root, listed):
                 "date": datetime.datetime.strptime(match[2], "%Y%m%dT%H%M%S").strftime("%Y-%m-%d %H:%M:%S.000000+0000"),
                 "buildPrefix": BUILD_PREFIX,
                 "config": {MARK: "True"},
-                # Craft reads the list of the first build type only
                 "files": {"Binary": {"fileType": "Binary", "checksum": checksum,
-                                     "fileName": path if build_type == BUILD_TYPES[0] else f"../{build_type}/{path}"}},
+                                     "fileName": path if build_type == manifest_type else f"../{build_type}/{path}"}},
             })
     return entries
 
@@ -84,20 +84,26 @@ def main(craft_root):
     listed = set()
     for build_type in BUILD_TYPES:
         listed |= kde_packages(build_type) or set()
-    entries = saved_packages(root, listed)
+    # Craft reads the list in the folder of the package's own build type. That is Release for a few, such as LLVM and Doxygen:
+    # each list needs all packages, or Craft compiles LLVM for two hours and fills the disk.
+    for build_type in BUILD_TYPES:
+        entries = saved_packages(root, listed, build_type)
+        manifest = root / build_type / "manifest.json"
+        if not entries:
+            manifest.unlink(missing_ok=True)
+            continue
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps({
+            "version": 2,
+            "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f%z"),
+            "origin": "KFenetre",
+            "packages": {"-".join(ABI): [{"name": name, "build": entries[name]} for name in sorted(entries)]},
+        }, indent=1), encoding="utf-8")
     print(f"KDE lists {len(listed)} packages, {len(entries)} others are taken from an earlier build")
-    manifest = root / BUILD_TYPES[0] / "manifest.json"
     if not entries:
-        manifest.unlink(missing_ok=True)
         return
     for name in sorted(entries):
         print(f"  {name} {', '.join(build['version'] for build in entries[name])}")
-    manifest.write_text(json.dumps({
-        "version": 2,
-        "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f%z"),
-        "origin": "KFenetre",
-        "packages": {"-".join(ABI): [{"name": name, "build": entries[name]} for name in sorted(entries)]},
-    }, indent=1), encoding="utf-8")
     replace_once(craft_root / "etc" / "CraftSettings.ini", "[Packager]\n", f"[Packager]\nCacheDir = {downloads}\n")
     old = "    def compatible(self, other: collections.OrderedDict, hash=None) -> bool:\n"
     replace_once(craft_root / "craft" / "bin" / "options.py", old, f'{old}        if "{MARK}" in other:\n            return True\n')

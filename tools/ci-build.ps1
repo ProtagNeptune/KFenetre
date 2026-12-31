@@ -157,7 +157,9 @@ function Build-Patched($b) {
         $script:tail = New-Object System.Collections.Generic.Queue[string] (,[string[]]$lastOutput)
         throw $failure
     }
-    EndStep}
+    EndStep
+    Write-Host ("$($b.pkg) done, {0:n1} GB free on the disk" -f ((Get-Item $CraftRoot).PSDrive.Free / 1GB))
+}
 $early = $builds | Select-Object -First 2
 $later = $builds | Select-Object -Skip 2
 foreach ($b in $early) { Build-Patched $b }
