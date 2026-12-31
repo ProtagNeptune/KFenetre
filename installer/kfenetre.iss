@@ -20,6 +20,8 @@ Compression=lzma2/max
 SolidCompression=yes
 OutputBaseFilename=KFenetre-{#Version}-setup
 OutputDir=.
+SetupIconFile=..\assets\kfenetre.ico
+UninstallDisplayIcon={app}\runtime\bin\kfenetre-session.exe
 UninstallDisplayName=KFenetre (Plasma shell for Windows)
 DisableProgramGroupPage=yes
 ; Asks only if Windows uses a language that the installer does not have
@@ -69,10 +71,10 @@ Type: files; Name: "{group}\*.lnk"
 Type: dirifempty; Name: "{group}"
 
 [Icons]
-Name: "{userprograms}\{cm:StartPlasma}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; WorkingDir: "{app}"
-Name: "{userprograms}\{cm:OpenOptions}"; Filename: "{app}\tools\options.cmd"; WorkingDir: "{app}"; Flags: runminimized; Check: OptionsExist
+Name: "{userprograms}\{cm:StartPlasma}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; IconFilename: "{app}\runtime\bin\kfenetre-session.exe"; WorkingDir: "{app}"
+Name: "{userprograms}\{cm:OpenOptions}"; Filename: "{app}\tools\options.cmd"; IconFilename: "{app}\runtime\bin\kfenetre-options.exe"; WorkingDir: "{app}"; Flags: runminimized; Check: OptionsExist
 ; works with or without a running session, and after a crash: asks the session to stop, then forces the taskbar back
-Name: "{userprograms}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; WorkingDir: "{app}"; Flags: runminimized
+Name: "{userprograms}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; IconFilename: "{app}\runtime\bin\kfenetre-ctl.exe"; WorkingDir: "{app}"; Flags: runminimized
 
 [Run]
 Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: AppSyncExists

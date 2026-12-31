@@ -10,6 +10,7 @@
 #include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QIcon>
 #include <QLabel>
 #include <QMessageBox>
 #include <QProcess>
@@ -46,6 +47,11 @@ OptionsDialog::OptionsDialog()
     , m_notifications(new QCheckBox(i18nc("options", "Show Windows notifications in Plasma"), this))
 {
     setWindowTitle(i18nc("setup", "KFenetre (Options)"));
+    QIcon icon;
+    for (const int px : {16, 32, 64, 256}) {
+        icon.addFile(QStringLiteral(":/kfenetre/icons/kfenetre-options-%1.png").arg(px));
+    }
+    setWindowIcon(icon);
     setWindowFlag(Qt::WindowContextHelpButtonHint, false);
 
     const bool hybrid = kfenetre::SessionConfig::hybrid();

@@ -20,13 +20,15 @@ if ((Resolve-Path $src).Path -ne (Resolve-Path -ErrorAction SilentlyContinue $De
 # Start Menu entries
 $sm = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
 $sh = New-Object -ComObject WScript.Shell
-function New-Link($name, $target, $arguments) {
+function New-Link($name, $target, $arguments, $icon = $target) {
     $l = $sh.CreateShortcut("$sm\$name.lnk"); $l.TargetPath = $target; $l.Arguments = $arguments
-    $l.WorkingDirectory = $Dest; $l.WindowStyle = 7; $l.Save()
+    $l.WorkingDirectory = $Dest; $l.WindowStyle = 7
+    if (Test-Path -LiteralPath $icon) { $l.IconLocation = "$icon,0" }  # icon of the program; none if the file is missing
+    $l.Save()
 }
 # English names. The setup program has them in the language of the user (installer\languages.iss).
 New-Link "KFenetre (Start Plasma)" "$Dest\runtime\bin\kfenetre-session.exe" ""
-New-Link "KFenetre (Options)" "$Dest\tools\options.cmd" ""
+New-Link "KFenetre (Options)" "$Dest\tools\options.cmd" "" "$Dest\runtime\bin\kfenetre-options.exe"
 if ($Mode) {
     New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\kfenetre" | Out-Null
     Set-Content "$env:LOCALAPPDATA\kfenetre\session.ini" "[Session]", "Mode=$Mode" -Encoding ASCII

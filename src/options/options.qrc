@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<RCC version="1.0">
+  <qresource prefix="/kfenetre">
+    <file>icons/kfenetre-options-16.png</file>
+    <file>icons/kfenetre-options-32.png</file>
+    <file>icons/kfenetre-options-64.png</file>
+    <file>icons/kfenetre-options-256.png</file>
+  </qresource>
+</RCC>

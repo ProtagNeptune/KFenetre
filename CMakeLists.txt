@@ -23,6 +23,8 @@ option(KFENETRE_BUILD_TASKMANAGER "Build libtaskmanager Windows backend" ${WIN32
 option(KFENETRE_BUILD_APPS "Build kfenetre-appsync" ${WIN32})
 option(KFENETRE_BUILD_TRAY "Build kfenetre-trayhost" ${WIN32})
 
+include(${CMAKE_CURRENT_LIST_DIR}/cmake/KFenetreIcon.cmake)
+
 function(kfenetre_target_defaults target)
     if(MSVC)
         target_compile_options(${target} PRIVATE /W4 /permissive-)

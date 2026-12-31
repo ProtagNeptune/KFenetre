@@ -1,0 +1,2 @@
+// Icon of the program (ID 1: Windows uses the first icon for Explorer and the taskbar).
+1 ICON "@KFENETRE_ICON_PATH@"
