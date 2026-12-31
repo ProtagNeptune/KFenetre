@@ -1209,6 +1209,7 @@ msgstr "Ubah"
 
 # source: AI 486af952
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Jenis akun tidak tersedia"
 
@@ -1219,6 +1220,7 @@ msgstr "Akun Microsoft"
 
 # source: AI 97639e1e
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Sebagian akun pengguna tidak dapat ditampilkan."
 
@@ -1331,6 +1333,16 @@ msgstr "Aktif sekarang"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "Tidak dapat menerapkan ukuran penunjuk."
+
+# source: AI cc5eac46
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "Tipe akun baru Anda berlaku setelah Anda masuk lagi."
+
+# source: AI c5776e3c
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Kata sandi saat ini:"
 
 # source: AI d0e177fe
 #: src/applets-backends/battery/metadata.json

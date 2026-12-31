@@ -1209,6 +1209,7 @@ msgstr "Vaihda"
 
 # source: AI 7f094133
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Tilityyppi ei käytettävissä"
 
@@ -1219,6 +1220,7 @@ msgstr "Microsoft-tili"
 
 # source: AI 8087fdf0
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Joitakin käyttäjätilejä ei voitu luetella."
 
@@ -1331,6 +1333,16 @@ msgstr "Käytössä nyt"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "Osoittimen kokoa ei voitu ottaa käyttöön."
+
+# source: AI 5e945943
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "Uusi tilityyppi tulee voimaan, kun kirjaudut uudelleen sisään."
+
+# source: AI a1c8546a
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Nykyinen salasana:"
 
 # source: AI 3eac1b09
 #: src/applets-backends/battery/metadata.json

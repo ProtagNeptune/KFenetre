@@ -1209,6 +1209,7 @@ msgstr "Athraigh"
 
 # source: AI 9a69e8f4
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Níl cineál an chuntais ar fáil"
 
@@ -1219,6 +1220,7 @@ msgstr "Cuntas Microsoft"
 
 # source: AI 461ab73d
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Níorbh fhéidir roinnt cuntas úsáideora a liostú."
 
@@ -1331,6 +1333,16 @@ msgstr "Ar siúl anois"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "Níorbh fhéidir méid an phointeora a chur i bhfeidhm."
+
+# source: AI b48c4d1b
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "Beidh do chineál nua cuntais i bhfeidhm tar éis duit síniú isteach arís."
+
+# source: AI 85ffac1a
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Pasfhocal reatha:"
 
 # source: AI 52061faf
 #: src/applets-backends/battery/metadata.json

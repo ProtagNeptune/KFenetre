@@ -1209,6 +1209,7 @@ msgstr "Canvia"
 
 # source: AI c523309d
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Tipus de compte no disponible"
 
@@ -1219,6 +1220,7 @@ msgstr "Compte de Microsoft"
 
 # source: AI e319ac3c
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "No s'han pogut llistar alguns comptes d'usuari."
 
@@ -1331,6 +1333,16 @@ msgstr "Activada ara"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "No s'ha pogut aplicar la mida del punter."
+
+# source: AI dbf9feeb
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "El tipus de compte nou s'aplicarà quan torneu a iniciar la sessió."
+
+# source: AI a47579d1
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Contrasenya actual:"
 
 # source: AI 3745c000
 #: src/applets-backends/battery/metadata.json

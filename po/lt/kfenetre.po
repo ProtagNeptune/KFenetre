@@ -1209,6 +1209,7 @@ msgstr "Keisti"
 
 # source: AI b8e8185d
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Paskyros tipas neprieinamas"
 
@@ -1219,6 +1220,7 @@ msgstr "Microsoft paskyra"
 
 # source: AI 040a4ddb
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Kai kurių naudotojų paskyrų nepavyko parodyti sąraše."
 
@@ -1331,6 +1333,16 @@ msgstr "Dabar įjungta"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "Nepavyko pritaikyti žymeklio dydžio."
+
+# source: AI 8749f978
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "Naujas paskyros tipas įsigalios, kai prisijungsite iš naujo."
+
+# source: AI 837a3394
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Dabartinis slaptažodis:"
 
 # source: AI a6c2d91d
 #: src/applets-backends/battery/metadata.json

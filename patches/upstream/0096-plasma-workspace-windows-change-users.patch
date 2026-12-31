@@ -1,0 +1,656 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace: change accounts on the Users page of System Settings
+
+New local accounts, administrator or standard, and the name and password of accounts of this PC. The
+administrator rights are only in kfenetre-accounts.exe (src/accounts), and Windows asks before each
+change. The name and the password of a Microsoft account are kept online and stay in Windows Settings,
+like removing an account. Error messages come from Windows, in its language.
+
+Needs src/core/accountsclient_win.h of KFenetre in a folder kfenetre/ (tools/ci-build.ps1 copies it).
+
+diff -ruN a/kcms/users/windows/kcmusers_win.cpp b/kcms/users/windows/kcmusers_win.cpp
+--- a/kcms/users/windows/kcmusers_win.cpp	2026-12-31 15:09:48.395742000 +0100
++++ b/kcms/users/windows/kcmusers_win.cpp	2026-12-31 15:09:48.990985300 +0100
+@@ -4,11 +4,14 @@
+ */
+ 
+ #include "../../autostart/windows/windowshelpers.h"
++// Copied from src/core of KFenetre before the build
++#include "../../../kfenetre/accountsclient_win.h"
+ 
+ #include <KLocalizedString>
+ #include <KPluginFactory>
+ #include <KQuickConfigModule>
+ 
++#include <QCoreApplication>
+ #include <QDir>
+ #include <QFileInfo>
+ #include <QFutureWatcher>
+@@ -86,7 +89,26 @@
+     return QString::fromWCharArray(name);
+ }
+ 
+-QString accountType(const QString &account, const QString &administratorName)
++enum class AccountType {
++    Unknown,
++    Standard,
++    Administrator,
++};
++
++QString typeName(AccountType type)
++{
++    switch (type) {
++    case AccountType::Standard:
++        return i18n("Standard");
++    case AccountType::Administrator:
++        return i18n("Administrator");
++    case AccountType::Unknown:
++        break;
++    }
++    return i18nd("kfenetre", "Account type unavailable");
++}
++
++AccountType accountType(const QString &account, const QString &administratorName)
+ {
+     LPBYTE buffer = nullptr;
+     DWORD entries = 0;
+@@ -94,30 +116,74 @@
+     const auto status = NetUserGetLocalGroups(nullptr, native(account), 0, LG_INCLUDE_INDIRECT, &buffer, MAX_PREFERRED_LENGTH, &entries, &total);
+     const std::unique_ptr<BYTE, decltype(&NetApiBufferFree)> owned(buffer, NetApiBufferFree);
+     if (status != NERR_Success || administratorName.isEmpty()) {
+-        return i18nd("kfenetre", "Account type unavailable");
++        return AccountType::Unknown;
+     }
+     const auto groups = reinterpret_cast<const LOCALGROUP_USERS_INFO_0 *>(buffer);
+     for (DWORD i = 0; i < entries; ++i) {
+         if (QString::fromWCharArray(groups[i].lgrui0_name).compare(administratorName, Qt::CaseInsensitive) == 0) {
+-            return i18n("Administrator");
++            return AccountType::Administrator;
+         }
+     }
+-    return i18n("Standard");
++    return AccountType::Standard;
+ }
+ 
+-QString currentAccountType(const CurrentAccount &current, PSID administrators)
++AccountType currentAccountType(const CurrentAccount &current, PSID administrators)
+ {
+     if (current.groups.isEmpty() || !administrators) {
+-        return i18nd("kfenetre", "Account type unavailable");
++        return AccountType::Unknown;
+     }
+     const auto groups = reinterpret_cast<const TOKEN_GROUPS *>(current.groups.constData());
+     for (DWORD i = 0; i < groups->GroupCount; ++i) {
+         // With UAC, membership in Administrators may be marked deny-only.
+         if (EqualSid(groups->Groups[i].Sid, administrators)) {
+-            return i18n("Administrator");
++            return AccountType::Administrator;
+         }
+     }
+-    return i18n("Standard");
++    return AccountType::Standard;
++}
++
++QString sidText(PSID sid)
++{
++    PWSTR text = nullptr;
++    if (!sid || !ConvertSidToStringSidW(sid, &text)) {
++        return {};
++    }
++    const auto result = QString::fromWCharArray(text);
++    LocalFree(text);
++    return result;
++}
++
++/// The message of Windows for an error, in the language of Windows
++QString windowsMessage(DWORD code)
++{
++    HMODULE source = nullptr;
++    DWORD flags = FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_IGNORE_INSERTS;
++    if (code >= NERR_BASE && code <= MAX_NERR) {
++        source = LoadLibraryExW(L"netmsg.dll", nullptr, LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_SEARCH_SYSTEM32);
++    }
++    flags |= source ? FORMAT_MESSAGE_FROM_HMODULE : FORMAT_MESSAGE_FROM_SYSTEM;
++    PWSTR text = nullptr;
++    const auto length = FormatMessageW(flags, source, code, 0, reinterpret_cast<PWSTR>(&text), 0, nullptr);
++    const auto message = length ? QString::fromWCharArray(text, length).simplified() : QStringLiteral("0x%1").arg(code, 0, 16);
++    LocalFree(text);
++    if (source) {
++        FreeLibrary(source);
++    }
++    return message;
++}
++
++QString helperProgram()
++{
++    return QDir::toNativeSeparators(QCoreApplication::applicationDirPath() + QStringLiteral("/kfenetre-accounts.exe"));
++}
++
++/// Of this program, for the question that Windows asks
++HWND activeWindow()
++{
++    const auto window = GetForegroundWindow();
++    DWORD process = 0;
++    GetWindowThreadProcessId(window, &process);
++    return process == GetCurrentProcessId() ? window : nullptr;
+ }
+ 
+ struct Profile {
+@@ -239,7 +305,8 @@
+     UsersResult result;
+     bool foundCurrent = false;
+     bool currentHidden = false;
+-    const auto appendUser = [&](QString account, QString name, QString type, QString provider, QString icon, bool isCurrent) {
++    // `sid` is empty for an account that is not one of this PC. `local`: its name and password are kept by this PC.
++    const auto appendUser = [&](QString account, QString name, AccountType type, QString provider, QString icon, bool isCurrent, QString sid, bool local) {
+         if (!isMicrosoftAccount(provider)) {
+             provider.clear();
+         } else {
+@@ -254,7 +321,11 @@
+         const QVariantMap row{
+             {QStringLiteral("account"), account},
+             {QStringLiteral("name"), name},
+-            {QStringLiteral("type"), type},
++            {QStringLiteral("type"), typeName(type)},
++            {QStringLiteral("administrator"), type == AccountType::Administrator},
++            {QStringLiteral("typeKnown"), type != AccountType::Unknown},
++            {QStringLiteral("sid"), sid},
++            {QStringLiteral("local"), local},
+             {QStringLiteral("provider"), provider},
+             {QStringLiteral("picture"), icon},
+             {QStringLiteral("current"), isCurrent},
+@@ -311,8 +382,13 @@
+                 provider = profile.provider;
+             }
+             const auto picture = isCurrent && !profile.picture.isEmpty() ? profile.picture : publicPicture(sid, pictureDirectory);
+-            const auto type = isCurrent ? currentAccountType(current, adminSid) : accountType(account, adminName);
+-            appendUser(account, displayName, type, provider, picture, isCurrent);
++            // The groups of the session stay the same until the next sign-in, those of the account show a change at once
++            auto type = accountType(account, adminName);
++            if (type == AccountType::Unknown && isCurrent) {
++                type = currentAccountType(current, adminSid);
++            }
++            const bool local = connected ? !connected->usri24_internet_identity : !isMicrosoftAccount(provider);
++            appendUser(account, displayName, type, provider, picture, isCurrent, sidText(sid), local);
+         }
+     } while (status == ERROR_MORE_DATA);
+ 
+@@ -325,7 +401,7 @@
+             const QString displayAccount = domain.isEmpty() ? account : domain + u'\\' + account;
+             const auto provider = profile.provider.isEmpty() ? domain : profile.provider;
+             const auto picture = profile.picture.isEmpty() ? publicPicture(current.sid(), pictureDirectory) : profile.picture;
+-            appendUser(displayAccount, profile.displayName, currentAccountType(current, adminSid), provider, picture, true);
++            appendUser(displayAccount, profile.displayName, currentAccountType(current, adminSid), provider, picture, true, QString{}, false);
+         }
+     }
+     return result;
+@@ -338,12 +414,23 @@
+     Q_PROPERTY(QVariantList users READ users NOTIFY usersChanged)
+     Q_PROPERTY(bool partial READ partial NOTIFY usersChanged)
+     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
++    /// Whether the program that changes accounts is there
++    Q_PROPERTY(bool canChange READ canChange CONSTANT)
++    /// Whether a change is being made. Windows may be asking the user.
++    Q_PROPERTY(bool changing READ changing NOTIFY changingChanged)
+ 
+ public:
+     explicit KCMWindowsUsers(QObject *parent, const KPluginMetaData &data)
+         : KQuickConfigModule(parent, data)
+     {
+         setButtons(NoAdditionalButton);
++        connect(&m_change, &QFutureWatcher<DWORD>::finished, this, [this] {
++            const DWORD code = m_change.result();
++            Q_EMIT changingChanged();
++            // No message if the user said no to Windows' question
++            Q_EMIT changed(code == ERROR_SUCCESS, code == ERROR_SUCCESS || code == ERROR_CANCELLED ? QString{} : windowsMessage(code));
++            refresh();
++        });
+         connect(&m_read, &QFutureWatcher<UsersResult>::finished, this, [this] {
+             m_result = m_read.result();
+             if (m_refreshPending) {
+@@ -373,6 +460,50 @@
+         refresh();
+     }
+ 
++    Q_INVOKABLE void createUser(const QString &account, const QString &fullName, const QString &password, bool administrator)
++    {
++        change({L"create", account.trimmed().toStdWString(), fullName.trimmed().toStdWString(), administrator ? L"admin" : L"standard", password.toStdWString()});
++    }
++
++    /// `fullName` and `administrator` are undefined in QML when they stay the same
++    Q_INVOKABLE void changeUser(const QString &sid, const QVariant &fullName, const QVariant &administrator)
++    {
++        change({L"change",
++                sid.toStdWString(),
++                fullName.isValid() ? L"name" : L"keep",
++                fullName.toString().trimmed().toStdWString(),
++                !administrator.isValid()           ? L"keep"
++                    : administrator.toBool() ? L"admin"
++                                             : L"standard"});
++    }
++
++    /// Needs no administrator, because Windows checks the current password
++    Q_INVOKABLE void changePassword(const QString &account, const QString &currentPassword, const QString &newPassword)
++    {
++        if (changing()) {
++            return;
++        }
++        m_change.setFuture(QtConcurrent::run([account, currentPassword, newPassword]() -> DWORD {
++            wchar_t computer[MAX_COMPUTERNAME_LENGTH + 1]{};
++            DWORD length = DWORD(std::size(computer));
++            if (!GetComputerNameW(computer, &length)) {
++                return GetLastError();
++            }
++            return NetUserChangePassword(computer, native(account), native(currentPassword), native(newPassword));
++        }));
++        Q_EMIT changingChanged();
++    }
++
++    bool canChange() const
++    {
++        return QFileInfo::exists(helperProgram());
++    }
++
++    bool changing() const
++    {
++        return m_change.isRunning();
++    }
++
+     QVariantList users() const
+     {
+         return m_result.users;
+@@ -391,8 +522,23 @@
+ Q_SIGNALS:
+     void usersChanged();
+     void busyChanged();
++    void changingChanged();
++    void changed(bool success, const QString &message);
+ 
+ private:
++    void change(const kfenetre::AccountsRequest &request)
++    {
++        if (changing()) {
++            return;
++        }
++        m_change.setFuture(QtConcurrent::run([request, program = helperProgram().toStdWString(), window = activeWindow()]() -> DWORD {
++            const Apartment apartment;
++            return kfenetre::changeAccounts(window, program, request);
++        }));
++        Q_EMIT changingChanged();
++    }
++
++    QFutureWatcher<DWORD> m_change;
+     QFutureWatcher<UsersResult> m_read;
+     UsersResult m_result;
+     bool m_busy = false;
+diff -ruN a/kcms/users/windows/ui/main.qml b/kcms/users/windows/ui/main.qml
+--- a/kcms/users/windows/ui/main.qml	2026-12-31 15:09:48.501971000 +0100
++++ b/kcms/users/windows/ui/main.qml	2026-12-31 15:10:23.173808200 +0100
+@@ -29,10 +29,302 @@
+         }
+     }
+ 
+-    header: Kirigami.InlineMessage {
+-        type: Kirigami.MessageType.Warning
+-        text: i18nd("kfenetre", "Some user accounts could not be listed.")
+-        visible: kcm.partial
++    // The dialog that the last change came from. It opens again if the change was not made.
++    property Kirigami.Dialog source: null
++    property bool ownTypeChanged: false
++
++    Connections {
++        target: kcm
++        function onChanged(success, message) {
++            const dialog = root.source;
++            root.source = null;
++            if (success) {
++                typeMessage.visible = root.ownTypeChanged;
++                createDialog.clear();
++                passwordDialog.clear();
++            } else if (dialog) {
++                dialog.errorText = message;
++                dialog.open();
++            }
++            root.ownTypeChanged = false;
++        }
++    }
++
++    actions: [
++        Kirigami.Action {
++            icon.name: "list-add-user"
++            text: i18nc("@action:button As in, 'add new user'", "Add New…")
++            Accessible.name: i18nc("@action:button", "Add New User…")
++            visible: kcm.canChange
++            enabled: !kcm.changing
++            onTriggered: {
++                createDialog.clear();
++                createDialog.open();
++            }
++        }
++    ]
++
++    header: ColumnLayout {
++        spacing: 0
++
++        Kirigami.InlineMessage {
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Warning
++            text: i18nd("kfenetre", "Some user accounts could not be listed.")
++            visible: kcm.partial
++        }
++        Kirigami.InlineMessage {
++            id: typeMessage
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Information
++            text: i18nd("kfenetre", "Your new account type applies after you sign in again.")
++            showCloseButton: true
++            visible: false
++        }
++    }
++
++    component MismatchMessage: Kirigami.InlineMessage {
++        required property string first
++        required property string second
++
++        Layout.fillWidth: true
++        type: Kirigami.MessageType.Error
++        text: i18n("Passwords must match")
++        visible: first.length > 0 && second.length >= first.length && first !== second
++    }
++
++    component AccountTypeBox: QQC2.ComboBox {
++        readonly property bool administrator: currentIndex === 1
++
++        Kirigami.FormData.label: i18n("Account type:")
++        model: [i18n("Standard"), i18n("Administrator")]
++    }
++
++    Kirigami.PromptDialog {
++        id: createDialog
++
++        parent: root.QQC2.Overlay.overlay
++
++        property string errorText
++
++        function clear() {
++            errorText = "";
++            newName.clear();
++            newAccount.clear();
++            newPassword.clear();
++            newPasswordAgain.clear();
++            newType.currentIndex = 0;
++        }
++
++        title: i18n("Create User")
++        preferredWidth: Kirigami.Units.gridUnit * 26
++        standardButtons: Kirigami.Dialog.Cancel
++        customFooterActions: Kirigami.Action {
++            icon.name: "list-add"
++            text: i18nc("@action:button Create a new user", "Create")
++            enabled: newAccount.acceptableInput && newPassword.text.length > 0 && newPassword.text === newPasswordAgain.text && !kcm.changing
++            onTriggered: {
++                createDialog.errorText = "";
++                root.source = createDialog;
++                createDialog.close();
++                kcm.createUser(newAccount.text, newName.text, newPassword.text, newType.administrator);
++            }
++        }
++        onOpened: newName.forceActiveFocus()
++        onRejected: clear()
++
++        ColumnLayout {
++            Layout.fillWidth: true
++
++            Kirigami.InlineMessage {
++                Layout.fillWidth: true
++                type: Kirigami.MessageType.Error
++                text: createDialog.errorText
++                visible: text.length > 0
++            }
++            Kirigami.FormLayout {
++                Layout.fillWidth: true
++
++                QQC2.TextField {
++                    id: newName
++                    Kirigami.FormData.label: i18n("Name:")
++                    maximumLength: 256
++                }
++                QQC2.TextField {
++                    id: newAccount
++                    Kirigami.FormData.label: i18n("Username:")
++                    // The rules of Windows
++                    validator: RegularExpressionValidator {
++                        regularExpression: /[^"\/\\\[\]:;|=,+*?<>@]{0,19}[^"\/\\\[\]:;|=,+*?<>@. ]/
++                    }
++                }
++                AccountTypeBox {
++                    id: newType
++                }
++                Kirigami.PasswordField {
++                    id: newPassword
++                    Kirigami.FormData.label: i18n("Password:")
++                }
++                Kirigami.PasswordField {
++                    id: newPasswordAgain
++                    Kirigami.FormData.label: i18n("Confirm password:")
++                }
++            }
++            MismatchMessage {
++                first: newPassword.text
++                second: newPasswordAgain.text
++            }
++        }
++    }
++
++    Kirigami.PromptDialog {
++        id: userDialog
++
++        parent: root.QQC2.Overlay.overlay
++
++        property string errorText
++        property var user: ({})
++
++        function show(user) {
++            errorText = "";
++            userDialog.user = user;
++            fullName.text = user.name;
++            type.currentIndex = user.administrator ? 1 : 0;
++            open();
++        }
++
++        title: user.name || user.account || ""
++        preferredWidth: Kirigami.Units.gridUnit * 26
++        standardButtons: Kirigami.Dialog.Save | Kirigami.Dialog.Cancel
++        customFooterActions: Kirigami.Action {
++            icon.name: "dialog-password"
++            text: i18n("Change Password")
++            visible: userDialog.user.local ?? false
++            onTriggered: {
++                userDialog.close();
++                passwordDialog.show(userDialog.user.account);
++            }
++        }
++        onAccepted: {
++            const newName = user.local && fullName.text.trim() !== user.name ? fullName.text : undefined;
++            const newType = user.typeKnown && type.administrator !== user.administrator ? type.administrator : undefined;
++            if (newName === undefined && newType === undefined) {
++                return;
++            }
++            errorText = "";
++            root.source = userDialog;
++            root.ownTypeChanged = user.current && newType !== undefined;
++            kcm.changeUser(user.sid, newName, newType);
++        }
++
++        ColumnLayout {
++            Layout.fillWidth: true
++
++            Kirigami.InlineMessage {
++                Layout.fillWidth: true
++                type: Kirigami.MessageType.Error
++                text: userDialog.errorText
++                visible: text.length > 0
++            }
++            Kirigami.FormLayout {
++                Layout.fillWidth: true
++
++                QQC2.TextField {
++                    id: fullName
++                    Kirigami.FormData.label: i18n("Name:")
++                    // The name of a Microsoft account is kept online
++                    readOnly: !(userDialog.user.local ?? false)
++                    enabled: !readOnly
++                    maximumLength: 256
++                }
++                QQC2.Label {
++                    Kirigami.FormData.label: i18n("Username:")
++                    text: userDialog.user.account ?? ""
++                    textFormat: Text.PlainText
++                }
++                AccountTypeBox {
++                    id: type
++                    enabled: userDialog.user.typeKnown ?? false
++                }
++            }
++        }
++    }
++
++    Kirigami.PromptDialog {
++        id: passwordDialog
++
++        parent: root.QQC2.Overlay.overlay
++
++        property string errorText
++        property string account
++
++        function clear() {
++            errorText = "";
++            currentPassword.clear();
++            changedPassword.clear();
++            changedPasswordAgain.clear();
++        }
++
++        function show(account) {
++            clear();
++            passwordDialog.account = account;
++            open();
++        }
++
++        title: i18n("Change Password")
++        preferredWidth: Kirigami.Units.gridUnit * 26
++        standardButtons: Kirigami.Dialog.Cancel
++        customFooterActions: Kirigami.Action {
++            icon.name: "dialog-password"
++            text: i18n("Set Password")
++            enabled: changedPassword.text.length > 0 && changedPassword.text === changedPasswordAgain.text && !kcm.changing
++            onTriggered: {
++                passwordDialog.errorText = "";
++                root.source = passwordDialog;
++                passwordDialog.close();
++                kcm.changePassword(passwordDialog.account, currentPassword.text, changedPassword.text);
++            }
++        }
++        onOpened: currentPassword.forceActiveFocus()
++        onRejected: clear()
++
++        ColumnLayout {
++            Layout.fillWidth: true
++
++            Kirigami.InlineMessage {
++                Layout.fillWidth: true
++                type: Kirigami.MessageType.Error
++                text: passwordDialog.errorText
++                visible: text.length > 0
++            }
++            Kirigami.FormLayout {
++                Layout.fillWidth: true
++
++                QQC2.Label {
++                    Kirigami.FormData.label: i18n("Username:")
++                    text: passwordDialog.account
++                    textFormat: Text.PlainText
++                }
++                Kirigami.PasswordField {
++                    id: currentPassword
++                    Kirigami.FormData.label: i18nd("kfenetre", "Current password:")
++                }
++                Kirigami.PasswordField {
++                    id: changedPassword
++                    Kirigami.FormData.label: i18n("Password:")
++                }
++                Kirigami.PasswordField {
++                    id: changedPasswordAgain
++                    Kirigami.FormData.label: i18n("Confirm password:")
++                }
++            }
++            MismatchMessage {
++                first: changedPassword.text
++                second: changedPasswordAgain.text
++            }
++        }
+     }
+ 
+     view: ListView {
+@@ -41,18 +333,23 @@
+         clip: true
+         model: kcm.users
+ 
+-        delegate: Item {
++        delegate: QQC2.ItemDelegate {
+             id: row
+             required property var modelData
++            readonly property bool editable: kcm.canChange && modelData.sid.length > 0
+ 
+             width: ListView.view.width
+-            implicitHeight: content.implicitHeight + 2 * Kirigami.Units.smallSpacing
+-
+-            RowLayout {
+-                id: content
++            text: modelData.name || modelData.account
++            hoverEnabled: editable
++            down: editable && pressed
++            enabled: !kcm.changing
++            onClicked: {
++                if (editable) {
++                    userDialog.show(modelData);
++                }
++            }
+ 
+-                anchors.fill: parent
+-                anchors.margins: Kirigami.Units.smallSpacing
++            contentItem: RowLayout {
+                 KirigamiComponents.Avatar {
+                     source: row.modelData.picture
+                     name: row.modelData.name || row.modelData.account
+@@ -80,6 +377,12 @@
+                         wrapMode: Text.Wrap
+                     }
+                 }
++                Kirigami.Icon {
++                    implicitWidth: Kirigami.Units.iconSizes.small
++                    implicitHeight: Kirigami.Units.iconSizes.small
++                    source: "document-edit"
++                    visible: row.editable
++                }
+             }
+         }
+ 
+@@ -106,7 +409,15 @@
+         QQC2.Button {
+             icon.name: "dialog-password"
+             text: i18n("Change Password")
+-            onClicked: Qt.openUrlExternally("ms-settings:signinoptions")
++            onClicked: {
++                const user = kcm.users.find(user => user.current);
++                if (user && user.local) {
++                    passwordDialog.show(user.account);
++                } else {
++                    // The password of a Microsoft account is kept online
++                    Qt.openUrlExternally("ms-settings:signinoptions");
++                }
++            }
+         }
+     }
+ }

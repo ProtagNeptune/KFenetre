@@ -1209,6 +1209,7 @@ msgstr "Módosítás"
 
 # source: AI 1e2705f3
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "A fiók típusa nem érhető el"
 
@@ -1219,6 +1220,7 @@ msgstr "Microsoft-fiók"
 
 # source: AI 2b01f38a
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Néhány felhasználói fiókot nem sikerült listázni."
 
@@ -1331,6 +1333,16 @@ msgstr "Most bekapcsolva"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "A mutatóméretet nem sikerült alkalmazni."
+
+# source: AI 8f54827c
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "Az új fióktípus az újbóli bejelentkezés után lép érvénybe."
+
+# source: AI 8031e4de
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Jelenlegi jelszó:"
 
 # source: AI c8d4644b
 #: src/applets-backends/battery/metadata.json

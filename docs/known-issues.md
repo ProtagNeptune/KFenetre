@@ -22,9 +22,9 @@ State as of 31 December 2026.
 - The pages for fonts and the widget style (patch 0053) are not tested. They work for Dolphin and System Settings after a restart of the program. The notifications page has no sounds.
 - The pages for night light, pointers, system sounds, autostart, users and default applications (patches 0059 to 0061) change the settings of Windows itself. They are not tested. Each has a button for the Windows page, because some things can only be changed there:
   - Night light: only on Windows versions where it is known to work, 26H2 included. Elsewhere the page shows the state. It must have been turned on once in Windows Settings.
-  - Pointers: the size. Sounds: the sound of a single event.
+  - Pointers: the color. The size is on the page (patch 0095, not tested). It uses a Windows function that Microsoft does not document, so an update of Windows can break it. Sounds: the sound of a single event.
   - Autostart: entries for all users and of Store apps are only shown.
-  - Users: name, picture, password, and adding or removing an account.
+  - Users: the picture, removing an account, and the name and password of a Microsoft account, which are kept online. New local accounts, administrator or standard, and the name and password of local accounts are on the page (patch 0096). `kfenetre-accounts` is tested on a real account by the CI, the page is not tested.
   - Default applications: Windows lets only its own page change them. "Change" opens it at the right program.
 - Window shadows from Plasma and sliding popup animations: changed (patch 0056), not tested. The shadows are for the panel and popups of Plasma, and only while there is no blur behind them, because Windows draws one with the blur. Menus of Dolphin have none. `KWINDOWSYSTEM_NO_SLIDE=1` and `KWINDOWSYSTEM_NO_SHADOW=1` turn them off.
 - Previews of minimized windows: changed (patch 0057), not tested. A window has one only if it was used or previewed before it was minimized, otherwise its icon is shown. Protected windows, programs run as administrator and some Store apps always show the icon.

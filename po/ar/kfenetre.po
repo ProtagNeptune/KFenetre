@@ -1209,6 +1209,7 @@ msgstr "غيّر"
 
 # source: AI 6e869d29
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "نوع الحساب غير متوفر"
 
@@ -1219,6 +1220,7 @@ msgstr "حساب Microsoft"
 
 # source: AI 76e1db35
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "تعذّر سرد بعض حسابات المستخدمين."
 
@@ -1331,6 +1333,16 @@ msgstr "قيد التشغيل الآن"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "تعذّر تطبيق حجم المؤشر."
+
+# source: AI 44675c5b
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "سيُطبَّق نوع حسابك الجديد بعد تسجيل دخولك مجددًا."
+
+# source: AI 677a3fee
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "كلمة السر الحالية:"
 
 # source: AI 50c7b4b5
 #: src/applets-backends/battery/metadata.json

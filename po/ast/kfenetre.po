@@ -1209,6 +1209,7 @@ msgstr "Cambiar"
 
 # source: AI b3ec950d
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Tipu de cuenta non disponible"
 
@@ -1219,6 +1220,7 @@ msgstr "Cuenta de Microsoft"
 
 # source: AI d08edbf8
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Nun se pudieron llistar dalgunes cuentes d'usuariu."
 
@@ -1331,6 +1333,16 @@ msgstr "Activada agora"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "Nun se pudo aplicar el tamañu del punteru."
+
+# source: AI a088bcb1
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "La triba nueva de la cuenta aplícase cuando vuelvas aniciar la sesión."
+
+# source: AI c9ae316e
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Contraseña actual:"
 
 # source: AI 9ebb677d
 #: src/applets-backends/battery/metadata.json

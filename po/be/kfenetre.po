@@ -1209,6 +1209,7 @@ msgstr "Змяніць"
 
 # source: AI 6e0f2a60
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Тып уліковага запісу недаступны"
 
@@ -1219,6 +1220,7 @@ msgstr "Уліковы запіс Microsoft"
 
 # source: AI d96c2eb3
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Не ўдалося атрымаць спіс некаторых уліковых запісаў."
 
@@ -1331,6 +1333,16 @@ msgstr "Уключана зараз"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "Не ўдалося ўжыць памер паказальніка."
+
+# source: AI 11d8549e
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "Новы тып уліковага запісу пачне дзейнічаць пасля паўторнага ўваходу."
+
+# source: AI 52e93afe
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Бягучы пароль:"
 
 # source: AI 85d40b5b
 #: src/applets-backends/battery/metadata.json

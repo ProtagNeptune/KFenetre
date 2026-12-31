@@ -44,6 +44,7 @@
 | patch 0082 | Without a window in front, and with Windows+D, the desktop of Plasma gets the keyboard, not the hidden desktop of Explorer. A click on the desktop also gives it the keyboard. Not tested |
 | patches 0063 and 0079 | Popups and the menus of the panel get the keyboard and give it back to the program used before. Not tested |
 | patch 0081 and `src/exitguard` | A KDE program really ends when it is closed. Windows ends the D-Bus thread before the libraries, and some of those wait for it. Tested by `test_exitguard` |
+| patch 0096 and `src/accounts` | Changes to accounts on the Users page. Only `kfenetre-accounts.exe` gets administrator rights, for one change, after Windows has asked. The request goes through a pipe for this user and administrators, because it can contain a password. It refuses the built-in accounts and the last administrator, and loads libraries only from System32. Changing a password needs no administrator: Windows checks the current one. The helper is tested by `test_accounts` in the CI, the page is not tested |
 | patches 0064, 0076 and 0077 | Running programs notice changes that other KDE programs make to the settings and the icon theme, and new widgets and wallpapers. Not tested |
 | patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Work in the virtual machine |
 | patch 0066 | No panel buttons for the Start menu and search of Windows. Works in the virtual machine |

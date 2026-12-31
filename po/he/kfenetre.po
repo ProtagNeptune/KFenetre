@@ -1209,6 +1209,7 @@ msgstr "שינוי"
 
 # source: AI ac8dae45
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "סוג החשבון לא זמין"
 
@@ -1219,6 +1220,7 @@ msgstr "חשבון Microsoft"
 
 # source: AI 6a5a89c8
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "לא ניתן להציג חלק מחשבונות המשתמשים."
 
@@ -1331,6 +1333,16 @@ msgstr "פעילה כעת"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "לא ניתן להחיל את גודל המצביע."
+
+# source: AI 2ea933bd
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "סוג החשבון החדש שלך יחול לאחר כניסה מחדש."
+
+# source: AI e79f4cbf
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "סיסמה נוכחית:"
 
 # source: AI 1d303279
 #: src/applets-backends/battery/metadata.json

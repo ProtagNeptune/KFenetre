@@ -1209,6 +1209,7 @@ msgstr "Zmeniť"
 
 # source: AI ab918aa8
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "Typ konta nie je dostupný"
 
@@ -1219,6 +1220,7 @@ msgstr "Konto Microsoft"
 
 # source: AI 18ca9659
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "Niektoré používateľské kontá sa nepodarilo vypísať."
 
@@ -1331,6 +1333,16 @@ msgstr "Teraz zapnuté"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "Veľkosť ukazovateľa sa nepodarilo použiť."
+
+# source: AI 8655fdd0
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "Nový typ účtu sa použije po opätovnom prihlásení."
+
+# source: AI 6acc4879
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "Aktuálne heslo:"
 
 # source: AI a0aeb4e1
 #: src/applets-backends/battery/metadata.json

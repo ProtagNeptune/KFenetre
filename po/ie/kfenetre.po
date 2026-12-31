@@ -1082,6 +1082,7 @@ msgid "Change"
 msgstr ""
 
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr ""
 
@@ -1090,6 +1091,7 @@ msgid "Microsoft account"
 msgstr ""
 
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr ""
 
@@ -1181,6 +1183,14 @@ msgstr ""
 
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
+msgstr ""
+
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr ""
+
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
 msgstr ""
 
 # source: AI c2c21054

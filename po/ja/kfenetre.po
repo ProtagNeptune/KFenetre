@@ -1209,6 +1209,7 @@ msgstr "変更"
 
 # source: AI 2bf0b0eb
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Account type unavailable"
 msgstr "アカウントの種類を取得できません"
 
@@ -1219,6 +1220,7 @@ msgstr "Microsoft アカウント"
 
 # source: AI 605ec34b
 #: patches/upstream/0059-plasma-workspace-windows-autostart-users-defaults.patch
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
 msgid "Some user accounts could not be listed."
 msgstr "一部のユーザーアカウントを一覧に表示できませんでした。"
 
@@ -1331,6 +1333,16 @@ msgstr "現在オン"
 #: patches/upstream/0095-plasma-workspace-windows-pointer-size.patch
 msgid "Could not apply the pointer size."
 msgstr "ポインターのサイズを適用できませんでした。"
+
+# source: AI 25a23b1e
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Your new account type applies after you sign in again."
+msgstr "新しいアカウントの種類は、もう一度サインインした後に適用されます。"
+
+# source: AI 056fab8a
+#: patches/upstream/0096-plasma-workspace-windows-change-users.patch
+msgid "Current password:"
+msgstr "現在のパスワード:"
 
 # source: AI e9d5e6e2
 #: src/applets-backends/battery/metadata.json
