@@ -20,7 +20,6 @@ State as of 31 December 2026.
 ## Missing
 
 - Replacing Explorer as the Windows shell.
-- Sleep, hibernate and switch user in the Lock/Logout widget.
 - Settings pages for application style, cursors, fonts, sounds, notifications, night light, default apps, autostart, users, region and language.
 - Window shadows from Plasma, sliding popup animations.
 - Previews of minimized windows.
@@ -30,7 +29,8 @@ State as of 31 December 2026.
 ## Limits of the new features (from reading the code, none tested)
 
 **Widgets**
-- Lock/Logout: one click on Log out, Restart or Shut down acts at once.
+- Restart and Shut down are refused while another person is signed in, so that their programs are not closed by force. Pending Windows updates are not installed by these entries.
+- Sleep on PCs with Modern Standby turns the screen off with a call that Microsoft does not document.
 - Volume: no level above 100 %, cannot move an app to another device.
 - Network: connects only to networks Windows has saved. Listing Wi-Fi networks needs Windows location access on recent versions.
 - Bluetooth: shows paired devices. Pairing and connecting open the Windows settings.

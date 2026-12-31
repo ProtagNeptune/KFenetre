@@ -39,7 +39,7 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
 | `kglobalacceld` | 0008 |
-| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0032, 0034 |
+| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034 |
 | `plasma-desktop` | 0007, 0017, 0022, 0030 |
 | `systemsettings` | 0021 |
 

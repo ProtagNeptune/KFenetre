@@ -9,6 +9,8 @@
 //   - hide mode:  Explorer's taskbar is hidden/auto-hidden while Plasma runs, restored afterwards
 //   - recovery:   Ctrl+Alt+Shift+E (RegisterHotKey, works even if Plasma is frozen) or the flag file
 //                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
+//   - end of the Windows session: Explorer's taskbar is put back before Windows ends us, because Explorer saves its
+//                 auto-hide setting for the next session. Nothing is touched while the shutdown can still be cancelled
 #include "sessionoptions.h"
 #include "shellprocesses.h"
 #include "taskbar.h"
@@ -25,6 +27,7 @@
 #include <initializer_list>
 #include <iterator>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace
@@ -35,6 +38,16 @@ using kfenetre::WatchdogPolicy;
 
 constexpr int kHotkeyId = 1;
 FILE *g_log = nullptr;
+
+/// What Windows told us about the end of the session (sign out, restart, shut down).
+struct EndSession {
+    kfenetre::explorer::TaskbarHider *hider = nullptr;
+    std::wstring stateFile;
+    bool asked = false; ///< WM_QUERYENDSESSION came: it may still be cancelled.
+    bool ended = false; ///< WM_ENDSESSION: Windows ends this process as soon as the message is handled.
+    bool cancelled = false; ///< Another program or the user stopped the shutdown.
+};
+EndSession g_endSession;
 
 std::wstring widen(const std::string &s)
 {
@@ -91,6 +104,54 @@ void logf(const char *fmt, ...)
     va_end(ap);
     std::fputc('\n', g_log);
     std::fflush(g_log);
+}
+
+/// Window procedure of an invisible window. A program without a window is ended without being told.
+LRESULT CALLBACK endSessionProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+{
+    switch (msg) {
+    case WM_QUERYENDSESSION:
+        logf("Windows asks whether the session may end");
+        g_endSession.asked = true;
+        return TRUE; // never in the way of a shutdown
+    case WM_ENDSESSION:
+        g_endSession.asked = false;
+        if (!wp) {
+            logf("the end of the Windows session was cancelled");
+            g_endSession.cancelled = true;
+            return 0;
+        }
+        logf("the Windows session ends: restoring the taskbar");
+        g_endSession.ended = true;
+        if (g_endSession.hider && g_endSession.hider->hidden()) {
+            // Keep the file for the next session if there is no Explorer to give the state back to.
+            const bool restored = g_endSession.hider->stateKnown() && kfenetre::explorer::explorerRunning();
+            g_endSession.hider->restore();
+            if (restored) {
+                DeleteFileW(g_endSession.stateFile.c_str());
+            }
+        }
+        return 0;
+    default:
+        return DefWindowProcW(hwnd, msg, wp, lp);
+    }
+}
+
+HWND createEndSessionWindow()
+{
+    WNDCLASSW wc{};
+    wc.lpfnWndProc = endSessionProc;
+    wc.hInstance = GetModuleHandleW(nullptr);
+    wc.lpszClassName = L"KFenetreSessionEnd";
+    RegisterClassW(&wc);
+    // Not HWND_MESSAGE: message-only windows do not get these messages. Never shown.
+    return CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, wc.lpszClassName, L"KFenetre session", WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, wc.hInstance, nullptr);
+}
+
+/// True from the start of a sign-out or shutdown until its end or its cancellation.
+bool windowsSessionEnding()
+{
+    return g_endSession.asked || GetSystemMetrics(SM_SHUTTINGDOWN) != 0;
 }
 
 std::wstring stateDir()
@@ -178,6 +239,29 @@ struct Shell {
         process = pi.hProcess;
         logf("started shell launcher pid %lu", pi.dwProcessId);
         return true;
+    }
+
+    /// Paths of the running processes that must all be there for Plasma to work.
+    std::vector<std::string> lastingProcesses() const
+    {
+        std::vector<std::string> paths;
+        if (!job) {
+            return paths;
+        }
+        for (const DWORD id : jobProcessIds(job)) {
+            HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, id);
+            if (!h) {
+                continue;
+            }
+            if (WaitForSingleObject(h, 0) != WAIT_OBJECT_0) {
+                std::string path = narrow(processPath(h));
+                if (kfenetre::isLastingProcess(path)) {
+                    paths.push_back(std::move(path));
+                }
+            }
+            CloseHandle(h);
+        }
+        return paths;
     }
 
     /// Stops the launcher, plasmashell, tray and global-shortcut host. Apps opened from Plasma stay open, and so do
@@ -335,8 +419,19 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     logf("session start (%s mode), hotkey %s, launcher %s", hide ? "hide" : "companion", hotkey ? "Ctrl+Alt+Shift+E" : "UNAVAILABLE",
          narrow(launcher).c_str());
 
+    // Windows ends programs from the highest level (normal programs: 0x280) to the lowest (Explorer). Being among the last
+    // means that a program with unsaved work can cancel the shutdown before we do anything, and that Explorer still
+    // runs when we restore its taskbar.
+    SetProcessShutdownParameters(0x100, 0);
+    const HWND endSessionWindow = createEndSessionWindow();
+    if (!endSessionWindow) {
+        logf("no end-of-session window (%lu): the taskbar will not be restored at sign-out", GetLastError());
+    }
+
     kfenetre::explorer::TaskbarHider hider;
     const std::wstring stateFile = state + L"\\taskbar-state.txt"; // lets kfenetre-ctl restore the right AppBar state
+    g_endSession.hider = &hider;
+    g_endSession.stateFile = stateFile;
     // The file is still there when an earlier session was killed, or the PC lost power, while the taskbars were
     // hidden. Auto-hide is then still switched on, so the state in the file is the user's own and the current
     // state is not.
@@ -368,6 +463,31 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     const char *reason = "shell exited";
     bool emergency = false; // hotkey, restore flag, crash loop: show Explorer's taskbar no matter what
 
+    /// Handles messages, the hotkey and the restore flag; sets `stop` when the session has to end.
+    const auto handleRequests = [&]() {
+        MSG m;
+        while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) {
+            if (m.message == WM_HOTKEY && m.wParam == kHotkeyId) {
+                logf("recovery hotkey pressed");
+                reason = "recovery hotkey";
+                stop = true;
+                emergency = true;
+            }
+            TranslateMessage(&m);
+            DispatchMessageW(&m);
+        }
+        if (restoreRequested(flag)) {
+            logf("restore flag found");
+            reason = "restore flag";
+            stop = true;
+            emergency = true;
+        }
+        if (g_endSession.ended) {
+            reason = "end of the Windows session";
+            stop = true;
+        }
+    };
+
     while (!stop) {
         if (!shell.start(launcher)) {
             reason = "could not start the shell";
@@ -376,40 +496,76 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         }
         const auto startedAt = std::chrono::steady_clock::now();
         DWORD code = 0;
+        bool shellExited = false;
+        bool endingSeen = false;
+        bool checkAfterCancel = false;
+        std::vector<std::string> lasting; // what ran before Windows started to end the session
+        auto nextLook = startedAt + std::chrono::seconds(15);
         for (;;) {
             const DWORD w = MsgWaitForMultipleObjects(1, &shell.process, FALSE, 500, QS_ALLINPUT);
-            MSG m;
-            while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) {
-                if (m.message == WM_HOTKEY && m.wParam == kHotkeyId) {
-                    logf("recovery hotkey pressed");
-                    reason = "recovery hotkey";
-                    stop = true;
-                    emergency = true;
-                }
-                TranslateMessage(&m);
-                DispatchMessageW(&m);
-            }
-            if (restoreRequested(flag)) {
-                logf("restore flag found");
-                reason = "restore flag";
-                stop = true;
-                emergency = true;
-            }
+            handleRequests();
             if (stop) {
                 break;
             }
             if (w == WAIT_OBJECT_0) {
                 GetExitCodeProcess(shell.process, &code);
+                shellExited = true;
                 break;
             }
             hider.tick(); // also hides the taskbar of a screen that was added meanwhile
             if (hide && !stateSaved && hider.stateKnown()) {
                 stateSaved = writeTaskbarState(stateFile, hider.originalState()); // Explorer started after us
             }
+
+            // A shutdown that is cancelled halfway may have ended a part of Plasma, such as D-Bus or the tray.
+            const auto now = std::chrono::steady_clock::now();
+            if (windowsSessionEnding()) {
+                endingSeen = true;
+            } else if (endingSeen || g_endSession.cancelled) {
+                logf("the session goes on");
+                endingSeen = false;
+                g_endSession.cancelled = false;
+                nextLook = now + std::chrono::seconds(3); // processes that were ending are gone by then
+                if (!lasting.empty()) {
+                    checkAfterCancel = true;
+                }
+            } else if (now >= nextLook) {
+                nextLook = now + std::chrono::seconds(10);
+                std::vector<std::string> running = shell.lastingProcesses();
+                if (checkAfterCancel && kfenetre::lostProcess(lasting, running)) {
+                    logf("the cancelled shutdown ended a part of Plasma");
+                    break;
+                }
+                checkAfterCancel = false;
+                lasting = std::move(running);
+            }
+        }
+        // Windows may end the launcher before it tells us that the session ends: wait a moment before calling it a crash.
+        const auto graceEnd = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+        while (code != 0 && !stop && !windowsSessionEnding() && std::chrono::steady_clock::now() < graceEnd) {
+            MsgWaitForMultipleObjects(0, nullptr, FALSE, 200, QS_ALLINPUT);
+            handleRequests();
         }
         if (stop) {
             shell.stopShell();
             break;
+        }
+        if (!shellExited || windowsSessionEnding() || endingSeen || g_endSession.cancelled) {
+            // Not a crash. Wait until Windows ends us, or start Plasma again if the shutdown is cancelled.
+            if (shellExited) {
+                logf("Plasma ended with the Windows session");
+            }
+            while (!stop && windowsSessionEnding()) {
+                MsgWaitForMultipleObjects(0, nullptr, FALSE, 500, QS_ALLINPUT);
+                handleRequests();
+            }
+            g_endSession.cancelled = false;
+            shell.stopShell();
+            if (stop) {
+                break;
+            }
+            logf("starting Plasma again after a cancelled shutdown");
+            continue;
         }
         shell.stopShell(); // clean up tray / global-shortcut host left behind by the launcher
         const auto upMs = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - startedAt).count();
@@ -426,10 +582,16 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             break;
         }
         logf("restarting the shell after a crash");
-        Sleep(1000);
     }
 
     logf("ending session: %s", reason);
+    if (g_endSession.ended) {
+        // Already restored. Do not start Explorer or wait for anything: Windows is ending every program.
+        if (g_log) {
+            std::fclose(g_log);
+        }
+        return 0;
+    }
     const bool userStateKnown = hider.stateKnown();
     const unsigned userState = hider.originalState();
     const bool explorerWasRunning = kfenetre::explorer::explorerRunning();

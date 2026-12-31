@@ -29,12 +29,31 @@ bool isOneOf(const std::string &name, std::initializer_list<const char *> names)
 }
 } // namespace
 
+bool isLastingProcess(const std::string &path)
+{
+    const std::string p = normalized(path);
+    return isOneOf(p.substr(p.find_last_of('\\') + 1),
+                   {"plasmashell.exe", "kfenetre-tray.exe", "kfenetre-globalaccel.exe", "kfenetre-mprisbridge.exe", "dbus-daemon.exe", "kactivitymanagerd.exe"});
+}
+
+bool lostProcess(std::vector<std::string> before, std::vector<std::string> now)
+{
+    for (std::vector<std::string> *list : {&before, &now}) {
+        for (std::string &path : *list) {
+            path = normalized(path);
+        }
+        std::sort(list->begin(), list->end());
+    }
+    return !std::includes(now.begin(), now.end(), before.begin(), before.end());
+}
+
 SessionProcess classifySessionProcess(const std::string &path, const std::string &runtimeBin)
 {
     const std::string p = normalized(path);
     std::string dir = normalized(runtimeBin);
     const std::string name = p.substr(p.find_last_of('\\') + 1); // npos + 1 == 0: the whole string
-    if (isOneOf(name, {"plasmashell.exe", "krunner.exe", "kfenetre-tray.exe", "kfenetre-globalaccel.exe", "kfenetre-mprisbridge.exe", "kfenetre-toastmirror.exe", "kfenetre-appsync.exe"})) {
+    if (isOneOf(name, {"plasmashell.exe", "krunner.exe", "kfenetre-tray.exe", "kfenetre-globalaccel.exe", "kfenetre-mprisbridge.exe", "kfenetre-toastmirror.exe", "kfenetre-appsync.exe",
+                       "ksmserver-logout-greeter.exe"})) {
         return SessionProcess::Shell;
     }
     while (!dir.empty() && dir.back() == '\\') {

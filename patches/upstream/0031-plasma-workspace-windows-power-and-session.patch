@@ -1,0 +1,1124 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: sleep, hibernate, switch user and the logout screen on Windows
+
+Completes the Windows backend of SessionManagement.
+- Sleep and hibernate appear only when the PC supports them. PCs with Modern
+  Standby (S0) have no S3 and cannot use SetSuspendState() to sleep: they sleep
+  when the screen is turned off. Everything runs outside the GUI thread.
+- Switch user leaves the session running and shows the sign-in screen of
+  Windows. The lock screen also stays the one of Windows.
+- Log out, restart and shut down first show Plasma's own logout screen, unless
+  the user turned the confirmation off (ksmserverrc, confirmLogout). When that
+  screen cannot be shown, a plain dialog asks instead.
+- Nothing is forced: a program with unsaved work can stop a shutdown, and
+  Windows refuses it while other people are signed in.
+- The logout screen (ksmserver-logout-greeter) builds without X11, LayerShellQt
+  and logind, and is started directly instead of through D-Bus.
+- KRunner finds "shutdown", "restart", "lock" and so on (sessions runner).
+- The clock is right within five seconds after waking up or after a change of
+  the system time.
+- plasmashell ends after normal programs when Windows shuts down.
+
+The call that puts Modern Standby PCs to sleep was found in Open-Shell (MIT,
+https://github.com/Open-Shell/Open-Shell-Menu). No code was copied.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index eb0adc9..cf169f7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -436,6 +436,8 @@ if(WIN32)
+     add_subdirectory(applets/calendar)
+     add_subdirectory(applets/icon)
+     add_subdirectory(applets/lock_logout)
++    add_subdirectory(logout-greeter)
++    add_subdirectory(runners/sessions)
+     add_subdirectory(applets/notifications)
+     add_subdirectory(applets/mediacontroller)
+     # KFenetre: clipboard history. klipper is a static library here, used only by its QML module.
+diff --git a/applets/lock_logout/data.js b/applets/lock_logout/data.js
+index deac64a..bea3b6e 100644
+--- a/applets/lock_logout/data.js
++++ b/applets/lock_logout/data.js
+@@ -56,17 +56,10 @@ var data = [{
+     requires: "Hibernate"
+ }]
+ 
+-// Windows: there is no Plasma logout screen, and SessionManagement::requestLogoutPrompt() signs out at once.
+-// Present that entry as what it does and drop the duplicate. "Switch user" has no backend either: bind it
+-// to canSwitchUser so that it is hidden.
++// Windows: hide "Switch user" when Windows does not offer it.
+ if (Qt.platform.os === "windows") {
+-    data = data.filter(item => item.configKey !== "requestLogout");
+     for (const item of data) {
+-        if (item.configKey === "requestLogoutScreen") {
+-            item.operation = "requestLogout";
+-            item.tooltip_mainText = i18n("Log out");
+-            item.tooltip_subText = i18n("End the session");
+-        } else if (item.configKey === "switchUser") {
++        if (item.configKey === "switchUser") {
+             item.requires = "SwitchUser";
+         }
+     }
+diff --git a/applets/lock_logout/main.qml b/applets/lock_logout/main.qml
+index aab9e24..d6f8a4f 100644
+--- a/applets/lock_logout/main.qml
++++ b/applets/lock_logout/main.qml
+@@ -155,7 +155,7 @@ PlasmoidItem {
+             delegate: LockLogoutDelegate {
+                 id: iconDelegate
+ 
+-                // Windows: an action without a backend (sleep, hibernate, switch user) stays hidden even when it is enabled in the configuration
++                // Windows: an action this PC does not offer (sleep, hibernate, switch user) stays hidden even when it is enabled in the configuration
+                 visible: Plasmoid.configuration["show_" + configKey]
+                     && (Qt.platform.os === "windows" ? session["can" + requires] === true : (requires !== ""|| session["can" + requires]))
+                 width: items.itemWidth
+diff --git a/components/CMakeLists.txt b/components/CMakeLists.txt
+index 84963c4..3775d59 100644
+--- a/components/CMakeLists.txt
++++ b/components/CMakeLists.txt
+@@ -7,6 +7,7 @@ if(WIN32)
+     add_subdirectory(keyboardlayout)
+     add_subdirectory(dbus)
+     add_subdirectory(shellprivate)
++    add_subdirectory(sessionsprivate) # for the logout screen
+     add_subdirectory(lookandfeelqml)
+     add_subdirectory(trianglemousefilter)
+     add_subdirectory(calendar)
+diff --git a/components/sessionsprivate/CMakeLists.txt b/components/sessionsprivate/CMakeLists.txt
+index dec965b..95f67f1 100644
+--- a/components/sessionsprivate/CMakeLists.txt
++++ b/components/sessionsprivate/CMakeLists.txt
+@@ -1,3 +1,9 @@
++if(WIN32)
++    set(sessionsprivateplugin_SRCS
++        sessionsmodel_win.cpp sessionsmodel_win.h
++        types.h
++    )
++else()
+ set(sessionsprivateplugin_SRCS
+     sessionsmodel.cpp sessionsmodel.h
+     types.h
+@@ -6,6 +12,7 @@ set(sessionsprivateplugin_SRCS
+ qt_add_dbus_interface(sessionsprivateplugin_SRCS ${SCREENSAVER_DBUS_INTERFACE} screensaver_interface)
+ 
+ kconfig_add_kcfg_files(sessionsprivateplugin_SRCS kscreensaversettings.kcfgc)
++endif()
+ 
+ ecm_add_qml_module(sessionsprivateplugin
+     URI "org.kde.plasma.private.sessions"
+@@ -28,5 +35,8 @@ target_link_libraries(sessionsprivateplugin PRIVATE
+     KF6::I18n
+     PW::KWorkspace
+ )
++if(WIN32)
++    target_link_libraries(sessionsprivateplugin PRIVATE wtsapi32)
++endif()
+ 
+ ecm_finalize_qml_module(sessionsprivateplugin)
+diff --git a/components/sessionsprivate/sessionsmodel_win.cpp b/components/sessionsprivate/sessionsmodel_win.cpp
+new file mode 100644
+index 0000000..ba3185d
+--- /dev/null
++++ b/components/sessionsprivate/sessionsmodel_win.cpp
+@@ -0,0 +1,114 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: MIT
++*/
++
++#include "sessionsmodel_win.h"
++
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++
++#include <wtsapi32.h>
++
++SessionsModel::SessionsModel(QObject *parent)
++    : QAbstractListModel(parent)
++{
++    reload();
++}
++
++bool SessionsModel::canSwitchUser() const
++{
++    return false;
++}
++
++bool SessionsModel::canStartNewSession() const
++{
++    return false;
++}
++
++bool SessionsModel::includeOwnSession() const
++{
++    return m_includeOwnSession;
++}
++
++void SessionsModel::setIncludeOwnSession(bool includeOwnSession)
++{
++    if (m_includeOwnSession == includeOwnSession) {
++        return;
++    }
++    m_includeOwnSession = includeOwnSession;
++    reload();
++    Q_EMIT includeOwnSessionChanged();
++}
++
++void SessionsModel::reload()
++{
++    QList<QString> users;
++    DWORD ownSession = 0;
++    ProcessIdToSessionId(GetCurrentProcessId(), &ownSession);
++
++    WTS_SESSION_INFOW *sessions = nullptr;
++    DWORD count = 0;
++    if (WTSEnumerateSessionsW(WTS_CURRENT_SERVER_HANDLE, 0, 1, &sessions, &count)) {
++        for (DWORD i = 0; i < count; ++i) {
++            if (!m_includeOwnSession && sessions[i].SessionId == ownSession) {
++                continue;
++            }
++            // Services and the sign-in screen have a session too, but no user.
++            LPWSTR name = nullptr;
++            DWORD bytes = 0;
++            if (WTSQuerySessionInformationW(WTS_CURRENT_SERVER_HANDLE, sessions[i].SessionId, WTSUserName, &name, &bytes)) {
++                const QString user = QString::fromWCharArray(name);
++                WTSFreeMemory(name);
++                if (!user.isEmpty()) {
++                    users.append(user);
++                }
++            }
++        }
++        WTSFreeMemory(sessions);
++    }
++
++    const bool changed = users.count() != m_users.count();
++    beginResetModel();
++    m_users = users;
++    endResetModel();
++    if (changed) {
++        Q_EMIT countChanged();
++    }
++}
++
++QVariant SessionsModel::data(const QModelIndex &index, int role) const
++{
++    if (!index.isValid() || index.row() >= m_users.count()) {
++        return {};
++    }
++    switch (role) {
++    case Qt::DisplayRole:
++    case NameRole:
++    case RealNameRole:
++        return m_users.at(index.row());
++    default:
++        return {};
++    }
++}
++
++int SessionsModel::rowCount(const QModelIndex &parent) const
++{
++    return parent.isValid() ? 0 : int(m_users.count());
++}
++
++QHash<int, QByteArray> SessionsModel::roleNames() const
++{
++    return {
++        {NameRole, QByteArrayLiteral("name")},
++        {RealNameRole, QByteArrayLiteral("realName")},
++    };
++}
++
++#include "moc_sessionsmodel_win.cpp"
+diff --git a/components/sessionsprivate/sessionsmodel_win.h b/components/sessionsprivate/sessionsmodel_win.h
+new file mode 100644
+index 0000000..b93b445
+--- /dev/null
++++ b/components/sessionsprivate/sessionsmodel_win.h
+@@ -0,0 +1,58 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: MIT
++*/
++
++#pragma once
++
++#include <QAbstractListModel>
++#include <QList>
++#include <QString>
++#include <qqmlregistration.h>
++
++// Windows version of SessionsModel: lists the people who are signed in, so that the logout screen can warn about them.
++// Windows has no way to switch to a given session without its password, so switching is left to its own sign-in screen
++// (SessionManagement::switchUser()).
++class SessionsModel : public QAbstractListModel
++{
++    Q_OBJECT
++    QML_ELEMENT
++
++    Q_PROPERTY(bool canSwitchUser READ canSwitchUser CONSTANT)
++    Q_PROPERTY(bool canStartNewSession READ canStartNewSession CONSTANT)
++    // Accepted for compatibility: every session listed here has a user.
++    Q_PROPERTY(bool includeUnusedSessions MEMBER m_includeUnusedSessions NOTIFY includeUnusedSessionsChanged)
++    Q_PROPERTY(bool includeOwnSession READ includeOwnSession WRITE setIncludeOwnSession NOTIFY includeOwnSessionChanged)
++    Q_PROPERTY(int count READ rowCount NOTIFY countChanged)
++
++public:
++    explicit SessionsModel(QObject *parent = nullptr);
++
++    enum UserRoles {
++        NameRole = Qt::UserRole + 1,
++        RealNameRole,
++    };
++    Q_ENUM(UserRoles)
++
++    bool canSwitchUser() const;
++    bool canStartNewSession() const;
++    bool includeOwnSession() const;
++    void setIncludeOwnSession(bool includeOwnSession);
++
++    Q_INVOKABLE void reload();
++
++    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
++    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
++    QHash<int, QByteArray> roleNames() const override;
++
++Q_SIGNALS:
++    void countChanged();
++    void includeUnusedSessionsChanged();
++    void includeOwnSessionChanged();
++
++private:
++    QList<QString> m_users;
++    bool m_includeUnusedSessions = true;
++    bool m_includeOwnSession = false;
++};
+diff --git a/libclock/alignedtimer.cpp b/libclock/alignedtimer.cpp
+index a5c9f87..258fcf7 100644
+--- a/libclock/alignedtimer.cpp
++++ b/libclock/alignedtimer.cpp
+@@ -57,7 +57,8 @@ std::shared_ptr<AlignedTimer> AlignedTimer::getSecondTimer()
+ 
+ #ifdef Q_OS_WIN
+ // Windows: no timerfd. A single-shot QTimer is re-armed to the next wall-clock boundary after each
+-// timeout, which also recovers from system clock changes.
++// timeout. Such a timer does not count the time the PC sleeps and does not see changes of the clock: wait
++// a few seconds at most and look at the clock, so that the time is right soon after waking up.
+ AlignedTimer::AlignedTimer(std::chrono::seconds interval)
+     : m_interval(interval)
+ {
+@@ -65,8 +66,12 @@ AlignedTimer::AlignedTimer(std::chrono::seconds interval)
+     m_timer->setSingleShot(true);
+     m_timer->setTimerType(Qt::PreciseTimer);
+     connect(m_timer, &QTimer::timeout, this, [this]() {
+-        Q_EMIT timeout();
++        const qint64 period = QDateTime::currentMSecsSinceEpoch() / (qint64(m_interval.count()) * 1000);
++        const bool changed = period != m_period;
+         initTimer();
++        if (changed) {
++            Q_EMIT timeout();
++        }
+     });
+     initTimer();
+ }
+@@ -81,7 +86,8 @@ void AlignedTimer::initTimer()
+     if (wait <= 0) {
+         wait = intervalMs;
+     }
+-    m_timer->start(int(wait));
++    m_period = now / intervalMs;
++    m_timer->start(int(qMin<qint64>(wait, 5000)));
+ }
+ #else
+ AlignedTimer::AlignedTimer(std::chrono::seconds interval)
+diff --git a/libclock/alignedtimer.h b/libclock/alignedtimer.h
+index 90c6553..382bfcc 100644
+--- a/libclock/alignedtimer.h
++++ b/libclock/alignedtimer.h
+@@ -29,6 +29,9 @@ private:
+     std::chrono::seconds m_interval;
+ #if defined(Q_OS_OPENBSD) || defined(Q_OS_WIN)
+      QTimer *m_timer = nullptr;
++#ifdef Q_OS_WIN
++     qint64 m_period = 0; // minutes or seconds since 1970 when the timer was last started
++#endif
+ #else
+      int m_timerFd = -1;
+ #endif
+diff --git a/libkworkspace/CMakeLists.txt b/libkworkspace/CMakeLists.txt
+index d4d5f75..2abe3d1 100644
+--- a/libkworkspace/CMakeLists.txt
++++ b/libkworkspace/CMakeLists.txt
+@@ -73,7 +73,7 @@ if(NOT WIN32)
+     target_link_libraries(kworkspace PRIVATE Qt::WaylandClient)
+ endif()
+ if(WIN32)
+-    target_link_libraries(kworkspace PRIVATE Qt::Gui)
++    target_link_libraries(kworkspace PRIVATE Qt::Gui powrprof wtsapi32)
+ endif()
+ 
+ if(HAVE_X11)
+diff --git a/libkworkspace/windows/sessionmanagement_win.cpp b/libkworkspace/windows/sessionmanagement_win.cpp
+index 582fb48..5081d4b 100644
+--- a/libkworkspace/windows/sessionmanagement_win.cpp
++++ b/libkworkspace/windows/sessionmanagement_win.cpp
+@@ -5,16 +5,92 @@
+ */
+ 
+ // Windows backend for SessionManagement: Win32 calls instead of logind / ksmserver DBus.
++//
++// Everything that may take time runs on its own thread, never on the GUI thread of the shell. Nothing is ever forced:
++// a program with unsaved work can always stop a shutdown, a restart or a log out.
+ 
+ #include "sessionmanagement.h"
+ 
++#include "libkworkspace_debug.h"
++
++#include <KAuthorized>
++#include <KConfigGroup>
++#include <KLocalizedString>
++#include <KSharedConfig>
++
++#include <QCoreApplication>
++#include <QEventLoopLocker>
++#include <QFileInfo>
++#include <QPointer>
++#include <QProcess>
++
++#include <memory>
++#include <thread>
++#include <utility>
++
+ #ifndef WIN32_LEAN_AND_MEAN
+ #define WIN32_LEAN_AND_MEAN
+ #endif
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
+ #include <windows.h>
+ 
++#include <powrprof.h>
++#include <wtsapi32.h>
++
++#ifndef SHUTDOWN_HYBRID // Windows 8 and later
++#define SHUTDOWN_HYBRID 0x00000200
++#endif
++
+ namespace
+ {
++enum class Prompt {
++    LogOut,
++    ShutDown,
++    Restart,
++    All,
++};
++
++// Same variable as on Linux: say what would be done instead of doing it.
++bool testMode(const char *action)
++{
++    if (!qEnvironmentVariableIntValue("PLASMA_SESSION_GUI_TEST")) {
++        return false;
++    }
++    qCWarning(LIBKWORKSPACE_DEBUG) << "PLASMA_SESSION_GUI_TEST is set, not doing:" << action;
++    return true;
++}
++
++// Shows the text Windows itself has for an error, in the language of Windows.
++void showError(const char *action, DWORD error)
++{
++    qCWarning(LIBKWORKSPACE_DEBUG) << action << "failed, Windows error" << error;
++    wchar_t *text = nullptr;
++    const DWORD length = FormatMessageW(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
++                                        nullptr,
++                                        error,
++                                        0,
++                                        reinterpret_cast<LPWSTR>(&text),
++                                        0,
++                                        nullptr);
++    if (length > 0 && text) {
++        MessageBoxW(nullptr, text, L"Plasma", MB_OK | MB_ICONWARNING | MB_SETFOREGROUND | MB_TOPMOST);
++    }
++    LocalFree(text);
++}
++
++// Runs work on its own thread and keeps the application alive until it is done. The logout screen closes right after
++// it asked for an action.
++template<typename Work>
++void runInBackground(Work work)
++{
++    std::thread([work = std::move(work), locker = std::make_unique<QEventLoopLocker>()]() {
++        work();
++    }).detach();
++}
++
++// Shutting down, restarting and sleeping need this privilege. Users have it, but it is off by default.
+ bool enableShutdownPrivilege()
+ {
+     HANDLE token = nullptr;
+@@ -30,10 +106,197 @@ bool enableShutdownPrivilege()
+     return ok;
+ }
+ 
+-void exitWindows(UINT flags)
++struct PowerSupport {
++    bool classicSleep = false; // S1 to S3
++    bool modernStandby = false; // S0 low power idle: such PCs have no S3
++    bool hibernate = false;
++};
++
++// Asked every time: the user can turn hibernation on or off at any moment. The call only reads values.
++PowerSupport powerSupport()
++{
++    PowerSupport support;
++    SYSTEM_POWER_CAPABILITIES caps{};
++    if (GetPwrCapabilities(&caps)) {
++        support.classicSleep = caps.SystemS1 || caps.SystemS2 || caps.SystemS3;
++        support.modernStandby = caps.AoAc;
++        support.hibernate = caps.SystemS4 && caps.HiberFilePresent && IsPwrHibernateAllowed();
++    }
++    return support;
++}
++
++// The user's choice in Control Panel > Power Options > "Turn on fast startup".
++bool fastStartupEnabled()
++{
++    DWORD value = 0;
++    DWORD size = sizeof(value);
++    return RegGetValueW(HKEY_LOCAL_MACHINE,
++                        L"SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
++                        L"HiberbootEnabled",
++                        RRF_RT_REG_DWORD,
++                        nullptr,
++                        &value,
++                        &size)
++        == ERROR_SUCCESS
++        && value == 1;
++}
++
++// Without SHUTDOWN_FORCE_SELF, Windows asks every program and shows its own screen when one of them objects.
++// Without SHUTDOWN_FORCE_OTHERS, it refuses while other people are signed in, because their programs cannot be asked.
++void shutDownNow(DWORD flags, const char *action)
+ {
+-    enableShutdownPrivilege();
+-    ExitWindowsEx(flags, SHTDN_REASON_MAJOR_OTHER | SHTDN_REASON_FLAG_PLANNED);
++    runInBackground([flags, action]() {
++        if (!enableShutdownPrivilege()) {
++            showError(action, ERROR_PRIVILEGE_NOT_HELD);
++            return;
++        }
++        DWORD allFlags = flags;
++        if ((allFlags & SHUTDOWN_POWEROFF) && fastStartupEnabled()) {
++            allFlags |= SHUTDOWN_HYBRID;
++        }
++        const DWORD error = InitiateShutdownW(nullptr, nullptr, 0, allFlags, SHTDN_REASON_MAJOR_OTHER | SHTDN_REASON_FLAG_PLANNED);
++        if (error != ERROR_SUCCESS && error != ERROR_SHUTDOWN_IN_PROGRESS) {
++            showError(action, error);
++        }
++    });
++}
++
++void doNow(Prompt what)
++{
++    switch (what) {
++    case Prompt::ShutDown:
++        if (!testMode("shutdown")) {
++            shutDownNow(SHUTDOWN_POWEROFF, "shutdown");
++        }
++        break;
++    case Prompt::Restart:
++        if (!testMode("reboot")) {
++            shutDownNow(SHUTDOWN_RESTART, "reboot");
++        }
++        break;
++    case Prompt::LogOut:
++    case Prompt::All:
++        if (!testMode("logout")) {
++            runInBackground([]() {
++                if (!ExitWindowsEx(EWX_LOGOFF, SHTDN_REASON_MAJOR_OTHER | SHTDN_REASON_FLAG_PLANNED)) {
++                    showError("logout", GetLastError());
++                }
++            });
++        }
++        break;
++    }
++}
++
++// Used when Plasma's logout screen cannot be shown. The texts are those of its buttons, which are already translated.
++void askWithMessageBox(Prompt what)
++{
++    static constexpr const char domain[] = "plasma_shell_org.kde.plasma.desktop";
++    QString text;
++    switch (what) {
++    case Prompt::ShutDown:
++        text = i18nd(domain, "&Shut Down Now");
++        break;
++    case Prompt::Restart:
++        text = i18nd(domain, "&Restart Now");
++        break;
++    case Prompt::LogOut:
++    case Prompt::All:
++        text = i18nd(domain, "&Log Out Now");
++        break;
++    }
++    text = KLocalizedString::removeAcceleratorMarker(text);
++    runInBackground([what, text]() {
++        const int answer = MessageBoxW(nullptr,
++                                       reinterpret_cast<const wchar_t *>(text.utf16()),
++                                       L"Plasma",
++                                       MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONQUESTION | MB_SETFOREGROUND | MB_TOPMOST);
++        if (answer == IDOK) {
++            doNow(what);
++        }
++    });
++}
++
++void showLogoutScreen(Prompt what)
++{
++    static QPointer<QProcess> s_running;
++    if (s_running) {
++        return; // it is already on screen
++    }
++
++    const QString program = QCoreApplication::applicationDirPath() + QStringLiteral("/ksmserver-logout-greeter.exe");
++    if (!QFileInfo::exists(program)) {
++        qCWarning(LIBKWORKSPACE_DEBUG) << "Logout screen not found:" << program;
++        askWithMessageBox(what);
++        return;
++    }
++
++    QString prompt;
++    switch (what) {
++    case Prompt::LogOut:
++        prompt = QStringLiteral("logout");
++        break;
++    case Prompt::ShutDown:
++        prompt = QStringLiteral("shutdown");
++        break;
++    case Prompt::Restart:
++        prompt = QStringLiteral("reboot");
++        break;
++    case Prompt::All:
++        prompt = QStringLiteral("all");
++        break;
++    }
++
++    auto *process = new QProcess(QCoreApplication::instance());
++    s_running = process;
++    process->setProcessChannelMode(QProcess::ForwardedChannels);
++    QObject::connect(process, &QProcess::errorOccurred, process, [process, what](QProcess::ProcessError error) {
++        if (error == QProcess::FailedToStart) {
++            qCWarning(LIBKWORKSPACE_DEBUG) << "Logout screen did not start:" << process->errorString();
++            process->deleteLater();
++            askWithMessageBox(what);
++        }
++    });
++    QObject::connect(process, &QProcess::finished, process, [process, what](int exitCode, QProcess::ExitStatus status) {
++        process->deleteLater();
++        if (status != QProcess::NormalExit || exitCode != 0) {
++            qCWarning(LIBKWORKSPACE_DEBUG) << "Logout screen failed, exit code" << exitCode;
++            askWithMessageBox(what);
++        }
++    });
++    process->start(program, {QStringLiteral("--prompt"), prompt});
++    if (const qint64 pid = process->processId()) {
++        // The click or key press gave the focus to this process: let the logout screen take it.
++        AllowSetForegroundWindow(static_cast<DWORD>(pid));
++    }
++}
++
++void request(Prompt what, SessionManagement::ConfirmationMode mode)
++{
++    bool confirm = mode == SessionManagement::ConfirmationMode::ForcePrompt;
++    if (mode == SessionManagement::ConfirmationMode::Default) {
++        KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("ksmserverrc"));
++        config->reparseConfiguration();
++        confirm = config->group(QStringLiteral("General")).readEntry("confirmLogout", true);
++    }
++    if (!confirm) {
++        doNow(what);
++        return;
++    }
++    // KRunner may call from another thread; the process belongs to the main one.
++    QMetaObject::invokeMethod(QCoreApplication::instance(), [what]() {
++        showLogoutScreen(what);
++    });
++}
++
++// PCs with Modern Standby have no S3 and SetSuspendState() cannot put them to sleep. They sleep when the screen is
++// turned off, which is what the Start menu does. Same call as Open-Shell (MIT, https://github.com/Open-Shell/Open-Shell-Menu).
++bool turnScreenOff()
++{
++    using NtPowerInformationFunction = LONG(NTAPI *)(POWER_INFORMATION_LEVEL, PVOID, ULONG, PVOID, ULONG);
++    const HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
++    const auto ntPowerInformation =
++        ntdll ? reinterpret_cast<NtPowerInformationFunction>(reinterpret_cast<void *>(GetProcAddress(ntdll, "NtPowerInformation"))) : nullptr;
++    return ntPowerInformation && ntPowerInformation(ScreenOff, nullptr, 0, nullptr, 0) >= 0;
+ }
+ } // namespace
+ 
+@@ -50,22 +313,24 @@ SessionManagement::State SessionManagement::state() const
+ 
+ bool SessionManagement::canShutdown() const
+ {
+-    return true;
++    return canLogout();
+ }
+ 
+ bool SessionManagement::canReboot() const
+ {
+-    return true;
++    return canLogout();
+ }
+ 
+ bool SessionManagement::canLogout() const
+ {
+-    return true;
++    // both, as on Linux: for old kiosk configurations
++    return KAuthorized::authorizeAction(QStringLiteral("logout")) && KAuthorized::authorize(QStringLiteral("logout"));
+ }
+ 
+ bool SessionManagement::canSuspend() const
+ {
+-    return false; // TODO: SetSuspendState via powrprof
++    const PowerSupport support = powerSupport();
++    return support.classicSleep || support.modernStandby;
+ }
+ 
+ bool SessionManagement::canHybridSuspend() const
+@@ -75,7 +340,7 @@ bool SessionManagement::canHybridSuspend() const
+ 
+ bool SessionManagement::canHibernate() const
+ {
+-    return false;
++    return powerSupport().hibernate;
+ }
+ 
+ bool SessionManagement::canSuspendThenHibernate() const
+@@ -85,12 +350,25 @@ bool SessionManagement::canSuspendThenHibernate() const
+ 
+ bool SessionManagement::canSwitchUser() const
+ {
+-    return false;
++    if (!KAuthorized::authorizeAction(QStringLiteral("start_new_session")) || GetSystemMetrics(SM_REMOTESESSION)) {
++        return false;
++    }
++    // Policy "Hide entry points for Fast User Switching"
++    DWORD hidden = 0;
++    DWORD size = sizeof(hidden);
++    const LSTATUS status = RegGetValueW(HKEY_LOCAL_MACHINE,
++                                        L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
++                                        L"HideFastUserSwitching",
++                                        RRF_RT_REG_DWORD,
++                                        nullptr,
++                                        &hidden,
++                                        &size);
++    return status != ERROR_SUCCESS || hidden == 0;
+ }
+ 
+ bool SessionManagement::canLock() const
+ {
+-    return true;
++    return KAuthorized::authorizeAction(QStringLiteral("lock_screen"));
+ }
+ 
+ bool SessionManagement::canSaveSession() const
+@@ -98,29 +376,55 @@ bool SessionManagement::canSaveSession() const
+     return false;
+ }
+ 
+-void SessionManagement::requestShutdown(ConfirmationMode)
++void SessionManagement::requestShutdown(ConfirmationMode confirmationMode)
+ {
+-    exitWindows(EWX_SHUTDOWN);
++    if (canShutdown()) {
++        request(Prompt::ShutDown, confirmationMode);
++    }
+ }
+ 
+-void SessionManagement::requestReboot(ConfirmationMode)
++void SessionManagement::requestReboot(ConfirmationMode confirmationMode)
+ {
+-    exitWindows(EWX_REBOOT);
++    if (canReboot()) {
++        request(Prompt::Restart, confirmationMode);
++    }
+ }
+ 
+-void SessionManagement::requestLogout(ConfirmationMode)
++void SessionManagement::requestLogout(ConfirmationMode confirmationMode)
+ {
+-    exitWindows(EWX_LOGOFF);
++    if (canLogout()) {
++        request(Prompt::LogOut, confirmationMode);
++    }
+ }
+ 
+ void SessionManagement::requestLogoutPrompt()
+ {
+-    // TODO: show the Plasma logout prompt; until then log out directly.
+-    exitWindows(EWX_LOGOFF);
++    if (canLogout()) {
++        request(Prompt::All, ConfirmationMode::ForcePrompt);
++    }
+ }
+ 
+ void SessionManagement::suspend()
+ {
++    const PowerSupport support = powerSupport();
++    if ((!support.classicSleep && !support.modernStandby) || testMode("suspend")) {
++        return;
++    }
++    runInBackground([support]() {
++        // Releasing the mouse button or the key that chose "Sleep" must not wake the PC again.
++        Sleep(500);
++        if (!support.classicSleep) {
++            if (!turnScreenOff()) {
++                showError("suspend", ERROR_NOT_SUPPORTED);
++            }
++            return;
++        }
++        // Returns after the PC has woken up.
++        enableShutdownPrivilege();
++        if (!SetSuspendState(FALSE, FALSE, FALSE)) {
++            showError("suspend", GetLastError());
++        }
++    });
+ }
+ 
+ void SessionManagement::hybridSuspend()
+@@ -129,6 +433,16 @@ void SessionManagement::hybridSuspend()
+ 
+ void SessionManagement::hibernate()
+ {
++    if (!canHibernate() || testMode("hibernate")) {
++        return;
++    }
++    runInBackground([]() {
++        Sleep(500);
++        enableShutdownPrivilege();
++        if (!SetSuspendState(TRUE, FALSE, FALSE)) {
++            showError("hibernate", GetLastError());
++        }
++    });
+ }
+ 
+ void SessionManagement::suspendThenHibernate()
+@@ -137,11 +451,26 @@ void SessionManagement::suspendThenHibernate()
+ 
+ void SessionManagement::switchUser()
+ {
++    if (!canSwitchUser() || testMode("switchUser")) {
++        return;
++    }
++    // Like the Start menu: the programs keep running and Windows shows its sign-in screen with all accounts.
++    runInBackground([]() {
++        if (!WTSDisconnectSession(WTS_CURRENT_SERVER_HANDLE, WTS_CURRENT_SESSION, FALSE)) {
++            showError("switchUser", GetLastError());
++        }
++    });
+ }
+ 
+ void SessionManagement::lock()
+ {
+-    LockWorkStation();
++    if (!canLock() || testMode("lock")) {
++        return;
++    }
++    // Only sends the request: Windows shows its own lock screen.
++    if (!LockWorkStation()) {
++        qCWarning(LIBKWORKSPACE_DEBUG) << "lock failed, Windows error" << GetLastError();
++    }
+ }
+ 
+ void SessionManagement::saveSession()
+diff --git a/logout-greeter/CMakeLists.txt b/logout-greeter/CMakeLists.txt
+index 91fc8b2..030bfd6 100644
+--- a/logout-greeter/CMakeLists.txt
++++ b/logout-greeter/CMakeLists.txt
+@@ -21,15 +21,27 @@ target_link_libraries(ksmserver-logout-greeter
+     KF6::Package
+     KF6::WindowSystem
+     KF6::ConfigCore
+-    X11::X11
+-    LayerShellQt::Interface
+ )
++if(WIN32)
++    # icon theme and colors from kdeglobals, as in plasmashell (no KDE platform theme on Windows)
++    target_sources(ksmserver-logout-greeter PRIVATE ../shell/windowslook.cpp ../shell/windowslook.h)
++    target_include_directories(ksmserver-logout-greeter PRIVATE ../shell)
++    target_link_libraries(ksmserver-logout-greeter KF6::ColorScheme)
++else()
++    target_link_libraries(ksmserver-logout-greeter X11::X11 LayerShellQt::Interface)
++endif()
+ 
+ if(PACKAGEKIT_OFFLINE_UPDATES)
+     target_link_libraries(ksmserver-logout-greeter PK::packagekitqt6)
+     target_compile_definitions(ksmserver-logout-greeter PRIVATE PACKAGEKIT_OFFLINE_UPDATES)
+ endif()
+ 
++if(WIN32)
++    # libkworkspace starts it from the directory of plasmashell, without D-Bus activation
++    install(TARGETS ksmserver-logout-greeter DESTINATION ${KDE_INSTALL_BINDIR})
++    return()
++endif()
++
+ install(TARGETS ksmserver-logout-greeter DESTINATION ${KDE_INSTALL_LIBEXECDIR})
+ kdbusaddons_generate_dbus_service_file(ksmserver-logout-greeter org.kde.LogoutPrompt ${KDE_INSTALL_FULL_LIBEXECDIR})
+ 
+diff --git a/logout-greeter/greeter.cpp b/logout-greeter/greeter.cpp
+index 5e658ca..c4ce55f 100644
+--- a/logout-greeter/greeter.cpp
++++ b/logout-greeter/greeter.cpp
+@@ -12,12 +12,17 @@
+ #include <PlasmaQuick/PlasmaQuick>
+ #include <QApplication>
+ #include <QDebug>
++#include <QMouseEvent>
++#include <QPointer>
+ #include <QScreen>
++#include <QTimer>
+ 
+ #include <KLocalizedQmlContext>
+ 
+ #include "debug.h"
++#ifndef Q_OS_WIN
+ #include "logoutpromptadaptor.h"
++#endif
+ #include "shutdowndlg.h"
+ 
+ #include <algorithm>
+@@ -30,9 +35,11 @@ Greeter::Greeter(const KPackage::Package &package)
+     , m_package(package)
+     , m_engine(PlasmaQuick::globalEngine())
+ {
++#ifndef Q_OS_WIN
+     new LogoutPromptAdaptor(this);
+     QDBusConnection::sessionBus().registerObject(QStringLiteral("/LogoutPrompt"), this);
+     QDBusConnection::sessionBus().registerService(QStringLiteral("org.kde.LogoutPrompt"));
++#endif
+ 
+     KLocalization::setupLocalizedContext(m_engine.get());
+ }
+@@ -44,6 +51,7 @@ Greeter::~Greeter()
+ 
+ void Greeter::init()
+ {
++#ifndef Q_OS_WIN
+     // If we're already shutting down we don't need another prompt,
+     // just reply to the dbus message and exit
+     if (QDBusConnection::sessionBus().interface()->isServiceRegistered(u"org.kde.Shutdown"_s)) {
+@@ -51,6 +59,7 @@ void Greeter::init()
+         QApplication::quit();
+         return;
+     }
++#endif
+ 
+     if (!m_windowed) {
+         // Quit if we lost focus or failed to gain it after 3 seconds
+@@ -61,7 +70,10 @@ void Greeter::init()
+         });
+         quitTimer->setInterval(3s);
+         quitTimer->setSingleShot(true);
++#ifndef Q_OS_WIN
++        // Windows may refuse to give the focus. The buttons still work with the mouse then.
+         quitTimer->start();
++#endif
+         QObject::connect(qApp, &QGuiApplication::applicationStateChanged, this, [this, quitTimer = QPointer(quitTimer)](Qt::ApplicationState state) {
+             switch (state) {
+             case Qt::ApplicationActive:
+@@ -113,6 +125,14 @@ void Greeter::adoptScreen(QScreen *screen)
+ 
+     w->setGeometry(screen->geometry());
+     w->init(m_package);
++#ifdef Q_OS_WIN
++    if (w->status() != QQuickView::Ready || !w->rootObject()) {
++        // Nothing to show. The exit code makes SessionManagement ask with a plain dialog instead.
++        QTimer::singleShot(0, qApp, [] {
++            QCoreApplication::exit(1);
++        });
++    }
++#endif
+ }
+ 
+ void Greeter::quit()
+diff --git a/logout-greeter/main.cpp b/logout-greeter/main.cpp
+index ebcac96..bd85174 100644
+--- a/logout-greeter/main.cpp
++++ b/logout-greeter/main.cpp
+@@ -20,6 +20,9 @@
+ 
+ #include "debug.h"
+ #include "greeter.h"
++#ifdef Q_OS_WIN
++#include "windowslook.h"
++#endif
+ 
+ #include <sessionmanagement.h>
+ 
+@@ -36,11 +39,13 @@ QString shellPackage()
+     return value.isEmpty() ? defaultValue : value;
+ }
+ 
++#ifndef Q_OS_WIN
+ static bool graphicsDriverIsBroken()
+ {
+     QOpenGLContext context;
+     return !context.create();
+ }
++#endif
+ 
+ int main(int argc, char *argv[])
+ {
+@@ -51,22 +56,38 @@ int main(int argc, char *argv[])
+     QSurfaceFormat::setDefaultFormat(format);
+ 
+     QQuickWindow::setDefaultAlphaBuffer(true);
++#ifdef Q_OS_WIN
++    // Qt Quick uses Direct3D here, which always has a software fallback: OpenGL says nothing about it.
++    QApplication app(argc, argv);
++    WindowsLook::apply();
++#else
+     QGuiApplication app(argc, argv);
+ 
+     if (graphicsDriverIsBroken()) {
+         qCWarning(LOGOUT_GREETER) << "Graphics driver is broken, falling back to software rendering";
+         QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
+     }
++#endif
+ 
+     bool windowed = false;
++#ifdef Q_OS_WIN
++    QString prompt;
++#endif
+     KConfigGroup cg(KSharedConfig::openConfig(QStringLiteral("kdeglobals")), u"KDE"_s);
+     {
+         QCommandLineParser parser;
+         QCommandLineOption testingOption(u"windowed"_s, u"have the dialog show, windowed, regardless of the session state"_s);
+         parser.addOption(testingOption);
++#ifdef Q_OS_WIN
++        QCommandLineOption promptOption(u"prompt"_s, u"what to ask: logout, shutdown, reboot or all"_s, u"action"_s);
++        parser.addOption(promptOption);
++#endif
+         parser.addHelpOption();
+         parser.process(app);
+         windowed = parser.isSet(testingOption);
++#ifdef Q_OS_WIN
++        prompt = parser.value(promptOption);
++#endif
+     }
+ 
+     // because we export stuff as horrific contextProperties we need to know "maysd" may shutdown, at the time of initial creation and can't update
+@@ -93,6 +114,18 @@ int main(int argc, char *argv[])
+     if (windowed) {
+         greeter.enableWindowed();
+     }
++#ifdef Q_OS_WIN
++    // Started for one question by SessionManagement, instead of being called over D-Bus.
++    else if (prompt == "logout"_L1) {
++        greeter.promptLogout();
++    } else if (prompt == "shutdown"_L1) {
++        greeter.promptShutDown();
++    } else if (prompt == "reboot"_L1) {
++        greeter.promptReboot();
++    } else {
++        greeter.promptAll();
++    }
++#endif
+ 
+     return app.exec();
+ }
+diff --git a/logout-greeter/shutdowndlg.cpp b/logout-greeter/shutdowndlg.cpp
+index 4d6e7cc..48f47a7 100644
+--- a/logout-greeter/shutdowndlg.cpp
++++ b/logout-greeter/shutdowndlg.cpp
+@@ -32,7 +32,9 @@
+ #include <KUser>
+ #include <KWindowEffects>
+ #include <KWindowSystem>
++#ifndef Q_OS_WIN
+ #include <LayerShellQt/Window>
++#endif
+ 
+ #include <Plasma/Plasma>
+ 
+@@ -73,6 +75,12 @@ KSMShutdownDlg::KSMShutdownDlg(QQmlEngine *engine, KWorkSpace::ShutdownType sdty
+     setColor(QColor(Qt::transparent));
+     setScreen(screen);
+ 
++#ifdef Q_OS_WIN
++    if (!m_windowed) {
++        // before the window exists: above the panels and not in the task manager
++        setFlags(Qt::Tool | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
++    }
++#else
+     if (KWindowSystem::isPlatformWayland() && !m_windowed) {
+         if (auto w = LayerShellQt::Window::get(this)) {
+             w->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityExclusive);
+@@ -81,6 +89,7 @@ KSMShutdownDlg::KSMShutdownDlg(QQmlEngine *engine, KWorkSpace::ShutdownType sdty
+             w->setScreen(screen);
+         }
+     }
++#endif
+ 
+     setResizeMode(QQuickView::SizeRootObjectToView);
+ 
+@@ -111,6 +120,7 @@ KSMShutdownDlg::KSMShutdownDlg(QQmlEngine *engine, KWorkSpace::ShutdownType sdty
+     context->setContextProperty(u"rebootToBootLoaderMenu"_s, false);
+     context->setContextProperty(u"rebootToBootLoaderEntry"_s, u""_s);
+ 
++#ifndef Q_OS_WIN // logind
+     {
+         QDBusMessage message = QDBusMessage::createMethodCall(s_login1Service, s_login1Path, s_dbusPropertiesInterface, QStringLiteral("Get"));
+         message.setArguments({s_login1ManagerInterface, s_login1RebootToFirmwareSetup});
+@@ -194,6 +204,7 @@ KSMShutdownDlg::KSMShutdownDlg(QQmlEngine *engine, KWorkSpace::ShutdownType sdty
+             bootctl->start(u"bootctl"_s, bootctlArgs);
+         });
+     }
++#endif
+ 
+     context->setContextProperty(u"softwareUpdatePending"_s, updateTriggered() || upgradeTriggered());
+ 
+diff --git a/runners/sessions/CMakeLists.txt b/runners/sessions/CMakeLists.txt
+index 23ee4e2..0079703 100644
+--- a/runners/sessions/CMakeLists.txt
++++ b/runners/sessions/CMakeLists.txt
+@@ -6,7 +6,9 @@ set(krunner_sessions_SRCS
+     sessionrunner.cpp sessionrunner.h
+ )
+ 
+-qt_add_dbus_interface(krunner_sessions_SRCS ${SCREENSAVER_DBUS_INTERFACE} screensaver_interface)
++if(NOT WIN32)
++    qt_add_dbus_interface(krunner_sessions_SRCS ${SCREENSAVER_DBUS_INTERFACE} screensaver_interface)
++endif()
+ 
+ kcoreaddons_add_plugin(krunner_sessions SOURCES ${krunner_sessions_SRCS} INSTALL_NAMESPACE "kf6/krunner")
+ target_link_libraries(krunner_sessions Qt::DBus KF6::Runner KF6::I18n PW::KWorkspace)
+diff --git a/shell/main.cpp b/shell/main.cpp
+index f2dc97f..3bbe06a 100644
+--- a/shell/main.cpp
++++ b/shell/main.cpp
+@@ -12,6 +12,9 @@
+ #include "softwarerendernotifier.h"
+ #ifdef Q_OS_WIN
+ #include "windowslook.h"
++
++// from windows.h, whose macros are not wanted here
++extern "C" __declspec(dllimport) int __stdcall SetProcessShutdownParameters(unsigned long level, unsigned long flags);
+ #endif
+ #ifdef WITH_KUSERFEEDBACKCORE
+ #include "userfeedback.h"
+@@ -138,6 +141,8 @@ int main(int argc, char *argv[])
+ #ifdef Q_OS_WIN
+     // No KDE QPA platform theme on Windows: apply the icon theme and the colors here, and follow System Settings.
+     WindowsLook::apply();
++    // When Windows shuts down, end after the other programs (0x280): one of them may still cancel it.
++    SetProcessShutdownParameters(0x110, 0);
+     new WindowsLook(&app);
+ #endif
+ 

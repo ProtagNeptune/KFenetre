@@ -49,7 +49,7 @@ $binFiles = @{}
 Get-ChildItem $bin -File | ForEach-Object { $binFiles[$_.Name.ToLowerInvariant()] = $_.FullName }
 
 # roots: runtime executables plus every plugin / QML module DLL
-$exeRoots = '^(plasmashell|dolphin|systemsettings|kfenetre-.*|dbus-.*|kioworker|kioexec|kiod6|kded6|kbuildsycoca6|kcmshell6|kquitapp6|kreadconfig6|kwriteconfig6|kpackagetool6|kglobalacceld|kactivitymanagerd|kmimetypefinder6|update-mime-database|qdbus|kdialog|kstart|ksvgtopng6|krunner|kdeinit.*|kf6-.*|kconf_update.*|plasma-apply-.*|plasma-changeicons|kcolorschemeeditor)\.exe$'
+$exeRoots = '^(plasmashell|dolphin|systemsettings|kfenetre-.*|dbus-.*|kioworker|kioexec|kiod6|kded6|kbuildsycoca6|kcmshell6|kquitapp6|kreadconfig6|kwriteconfig6|kpackagetool6|kglobalacceld|kactivitymanagerd|kmimetypefinder6|update-mime-database|qdbus|kdialog|kstart|ksvgtopng6|krunner|kdeinit.*|kf6-.*|kconf_update.*|plasma-apply-.*|plasma-changeicons|ksmserver-logout-greeter|kcolorschemeeditor)\.exe$'
 $roots = @()
 $roots += Get-ChildItem $bin -File -Filter *.exe | Where-Object { $_.Name -match $exeRoots } | ForEach-Object FullName
 foreach ($d in "plugins", "qml") {

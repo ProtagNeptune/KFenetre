@@ -2,6 +2,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 namespace kfenetre
 {
@@ -20,5 +21,11 @@ enum class SessionProcess {
 /// stop them even if Windows reports their directory in another form (junction, short name). The directory only
 /// separates KDE services and apps from other programs.
 SessionProcess classifySessionProcess(const std::string &path, const std::string &runtimeBin);
+
+/// The processes that run as long as Plasma does, unlike KRunner or the KIO workers, which come and go.
+bool isLastingProcess(const std::string &path);
+
+/// True if a process of `before` is missing from `now` (paths; the same path may appear several times).
+bool lostProcess(std::vector<std::string> before, std::vector<std::string> now);
 
 } // namespace kfenetre

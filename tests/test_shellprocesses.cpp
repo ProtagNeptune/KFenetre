@@ -17,6 +17,7 @@ int main()
     CHECK(kind("kfenetre-globalaccel.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-mprisbridge.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-toastmirror.exe") == SessionProcess::Shell);
+    CHECK(kind("ksmserver-logout-greeter.exe") == SessionProcess::Shell);
 
     // Shared services only stop when no KDE app needs them.
     CHECK(kind("dbus-daemon.exe") == SessionProcess::Support);
@@ -42,5 +43,17 @@ int main()
     CHECK(classifySessionProcess("", bin) == SessionProcess::OtherApp);
     CHECK(classifySessionProcess("dolphin.exe", "") == SessionProcess::OtherApp);
     CHECK(classifySessionProcess(bin, bin) == SessionProcess::OtherApp);
+
+    // A cancelled shutdown may have ended a part of Plasma.
+    CHECK(isLastingProcess(bin + "\\PlasmaShell.exe"));
+    CHECK(isLastingProcess(bin + "\\dbus-daemon.exe"));
+    CHECK(!isLastingProcess(bin + "\\krunner.exe"));
+    CHECK(!isLastingProcess(bin + "\\dolphin.exe"));
+    CHECK(!isLastingProcess(""));
+    CHECK(!lostProcess({}, {}));
+    CHECK(!lostProcess({}, {"a.exe"}));
+    CHECK(!lostProcess({"b.exe", "A.exe"}, {"a.exe", "c.exe", "B.exe"}));
+    CHECK(lostProcess({"a.exe", "b.exe"}, {"a.exe"}));
+    CHECK(lostProcess({"tray.exe", "tray.exe"}, {"tray.exe"}));
     return kfResult();
 }
