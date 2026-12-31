@@ -1451,3 +1451,27 @@ msgstr "正在為啟動器尋找已安裝的應用程式…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "正在停止 KFenetre…"
+
+# source: AI 7f8e5b3e
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "下載並安裝 UniGetUI（應用程式商店）"
+
+# source: AI ba8de5b3
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "正在下載 UniGetUI…"
+
+# source: AI efb06f3a
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "正在安裝 UniGetUI…"
+
+# source: AI 79957ea5
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "無法安裝 UniGetUI。KFenetre 將在沒有它的情況下繼續安裝。"

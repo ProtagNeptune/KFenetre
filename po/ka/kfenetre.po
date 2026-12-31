@@ -1451,3 +1451,27 @@ msgstr "დაყენებული აპლიკაციების ძ�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre-ს გაჩერება…"
+
+# source: AI 5b5cdb7c
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI-ის გადმოწერა და დაყენება (აპების მაღაზია)"
+
+# source: AI 8feae4c7
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "მიმდინარეობს UniGetUI-ის გადმოწერა…"
+
+# source: AI 48582e69
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "მიმდინარეობს UniGetUI-ის დაყენება…"
+
+# source: AI 7090790c
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI-ის დაყენება ვერ მოხერხდა. KFenetre-ის დაყენება მის გარეშე გრძელდება."

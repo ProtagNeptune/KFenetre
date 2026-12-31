@@ -18,7 +18,7 @@ PrivilegesRequired=lowest
 ArchitecturesInstallIn64BitMode=x64compatible
 Compression=lzma2/max
 SolidCompression=yes
-OutputBaseFilename=KFenetre-{#Version}-setup
+OutputBaseFilename=KFenetre-v{#Version}-Installer
 OutputDir=.
 SetupIconFile=..\assets\kfenetre.ico
 UninstallDisplayIcon={app}\runtime\bin\kfenetre-session.exe
@@ -35,6 +35,8 @@ ShowLanguageDialog=auto
 Name: "hidden"; Description: "{cm:HiddenMode}"; Flags: exclusive; Check: FirstInstall
 Name: "hybrid"; Description: "{cm:HybridMode}"; Flags: exclusive unchecked; Check: FirstInstall
 Name: "autostart"; Description: "{cm:StartAtSignIn}"; Flags: unchecked; Check: FirstInstall
+; The app store of the panel. Never in this package: the installer of its makers is downloaded, only if the user wants it.
+Name: "unigetui"; Description: "{cm:GetUniGetUI}"; Flags: unchecked; Check: OfferUniGetUI
 
 [INI]
 Filename: "{localappdata}\kfenetre\session.ini"; Section: "Session"; Key: "Mode"; String: "hidden"; Tasks: hidden
@@ -90,7 +92,13 @@ Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Fil
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On"; Flags: runhidden; Tasks: autostart
 
 [Code]
+const
+  UniGetUIDownloads = 'https://github.com/Devolutions/UniGetUI/releases/latest/download/';
+  UniGetUIUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{889610CC-4337-4BDB-AC3B-4F21806C0BDE}_is1';
+
 var
+  DownloadPage: TDownloadWizardPage;
+  InstallPage: TOutputMarqueeProgressWizardPage;
   FirstInstallKnown, FirstInstallValue: Boolean;
   PreviousStartShortcut, PreviousOptionsShortcut, PreviousRestoreShortcut: String;
 
@@ -103,6 +111,98 @@ begin
     FirstInstallKnown := True;
   end;
   Result := FirstInstallValue;
+end;
+
+function OfferUniGetUI: Boolean;
+begin
+  Result := FirstInstall and not RegKeyExists(HKCU, UniGetUIUninstallKey) and not RegKeyExists(HKLM64, UniGetUIUninstallKey)
+    and not RegKeyExists(HKCR, 'unigetui\shell\open\command');
+end;
+
+procedure InitializeWizard;
+begin
+  DownloadPage := CreateDownloadPage('UniGetUI', CustomMessage('DownloadingUniGetUI'), nil);
+  DownloadPage.ShowBaseNameInsteadOfUrl := True;
+  InstallPage := CreateOutputMarqueeProgressPage('UniGetUI', CustomMessage('InstallingUniGetUI'));
+end;
+
+// True if Windows trusts the signature of the file and it is the one of the makers of UniGetUI.
+function SignedByDevolutions(const FileName: String): Boolean;
+var
+  Name: String;
+  ResultCode: Integer;
+begin
+  Name := FileName;
+  StringChangeEx(Name, '''', '''''', True);
+  Result := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    '-NoProfile -ExecutionPolicy Bypass -Command "$s = Get-AuthenticodeSignature -LiteralPath ''' + Name + '''; ' +
+    'if ($s.Status -eq ''Valid'' -and $s.SignerCertificate.Subject -match ''(^|, )O=.?Devolutions Inc\b'') { exit 0 } else { exit 1 }"',
+    '', SW_HIDE, ewWaitUntilTerminated, ResultCode) and (ResultCode = 0);
+end;
+
+// Downloads and installs UniGetUI, both with a progress bar in our own window. A failure never stops the installation of KFenetre.
+procedure InstallUniGetUI;
+var
+  FileName, Error: String;
+  ResultCode: Integer;
+begin
+  Error := '';
+  if IsArm64 then
+    FileName := 'UniGetUI.Installer.arm64.exe'
+  else
+    FileName := 'UniGetUI.Installer.x64.exe';
+  DownloadPage.Clear;
+  DownloadPage.Add(UniGetUIDownloads + FileName, FileName, '');
+  DownloadPage.Show;
+  try
+    try
+      DownloadPage.Download;
+    except
+      if DownloadPage.AbortedByUser then
+      begin
+        Log('The user stopped the download of UniGetUI');
+        exit;
+      end;
+      Error := GetExceptionMessage;
+    end;
+  finally
+    DownloadPage.Hide;
+  end;
+
+  if Error = '' then
+  begin
+    FileName := ExpandConstant('{tmp}\') + FileName;
+    InstallPage.SetText(CustomMessage('InstallingUniGetUI'), '');
+    InstallPage.Show;
+    try
+      // Setup handles its window messages while it waits, so the bar keeps moving
+      InstallPage.Animate;
+      if not SignedByDevolutions(FileName) then
+        Error := 'Authenticode: ' + ExtractFileName(FileName)
+      // For this user only. It does not start now or at every sign-in; its own settings can change that.
+      else if not Exec(FileName, '/VERYSILENT /SUPPRESSMSGBOXES /SP- /NORESTART /CURRENTUSER /NoAutoStart /NoRunOnStartup /NoDesktopShortcut',
+        '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+        Error := SysErrorMessage(ResultCode)
+      else if not RegKeyExists(HKCU, UniGetUIUninstallKey) then
+        Error := 'UniGetUI.Installer: ' + IntToStr(ResultCode);
+    finally
+      InstallPage.Hide;
+    end;
+  end;
+
+  if Error <> '' then
+  begin
+    Log('UniGetUI was not installed: ' + Error);
+    SuppressibleMsgBox(CustomMessage('NoUniGetUI') + #13#10#13#10 + Error, mbInformation, MB_OK, IDOK);
+  end;
+end;
+
+// Before our own files are copied: kfenetre-appsync finds UniGetUI at the end and gives it the button of the app store.
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if (CurPageID = wpReady) and WizardIsTaskSelected('unigetui') then
+    InstallUniGetUI;
 end;
 
 procedure RegisterPreviousData(PreviousDataKey: Integer);

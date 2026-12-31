@@ -1451,3 +1451,27 @@ msgstr "Na feidhmchláir shuiteáilte á n-aimsiú don tosaitheoir…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre á stopadh…"
+
+# source: AI 06ca81e1
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Íoslódáil agus suiteáil UniGetUI (siopa aipeanna)"
+
+# source: AI d51968b6
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI á íoslódáil…"
+
+# source: AI b922de2e
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI á shuiteáil…"
+
+# source: AI 11075370
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "Níorbh fhéidir UniGetUI a shuiteáil. Leanann suiteáil KFenetre ar aghaidh gan é."

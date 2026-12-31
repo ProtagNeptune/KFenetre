@@ -1451,3 +1451,27 @@ msgstr "Vyhľadávanie nainštalovaných aplikácií pre spúšťač…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Ukončovanie KFenetre…"
+
+# source: AI bfb6ce42
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Stiahnuť a nainštalovať UniGetUI (obchod s aplikáciami)"
+
+# source: AI 1d27f299
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "Sťahuje sa UniGetUI…"
+
+# source: AI d424d691
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "Inštaluje sa UniGetUI…"
+
+# source: AI 9d379c5a
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI sa nepodarilo nainštalovať. Inštalácia KFenetre pokračuje bez neho."

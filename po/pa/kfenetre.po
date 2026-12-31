@@ -1451,3 +1451,27 @@ msgstr "ਲਾਂਚਰ ਲਈ ਇੰਸਟਾਲ ਕੀਤੀਆਂ ਐਪਾ�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre ਨੂੰ ਰੋਕਿਆ ਜਾ ਰਿਹਾ ਹੈ…"
+
+# source: AI 81c3b086
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਕਰੋ (ਐਪ ਸਟੋਰ)"
+
+# source: AI 6289bec3
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"
+
+# source: AI 6504f84c
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ…"
+
+# source: AI abea446d
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। KFenetre ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਇਸ ਤੋਂ ਬਿਨਾਂ ਜਾਰੀ ਹੈ।"

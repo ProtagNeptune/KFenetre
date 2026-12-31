@@ -1451,3 +1451,27 @@ msgstr "ランチャー用にインストール済みのアプリを検索中…
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre を停止中…"
+
+# source: AI 972c6af5
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI をダウンロードしてインストールする (アプリストア)"
+
+# source: AI 15ddf292
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI をダウンロードしています…"
+
+# source: AI d1398e29
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI をインストールしています…"
+
+# source: AI c65bb729
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI をインストールできませんでした。KFenetre のインストールはこのまま続行します。"

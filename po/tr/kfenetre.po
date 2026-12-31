@@ -1451,3 +1451,27 @@ msgstr "Başlatıcı için kurulu uygulamalar aranıyor…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre durduruluyor…"
+
+# source: AI 30ad1711
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI'yi indir ve kur (uygulama mağazası)"
+
+# source: AI 93cffdc6
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI indiriliyor…"
+
+# source: AI e1850f15
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI kuruluyor…"
+
+# source: AI f441200c
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI kurulamadı. KFenetre kurulumu onsuz sürüyor."

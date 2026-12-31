@@ -1451,3 +1451,27 @@ msgstr "लॉन्चर के लिए इंस्टॉल किए ग�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre बंद किया जा रहा है…"
+
+# source: AI 9b377307
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI डाउनलोड और इंस्टॉल करें (ऐप स्टोर)"
+
+# source: AI 4a511531
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI डाउनलोड हो रहा है…"
+
+# source: AI 69f192bd
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI इंस्टॉल हो रहा है…"
+
+# source: AI a937642a
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI इंस्टॉल नहीं किया जा सका। KFenetre का इंस्टॉलेशन इसके बिना जारी है।"

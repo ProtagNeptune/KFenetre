@@ -1451,3 +1451,27 @@ msgstr "Başladıcı üçün quraşdırılmış tətbiqlər axtarılır…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre dayandırılır…"
+
+# source: AI a3422826
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI-ni endirmək və quraşdırmaq (tətbiq mağazası)"
+
+# source: AI f48b6dc6
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI endirilir…"
+
+# source: AI e57f9c74
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI quraşdırılır…"
+
+# source: AI ca2f68ad
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI quraşdırıla bilmədi. KFenetre-nin quraşdırılması onsuz davam edir."

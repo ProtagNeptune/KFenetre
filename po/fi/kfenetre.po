@@ -1451,3 +1451,27 @@ msgstr "Etsitään asennettuja sovelluksia käynnistintä varten…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Pysäytetään KFenetreä…"
+
+# source: AI 39c83a7b
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Lataa ja asenna UniGetUI (sovelluskauppa)"
+
+# source: AI 053d20d0
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "Ladataan UniGetUI-sovellusta…"
+
+# source: AI 32cc72f8
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "Asennetaan UniGetUI-sovellusta…"
+
+# source: AI cdd1d0ca
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI-sovelluksen asennus epäonnistui. KFenetren asennus jatkuu ilman sitä."

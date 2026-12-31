@@ -1451,3 +1451,27 @@ msgstr "Ieškoma įdiegtų programų paleidyklei…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stabdoma KFenetre…"
+
+# source: AI 7124699a
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Atsisiųsti ir įdiegti „UniGetUI“ (programų parduotuvė)"
+
+# source: AI 382241e4
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "Atsisiunčiama „UniGetUI“…"
+
+# source: AI 390001ac
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "Įdiegiama „UniGetUI“…"
+
+# source: AI 74246a06
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "Nepavyko įdiegti „UniGetUI“. „KFenetre“ diegimas tęsiamas be jos."

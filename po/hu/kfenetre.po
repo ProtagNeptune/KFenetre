@@ -1451,3 +1451,27 @@ msgstr "Telepített alkalmazások keresése az indítóhoz…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre leállítása…"
+
+# source: AI a62fcc1e
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "A UniGetUI letöltése és telepítése (alkalmazás-áruház)"
+
+# source: AI 54f479e6
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "A UniGetUI letöltése…"
+
+# source: AI a555849c
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "A UniGetUI telepítése…"
+
+# source: AI e80d4268
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "A UniGetUI telepítése nem sikerült. A KFenetre telepítése nélküle folytatódik."

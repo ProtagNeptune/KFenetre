@@ -11,7 +11,7 @@ It starts:
 - on a push to the `ci-packaging` branch;
 - on a `v*` tag, which also attaches the packages to a release. Read [third-party.md](third-party.md) before publishing one.
 
-The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>-setup.exe`. When a build fails, the Craft logs are uploaded and the errors are listed in the run summary.
+The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-v<version>-Installer.exe`. When a build fails, the Craft logs are uploaded and the errors are listed in the run summary.
 
 `.github/workflows/ci.yml` is separate and quick: it builds the platform-neutral cores and runs their tests on Linux, macOS and Windows.
 

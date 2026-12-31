@@ -1451,3 +1451,27 @@ msgstr "מתבצע איתור היישומים המותקנים עבור המש�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "מתבצעת עצירה של KFenetre…"
+
+# source: AI e10b1511
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "הורדה והתקנה של UniGetUI (חנות יישומים)"
+
+# source: AI 596746f0
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "מתבצעת הורדה של UniGetUI…"
+
+# source: AI a0d55e2f
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "מתבצעת התקנה של UniGetUI…"
+
+# source: AI f4c13eee
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "לא ניתן היה להתקין את UniGetUI. ההתקנה של KFenetre ממשיכה בלעדיו."

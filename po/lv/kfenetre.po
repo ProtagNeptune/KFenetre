@@ -1451,3 +1451,27 @@ msgstr "Meklē instalētās programmas palaidējam…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Aptur KFenetre…"
+
+# source: AI 447b5c3f
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Lejupielādēt un instalēt „UniGetUI“ (lietotņu veikals)"
+
+# source: AI 00699608
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "Lejupielādē „UniGetUI“…"
+
+# source: AI 7642ad09
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "Instalē „UniGetUI“…"
+
+# source: AI 83cd99c6
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "„UniGetUI“ neizdevās instalēt. „KFenetre“ instalēšana turpinās bez tās."

@@ -1295,3 +1295,23 @@ msgstr "Instalowane aplikacije za startowak so pytaja…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre so zastaja…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr ""
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr ""
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr ""
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr ""

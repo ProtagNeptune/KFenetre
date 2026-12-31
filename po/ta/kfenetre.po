@@ -1451,3 +1451,27 @@ msgstr "ஏவிக்காக, நிறுவப்பட்ட செயல
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre நிறுத்தப்படுகிறது…"
+
+# source: AI d3be962f
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI-ஐப் பதிவிறக்கி நிறுவு (செயலிக் கடை)"
+
+# source: AI 5f17598d
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI பதிவிறக்கப்படுகிறது…"
+
+# source: AI 88788234
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI நிறுவப்படுகிறது…"
+
+# source: AI 0cec4377
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI-ஐ நிறுவ முடியவில்லை. அது இல்லாமல் KFenetre-இன் நிறுவல் தொடர்கிறது."

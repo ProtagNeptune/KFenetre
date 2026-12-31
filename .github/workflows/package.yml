@@ -1,7 +1,7 @@
 name: Package (Windows)
 
 # Builds the Plasma runtime from source with KDE Craft and produces KFenetre-<version>.zip and
-# KFenetre-<version>-setup.exe. Slow (hours) and not yet proven on a fresh runner; run it by hand first.
+# KFenetre-v<version>-Installer.exe. Slow (hours) and not yet proven on a fresh runner; run it by hand first.
 on:
   workflow_dispatch:
     inputs:
@@ -68,7 +68,7 @@ jobs:
           name: KFenetre-${{ steps.v.outputs.version }}${{ job.status == 'failure' && '-incomplete' || '' }}
           path: |
             dist/*.zip
-            dist/*-setup.exe
+            dist/*-Installer.exe
           if-no-files-found: ${{ job.status == 'failure' && 'ignore' || 'error' }}
 
       # The GPL and LGPL parts may only be published together with their source. If this step fails, nothing is attached to
@@ -104,5 +104,5 @@ jobs:
         with:
           files: |
             dist/*.zip
-            dist/*-setup.exe
+            dist/*-Installer.exe
             dist/sources/*

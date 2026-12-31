@@ -1451,3 +1451,27 @@ msgstr "Mencari aplikasi terinstal untuk peluncur…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Menghentikan KFenetre…"
+
+# source: AI 3557cfee
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Unduh dan pasang UniGetUI (toko aplikasi)"
+
+# source: AI 679cf9a8
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "Mengunduh UniGetUI…"
+
+# source: AI 43f8503a
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "Memasang UniGetUI…"
+
+# source: AI a329b235
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI tidak dapat dipasang. Pemasangan KFenetre dilanjutkan tanpanya."

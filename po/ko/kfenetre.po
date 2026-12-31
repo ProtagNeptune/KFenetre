@@ -1451,3 +1451,27 @@ msgstr "실행기에 표시할 설치된 앱을 찾는 중…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre 중지 중…"
+
+# source: AI 79537d0e
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "UniGetUI 다운로드 및 설치 (앱 스토어)"
+
+# source: AI e0e3d494
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "UniGetUI 다운로드 중…"
+
+# source: AI 11b0341d
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "UniGetUI 설치 중…"
+
+# source: AI 6114101d
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI를 설치할 수 없습니다. KFenetre 설치는 UniGetUI 없이 계속됩니다."

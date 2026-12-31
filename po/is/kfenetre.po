@@ -1451,3 +1451,27 @@ msgstr "Finn uppsett forrit fyrir forritaræsinn…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stöðva KFenetre…"
+
+# source: AI f240cb63
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Sækja og setja upp UniGetUI (forritaverslun)"
+
+# source: AI 68edd4da
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "Sæki UniGetUI…"
+
+# source: AI 6bc77cbc
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "Set upp UniGetUI…"
+
+# source: AI ac47038b
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "Ekki tókst að setja upp UniGetUI. Uppsetning KFenetre heldur áfram án þess."

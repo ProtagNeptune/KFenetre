@@ -71,7 +71,7 @@ jobs:
       - name: Install and remove it in several languages
         timeout-minutes: 10
         run: |
-          $setup = "$PWD\out\KFenetre-0.0.0-setup.exe"
+          $setup = "$PWD\out\KFenetre-v0.0.0-Installer.exe"
           $menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs"
           $app = "$env:LOCALAPPDATA\Programs\KFenetre"
           $ini = "$env:LOCALAPPDATA\kfenetre\session.ini"
@@ -99,6 +99,23 @@ jobs:
             $start = powershell -NoProfile -ExecutionPolicy Bypass -File tools\autostart.ps1 -Action Status
             if ($start -ne "off") { throw "$language`: still starts at sign-in: $start" }
           }
+      - name: Download and install UniGetUI on request
+        timeout-minutes: 6
+        run: |
+          $setup = "$PWD\out\KFenetre-v0.0.0-Installer.exe"
+          $app = "$env:LOCALAPPDATA\Programs\KFenetre"
+          $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{889610CC-4337-4BDB-AC3B-4F21806C0BDE}_is1"
+          if (Test-Path $key) { throw "UniGetUI is there without having been asked for" }
+          Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LANG=en /TASKS=hidden,unigetui /LOG=$PWD\unigetui.log" -Wait
+          Get-Content unigetui.log | Select-String "UniGetUI|Authenticode|download" | Select-Object -First 40 | ForEach-Object { Write-Host $_.Line }
+          if (-not (Test-Path $key)) { throw "UniGetUI was not installed" }
+          if (-not (Test-Path "$app\unins000.exe")) { throw "KFenetre was not installed" }
+          $store = (Get-ItemProperty $key).InstallLocation
+          Write-Host "UniGetUI $((Get-ItemProperty $key).DisplayVersion) in $store"
+          if (Get-Process UniGetUI -ErrorAction SilentlyContinue) { throw "UniGetUI was started" }
+          # Removing KFenetre leaves UniGetUI alone
+          Start-Process "$app\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          if (-not (Test-Path (Join-Path $store "UniGetUI.exe"))) { throw "UniGetUI was removed together with KFenetre" }
       # The runner is an administrator, most users are not
       - name: Start at sign-in without administrator rights
         timeout-minutes: 5

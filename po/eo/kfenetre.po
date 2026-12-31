@@ -1451,3 +1451,27 @@ msgstr "Serĉante la instalitajn aplikaĵojn por la lanĉilo…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Haltigante KFenetre…"
+
+# source: AI 5b61b150
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Download and install UniGetUI (app store)"
+msgstr "Elŝuti kaj instali UniGetUI (aplikaĵa vendejo)"
+
+# source: AI 498385ce
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Downloading UniGetUI…"
+msgstr "Elŝutado de UniGetUI…"
+
+# source: AI e86ce37c
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Installing UniGetUI…"
+msgstr "Instalado de UniGetUI…"
+
+# source: AI fdaecfa7
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "UniGetUI could not be installed. The installation of KFenetre continues without it."
+msgstr "UniGetUI ne povis esti instalita. La instalado de KFenetre daŭras sen ĝi."
