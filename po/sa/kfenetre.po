@@ -516,28 +516,23 @@ msgstr "Windows-सेटिंग्स्-मध्ये चितं वॉ�
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
+msgid "KFenetre (Start Plasma)"
 msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
+msgid "KFenetre (Restore Taskbar)"
 msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre इत्यस्य स्थितिः पुनःप्राप्तिः च"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Restore the Windows taskbar"
+msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre निष्कासयन्तु"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"

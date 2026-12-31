@@ -517,28 +517,23 @@ msgstr "Mostra el fons de pantalla triat en la configuració de Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (al costat de la barra de tasques de Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Inicia Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (substituïx la barra de tasques de Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Restaura la barra de tasques de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Estat i recuperació de KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Mode ocult (substituïx la barra de tasques de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Restaura la barra de tasques de Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Desinstal·la KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Mode híbrid (al costat de la barra de tasques de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

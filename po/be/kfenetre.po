@@ -517,28 +517,23 @@ msgstr "Паказвае шпалеры, выбраныя ў наладах Wind
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (разам з панэллю задач Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Запусціць Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (замест панэлі задач Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Вярнуць панэль задач Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Стан і аднаўленне KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Схаваны рэжым (замест панэлі задач Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Вярнуць панэль задач Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Выдаліць KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Гібрыдны рэжым (разам з панэллю задач Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

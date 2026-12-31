@@ -517,28 +517,23 @@ msgstr "Windowsen ezarpenetan aukeratutako horma-papera erakusten du"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windowsen ataza-barraren ondoan)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Abiarazi Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (Windowsen ataza-barra ordezten du)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Leheneratu Windowsen ataza-barra)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetreren egoera eta berreskuratzea"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Modu ezkutua (Windowsen ataza-barra ordezten du)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Leheneratu Windowsen ataza-barra"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Desinstalatu KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Modu hibridoa (Windowsen ataza-barraren ondoan)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

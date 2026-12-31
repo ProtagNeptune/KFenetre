@@ -517,28 +517,23 @@ msgstr "Montras la ekranfonbildon elektitan en la agordoj de Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (apud la taskostrio de Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Lanĉi Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (anstataŭigas la taskostrion de Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Restarigi la taskostrion de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Stato kaj riparo de KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Kaŝita reĝimo (anstataŭigas la taskostrion de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Restarigi la taskostrion de Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Malinstali KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hibrida reĝimo (apud la taskostrio de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

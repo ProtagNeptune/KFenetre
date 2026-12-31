@@ -66,14 +66,14 @@ The programs under `src/` that need Qt or KDE are separate CMake projects (`glob
 
 ## Run
 
-After installing the package, use the "KFenetre" folder in the Start menu:
+After installing the package, use the two entries in the Windows Start menu:
 
 | Entry | What it does |
 | --- | --- |
-| KFenetre (next to the Windows taskbar) | Plasma beside Explorer; restarts Plasma if it crashes |
-| KFenetre (replaces the Windows taskbar) | the same, with Explorer's taskbar hidden |
-| KFenetre status and recovery | shows the state |
-| Restore the Windows taskbar | brings the Windows taskbar back |
+| KFenetre (Start Plasma) | starts Plasma in the mode chosen in the installer, and restarts it if it crashes |
+| KFenetre (Restore Taskbar) | ends Plasma and brings the Windows taskbar back |
+
+`runtime\bin\kfenetre-session.exe --mode hybrid|hidden` starts either mode. `runtime\bin\kfenetre-ctl.exe status` shows the state.
 
 From a build folder:
 

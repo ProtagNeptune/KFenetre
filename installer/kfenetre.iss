@@ -29,6 +29,9 @@ ShowLanguageDialog=auto
 #include "languages.iss"
 
 [Tasks]
+; one of the two
+Name: "hidden"; Description: "{cm:HiddenMode}"; Flags: exclusive
+Name: "hybrid"; Description: "{cm:HybridMode}"; Flags: exclusive unchecked
 Name: "autostart"; Description: "{cm:StartAtSignIn}"; Flags: unchecked
 
 [Files]
@@ -55,29 +58,21 @@ Type: files; Name: "{localappdata}\cache\ksycoca6*"
 Type: files; Name: "{localappdata}\cache\plasma_theme_*"
 Type: files; Name: "{localappdata}\cache\plasma-svgelements*"
 Type: filesandordirs; Name: "{localappdata}\plasmashell\cache\qmlcache"
-; this entry had no record of the taskbar state, so a crash left the taskbar on auto-hide: the session entry replaces it
-Type: files; Name: "{group}\KFenetre (hide Explorer taskbar).lnk"
-; English names of the older versions: the entries now have names in the language of the user
-Type: files; Name: "{group}\KFenetre (companion mode).lnk"
-Type: files; Name: "{group}\KFenetre session (companion, watchdog).lnk"
-Type: files; Name: "{group}\KFenetre session (hide Explorer taskbar, watchdog).lnk"
-Type: files; Name: "{group}\KFenetre status and recovery.lnk"
-Type: files; Name: "{group}\Restore Explorer taskbar.lnk"
-Type: files; Name: "{group}\Uninstall KFenetre.lnk"
+; folder of Start Menu entries that older versions made
+Type: files; Name: "{group}\*.lnk"
+Type: dirifempty; Name: "{group}"
 
 [Icons]
-Name: "{group}\{cm:StartNextTo}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hybrid"; WorkingDir: "{app}"
-Name: "{group}\{cm:StartReplace}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hidden"; WorkingDir: "{app}"
-Name: "{group}\{cm:StatusAndRecovery}"; Filename: "cmd.exe"; Parameters: "/k ""{app}\runtime\bin\kfenetre-ctl.exe"" status"; WorkingDir: "{app}"
+Name: "{userprograms}\{cm:StartPlasma}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hidden"; WorkingDir: "{app}"; Tasks: hidden
+Name: "{userprograms}\{cm:StartPlasma}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hybrid"; WorkingDir: "{app}"; Tasks: hybrid
 ; works with or without a running session, and after a crash: asks the session to stop, then forces the taskbar back
-Name: "{group}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; WorkingDir: "{app}"; Flags: runminimized
-Name: "{group}\{cm:UninstallKFenetre}"; Filename: "{uninstallexe}"
+Name: "{userprograms}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; WorkingDir: "{app}"; Flags: runminimized
 
 [Run]
 Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: AppSyncExists
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\gen-start-menu-apps.ps1"""; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: not AppSyncExists
-; Hidden Mode: Plasma is what the user sees, Explorer keeps running underneath
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hidden"; Flags: runhidden; Tasks: autostart
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hidden"; Flags: runhidden; Tasks: autostart and hidden
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hybrid"; Flags: runhidden; Tasks: autostart and hybrid
 ; the box was unticked. Not in a silent update: it may have been turned on with the script since
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action Off"; Flags: runhidden; Tasks: not autostart; Check: not WizardSilent
 

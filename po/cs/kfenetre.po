@@ -517,28 +517,23 @@ msgstr "Zobrazuje tapetu vybranou v nastavení Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (spolu s hlavním panelem Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Spustit Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (místo hlavního panelu Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Obnovit hlavní panel Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Stav a obnovení KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Skrytý režim (místo hlavního panelu Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Obnovit hlavní panel Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Odinstalovat KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hybridní režim (spolu s hlavním panelem Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

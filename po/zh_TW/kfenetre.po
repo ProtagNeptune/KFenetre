@@ -517,28 +517,23 @@ msgstr "顯示在 Windows 設定中選擇的桌布"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre（與 Windows 工作列並存）"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre（啟動 Plasma）"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre（取代 Windows 工作列）"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre（還原 Windows 工作列）"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre 狀態與復原"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "隱藏模式（取代 Windows 工作列）"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "還原 Windows 工作列"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "解除安裝 KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "混合模式（與 Windows 工作列並存）"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

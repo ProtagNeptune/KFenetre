@@ -517,28 +517,23 @@ msgstr "Sýnir veggfóðrið sem valið er í stillingum Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (ásamt verkstiku Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Ræsa Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (kemur í stað verkstiku Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Endurheimta verkstiku Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre – staða og endurheimt"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Falinn hamur (kemur í stað verkstiku Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Endurheimta verkstiku Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Fjarlægja KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Blandaður hamur (ásamt verkstiku Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

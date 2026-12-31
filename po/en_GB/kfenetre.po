@@ -517,28 +517,23 @@ msgstr "Shows the wallpaper chosen in the Windows settings"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (next to the Windows taskbar)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Start Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (replaces the Windows taskbar)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Restore Taskbar)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre status and recovery"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Hidden Mode (replaces the Windows taskbar)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Restore the Windows taskbar"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Uninstall KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hybrid Mode (next to the Windows taskbar)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

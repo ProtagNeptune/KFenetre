@@ -30,13 +30,12 @@ CALLS = {"i18n" + d + c + p: (bool(d), bool(c), bool(p)) for d in ("", "d") for 
 CALL = re.compile(r"\b(i18nd?c?p?)\s*\(")
 STRING = re.compile(r'"((?:[^"\\\n]|\\.)*)"' + r"|'((?:[^'\\\n]|\\.)*)'")
 COMMENT = re.compile(r'("(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`(?:[^`\\]|\\.)*`)|//[^\n]*|/\*.*?\*/', re.S)
-# Name of the message in the installer -> English text. The first five are also file names in the Start Menu.
+# Name of the message in the installer -> English text. The first two are also file names in the Start Menu.
 SETUP = {
-    "StartNextTo": "KFenetre (next to the Windows taskbar)",
-    "StartReplace": "KFenetre (replaces the Windows taskbar)",
-    "StatusAndRecovery": "KFenetre status and recovery",
-    "RestoreTaskbar": "Restore the Windows taskbar",
-    "UninstallKFenetre": "Uninstall KFenetre",
+    "StartPlasma": "KFenetre (Start Plasma)",
+    "RestoreTaskbar": "KFenetre (Restore Taskbar)",
+    "HiddenMode": "Hidden Mode (replaces the Windows taskbar)",
+    "HybridMode": "Hybrid Mode (next to the Windows taskbar)",
     "FindingApps": "Finding the installed apps for the launcher\u2026",
     "StoppingKFenetre": "Stopping KFenetre\u2026",
     "StartAtSignIn": "Start KFenetre when I sign in",

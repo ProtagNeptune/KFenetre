@@ -517,28 +517,23 @@ msgstr "Prikazuje ozadje, izbrano v nastavitvah sistema Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (skupaj z opravilno vrstico sistema Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Zaženi Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (namesto opravilne vrstice sistema Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Obnovi opravilno vrstico sistema Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Stanje in obnovitev KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Skriti način (namesto opravilne vrstice sistema Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Obnovi opravilno vrstico sistema Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Odstrani KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hibridni način (skupaj z opravilno vrstico sistema Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

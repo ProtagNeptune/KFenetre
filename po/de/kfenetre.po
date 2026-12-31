@@ -517,28 +517,23 @@ msgstr "Zeigt das in den Windows-Einstellungen ausgewählte Hintergrundbild"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (zusätzlich zur Windows-Taskleiste)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Plasma starten)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (ersetzt die Windows-Taskleiste)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows-Taskleiste wiederherstellen)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre – Status und Wiederherstellung"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Versteckter Modus (ersetzt die Windows-Taskleiste)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows-Taskleiste wiederherstellen"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre deinstallieren"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hybridmodus (zusätzlich zur Windows-Taskleiste)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

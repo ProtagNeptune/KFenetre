@@ -517,28 +517,23 @@ msgstr "Hiện phông nền đã chọn trong phần cài đặt của Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (bên cạnh thanh tác vụ Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Khởi động Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (thay thế thanh tác vụ Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Khôi phục thanh tác vụ Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Trạng thái và khôi phục KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Chế độ ẩn (thay thế thanh tác vụ Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Khôi phục thanh tác vụ Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Gỡ cài đặt KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Chế độ lai (bên cạnh thanh tác vụ Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

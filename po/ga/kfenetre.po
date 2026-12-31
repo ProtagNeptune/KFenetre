@@ -517,28 +517,23 @@ msgstr "Taispeánann sé an páipéar balla a roghnaíodh i socruithe Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (in aice le tascbharra Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Tosaigh Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (in ionad thascbharra Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Cuir tascbharra Windows ar ais)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Stádas agus athshlánú KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Mód Folaithe (in ionad thascbharra Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Cuir tascbharra Windows ar ais"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Díshuiteáil KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Mód Hibrideach (in aice le tascbharra Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

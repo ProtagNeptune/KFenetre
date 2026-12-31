@@ -517,28 +517,23 @@ msgstr "Afișează tapetul ales în setările Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (lângă bara de activități Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Pornește Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (înlocuiește bara de activități Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Restabilește bara de activități Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Starea și recuperarea KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Mod ascuns (înlocuiește bara de activități Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Restabilește bara de activități Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Dezinstalează KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Mod hibrid (lângă bara de activități Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

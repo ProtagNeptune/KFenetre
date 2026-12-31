@@ -517,28 +517,23 @@ msgstr "აჩვენებს Windows-ის პარამეტრებ�
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windows-ის ამოცანათა ზოლის გვერდით)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Plasma-ის გაშვება)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (Windows-ის ამოცანათა ზოლის ნაცვლად)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows-ის ამოცანათა ზოლის დაბრუნება)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre-ს მდგომარეობა და აღდგენა"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "დამალული რეჟიმი (Windows-ის ამოცანათა ზოლის ნაცვლად)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows-ის ამოცანათა ზოლის დაბრუნება"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre-ს წაშლა"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "ჰიბრიდული რეჟიმი (Windows-ის ამოცანათა ზოლის გვერდით)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

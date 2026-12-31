@@ -517,28 +517,23 @@ msgstr "Windows 설정에서 선택한 배경 그림 표시"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre(Windows 작업 표시줄과 함께 사용)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre(Plasma 시작)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre(Windows 작업 표시줄 대체)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre(Windows 작업 표시줄 복원)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre 상태 및 복구"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "숨김 모드(Windows 작업 표시줄 대체)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows 작업 표시줄 복원"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre 제거"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "하이브리드 모드(Windows 작업 표시줄과 함께 사용)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

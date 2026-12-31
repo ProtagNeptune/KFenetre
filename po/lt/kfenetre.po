@@ -517,28 +517,23 @@ msgstr "Rodo Windows parametruose pasirinktą darbalaukio foną"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (šalia Windows užduočių juostos)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Paleisti Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (vietoj Windows užduočių juostos)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Atkurti Windows užduočių juostą)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre būsena ir atkūrimas"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Paslėptoji veiksena (vietoj Windows užduočių juostos)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Atkurti Windows užduočių juostą"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Pašalinti KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Mišrioji veiksena (šalia Windows užduočių juostos)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

@@ -517,28 +517,23 @@ msgstr "Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚੁਣਿਆ ਵਾਲ�
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windows ਟਾਸਕਬਾਰ ਦੇ ਨਾਲ)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (ਪਲਾਜ਼ਮਾ ਸ਼ੁਰੂ ਕਰੋ)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (Windows ਟਾਸਕਬਾਰ ਦੀ ਥਾਂ)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows ਟਾਸਕਬਾਰ ਨੂੰ ਬਹਾਲ ਕਰੋ)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre ਦੀ ਸਥਿਤੀ ਅਤੇ ਰਿਕਵਰੀ"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "ਲੁਕਵਾਂ ਮੋਡ (Windows ਟਾਸਕਬਾਰ ਦੀ ਥਾਂ)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows ਟਾਸਕਬਾਰ ਨੂੰ ਬਹਾਲ ਕਰੋ"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre ਨੂੰ ਅਣ-ਇੰਸਟਾਲ ਕਰੋ"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "ਹਾਈਬ੍ਰਿਡ ਮੋਡ (Windows ਟਾਸਕਬਾਰ ਦੇ ਨਾਲ)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

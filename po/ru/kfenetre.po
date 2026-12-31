@@ -517,28 +517,23 @@ msgstr "Показывает обои, выбранные в параметра�
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (вместе с панелью задач Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Запустить Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (вместо панели задач Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Вернуть панель задач Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Состояние и восстановление KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Скрытый режим (вместо панели задач Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Вернуть панель задач Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Удалить KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Гибридный режим (вместе с панелью задач Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

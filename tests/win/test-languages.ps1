@@ -6,7 +6,7 @@
  -Install    installation folder (default: %LOCALAPPDATA%\Programs\KFenetre)
  -App        the program to start with tools\run-kapp.cmd, for example systemsettings.exe. Without it: Plasma itself
  It sets LANGUAGE and LANG only for the programs it starts. It changes no settings of Windows or Plasma.
- Before Plasma starts, end a running KFenetre with "Restore the Windows taskbar". This script stops no program that it did not start.
+ Before Plasma starts, end a running KFenetre with "KFenetre (Restore Taskbar)". This script stops no program that it did not start.
 #>
 param([string[]]$Languages, [switch]$Start, [switch]$Mapping, [string]$App,
     [string]$Install = (Join-Path $env:LOCALAPPDATA "Programs\KFenetre"))
@@ -89,7 +89,7 @@ foreach ($l in $Languages) {
     if (-not $Start) { continue }
 
     if (-not $App -and (Get-Process plasmashell -ErrorAction SilentlyContinue)) {
-        Write-Host "Plasma is running. End it first (Start Menu: Restore the Windows taskbar), then run this again."
+        Write-Host "Plasma is running. End it first (Start Menu: KFenetre (Restore Taskbar)), then run this again."
         exit 1
     }
     $saved = @{ LANGUAGE = $env:LANGUAGE; LANG = $env:LANG }

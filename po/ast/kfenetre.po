@@ -517,28 +517,23 @@ msgstr "Amuesa'l fondu de pantalla escoyíu na configuración de Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (xunto a la barra de xeres de Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Aniciar Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (sustitúi la barra de xeres de Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Restaurar la barra de xeres de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Estáu y recuperación de KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Mou anubríu (sustitúi la barra de xeres de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Restaurar la barra de xeres de Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Desinstalar KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Mou híbridu (xunto a la barra de xeres de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

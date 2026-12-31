@@ -517,28 +517,23 @@ msgstr "Windows の設定で選択した壁紙を表示します"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windows のタスクバーと併用)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Plasma を起動)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (Windows のタスクバーを置き換え)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows のタスクバーを復元)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre の状態と復旧"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "非表示モード (Windows のタスクバーを置き換え)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows のタスクバーを復元"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre をアンインストール"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "ハイブリッドモード (Windows のタスクバーと併用)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

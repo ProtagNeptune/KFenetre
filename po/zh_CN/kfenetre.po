@@ -517,28 +517,23 @@ msgstr "显示在 Windows 设置中选择的壁纸"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (与 Windows 任务栏并存)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (启动 Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (替换 Windows 任务栏)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (恢复 Windows 任务栏)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre 状态和恢复"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "隐藏模式 (替换 Windows 任务栏)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "恢复 Windows 任务栏"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "卸载 KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "混合模式 (与 Windows 任务栏并存)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

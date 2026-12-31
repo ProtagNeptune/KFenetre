@@ -511,27 +511,22 @@ msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
+msgid "KFenetre (Start Plasma)"
 msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
+msgid "KFenetre (Restore Taskbar)"
 msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
+msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr ""
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr ""
 
 #: installer/kfenetre.iss

@@ -517,28 +517,23 @@ msgstr "Windows ayarlarında seçilen duvar kâğıdını gösterir"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windows görev çubuğunun yanında)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Plasma'yı Başlat)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (Windows görev çubuğunun yerine)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows görev çubuğunu geri getir)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre durumu ve kurtarma"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Gizli kip (Windows görev çubuğunun yerine)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows görev çubuğunu geri getir"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre’yi kaldır"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Karma kip (Windows görev çubuğunun yanında)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

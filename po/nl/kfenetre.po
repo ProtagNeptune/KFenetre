@@ -517,28 +517,23 @@ msgstr "Toont de achtergrond die in de Windows-instellingen is gekozen"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (naast de Windows-taakbalk)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Plasma starten)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (vervangt de Windows-taakbalk)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows-taakbalk herstellen)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre – status en herstel"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Verborgen modus (vervangt de Windows-taakbalk)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows-taakbalk herstellen"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre verwijderen"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hybride modus (naast de Windows-taakbalk)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

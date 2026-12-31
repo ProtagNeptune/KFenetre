@@ -517,28 +517,23 @@ msgstr "Приказује тапет изабран у подешавањима
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (уз Windows траку задатака)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Покрени Плазму)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (умјесто Windows траке задатака)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Врати Windows траку задатака)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre – стање и опоравак"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Скривени режим (умјесто Windows траке задатака)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Врати Windows траку задатака"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Деинсталирај KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Хибридни режим (уз Windows траку задатака)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

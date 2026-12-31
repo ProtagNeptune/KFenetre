@@ -517,28 +517,23 @@ msgstr "הצגת תמונת הרקע שנבחרה בהגדרות של Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (לצד שורת המשימות של Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (הפעלת פלזמה)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (במקום שורת המשימות של Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (שחזור שורת המשימות של Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "מצב ושחזור של KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "מצב מוסתר (במקום שורת המשימות של Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "שחזור שורת המשימות של Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "הסרת KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "מצב היברידי (לצד שורת המשימות של Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

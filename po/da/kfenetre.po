@@ -517,28 +517,23 @@ msgstr "Viser det baggrundsbillede, der er valgt i Windows-indstillingerne"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (sammen med Windows-proceslinjen)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Start Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (erstatter Windows-proceslinjen)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Gendan Windows-proceslinjen)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre – status og gendannelse"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Skjult tilstand (erstatter Windows-proceslinjen)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Gendan Windows-proceslinjen"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Afinstallér KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hybridtilstand (sammen med Windows-proceslinjen)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

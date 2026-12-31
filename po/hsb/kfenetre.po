@@ -516,28 +516,23 @@ msgstr "Pokazuje pozadkowy wobraz, kotryž je w nastajenjach Windows wubrany"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (pódla nadawkoweje lajsty Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (wuměnja nadawkowu lajstu Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre – staw a wobnowjenje"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Nadawkowu lajstu Windows wobnowić"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre wotinstalować"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr ""
 
 #: installer/kfenetre.iss
 msgctxt "setup"

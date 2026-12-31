@@ -518,28 +518,23 @@ msgstr "Affiche le fond d'écran choisi dans les paramètres de Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (avec la barre des tâches de Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Démarrer Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (remplace la barre des tâches de Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Restaurer la barre des tâches de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "État et récupération de KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Mode masqué (remplace la barre des tâches de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Restaurer la barre des tâches de Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Désinstaller KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Mode hybride (avec la barre des tâches de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

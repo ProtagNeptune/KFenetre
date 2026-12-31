@@ -517,28 +517,23 @@ msgstr "Näyttää Windowsin asetuksissa valitun taustakuvan"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windowsin tehtäväpalkin rinnalla)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Käynnistä Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (korvaa Windowsin tehtäväpalkin)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Palauta Windowsin tehtäväpalkki)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetren tila ja palautus"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Piilotettu tila (korvaa Windowsin tehtäväpalkin)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Palauta Windowsin tehtäväpalkki"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Poista KFenetren asennus"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hybriditila (Windowsin tehtäväpalkin rinnalla)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

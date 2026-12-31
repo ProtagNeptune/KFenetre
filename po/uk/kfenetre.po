@@ -517,28 +517,23 @@ msgstr "Показує шпалери, вибрані у параметрах Wi
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (разом із панеллю завдань Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Запустити Плазму)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (замість панелі завдань Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Повернути панель завдань Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Стан і відновлення KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Прихований режим (замість панелі завдань Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Повернути панель завдань Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Вилучити KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Гібридний режим (разом із панеллю завдань Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

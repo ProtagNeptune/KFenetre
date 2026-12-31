@@ -517,28 +517,23 @@ msgstr "Pokazuje tapetę wybraną w ustawieniach systemu Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (razem z paskiem zadań systemu Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Uruchom Plazmę)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (zamiast paska zadań systemu Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Przywróć pasek zadań systemu Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Stan i odzyskiwanie KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Tryb ukryty (zamiast paska zadań systemu Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Przywróć pasek zadań systemu Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Odinstaluj KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Tryb hybrydowy (razem z paskiem zadań systemu Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

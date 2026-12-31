@@ -517,28 +517,23 @@ msgstr "Menampilkan wallpaper yang dipilih di pengaturan Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (di samping taskbar Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Jalankan Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (menggantikan taskbar Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Pulihkan taskbar Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Status dan pemulihan KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Mode Tersembunyi (menggantikan taskbar Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Pulihkan taskbar Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Hapus instalan KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Mode Hibrida (di samping taskbar Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

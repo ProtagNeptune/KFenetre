@@ -517,28 +517,23 @@ msgstr "Windows parametrlərində seçilmiş divar kağızını göstərir"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windows tapşırıqlar panelinin yanında)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Plasma-nı başlat)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (Windows tapşırıqlar panelinin yerinə)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows tapşırıqlar panelini bərpa edin)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre – vəziyyət və bərpa"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Gizli rejim (Windows tapşırıqlar panelinin yerinə)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows tapşırıqlar panelini bərpa edin"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre-ni silin"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hibrid rejim (Windows tapşırıqlar panelinin yanında)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

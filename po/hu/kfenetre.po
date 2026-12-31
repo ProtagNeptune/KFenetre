@@ -517,28 +517,23 @@ msgstr "A Windows Gépházban kiválasztott háttérképet jeleníti meg"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (a Windows tálcája mellett)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Plasma indítása)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (a Windows tálcája helyett)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (A Windows tálcájának visszaállítása)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre állapota és helyreállítása"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Rejtett mód (a Windows tálcája helyett)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "A Windows tálcájának visszaállítása"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre eltávolítása"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Hibrid mód (a Windows tálcája mellett)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

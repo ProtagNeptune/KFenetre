@@ -517,28 +517,23 @@ msgstr "Monstra le tapete de papiro seligite in le preferentias de Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (juxta le barra de cargas de Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Initiar Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (reimplacia le barra de cargas de Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Restabili le barra de cargas de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Stato e recuperation de KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Modo celate (reimplacia le barra de cargas de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Restabili le barra de cargas de Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "De-installa KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Modo hybride (juxta le barra de cargas de Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

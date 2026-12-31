@@ -517,28 +517,23 @@ msgstr "يعرض الخلفية المختارة في إعدادات Windows"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (بجانب شريط مهام Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (ابدأ بلازما)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (بدلًا من شريط مهام Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (استعد شريط مهام Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "حالة KFenetre واستعادته"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "الوضع المخفي (بدلًا من شريط مهام Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "استعد شريط مهام Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "أزل تثبيت KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "الوضع الهجين (بجانب شريط مهام Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

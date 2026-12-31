@@ -517,28 +517,23 @@ msgstr "Windows அமைப்புகளில் தேர்ந்தெட
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (Windows பணிப்பட்டியுடன் சேர்ந்து)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (பிளாஸ்மாவைத் தொடங்கு)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (Windows பணிப்பட்டிக்குப் பதிலாக)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Windows பணிப்பட்டியை மீட்டெடு)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "KFenetre-இன் நிலையும் மீட்பும்"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "மறைக்கப்பட்ட பயன்முறை (Windows பணிப்பட்டிக்குப் பதிலாக)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Windows பணிப்பட்டியை மீட்டெடு"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "KFenetre-ஐ நிறுவல்நீக்கு"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "கலப்புப் பயன்முறை (Windows பணிப்பட்டியுடன் சேர்ந்து)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

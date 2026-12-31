@@ -517,28 +517,23 @@ msgstr "Εμφανίζει την ταπετσαρία που έχει επιλ�
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (next to the Windows taskbar)"
-msgstr "KFenetre (δίπλα στη γραμμή εργασιών των Windows)"
+msgid "KFenetre (Start Plasma)"
+msgstr "KFenetre (Εκκίνηση Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre (replaces the Windows taskbar)"
-msgstr "KFenetre (στη θέση της γραμμής εργασιών των Windows)"
+msgid "KFenetre (Restore Taskbar)"
+msgstr "KFenetre (Επαναφορά της γραμμής εργασιών των Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "KFenetre status and recovery"
-msgstr "Κατάσταση και ανάκτηση του KFenetre"
+msgid "Hidden Mode (replaces the Windows taskbar)"
+msgstr "Κρυφή λειτουργία (στη θέση της γραμμής εργασιών των Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
-msgid "Restore the Windows taskbar"
-msgstr "Επαναφορά της γραμμής εργασιών των Windows"
-
-#: installer/kfenetre.iss
-msgctxt "setup"
-msgid "Uninstall KFenetre"
-msgstr "Απεγκατάσταση του KFenetre"
+msgid "Hybrid Mode (next to the Windows taskbar)"
+msgstr "Υβριδική λειτουργία (δίπλα στη γραμμή εργασιών των Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
