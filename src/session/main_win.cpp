@@ -143,16 +143,20 @@ LRESULT CALLBACK endSessionProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             g_endSession.cancelled = true;
             return 0;
         }
-        logf("the Windows session ends: restoring the taskbar");
+        logf("the Windows session ends");
         g_endSession.ended = true;
         forgetThisStart();
         if (g_endSession.hider && g_endSession.hider->hidden()) {
-            // Keep the file for the next session if there is no Explorer to give the state back to.
-            const bool restored = g_endSession.hider->stateKnown() && kfenetre::explorer::explorerRunning();
+            const bool known = g_endSession.hider->stateKnown();
+            const unsigned userState = g_endSession.hider->originalState();
+            const bool explorer = kfenetre::explorer::explorerRunning();
             g_endSession.hider->restore();
+            // Windows usually ends Explorer first. The file stays for the next session if the state could not be given back.
+            const bool restored = known && (explorer || kfenetre::explorer::TaskbarHider::writeAppBarState(userState));
             if (restored) {
                 DeleteFileW(g_endSession.stateFile.c_str());
             }
+            logf("the taskbar state is %s", !restored ? "kept for the next session" : explorer ? "back in Explorer" : "back in Explorer's settings");
         }
         return 0;
     default:
@@ -404,6 +408,10 @@ struct Shell {
     /// the services shared with KDE apps while one of those is running.
     void stopShell()
     {
+        if (g_endSession.ended) {
+            // Windows ends all of them, and waits for this program meanwhile: after five seconds it counts as holding up the shutdown.
+            return;
+        }
         if (process) {
             TerminateProcess(process, 1); // first, so that it cannot start anything else
             WaitForSingleObject(process, 2000);

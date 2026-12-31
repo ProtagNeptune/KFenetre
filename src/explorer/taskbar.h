@@ -44,6 +44,9 @@ public:
     /// For a separate process (kfenetre-ctl) that only knows the state the session saved on disk.
     /// Does nothing unless auto-hide is on now: hiding only adds auto-hide, so there is nothing else to undo.
     static void applyAppBarState(unsigned state);
+    /// For the end of the Windows session, when Explorer is already gone: writes auto-hide to the settings that Explorer
+    /// reads when it starts. Explorer must not be running. Returns true if the settings now have the given state.
+    static bool writeAppBarState(unsigned state);
     /// Shows every Explorer taskbar window, on all screens. Safe to call at any time.
     static void showAll();
 private:

@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <shellapi.h>
 
+#include <cstring>
 #include <cwchar>
 #include <initializer_list>
 
@@ -170,6 +171,30 @@ void TaskbarHider::applyAppBarState(unsigned state)
         return;
     }
     setAppBarState(state);
+}
+
+bool TaskbarHider::writeAppBarState(unsigned state)
+{
+    // A size, a version, flags (bit 0 is auto-hide), then sizes and the place of the taskbar. Only bit 0 is changed.
+    constexpr wchar_t kKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3";
+    constexpr wchar_t kValue[] = L"Settings";
+    constexpr size_t kFlags = 8;
+    BYTE data[256] = {};
+    DWORD size = sizeof(data);
+    if (RegGetValueW(HKEY_CURRENT_USER, kKey, kValue, RRF_RT_REG_BINARY, nullptr, data, &size) != ERROR_SUCCESS) {
+        return false;
+    }
+    DWORD ownSize = 0;
+    std::memcpy(&ownSize, data, sizeof(ownSize));
+    if (size < 2 * kFlags || ownSize != size) {
+        return false; // another format than the one known here
+    }
+    const BYTE flags = static_cast<BYTE>((data[kFlags] & ~ABS_AUTOHIDE) | (state & ABS_AUTOHIDE));
+    if (flags == data[kFlags]) {
+        return true;
+    }
+    data[kFlags] = flags;
+    return RegSetKeyValueW(HKEY_CURRENT_USER, kKey, kValue, REG_BINARY, data, size) == ERROR_SUCCESS;
 }
 
 void TaskbarHider::showAll()
