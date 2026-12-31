@@ -1,0 +1,551 @@
+# Translation of KFenetre, KDE Plasma for Windows.
+# This file is distributed under the same license as KFenetre.
+# Texts that KDE also has use the translations of the KDE translation teams (plasma-pa, powerdevil, plasma-nm, bluedevil and others).
+msgid ""
+msgstr ""
+"Project-Id-Version: kfenetre\n"
+"Report-Msgid-Bugs-To: https://github.com/ProtagNeptune/KFenetre/issues\n"
+"PO-Revision-Date: 2026-12-31 01:20+0100\n"
+"Last-Translator: KFenetre contributors\n"
+"Language-Team: Chinese Simplified\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-KFenetre-Status: complete\n"
+
+#: src/applets-backends/battery/qml/main.qml
+msgctxt "@info:status"
+msgid "Battery level unknown"
+msgstr "电池电量未知"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Fully Charged"
+msgstr "完全充满"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, Charging"
+msgstr "电量 %1%，正在充电"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, not Charging"
+msgstr "电量 %1%，不在充电"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%"
+msgstr "电量 %1%"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "time until fully charged - HH:MM"
+msgid "%1 until fully charged"
+msgstr "需要 %1 充满"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "remaining time left of battery usage - HH:MM"
+msgid "%1 remaining"
+msgstr "剩余 %1"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power & Battery"
+msgstr "电源和电池"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power Management"
+msgstr "电源管理"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "No Batteries Available"
+msgstr "没有可用的电池"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "自动休眠和锁屏功能已禁用；点击中键以重新启用"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Middle-click to disable automatic sleep and screen locking"
+msgstr "中键点击以禁用自动睡眠和锁屏"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery health: %1%"
+msgstr "电池健康度：%1%"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Energy saver is on"
+msgstr "节能模式已开启"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power mode"
+msgstr "电源模式"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Efficiency"
+msgstr "能效"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Balanced"
+msgstr "平衡"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Performance"
+msgstr "性能"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Block sleep and screen locking"
+msgstr "阻止睡眠和锁屏"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "&Configure Power Management…"
+msgstr "配置电源管理(&C)…"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headset"
+msgstr "耳麦"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headphones"
+msgstr "耳机"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Audio device"
+msgstr "音频设备"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Keyboard"
+msgstr "键盘"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Mouse"
+msgstr "鼠标"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Joypad"
+msgstr "游戏控制器"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Drawing tablet"
+msgstr "数位板"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Phone"
+msgstr "电话"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Computer"
+msgstr "电脑"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Network"
+msgstr "网络"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Camera"
+msgstr "摄像头"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Printer"
+msgstr "打印机"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No adapters available"
+msgstr "没有可用的适配器"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled; middle-click to enable"
+msgstr "蓝牙已禁用；中键点击以启用"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No connected devices"
+msgstr "尚未连接任何设备"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Middle-click to disable Bluetooth"
+msgstr "中键点击禁用蓝牙"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@option:check"
+msgid "Enable Bluetooth"
+msgstr "启用蓝牙"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:button"
+msgid "Pair Device…"
+msgstr "配对设备…"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected"
+msgstr "已连接"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No Bluetooth adapters available"
+msgstr "没有可用的蓝牙适配器"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No devices paired"
+msgstr "没有已配对的设备"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled"
+msgstr "蓝牙已禁用"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure &Bluetooth…"
+msgstr "配置蓝牙(&B)…"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Brightness"
+msgstr "亮度"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgid "Screen brightness at %1%"
+msgstr "屏幕亮度 %1%"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Scroll to adjust screen brightness"
+msgstr "滚动鼠标滚轮以调整屏幕亮度"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "No screen with adjustable brightness"
+msgstr "没有可调整亮度的屏幕"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Built-in Screen"
+msgstr "自带屏幕"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgctxt "Placeholder is brightness percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "External monitors need DDC/CI turned on in their own menu."
+msgstr "外接显示器需要在其自带菜单中开启 DDC/CI。"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure Night Light…"
+msgstr "配置夜间颜色…"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "&Configure Display…"
+msgstr "配置显示器(&C)…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected, no internet access"
+msgstr "已连接，无法访问互联网"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Wi-Fi is deactivated"
+msgstr "Wi-Fi 已禁用"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Not connected"
+msgstr "未连接"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Networks"
+msgstr "网络"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Enable Wi-Fi"
+msgstr "启用 Wi-Fi"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet"
+msgstr "以太网"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet, connected"
+msgstr "以太网，已连接"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Saved"
+msgstr "已保存"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Disconnect"
+msgstr "断开"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect"
+msgstr "连接"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect…"
+msgstr "连接…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "No available connections"
+msgstr "没有可用的连接"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Windows does not allow listing Wi-Fi networks"
+msgstr "Windows 不允许列出 Wi-Fi 网络"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Looking for Wi-Fi networks"
+msgstr "正在寻找 Wi-Fi 网络"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Turn on location access for desktop apps in the Windows privacy settings."
+msgstr "请在 Windows 隐私设置中允许桌面应用访问位置信息。"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Open Location Settings"
+msgstr "打开位置设置"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "&Configure Network Connections…"
+msgstr "配置网络连接(&C)…"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgid "Notification Sounds"
+msgstr "通知声音"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "取消静音"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "静音"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "调整 %1 的音量"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Volume"
+msgstr "音量"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Muted"
+msgstr "音频已静音"
+
+#: src/applets-backends/volume/qml/main.qml
+#, kde-format
+msgid "Volume at %1%"
+msgstr "音量为 %1%"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No output or input devices found"
+msgstr "没有找到输出或者输入设备"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to unmute"
+msgstr "中键单击以取消静音"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to mute all audio"
+msgstr "中键单击以静音全部音频"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Scroll to adjust volume"
+msgstr "滚动鼠标滚轮以调节音量"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Devices"
+msgstr "设备"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Applications"
+msgstr "应用程序"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Output Devices"
+msgstr "输出设备"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Input Devices"
+msgstr "输入设备"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No applications playing or recording audio"
+msgstr "没有正在播放或者录制音频的应用程序"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Open Volume Mixer"
+msgstr "打开音量合成器"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "&Configure Audio Devices…"
+msgstr "配置音频设备(&C)…"
+
+#: src/runners/windowssearch/windowssearchrunner.cpp
+msgid "Open Containing Folder"
+msgstr "打开所在文件夹"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Open"
+msgstr "打开"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows notifications are not shown in Plasma"
+msgstr "Windows 通知未在 Plasma 中显示"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
+msgstr "Windows 未授予通知的访问权限。请在 Windows 设置的“隐私和安全性”>“通知”中允许访问。"
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
+msgstr "每个屏幕都显示在 Windows 中选择的壁纸，并随其变化自动更新。"
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Open the Windows Settings…"
+msgstr "打开 Windows 设置…"
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+msgctxt "kio"
+msgid "A file can only be moved to the trash, not copied to it."
+msgstr "文件只能移动到回收站，不能复制到回收站。"
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+#, kde-format
+msgctxt "kio"
+msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
+msgstr "Windows 无法将 %1 移动到回收站，因此已将其保留。它可能正在使用、受到保护，或者太大而无法放入回收站。"
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Name"
+msgid "Power and Battery"
+msgstr "电源和电池"
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Description"
+msgid "Battery charge, power mode and sleep"
+msgstr "电池电量、电源模式和睡眠"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Name"
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Description"
+msgid "Bluetooth switch and paired devices"
+msgstr "蓝牙开关和已配对的设备"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Name"
+msgid "Brightness"
+msgstr "亮度"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Description"
+msgid "Brightness of the built-in and external screens"
+msgstr "自带屏幕和外接屏幕的亮度"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Name"
+msgid "Networks"
+msgstr "网络"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Description"
+msgid "Wi-Fi and Ethernet connections"
+msgstr "Wi-Fi 和以太网连接"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Name"
+msgid "Audio Volume"
+msgstr "音量"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Description"
+msgid "Adjust the volume of devices and applications"
+msgstr "调整设备和应用程序的音量"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Name"
+msgid "File Search"
+msgstr "文件搜索"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Description"
+msgid "Finds files by name in the index of Windows Search"
+msgstr "在 Windows 搜索的索引中按名称查找文件"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Name"
+msgid "Same as Windows"
+msgstr "与 Windows 相同"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Description"
+msgid "Shows the wallpaper chosen in the Windows settings"
+msgstr "显示在 Windows 设置中选择的壁纸"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (next to the Windows taskbar)"
+msgstr "KFenetre (与 Windows 任务栏并存)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (replaces the Windows taskbar)"
+msgstr "KFenetre (替换 Windows 任务栏)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre status and recovery"
+msgstr "KFenetre 状态和恢复"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Restore the Windows taskbar"
+msgstr "恢复 Windows 任务栏"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Uninstall KFenetre"
+msgstr "卸载 KFenetre"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Finding the installed apps for the launcher…"
+msgstr "正在为启动器查找已安装的应用…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Stopping KFenetre…"
+msgstr "正在停止 KFenetre…"

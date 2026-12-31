@@ -183,6 +183,7 @@ PlasmoidItem {
                             visible: text !== ""
                             text: main.remainingText()
                             textFormat: Text.PlainText
+                            wrapMode: Text.WordWrap
                             font: Kirigami.Theme.smallFont
                             opacity: 0.75
                         }
@@ -191,6 +192,7 @@ PlasmoidItem {
                             visible: battery.health >= 0
                             text: i18n("Battery health: %1%", battery.health)
                             textFormat: Text.PlainText
+                            wrapMode: Text.WordWrap
                             font: Kirigami.Theme.smallFont
                             opacity: 0.75
                         }
@@ -199,6 +201,7 @@ PlasmoidItem {
                             visible: battery.batterySaver
                             text: i18n("Energy saver is on")
                             textFormat: Text.PlainText
+                            wrapMode: Text.WordWrap
                             font: Kirigami.Theme.smallFont
                             opacity: 0.75
                         }
@@ -225,6 +228,8 @@ PlasmoidItem {
                         ]
 
                         PC3.Button {
+                            id: modeButton
+
                             required property int index
                             required property var modelData
 
@@ -232,10 +237,17 @@ PlasmoidItem {
                             Layout.preferredWidth: 1
                             icon.name: modelData.iconName
                             text: modelData.label
+                            // Three long names (German, Russian, Finnish...) do not fit next to their icons
+                            display: PC3.AbstractButton.TextUnderIcon
+                            font: Kirigami.Theme.smallFont
                             down: battery.powerMode === index ? true : undefined
                             Accessible.checkable: true
                             Accessible.checked: battery.powerMode === index
                             onClicked: battery.setPowerMode(index)
+
+                            PC3.ToolTip {
+                                text: modeButton.text
+                            }
                         }
                     }
                 }

@@ -35,4 +35,4 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 
 ## KDE translations
 
-The French terms in `po/fr/kfenetre.po` follow the translations of plasma-pa, powerdevil, plasma-nm and bluedevil by the KDE French team.
+Most texts in `po/*/kfenetre.po` are the official translations of plasma-pa, powerdevil, plasma-nm, bluedevil and other KDE packages, by the KDE translation teams. Thank you to all of them. The other texts were translated by AI with their terms, and no fluent speaker has read them yet. Corrections are welcome.

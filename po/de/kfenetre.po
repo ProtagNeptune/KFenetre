@@ -1,0 +1,551 @@
+# Translation of KFenetre, KDE Plasma for Windows.
+# This file is distributed under the same license as KFenetre.
+# Texts that KDE also has use the translations of the KDE translation teams (plasma-pa, powerdevil, plasma-nm, bluedevil and others).
+msgid ""
+msgstr ""
+"Project-Id-Version: kfenetre\n"
+"Report-Msgid-Bugs-To: https://github.com/ProtagNeptune/KFenetre/issues\n"
+"PO-Revision-Date: 2026-12-31 01:20+0100\n"
+"Last-Translator: KFenetre contributors\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-KFenetre-Status: complete\n"
+
+#: src/applets-backends/battery/qml/main.qml
+msgctxt "@info:status"
+msgid "Battery level unknown"
+msgstr "Akku-Ladestand unbekannt"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Fully Charged"
+msgstr "Vollständig geladen"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, Charging"
+msgstr "Akku bei %1 %. Wird geladen"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, not Charging"
+msgstr "Akku bei %1 %. Wird nicht geladen"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%"
+msgstr "Akku bei %1 %"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "time until fully charged - HH:MM"
+msgid "%1 until fully charged"
+msgstr "%1 bis vollständig geladen"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "remaining time left of battery usage - HH:MM"
+msgid "%1 remaining"
+msgstr "%1 verbleibend"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power & Battery"
+msgstr "Energie & Akku"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power Management"
+msgstr "Energieverwaltung"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "No Batteries Available"
+msgstr "Keine Akkus verfügbar"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatischer Standby-Modus und Bildschirmsperre sind deaktiviert – mit der mittleren Maustaste wieder aktivieren"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Middle-click to disable automatic sleep and screen locking"
+msgstr "Mittelklick, um den automatischen Standby-Modus und die automatische Bildschirmsperre zu deaktivieren"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery health: %1%"
+msgstr "Akkuzustand: %1 %"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Energy saver is on"
+msgstr "Energiesparmodus ist aktiviert"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power mode"
+msgstr "Energiemodus"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Efficiency"
+msgstr "Effizienz"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Balanced"
+msgstr "Ausgeglichen"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Performance"
+msgstr "Leistung"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Block sleep and screen locking"
+msgstr "Standby-Modus und Bildschirmsperre blockieren"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "&Configure Power Management…"
+msgstr "Energieverwaltung einrichten …"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headset"
+msgstr "Headset"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headphones"
+msgstr "Kopfhörer"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Audio device"
+msgstr "Audiogerät"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Mouse"
+msgstr "Maus"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Joypad"
+msgstr "Joypad"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Drawing tablet"
+msgstr "Zeichentablett"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Computer"
+msgstr "Rechner"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Network"
+msgstr "Netzwerk"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Printer"
+msgstr "Drucker"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No adapters available"
+msgstr "Keine Adapter verfügbar"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled; middle-click to enable"
+msgstr "Bluetooth ist deaktiviert; mit Mittelklick aktivieren"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No connected devices"
+msgstr "Keine verbundenen Geräte"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Middle-click to disable Bluetooth"
+msgstr "Bluetooth mit Mittelklick deaktivieren"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@option:check"
+msgid "Enable Bluetooth"
+msgstr "Bluetooth aktivieren"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:button"
+msgid "Pair Device…"
+msgstr "Gerät koppeln …"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No Bluetooth adapters available"
+msgstr "Keine Bluetooth-Adapter verfügbar"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No devices paired"
+msgstr "Keine Geräte gekoppelt"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled"
+msgstr "Bluetooth ist deaktiviert"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure &Bluetooth…"
+msgstr "&Bluetooth einrichten …"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Brightness"
+msgstr "Helligkeit"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgid "Screen brightness at %1%"
+msgstr "Bildschirmhelligkeit ist bei %1 %"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Scroll to adjust screen brightness"
+msgstr "Bildschirmhelligkeit mit Mausrad anpassen"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "No screen with adjustable brightness"
+msgstr "Kein Bildschirm mit anpassbarer Helligkeit"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Built-in Screen"
+msgstr "Integrierter Bildschirm"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgctxt "Placeholder is brightness percentage"
+msgid "%1%"
+msgstr "%1 %"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "External monitors need DDC/CI turned on in their own menu."
+msgstr "Bei externen Bildschirmen muss DDC/CI in deren eigenem Menü aktiviert sein."
+
+#: src/applets-backends/brightness/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure Night Light…"
+msgstr "Nachtlicht einrichten …"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "&Configure Display…"
+msgstr "&Anzeige einrichten …"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected, no internet access"
+msgstr "Verbunden, kein Internetzugriff"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connecting…"
+msgstr "Verbindung wird hergestellt …"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Wi-Fi is deactivated"
+msgstr "WLAN ist deaktiviert"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Networks"
+msgstr "Netze"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Enable Wi-Fi"
+msgstr "WLAN aktivieren"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet, connected"
+msgstr "Ethernet, verbunden"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Saved"
+msgstr "Gespeichert"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Disconnect"
+msgstr "Verbindung trennen"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect"
+msgstr "Verbinden"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect…"
+msgstr "Verbinden …"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "No available connections"
+msgstr "Keine verfügbaren Verbindungen"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Windows does not allow listing Wi-Fi networks"
+msgstr "Windows lässt das Auflisten von WLAN-Netzwerken nicht zu"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Looking for Wi-Fi networks"
+msgstr "Nach WLAN-Netzwerken wird gesucht"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Turn on location access for desktop apps in the Windows privacy settings."
+msgstr "Aktivieren Sie in den Datenschutzeinstellungen von Windows den Standortzugriff für Desktop-Apps."
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Open Location Settings"
+msgstr "Standorteinstellungen öffnen"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "&Configure Network Connections…"
+msgstr "Netzwerkverbindungen einri&chten …"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgid "Notification Sounds"
+msgstr "Benachrichtigungsklänge"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "Stummschaltung aufheben"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "Stummschalten"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "Lautstärke für %1 anpassen"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1 %"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100 %"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Volume"
+msgstr "Lautstärke"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Muted"
+msgstr "Audio stumm"
+
+#: src/applets-backends/volume/qml/main.qml
+#, kde-format
+msgid "Volume at %1%"
+msgstr "Lautstärke bei %1 %"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No output or input devices found"
+msgstr "Keine Eingabe- oder Ausgabegeräte gefunden"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to unmute"
+msgstr "Mittelklick um Stummschaltung aufzuheben"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to mute all audio"
+msgstr "Mittelklick für komplette Stummschaltung"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Scroll to adjust volume"
+msgstr "Drehen am Mausrad zur Anpassung der Lautstärke"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Devices"
+msgstr "Geräte"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Applications"
+msgstr "Anwendungen"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Output Devices"
+msgstr "Ausgabegeräte"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Input Devices"
+msgstr "Eingabegeräte"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No applications playing or recording audio"
+msgstr "Keine Anwendung spielt Audio ab oder nimmt Audio auf"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Open Volume Mixer"
+msgstr "Lautstärkemixer öffnen"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "&Configure Audio Devices…"
+msgstr "&Audio-Geräte einrichten …"
+
+#: src/runners/windowssearch/windowssearchrunner.cpp
+msgid "Open Containing Folder"
+msgstr "Ordner mit diesem Inhalt öffnen"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Open"
+msgstr "Öffnen"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows notifications are not shown in Plasma"
+msgstr "Windows-Benachrichtigungen werden in Plasma nicht angezeigt"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
+msgstr "Windows gewährt keinen Zugriff darauf. Erlauben Sie ihn in den Windows-Einstellungen unter „Datenschutz und Sicherheit“ > „Benachrichtigungen“."
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
+msgstr "Jeder Bildschirm zeigt das in Windows ausgewählte Hintergrundbild und übernimmt Änderungen automatisch."
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Open the Windows Settings…"
+msgstr "Windows-Einstellungen öffnen …"
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+msgctxt "kio"
+msgid "A file can only be moved to the trash, not copied to it."
+msgstr "Eine Datei kann nur in den Papierkorb verschoben, nicht dorthin kopiert werden."
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+#, kde-format
+msgctxt "kio"
+msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
+msgstr "Windows konnte %1 nicht in den Papierkorb verschieben. Das Element wurde daher behalten. Möglicherweise ist das Element in Gebrauch, geschützt oder zu groß für den Papierkorb."
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Name"
+msgid "Power and Battery"
+msgstr "Energie und Akku"
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Description"
+msgid "Battery charge, power mode and sleep"
+msgstr "Akku-Ladestand, Energiemodus und Standby-Modus"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Name"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Description"
+msgid "Bluetooth switch and paired devices"
+msgstr "Bluetooth-Schalter und gekoppelte Geräte"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Name"
+msgid "Brightness"
+msgstr "Helligkeit"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Description"
+msgid "Brightness of the built-in and external screens"
+msgstr "Helligkeit des integrierten Bildschirms und externer Bildschirme"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Name"
+msgid "Networks"
+msgstr "Netzwerke"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Description"
+msgid "Wi-Fi and Ethernet connections"
+msgstr "WLAN- und Ethernet-Verbindungen"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Name"
+msgid "Audio Volume"
+msgstr "Lautstärke"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Description"
+msgid "Adjust the volume of devices and applications"
+msgstr "Anpassung der Lautstärke von Geräten und Anwendungen"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Name"
+msgid "File Search"
+msgstr "Dateisuche"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Description"
+msgid "Finds files by name in the index of Windows Search"
+msgstr "Findet Dateien anhand ihres Namens im Index der Windows-Suche"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Name"
+msgid "Same as Windows"
+msgstr "Wie in Windows"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Description"
+msgid "Shows the wallpaper chosen in the Windows settings"
+msgstr "Zeigt das in den Windows-Einstellungen ausgewählte Hintergrundbild"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (next to the Windows taskbar)"
+msgstr "KFenetre (zusätzlich zur Windows-Taskleiste)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (replaces the Windows taskbar)"
+msgstr "KFenetre (ersetzt die Windows-Taskleiste)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre status and recovery"
+msgstr "KFenetre – Status und Wiederherstellung"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Restore the Windows taskbar"
+msgstr "Windows-Taskleiste wiederherstellen"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Uninstall KFenetre"
+msgstr "KFenetre deinstallieren"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Finding the installed apps for the launcher…"
+msgstr "Installierte Anwendungen für den Anwendungsstarter werden gesucht …"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Stopping KFenetre…"
+msgstr "KFenetre wird beendet …"

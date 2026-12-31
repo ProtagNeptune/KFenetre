@@ -100,22 +100,18 @@ function Copy-Tree($rel, [string[]]$excludeFiles = @()) {
     robocopy $src $dst /E /NFL /NDL /NJH /NJS /NP /XF *.pdb *.lib *.exp *.ilk *.obj @excludeFiles /XD @leaveOut | Out-Null
 }
 Copy-Tree "bin\data"
-# One French catalog per package that brings its own, plus Qt's: a missing one means that part would be in English
-foreach ($c in "bin\data\locale\fr\LC_MESSAGES\libplasma6.mo", "bin\data\locale\fr\LC_MESSAGES\libkicker.mo",
-    "bin\data\locale\fr\LC_MESSAGES\plasma_applet_org.kde.plasma.kickoff.mo", "bin\data\locale\fr\LC_MESSAGES\systemsettings.mo",
-    "bin\data\locale\fr\LC_MESSAGES\kfenetre.mo", "translations\qtbase_fr.qm") {
-    if (-not (Test-Path "$CraftRoot\$c")) { Write-Host "::warning::translations missing from the package: $c" }
-}
 Copy-Tree "plugins"
 Copy-Tree "qml"
 Copy-Tree "translations"
+# Every language of KDE, Qt and our own texts: only warnings, the package is usable without them (those parts are in English)
+try { & "$PSScriptRoot\check-translations.ps1" -Root $rt } catch { Write-Host "::warning::the translations were not checked: $_" }
 # GnuPG helpers (only gpg and gpg-agent start them, and those are not in the package) and Clang analyzer scripts
 Copy-Tree "libexec" @("gpg-*", "keyboxd.exe", "scdaemon.exe", "analyze-c*", "ccc-analyzer*", "c++-analyzer*", "intercept-c*")
 foreach ($s in "fonts", "locale", "qt6", "poppler") { Copy-Tree "share\$s" }
 foreach ($e in "dbus-1", "xdg", "ssl", "xml") { Copy-Tree "etc\$e" }
 if (Test-Path "$CraftRoot\bin\kconf_update_bin") { Copy-Tree "bin\kconf_update_bin" }
 
-Copy-Item "$repo\tools\*.cmd", "$repo\tools\*.ps1" "$stage\tools\" -Exclude probe-*.ps1, package.ps1, ci-build.ps1
+Copy-Item "$repo\tools\*.cmd", "$repo\tools\*.ps1" "$stage\tools\" -Exclude probe-*.ps1, package.ps1, ci-build.ps1, check-translations.ps1
 Copy-Item "$repo\installer\install.ps1", "$repo\installer\uninstall.ps1" $stage
 Copy-Item "$repo\README.md", "$repo\CREDITS.md", "$repo\LICENSES" $stage -Recurse -ErrorAction SilentlyContinue
 

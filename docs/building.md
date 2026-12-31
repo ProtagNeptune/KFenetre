@@ -70,10 +70,10 @@ After installing the package, use the "KFenetre" folder in the Start menu:
 
 | Entry | What it does |
 | --- | --- |
-| KFenetre session (companion, watchdog) | Plasma beside Explorer; restarts Plasma if it crashes |
-| KFenetre session (hide Explorer taskbar, watchdog) | the same, with Explorer's taskbar hidden |
+| KFenetre (next to the Windows taskbar) | Plasma beside Explorer; restarts Plasma if it crashes |
+| KFenetre (replaces the Windows taskbar) | the same, with Explorer's taskbar hidden |
 | KFenetre status and recovery | shows the state |
-| Restore Explorer taskbar | brings the Windows taskbar back |
+| Restore the Windows taskbar | brings the Windows taskbar back |
 
 From a build folder:
 

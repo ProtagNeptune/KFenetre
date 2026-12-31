@@ -11,7 +11,7 @@ It is early software. Try it in a virtual machine first.
 
 Replacing Explorer as the Windows shell is not done.
 
-**To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "Restore Explorer taskbar" in the Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
+**To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "Restore the Windows taskbar" in the Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
 
 ## Status (31 December 2026)
 
@@ -32,6 +32,7 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | More System Settings pages, live colors and icons | not tested |
 | System monitor widgets (processor, memory, disks, network) | not tested |
 | Shortcuts that leave Windows its own keys | not tested |
+| All languages of KDE, including the installer and our own texts in 54 of them | not tested |
 | Dolphin: Recycle Bin, junctions, Windows shortcuts, OneDrive files | not tested |
 | Blur behind panels and popups, live window previews | not tested |
 | KDE app notifications shown by Plasma | not tested |
@@ -44,7 +45,7 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 
 There is no public release yet. CI produces a zip and an installer: see [docs/building.md](docs/building.md). The installer works per user and needs no administrator rights.
 
-The Start menu then has a "KFenetre" folder. "KFenetre session (hide Explorer taskbar, watchdog)" is the one to try.
+The Start menu then has a "KFenetre" folder. "KFenetre (replaces the Windows taskbar)" is the one to try.
 
 ## How it works
 

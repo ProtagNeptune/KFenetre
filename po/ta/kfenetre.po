@@ -1,0 +1,551 @@
+# Translation of KFenetre, KDE Plasma for Windows.
+# This file is distributed under the same license as KFenetre.
+# Texts that KDE also has use the translations of the KDE translation teams (plasma-pa, powerdevil, plasma-nm, bluedevil and others).
+msgid ""
+msgstr ""
+"Project-Id-Version: kfenetre\n"
+"Report-Msgid-Bugs-To: https://github.com/ProtagNeptune/KFenetre/issues\n"
+"PO-Revision-Date: 2026-12-31 01:20+0100\n"
+"Last-Translator: KFenetre contributors\n"
+"Language-Team: Tamil\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-KFenetre-Status: complete\n"
+
+#: src/applets-backends/battery/qml/main.qml
+msgctxt "@info:status"
+msgid "Battery level unknown"
+msgstr "மின்கலத்தின் மட்டம் தெரியாதது"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Fully Charged"
+msgstr "முழு ஆற்றல் உள்ளது"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, Charging"
+msgstr "மின்கலத்தில் %1% உள்ளது; ஆற்றல் ஏறுகிறது"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, not Charging"
+msgstr "மின்கலத்தில் %1% உள்ளது; ஆற்றல் ஏறவில்லை"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%"
+msgstr "மின்கலத்தில் %1% உள்ளது"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "time until fully charged - HH:MM"
+msgid "%1 until fully charged"
+msgstr "முழுதாக ஆற்றல் ஏறும் வரை %1"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "remaining time left of battery usage - HH:MM"
+msgid "%1 remaining"
+msgstr "மீதம் %1"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power & Battery"
+msgstr "ஆற்றலும் மின்கலமும்"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power Management"
+msgstr "ஆற்றல் மேலாண்மை"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "No Batteries Available"
+msgstr "மின்கலங்கள் ஏதுமில்லை"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "தானியங்கி தூக்கம் மற்றும் திரை பூட்டுதல் முடங்கியுள்ளன; இயக்க நடு-கிளிக் செய்யவும்"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Middle-click to disable automatic sleep and screen locking"
+msgstr "தானியக்க தூக்கத்தையும் திரைபூட்டலையும் தடுக்க நடு-கிளிக் செய்யவும்"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery health: %1%"
+msgstr "மின்கல ஆரோக்கியம்: %1%"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Energy saver is on"
+msgstr "ஆற்றல் சேமிப்பான் இயங்குகிறது"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power mode"
+msgstr "ஆற்றல் பயன்முறை"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Efficiency"
+msgstr "ஆற்றல் சிக்கனம்"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Balanced"
+msgstr "சமநிலை"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Performance"
+msgstr "அதிவேகம்"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Block sleep and screen locking"
+msgstr "தூக்கத்தையும் திரைபூட்டலையும் தடு"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "&Configure Power Management…"
+msgstr "&ஆற்றல் மேலாண்மையை அமை…"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headset"
+msgstr "தலையணி ஒலிவாங்கி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headphones"
+msgstr "தலைப்பேசி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Audio device"
+msgstr "ஒலிச்சாதனம்"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Keyboard"
+msgstr "விசைப்பலகை"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Mouse"
+msgstr "சுட்டி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Joypad"
+msgstr "விளையாட்டு கட்டுப்படுத்தி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Drawing tablet"
+msgstr "வரைகலை பலகை"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Phone"
+msgstr "திறன்பேசி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Computer"
+msgstr "கணினி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Network"
+msgstr "பிணையம்"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Camera"
+msgstr "படக்கருவி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Printer"
+msgstr "அச்சுப்பொறி"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No adapters available"
+msgstr "எந்த புறையும் கிடைக்கவில்லை"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled; middle-click to enable"
+msgstr "ஊடலை முடக்கப்பட்டுள்ளது; இயக்க நடு-கிளிக் செய்யவும்"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No connected devices"
+msgstr "எந்த சாதனமும் இணைக்கப்படவில்லை"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Middle-click to disable Bluetooth"
+msgstr "ஊடலையை முடக்க நடு-கிளிக் செய்யவும்"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@option:check"
+msgid "Enable Bluetooth"
+msgstr "ஊடலையை இயக்கு"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:button"
+msgid "Pair Device…"
+msgstr "சாதனத்தை ஜோடியாக்கு…"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected"
+msgstr "இணைந்துள்ளது"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No Bluetooth adapters available"
+msgstr "ஊடலை புறைகள் இல்லை"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No devices paired"
+msgstr "எச்சாதனமும் இணைக்கப்படவில்லை"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled"
+msgstr "ஊடலை முடக்கப்பட்டுள்ளது"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure &Bluetooth…"
+msgstr "ஊடலையை அமை…"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Brightness"
+msgstr "பிரகாசம்"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgid "Screen brightness at %1%"
+msgstr "திரையின் பிரகாசம் %1%-ஆக உள்ளது"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Scroll to adjust screen brightness"
+msgstr "திரையின் பிரகாசத்தை மாற்ற உருளவும்"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "No screen with adjustable brightness"
+msgstr "பிரகாசத்தை மாற்றக்கூடிய திரை ஏதுமில்லை"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Built-in Screen"
+msgstr "உள்ளமை திரை"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgctxt "Placeholder is brightness percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "External monitors need DDC/CI turned on in their own menu."
+msgstr "வெளித்திரைகளுக்கு, அவற்றின் சொந்தப் பட்டியில் DDC/CI இயக்கப்பட்டிருக்க வேண்டும்."
+
+#: src/applets-backends/brightness/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure Night Light…"
+msgstr "இரவு நிறமாற்றத்தை அமை…"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "&Configure Display…"
+msgstr "திரையை &அமை…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected, no internet access"
+msgstr "இணைந்துள்ளது, இணைய அணுகல் இல்லை"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connecting…"
+msgstr "இணைக்கப்படுகிறது…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Wi-Fi is deactivated"
+msgstr "அருகலை முடங்கியுள்ளது"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Not connected"
+msgstr "இணைக்கவில்லை"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Networks"
+msgstr "பிணையங்கள்"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Enable Wi-Fi"
+msgstr "அருகலையை இயக்கு"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet"
+msgstr "ஈத்தர்நெட்"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet, connected"
+msgstr "ஈத்தர்நெட், இணைந்துள்ளது"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Saved"
+msgstr "சேமிக்கப்பட்டது"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Disconnect"
+msgstr "இணைப்பை துண்டி"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect"
+msgstr "இணை"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect…"
+msgstr "இணை…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "No available connections"
+msgstr "பிணையங்கள் எதுவும் இல்லை"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Windows does not allow listing Wi-Fi networks"
+msgstr "அருகலை பிணையங்களைப் பட்டியலிட Windows அனுமதிக்கவில்லை"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Looking for Wi-Fi networks"
+msgstr "அருகலை பிணையங்கள் கண்டுபிடிக்கப்படுகின்றன"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Turn on location access for desktop apps in the Windows privacy settings."
+msgstr "Windows தனியுரிமை அமைப்புகளில், பணிமேடை செயலிகளுக்கு இருப்பிட அணுகலை இயக்குங்கள்."
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Open Location Settings"
+msgstr "இருப்பிட அமைப்புகளைத் திற"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "&Configure Network Connections…"
+msgstr "பிணைய இணைப்புகளை &அமை…"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgid "Notification Sounds"
+msgstr "அறிவிப்பு ஒலிகள்"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "ஒலிமுடக்கத்தை நீக்கு"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "ஒலியை அடக்கு"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "%1-க்கு ஒலியின் அளவை மாற்று"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Volume"
+msgstr "ஒலியின் அளவு"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Muted"
+msgstr "ஒலி அடக்கப்பட்டுள்ளது"
+
+#: src/applets-backends/volume/qml/main.qml
+#, kde-format
+msgid "Volume at %1%"
+msgstr "ஒலி %1% ஆக உள்ளது"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No output or input devices found"
+msgstr "எந்த உள்ளீட்டு அல்லது வெளியீட்டு சாதனங்களும் கண்டுபிடிக்கப்படவில்லை"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to unmute"
+msgstr "ஒலியை அனுமதிக்க நடு-கிளிக் செய்யவும்"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to mute all audio"
+msgstr "அனைத்து ஒலிகளையும் அடக்க நடு-கிளிக் செய்யவும்"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Scroll to adjust volume"
+msgstr "ஒலி அளவை மாற்ற உருளவும்"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Devices"
+msgstr "சாதனங்கள்"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Applications"
+msgstr "செயலிகள்"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Output Devices"
+msgstr "வெளியீடு சாதனங்கள்"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Input Devices"
+msgstr "உள்ளீடு கருவிகள்"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No applications playing or recording audio"
+msgstr "எந்த செயலிகளும் ஒலியை இயக்கவோ பதிவு செய்யவோ இல்லை"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Open Volume Mixer"
+msgstr "ஒலியளவு கலப்பியைத் திற"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "&Configure Audio Devices…"
+msgstr "ஒலி சாதனங்களை &அமை…"
+
+#: src/runners/windowssearch/windowssearchrunner.cpp
+msgid "Open Containing Folder"
+msgstr "கொண்டுள்ள அடைவைத் திற"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Open"
+msgstr "திற"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows notifications are not shown in Plasma"
+msgstr "Windows அறிவிப்புகள் Plasma-வில் காட்டப்படவில்லை"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
+msgstr "Windows அவற்றை அணுக அனுமதிக்கவில்லை. Windows அமைப்புகளில், 'தனியுரிமை & பாதுகாப்பு' > 'அறிவிப்புகள்' என்பதன் கீழ் அதை அனுமதியுங்கள்."
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
+msgstr "Windows-இல் தேர்ந்தெடுக்கப்பட்ட பின்புலப்படத்தை எல்லா திரைகளும் காட்டும்; அது மாறும்போது இவையும் மாறும்."
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Open the Windows Settings…"
+msgstr "Windows அமைப்புகளைத் திற…"
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+msgctxt "kio"
+msgid "A file can only be moved to the trash, not copied to it."
+msgstr "கோப்பை அகற்றிடத்துக்கு நகர்த்த மட்டுமே முடியும், நகலெடுக்க முடியாது."
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+#, kde-format
+msgctxt "kio"
+msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
+msgstr "%1 என்பதை மறுசுழற்சித் தொட்டிக்கு Windows-ஆல் நகர்த்த முடியவில்லை; எனவே அது இருந்த இடத்திலேயே விடப்பட்டது. அது பயன்பாட்டில் இருக்கலாம், பாதுகாக்கப்பட்டிருக்கலாம், அல்லது மறுசுழற்சித் தொட்டிக்கு மிகப் பெரியதாக இருக்கலாம்."
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Name"
+msgid "Power and Battery"
+msgstr "ஆற்றலும் மின்கலமும்"
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Description"
+msgid "Battery charge, power mode and sleep"
+msgstr "மின்கலத்தின் மட்டம், ஆற்றல் பயன்முறை மற்றும் தூக்கம்"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Name"
+msgid "Bluetooth"
+msgstr "ஊடலை"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Description"
+msgid "Bluetooth switch and paired devices"
+msgstr "ஊடலை நிலைமாற்றியும் ஜோடியாக்கிய சாதனங்களும்"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Name"
+msgid "Brightness"
+msgstr "பிரகாசம்"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Description"
+msgid "Brightness of the built-in and external screens"
+msgstr "உள்ளமை மற்றும் வெளித்திரைகளின் பிரகாசம்"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Name"
+msgid "Networks"
+msgstr "பிணையங்கள்"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Description"
+msgid "Wi-Fi and Ethernet connections"
+msgstr "அருகலை மற்றும் ஈத்தர்நெட் இணைப்புகள்"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Name"
+msgid "Audio Volume"
+msgstr "ஒலியின் அளவு"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Description"
+msgid "Adjust the volume of devices and applications"
+msgstr "செயலிகளின் மற்றும் சாதனங்களின் ஒலியளவை மாற்றுங்கள்"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Name"
+msgid "File Search"
+msgstr "கோப்பு தேடல்"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Description"
+msgid "Finds files by name in the index of Windows Search"
+msgstr "Windows தேடலின் அகவரிசையில் கோப்புகளைப் பெயரைக் கொண்டு கண்டுபிடிக்கும்"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Name"
+msgid "Same as Windows"
+msgstr "Windows-இல் உள்ளதைப் போலவே"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Description"
+msgid "Shows the wallpaper chosen in the Windows settings"
+msgstr "Windows அமைப்புகளில் தேர்ந்தெடுக்கப்பட்ட பின்புலப்படத்தைக் காட்டும்"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (next to the Windows taskbar)"
+msgstr "KFenetre (Windows பணிப்பட்டியுடன் சேர்ந்து)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (replaces the Windows taskbar)"
+msgstr "KFenetre (Windows பணிப்பட்டிக்குப் பதிலாக)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre status and recovery"
+msgstr "KFenetre-இன் நிலையும் மீட்பும்"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Restore the Windows taskbar"
+msgstr "Windows பணிப்பட்டியை மீட்டெடு"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Uninstall KFenetre"
+msgstr "KFenetre-ஐ நிறுவல்நீக்கு"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Finding the installed apps for the launcher…"
+msgstr "ஏவிக்காக, நிறுவப்பட்ட செயலிகள் கண்டுபிடிக்கப்படுகின்றன…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Stopping KFenetre…"
+msgstr "KFenetre நிறுத்தப்படுகிறது…"

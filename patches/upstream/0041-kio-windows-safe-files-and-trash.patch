@@ -758,7 +758,7 @@ index 407d149..9f6f1ab 100644
      if (src.isLocalFile() && dest.scheme() == QLatin1String("trash")) {
 -        return trashLocalFile(src);
 +        return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED,
-+                                       i18n("A file can only be moved to the trash, not copied to it."));
++                                       i18ndc("kfenetre", "kio", "A file can only be moved to the trash, not copied to it."));
      }
  
      return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION, i18n("Internal error in copy, should never happen"));
@@ -811,7 +811,7 @@ index 407d149..9f6f1ab 100644
 +            return KIO::WorkerResult::fail(KIO::ERR_TRASH_NOT_AVAILABLE, path);
 +        }
 +        return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED,
-+                                       i18n("Windows could not move %1 to the Recycle Bin, so it was kept. "
++                                       i18ndc("kfenetre", "kio", "Windows could not move %1 to the Recycle Bin, so it was kept. "
 +                                            "It may be in use, protected, or too large for the Recycle Bin.",
 +                                            QDir::toNativeSeparators(path)));
 +    }

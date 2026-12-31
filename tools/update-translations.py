@@ -2,13 +2,23 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Updates the translation template and the translations of KFenetre's own texts.
 
-    python tools/update-translations.py           rewrite po/kfenetre.pot and po/<language>/kfenetre.po
-    python tools/update-translations.py --check   change nothing, fail if a file is out of date or a text is untranslated
+    python tools/update-translations.py                 rewrite the files below
+    python tools/update-translations.py --check         change nothing, fail if a file is out of date or a translation is damaged
+    python tools/update-translations.py --import DIR    also take translations from DIR/<language>.json (or DIR/done)
 
-It reads the i18n calls in src/ (QML, JavaScript and C++) and needs nothing but Python. Translations are kept when a text
-stays the same. Texts that are gone are dropped. For a new language, create an empty po/<language>/kfenetre.po and run it.
+The .po files are the only source of the translations. The English texts come from:
+    src/                    i18n calls in QML, JavaScript and C++
+    src/**/*.json           "Name" and "Description" of our plugins (contexts meta:Name and meta:Description)
+    patches/upstream        i18n calls with the domain "kfenetre" in the lines that our patches add
+    SETUP below             texts of the installer (context setup)
+From the .po files it writes po/kfenetre.pot, the Name[xx] and Description[xx] of the .json files, and installer/languages.iss.
+It needs nothing but Python. Translations are kept when a text stays the same. Texts that are gone are dropped.
+For a new language, create an empty po/<language>/kfenetre.po and run it. Once every text is translated, add the header line
+"X-KFenetre-Status: complete\\n": from then on, --check fails if a translation of that language is missing.
+An imported file is a list of {"context", "text", "translation"}.
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -20,6 +30,46 @@ CALLS = {"i18n" + d + c + p: (bool(d), bool(c), bool(p)) for d in ("", "d") for 
 CALL = re.compile(r"\b(i18nd?c?p?)\s*\(")
 STRING = re.compile(r'"((?:[^"\\\n]|\\.)*)"' + r"|'((?:[^'\\\n]|\\.)*)'")
 COMMENT = re.compile(r'("(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`(?:[^`\\]|\\.)*`)|//[^\n]*|/\*.*?\*/', re.S)
+# Name of the message in the installer -> English text. The first five are also file names in the Start Menu.
+SETUP = {
+    "StartNextTo": "KFenetre (next to the Windows taskbar)",
+    "StartReplace": "KFenetre (replaces the Windows taskbar)",
+    "StatusAndRecovery": "KFenetre status and recovery",
+    "RestoreTaskbar": "Restore the Windows taskbar",
+    "UninstallKFenetre": "Uninstall KFenetre",
+    "FindingApps": "Finding the installed apps for the launcher\u2026",
+    "StoppingKFenetre": "Stopping KFenetre\u2026",
+}
+COMPLETE = "X-KFenetre-Status: complete\n"
+# KDE language -> Windows language ID, file of Inno Setup ("" = none: the installer is in English and only our own texts are
+# translated), and the name in the language list of the installer. The order matters: without an exact match, Windows' language
+# gets the first entry of the same family. So Traditional Chinese (Hong Kong, Macao) comes before Simplified, and Croatian and
+# Bosnian, which share a family with Serbian, have their own entries.
+INNO = {
+    "en": (0x0409, "Default", "English"), "ar": (0x0401, "Arabic", ""), "ast": (0, "", "Asturianu"),
+    "az": (0x042C, "", "Az\u0259rbaycan"), "be": (0x0423, "", "\u0411\u0435\u043b\u0430\u0440\u0443\u0441\u043a\u0430\u044f"),
+    "bg": (0x0402, "Bulgarian", ""), "ca": (0x0403, "Catalan", ""), "ca@valencia": (0x0803, "Catalan", "Valenci\u00e0"),
+    "cs": (0x0405, "Czech", ""), "da": (0x0406, "Danish", ""), "de": (0x0407, "German", ""),
+    "el": (0x0408, "", "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac"), "en_GB": (0x0809, "Default", "English (United Kingdom)"),
+    "eo": (0, "", "Esperanto"), "es": (0x0C0A, "Spanish", ""), "et": (0x0425, "", "Eesti"), "eu": (0x042D, "", "Euskara"),
+    "fi": (0x040B, "Finnish", ""), "fr": (0x040C, "French", ""), "ga": (0x083C, "", "Gaeilge"), "gl": (0x0456, "", "Galego"),
+    "he": (0x040D, "Hebrew", ""), "hi": (0x0439, "", "\u0939\u093f\u0928\u094d\u0926\u0940"), "hsb": (0x042E, "", "Hornjoserb\u0161\u0107ina"),
+    "hu": (0x040E, "Hungarian", ""), "hy": (0x042B, "Armenian", ""), "ia": (0, "", "Interlingua"),
+    "id": (0x0421, "", "Bahasa Indonesia"), "ie": (0, "", "Interlingue"), "is": (0x040F, "Icelandic", "\u00cdslenska"),
+    "it": (0x0410, "Italian", ""), "ja": (0x0411, "Japanese", ""), "ka": (0x0437, "", "\u10e5\u10d0\u10e0\u10d7\u10e3\u10da\u10d8"),
+    "ko": (0x0412, "Korean", ""), "lt": (0x0427, "Lithuanian", "Lietuvi\u0173"), "lv": (0x0426, "", "Latvie\u0161u"),
+    "nb": (0x0414, "Norwegian", ""), "nl": (0x0413, "Dutch", ""), "nn": (0x0814, "Norwegian", "Norsk nynorsk"),
+    "pa": (0x0446, "", "\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40"), "pl": (0x0415, "Polish", ""), "pt": (0x0816, "Portuguese", ""),
+    "pt_BR": (0x0416, "BrazilianPortuguese", ""), "ro": (0x0418, "", "Rom\u00e2n\u0103"), "ru": (0x0419, "Russian", ""),
+    "sa": (0x044F, "", "\u0938\u0902\u0938\u094d\u0915\u0943\u0924\u092e\u094d"), "sk": (0x041B, "Slovak", ""), "sl": (0x0424, "Slovenian", ""),
+    "hr": (0x041A, "", "Hrvatski"), "bs": (0x141A, "", "Bosanski"),
+    "sr": (0x281A, "", "\u0421\u0440\u043f\u0441\u043a\u0438"), "sr@latin": (0x241A, "", "Srpski"),
+    "sr@ijekavian": (0x1C1A, "", "\u0421\u0440\u043f\u0441\u043a\u0438 (\u0438\u0458\u0435\u043a\u0430\u0432\u0441\u043a\u0438)"),
+    "sr@ijekavianlatin": (0x181A, "", "Srpski (ijekavski)"), "sv": (0x041D, "Swedish", ""), "ta": (0x0449, "Tamil", ""),
+    "th": (0x041E, "Thai", ""), "tr": (0x041F, "Turkish", ""), "ug": (0x0480, "", "\u0626\u06c7\u064a\u063a\u06c7\u0631\u0686\u06d5"),
+    "uk": (0x0422, "Ukrainian", ""), "uz": (0x0443, "Uzbek", "O\u2018zbek"), "vi": (0x042A, "", "Ti\u1ebfng Vi\u1ec7t"),
+    "zh_TW": (0x0404, "ChineseTraditional", "\u7e41\u9ad4\u4e2d\u6587"), "zh_CN": (0x0804, "ChineseSimplified", "\u7b80\u4f53\u4e2d\u6587"),
+}
 ESCAPES = {"n": "\n", "t": "\t", "\\": "\\", '"': '"', "'": "'"}
 
 
@@ -72,13 +122,22 @@ def extract():
     """{(context, text, plural): [places]} in the order of the files."""
     found = {}
     files = sorted(p for p in (ROOT / "src").rglob("*") if p.suffix in (".qml", ".js", ".cpp", ".h"))
-    for path in files:
-        source = path.read_text(encoding="utf-8")
+    patches = sorted((ROOT / "patches" / "upstream").glob("*.patch"))
+    for path in files + patches:
+        source = path.read_text(encoding="utf-8", errors="replace")
+        if path in patches:
+            if '"kfenetre"' not in source:
+                continue
+            # Only the lines that the patch adds. The others are blanked, to keep the line numbers.
+            source = "\n".join(line[1:] if line.startswith("+") else "" for line in source.split("\n"))
         # Blank the comments, but keep the line numbers
         source = COMMENT.sub(lambda m: m.group(1) if m.group(1) else re.sub(r"[^\n]", " ", m.group(0)), source)
         for call in CALL.finditer(source):
             domain, context, plural = CALLS[call.group(1)]
-            args = arguments(source, call.end())[int(domain):]
+            args = arguments(source, call.end())
+            if path in patches and (not domain or literal(args[0]) != "kfenetre"):
+                continue  # a text of KDE's own catalog
+            args = args[int(domain):]
             texts = [literal(a) for a in args[: 1 + context + plural]]
             place = path.relative_to(ROOT).as_posix()
             if len(texts) < 1 + context + plural or None in texts:
@@ -88,7 +147,102 @@ def extract():
             places = found.setdefault(key, [])
             if place not in places:
                 places.append(place)
+    for path, data in metadata():
+        for field in ("Name", "Description"):
+            if field in data["KPlugin"]:
+                found.setdefault(("meta:" + field, data["KPlugin"][field], None), []).append(path.relative_to(ROOT).as_posix())
+    for text in SETUP.values():
+        found[("setup", text, None)] = ["installer/kfenetre.iss"]
     return found
+
+
+def metadata():
+    """[(path, content)] of the .json files that describe a plugin."""
+    files = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in sorted((ROOT / "src").rglob("*.json"))]
+    return [(p, data) for p, data in files if isinstance(data, dict) and "KPlugin" in data]
+
+
+def write_metadata(data, languages):
+    """The .json file with the translations of all languages next to the English text."""
+    plugin = {}
+    for key, value in data["KPlugin"].items():
+        if re.match(r"(Name|Description)\[", key):
+            continue
+        plugin[key] = value
+        if key in ("Name", "Description"):
+            for language, translations in languages.items():
+                text = translations.get(("meta:" + key, value), [""])[0]
+                if text:
+                    plugin["%s[%s]" % (key, language)] = text
+    return json.dumps({**data, "KPlugin": plugin}, indent=4, ensure_ascii=False) + "\n"
+
+
+def write_inno(languages):
+    """installer/languages.iss: languages of the installer and our own texts in them."""
+    out = "; Generated by tools/update-translations.py from po/*/kfenetre.po. Do not edit.\n" \
+          "; A language file that this version of Inno Setup does not have is replaced by the English one.\n"
+    entries, options, messages = "", "", ""
+    for language, (lcid, isl, name) in INNO.items():
+        ident = language.replace("@", "_")
+        translations = languages.get(language, {})
+        if isl in ("", "Default"):
+            entries += 'Name: "%s"; MessagesFile: "compiler:Default.isl"\n' % ident
+        else:
+            entries += "#if FileExists(AddBackslash(CompilerPath) + 'Languages\\%s.isl')\n" % isl
+            entries += 'Name: "%s"; MessagesFile: "compiler:Languages\\%s.isl"\n#else\n' % (ident, isl)
+            entries += 'Name: "%s"; MessagesFile: "compiler:Default.isl"\n#endif\n' % ident
+        # The other files of Inno Setup have the right name and ID themselves, but not if the English file replaces them
+        options += "%s.LanguageName=%s\n" % (ident, name) if name else ""
+        options += "%s.LanguageID=$%04X\n" % (ident, lcid)
+        for key, text in SETUP.items():
+            messages += "%s.%s=%s\n" % (ident, key, translations.get(("setup", text), [""])[0] or text)
+    return out + "\n[Languages]\n" + entries + "\n[LangOptions]\n" + options + "\n[CustomMessages]\n" + messages
+
+
+def import_json(folder, found, languages):
+    """Adds the translations of DIR/<language>.json. Texts that are also in KDE take KDE's translation (DIR/../todo)."""
+    base = folder / "done" if (folder / "done").is_dir() else folder
+    for path in sorted(base.glob("*.json")):
+        translations = languages.setdefault(path.stem, {})
+        for item in json.loads(path.read_text(encoding="utf-8-sig")):
+            key = (item["context"] or None, item["text"])
+            if key + (None,) in found:
+                translation = item["translation"].strip()
+                if not translation:
+                    continue
+                if item["context"] == "setup":
+                    # A file name cannot have a colon: "KFenetre: status" becomes "KFenetre \u2013 status"
+                    translation = re.sub(r"\s*[:\uff1a]\s*", " \u2013 ", translation)
+                translations[key] = [translation]
+            else:
+                print("%s: unknown text left out: %s" % (path.stem, item["text"]))
+        todo = base.parent / "todo" / path.name
+        official = {}
+        if todo.exists():
+            official = next(v for k, v in json.loads(todo.read_text(encoding="utf-8")).items() if k.startswith("official"))
+        same = {text: strings for (_, text), strings in translations.items() if all(strings)}
+        for context, text, plural in found:
+            if plural is None and not all(translations.get((context, text), [""])):
+                known = official.get(text) or same.get(text, [""])[0]
+                if known:
+                    translations[(context, text)] = [known.strip()]
+        for key, strings in translations.items():
+            translations[key] = [s.strip() for s in strings]
+
+
+def damage(context, text, plural, strings):
+    """What is wrong with a translation, or None."""
+    wanted = set(re.findall(r"%\d", text + (plural or "")))
+    if any(set(re.findall(r"%\d", s)) - wanted for s in strings) or set(re.findall(r"%\d", strings[-1])) != wanted:
+        return "the placeholders differ"
+    if any(s != s.strip() or "\ufffd" in s or re.search(r"[\x00-\x09\x0b-\x1f]", s) for s in strings):
+        return "spaces at the ends or broken characters"
+    # None is fine: KDE's translators leave the shortcut letter out in some languages
+    if any(len(re.findall(r"&\w", s)) > len(re.findall(r"&\w", text)) for s in strings):
+        return "too many shortcut letters (&)"
+    if context == "setup" and any(re.search(r'[\\/:*?"<>|{}%]', s) for s in strings):
+        return "a character that a file name cannot have"
+    return None
 
 
 def read_po(path):
@@ -158,39 +312,65 @@ def write_po(found, comment, header, translations):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="change nothing, fail if something is out of date")
-    check = parser.parse_args().check
+    parser.add_argument("--check", action="store_true", help="change nothing, fail if something is out of date or damaged")
+    parser.add_argument("--import", dest="folder", type=Path, metavar="DIR", help="take translations from DIR/<language>.json")
+    options = parser.parse_args()
+    if options.check and options.folder:
+        parser.error("--check changes nothing, so it cannot import")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     found = extract()
     fields = "Project-Id-Version: kfenetre\nReport-Msgid-Bugs-To: https://github.com/ProtagNeptune/KFenetre/issues\n%s" \
              "MIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
     comment = ["# Texts of KFenetre, KDE Plasma for Windows.", "# This file is distributed under the same license as KFenetre.",
                "# Generated by tools/update-translations.py."]
-    outputs = {PO / "kfenetre.pot": write_po(found, comment, fields % "", {})}
-    problems = []
+    heads, languages = {}, {}
     for path in sorted(PO.glob("*/kfenetre.po")):
-        language = path.parent.name
-        old_comment, header, translations = read_po(path)
-        outputs[path] = write_po(found, old_comment or comment, header or fields % ("Language: %s\n" % language), translations)
+        *head, translations = read_po(path)
+        heads[path.parent.name], languages[path.parent.name] = head, translations
+    if options.folder:
+        # The names that are already in the .json files count too
+        for _, data in metadata():
+            for key, value in data["KPlugin"].items():
+                m = re.match(r"(Name|Description)\[(.+)\]$", key)
+                if m and m.group(2) in languages:
+                    languages[m.group(2)].setdefault(("meta:" + m.group(1), data["KPlugin"][m.group(1)]), [value])
+        import_json(options.folder, found, languages)
+    outputs = {PO / "kfenetre.pot": write_po(found, comment, fields % "", {})}
+    problems, complete = [], []
+    for language, translations in sorted(languages.items()):
+        old_comment, header = heads.get(language, ([], ""))
+        header = header or fields % ("Language: %s\n" % language)
+        missing, damaged = [], []
         for context, text, plural in found:
             strings = translations.get((context, text), [])
             if not strings or not all(strings):
-                problems.append("%s: not translated: %s" % (language, text))
-                continue
-            wanted = set(re.findall(r"%\d", text + (plural or "")))
-            if any(set(re.findall(r"%\d", s)) - wanted for s in strings) or set(re.findall(r"%\d", strings[-1])) != wanted:
-                problems.append("%s: the placeholders differ: %s" % (language, text))
+                missing.append(text)
+            elif damage(context, text, plural, strings):
+                damaged.append("%s: %s: %s" % (language, damage(context, text, plural, strings), text))
+        if options.folder and not missing and not damaged and COMPLETE not in header:
+            header += COMPLETE
+        if COMPLETE in header:
+            complete.append(language)
+            problems += ["%s: not translated: %s" % (language, text) for text in missing]
+        problems += damaged
+        outputs[PO / language / "kfenetre.po"] = write_po(found, old_comment or comment, header, translations)
+    languages = dict(sorted(languages.items()))
+    for path, data in metadata():
+        outputs[path] = write_metadata(data, languages)
+    # Inno Setup before 6.3 needs the byte order mark to read the file as UTF-8
+    outputs[ROOT / "installer" / "languages.iss"] = "\ufeff" + write_inno(languages)
     for path, content in outputs.items():
         if path.exists() and path.read_text(encoding="utf-8") == content:
             continue
-        if check:
+        if options.check:
             problems.append("%s is out of date" % path.relative_to(ROOT).as_posix())
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
-    print("%d texts, %d languages" % (len(found), len(outputs) - 1))
+    print("%d texts, %d languages, %d of them complete" % (len(found), len(languages), len(complete)))
     for problem in problems:
         print(problem)
-    return 1 if problems and check else 0
+    return 1 if problems and options.check else 0
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@
 #include "toastconfig_win.h"
 #include "toastrules.h"
 
+#include <KLocalizedString>
+
 #include <QCoreApplication>
 #include <QDBusArgument>
 #include <QDBusConnection>
@@ -326,7 +328,7 @@ void ToastMirror::show(const QList<ToastData> &toasts)
         }
         QStringList actions;
         if (canOpen(t.appId)) {
-            actions << QStringLiteral("default") << QStringLiteral("Open");
+            actions << QStringLiteral("default") << i18nc("toast", "Open");
         }
         QDBusMessage call = QDBusMessage::createMethodCall(serviceName(), servicePath(), serviceName(), QStringLiteral("Notify"));
         call << t.appName << uint(0) << QString() << (t.title.isEmpty() ? t.appName : t.title) << t.body << actions << hints << int(-1);
@@ -437,8 +439,8 @@ void ToastMirror::showNoAccess()
     m_noAccessPending = false;
     QDBusMessage call = QDBusMessage::createMethodCall(serviceName(), servicePath(), serviceName(), QStringLiteral("Notify"));
     call << QStringLiteral("KFenetre") << uint(0) << QStringLiteral("dialog-information")
-         << QStringLiteral("Windows notifications are not shown in Plasma")
-         << QStringLiteral("Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications.").toHtmlEscaped()
+         << i18nc("toast", "Windows notifications are not shown in Plasma")
+         << i18nc("toast", "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications.").toHtmlEscaped()
          << QStringList() << QVariantMap() << int(-1);
     QDBusConnection::sessionBus().call(call, QDBus::NoBlock);
 }

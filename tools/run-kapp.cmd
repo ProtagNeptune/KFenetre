@@ -9,16 +9,8 @@ set QT_PLUGIN_PATH=%CRAFTROOT%\plugins
 set QML_IMPORT_PATH=%CRAFTROOT%\qml
 set QML2_IMPORT_PATH=%CRAFTROOT%\qml
 set XDG_DATA_DIRS=%CRAFTROOT%\bin\data;%CRAFTROOT%\share
-rem Language: Plasma follows the display language and the regional format of Windows, unless plasma-localerc has a choice made in Plasma.
-rem Drop the values that an earlier launcher set: they are inherited when Plasma or a program is started from Plasma.
-if defined KFENETRE_LANGUAGE_SET set "LANGUAGE="
-if defined KFENETRE_LANG_SET set "LANG="
-set "KFENETRE_LANGUAGE_SET="
-set "KFENETRE_LANG_SET="
-if exist "%LOCALAPPDATA%\plasma-localerc" for /f "usebackq tokens=1,* delims==" %%A in ("%LOCALAPPDATA%\plasma-localerc") do (
-    if "%%A"=="LANGUAGE" set "LANGUAGE=%%B"& set "KFENETRE_LANGUAGE_SET=1"
-    if "%%A"=="LANG" set "LANG=%%B"& set "KFENETRE_LANG_SET=1"
-)
+rem Language: Plasma follows the languages and the regional format of Windows, unless plasma-localerc has a choice made in Plasma.
+call "%~dp0language.cmd"
 set QSG_RHI_PREFER_SOFTWARE_RENDERER=1
 rem Qt 6.10 windows11 style does not paint Dolphin's item selection (selected labels vanish); windowsvista does.
 set QT_STYLE_OVERRIDE=windowsvista

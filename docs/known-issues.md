@@ -27,6 +27,13 @@ State as of 31 December 2026.
 
 ## Limits of the new features (from reading the code, none tested)
 
+**Languages**
+
+- KFenetre follows the first language in the Windows language list. Plasma itself is translated by KDE: about 37 languages are nearly complete, 25 are partly in English and the others are mostly in English.
+- Our own texts are complete in 54 languages. Most of what KDE had not translated was translated by AI and needs readers. Upper Sorbian, Interlingue, Sanskrit and Uyghur need them most.
+- Uyghur stays left to right, because Qt has no Uyghur texts.
+- `kfenetre-ctl`, `kfenetre-session` and the sensor names of the system monitor are in English.
+
 **Widgets**
 - Restart and Shut down are refused while another person is signed in, so that their programs are not closed by force. Pending Windows updates are not installed by these entries.
 - Sleep on PCs with Modern Standby turns the screen off with a call that Microsoft does not document.

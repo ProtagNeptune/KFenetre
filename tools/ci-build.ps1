@@ -228,6 +228,8 @@ if (-not $LASTEXITCODE) { cmake --install $build }
 if ($LASTEXITCODE) { Write-Host "::warning::the file search was not built" }
 elseif (-not (Test-Path "$CraftRoot\plugins\kf6\krunner\krunner_windowssearch.dll")) { Write-Host "::warning::the file search was installed somewhere else" }
 # Translations of our own texts. Without them, the package is still usable: these texts are in English.
+python "$repo\tools\update-translations.py" --check
+if ($LASTEXITCODE) { Write-Host "::warning::a text of KFenetre changed without its translations: run python tools\update-translations.py" }
 $build = "$repo\build\po"
 cmake -S "$repo\po" -B $build -G Ninja "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot"
 if (-not $LASTEXITCODE) { cmake --build $build }

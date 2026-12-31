@@ -22,6 +22,11 @@ OutputBaseFilename=KFenetre-{#Version}-setup
 OutputDir=.
 UninstallDisplayName=KFenetre (Plasma shell for Windows)
 DisableProgramGroupPage=yes
+; Asks only if Windows uses a language that the installer does not have
+ShowLanguageDialog=auto
+
+; [Languages], [LangOptions] and [CustomMessages], made from po\*\kfenetre.po by tools\update-translations.py
+#include "languages.iss"
 
 [Files]
 Source: "{#Stage}\runtime\*"; DestDir: "{app}\runtime"; Flags: recursesubdirs createallsubdirs ignoreversion
@@ -49,19 +54,25 @@ Type: files; Name: "{localappdata}\cache\plasma-svgelements*"
 Type: filesandordirs; Name: "{localappdata}\plasmashell\cache\qmlcache"
 ; this entry had no record of the taskbar state, so a crash left the taskbar on auto-hide: the session entry replaces it
 Type: files; Name: "{group}\KFenetre (hide Explorer taskbar).lnk"
+; English names of the older versions: the entries now have names in the language of the user
+Type: files; Name: "{group}\KFenetre (companion mode).lnk"
+Type: files; Name: "{group}\KFenetre session (companion, watchdog).lnk"
+Type: files; Name: "{group}\KFenetre session (hide Explorer taskbar, watchdog).lnk"
+Type: files; Name: "{group}\KFenetre status and recovery.lnk"
+Type: files; Name: "{group}\Restore Explorer taskbar.lnk"
+Type: files; Name: "{group}\Uninstall KFenetre.lnk"
 
 [Icons]
-Name: "{group}\KFenetre (companion mode)"; Filename: "{app}\tools\launch-plasmashell.cmd"; WorkingDir: "{app}"; Flags: runminimized
-Name: "{group}\KFenetre session (companion, watchdog)"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode companion"; WorkingDir: "{app}"
-Name: "{group}\KFenetre session (hide Explorer taskbar, watchdog)"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hide"; WorkingDir: "{app}"
-Name: "{group}\KFenetre status and recovery"; Filename: "cmd.exe"; Parameters: "/k ""{app}\runtime\bin\kfenetre-ctl.exe"" status"; WorkingDir: "{app}"
+Name: "{group}\{cm:StartNextTo}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode companion"; WorkingDir: "{app}"
+Name: "{group}\{cm:StartReplace}"; Filename: "{app}\runtime\bin\kfenetre-session.exe"; Parameters: "--mode hide"; WorkingDir: "{app}"
+Name: "{group}\{cm:StatusAndRecovery}"; Filename: "cmd.exe"; Parameters: "/k ""{app}\runtime\bin\kfenetre-ctl.exe"" status"; WorkingDir: "{app}"
 ; works with or without a running session, and after a crash: asks the session to stop, then forces the taskbar back
-Name: "{group}\Restore Explorer taskbar"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; WorkingDir: "{app}"; Flags: runminimized
-Name: "{group}\Uninstall KFenetre"; Filename: "{uninstallexe}"
+Name: "{group}\{cm:RestoreTaskbar}"; Filename: "{app}\runtime\bin\kfenetre-ctl.exe"; Parameters: "restore"; WorkingDir: "{app}"; Flags: runminimized
+Name: "{group}\{cm:UninstallKFenetre}"; Filename: "{uninstallexe}"
 
 [Run]
-Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "Indexing installed apps for the launcher..."; Check: AppSyncExists
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\gen-start-menu-apps.ps1"""; Flags: runhidden; StatusMsg: "Indexing Start Menu apps for the launcher..."; Check: not AppSyncExists
+Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: AppSyncExists
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\gen-start-menu-apps.ps1"""; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: not AppSyncExists
 
 [Code]
 function AppSyncExists: Boolean;
@@ -83,6 +94,8 @@ begin
   Result := '';
   if OldVersionExists then
   begin
+    WizardForm.PreparingLabel.Caption := CustomMessage('StoppingKFenetre');
+    WizardForm.PreparingLabel.Visible := True;
     ExtractTemporaryFile('stop-kfenetre.ps1');
     Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
       '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{tmp}\stop-kfenetre.ps1') + '" -Dest "' + ExpandConstant('{app}') + '"',

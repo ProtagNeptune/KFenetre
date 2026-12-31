@@ -33,3 +33,41 @@ jobs:
         run: cmake --build build --config Release
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+
+  # The installer is made at the end of a build of over an hour. This checks it in a few minutes, with an almost empty package.
+  installer:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Translations are up to date
+        run: python tools\update-translations.py --check
+      - name: Windows languages
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\win\test-languages.ps1 -Mapping
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Compile the installer
+        run: |
+          $stage = "$PWD\stage"
+          New-Item -ItemType Directory -Force "$stage\runtime\bin", "$stage\tools" | Out-Null
+          Copy-Item tools\*.cmd, tools\*.ps1 "$stage\tools\"
+          Copy-Item README.md, CREDITS.md $stage
+          Copy-Item "$env:SystemRoot\System32\where.exe" "$stage\runtime\bin\kfenetre-session.exe"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DStage=$stage" "/DVersion=0.0.0" "/O$PWD\out" installer\kfenetre.iss
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Install and remove it in several languages
+        timeout-minutes: 10
+        run: |
+          $setup = "$PWD\out\KFenetre-0.0.0-setup.exe"
+          $menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\KFenetre"
+          $app = "$env:LOCALAPPDATA\Programs\KFenetre"
+          foreach ($language in "en", "de", "ja", "ar") {
+            Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LANG=$language" -Wait
+            $links = @(Get-ChildItem $menu -Filter *.lnk -ErrorAction SilentlyContinue)
+            Write-Host "$language`: $($links.BaseName -join ' | ')"
+            if ($links.Count -ne 5) { throw "$language`: $($links.Count) Start Menu entries instead of 5" }
+            Start-Process "$app\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+            for ($i = 0; $i -lt 30 -and (Test-Path "$app\unins000.exe"); $i++) { Start-Sleep 1 }
+            if (Test-Path $menu) { throw "$language`: the Start Menu folder is still there" }
+            if (Test-Path "$app\runtime") { throw "$language`: program files are still there" }
+          }

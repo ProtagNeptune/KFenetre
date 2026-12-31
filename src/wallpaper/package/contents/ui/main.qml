@@ -24,6 +24,9 @@ WallpaperItem {
     Image {
         id: image
 
+        // Right-to-left languages mirror Plasma, but Windows starts its tiles at the left in every language
+        LayoutMirroring.enabled: false
+
         readonly property real pixelRatio: Screen.devicePixelRatio
 
         // Centered and tiled images keep their size in screen pixels

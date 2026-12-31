@@ -1,0 +1,551 @@
+# Translation of KFenetre, KDE Plasma for Windows.
+# This file is distributed under the same license as KFenetre.
+# Texts that KDE also has use the translations of the KDE translation teams (plasma-pa, powerdevil, plasma-nm, bluedevil and others).
+msgid ""
+msgstr ""
+"Project-Id-Version: kfenetre\n"
+"Report-Msgid-Bugs-To: https://github.com/ProtagNeptune/KFenetre/issues\n"
+"PO-Revision-Date: 2026-12-31 01:20+0100\n"
+"Last-Translator: KFenetre contributors\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"X-KFenetre-Status: complete\n"
+
+#: src/applets-backends/battery/qml/main.qml
+msgctxt "@info:status"
+msgid "Battery level unknown"
+msgstr "बैटरी स्तर अज्ञात"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Fully Charged"
+msgstr "पूर्णता: चार्ज"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, Charging"
+msgstr "बैटरी %1% पर है, चार्ज हो रहा है"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%, not Charging"
+msgstr "बैटरी %1% पर है, चार्ज नहीं हो रहा है"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery at %1%"
+msgstr "बैटरी %1% पर है"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "time until fully charged - HH:MM"
+msgid "%1 until fully charged"
+msgstr "%1 पूर्णता: चार्ज होने तक"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgctxt "remaining time left of battery usage - HH:MM"
+msgid "%1 remaining"
+msgstr "%1 बाकी"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power & Battery"
+msgstr "पावर और बैटरी"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power Management"
+msgstr "पावर प्रबंधन"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "No Batteries Available"
+msgstr "कोई बैटरी उपलब्ध नहीं है"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "स्वचालित स्लीप और स्क्रीन लॉक अक्षम हैं; फिर से सक्षम करने के लिए मध्य-क्लिक करें"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Middle-click to disable automatic sleep and screen locking"
+msgstr "स्वचालित स्लीप और स्क्रीन लॉक को अक्षम करने के लिए मध्य-क्लिक करें"
+
+#: src/applets-backends/battery/qml/main.qml
+#, kde-format
+msgid "Battery health: %1%"
+msgstr "बैटरी स्वास्थ्य: %1%"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Energy saver is on"
+msgstr "ऊर्जा सेवर चालू है"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Power mode"
+msgstr "पावर मोड"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Efficiency"
+msgstr "दक्षता"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Balanced"
+msgstr "संतुलित"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Performance"
+msgstr "निष्पादन"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "Block sleep and screen locking"
+msgstr "स्लीप और स्क्रीन लॉक होना रोकें"
+
+#: src/applets-backends/battery/qml/main.qml
+msgid "&Configure Power Management…"
+msgstr "&पावर प्रबंधन कॉन्फ़िगर करें…"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headset"
+msgstr "हेडसेट"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Headphones"
+msgstr "हेडफ़ोन"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Audio device"
+msgstr "ऑडियो डिवाइस"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Keyboard"
+msgstr "कीबोर्ड"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Mouse"
+msgstr "चूहा"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Joypad"
+msgstr "जॉयपैड"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Drawing tablet"
+msgstr "ड्रॉइंग टैबलेट"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Phone"
+msgstr "फ़ोन"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Computer"
+msgstr "कम्प्यूटर"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Network"
+msgstr "नेटवर्क"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Camera"
+msgstr "कैमरा"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Printer"
+msgstr "प्रिंटर"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth"
+msgstr "ब्लूटूथ"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No adapters available"
+msgstr "कोई एडाप्टर उपलब्ध नहीं है"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled; middle-click to enable"
+msgstr "ब्लूटूथ अक्षम है; सक्षम करने के लिए मध्य-क्लिक करें"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No connected devices"
+msgstr "कोई कनेक्टेड डिवाइस नहीं"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Middle-click to disable Bluetooth"
+msgstr "ब्लूटूथ को अक्षम करने के लिए मध्य-क्लिक करें"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@option:check"
+msgid "Enable Bluetooth"
+msgstr "ब्लूटूथ सक्षम करें"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:button"
+msgid "Pair Device…"
+msgstr "डिवाइस युग्मित करें…"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected"
+msgstr "जुड़े हुए"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No Bluetooth adapters available"
+msgstr "कोई ब्लूटूथ एडाप्टर उपलब्ध नहीं है"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "No devices paired"
+msgstr "कोई डिवाइस युग्मित नहीं है"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgid "Bluetooth is disabled"
+msgstr "ब्लूटूथ अक्षम है"
+
+#: src/applets-backends/bluetooth/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure &Bluetooth…"
+msgstr "&ब्लूटूथ कॉन्फ़िगर करें…"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Brightness"
+msgstr "चमक"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgid "Screen brightness at %1%"
+msgstr "स्क्रीन की चमक %1% पर"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Scroll to adjust screen brightness"
+msgstr "स्क्रीन की चमक समायोजित करने के लिए स्क्रॉल करें"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "No screen with adjustable brightness"
+msgstr "ऐसी कोई स्क्रीन नहीं जिसकी चमक समायोजित की जा सके"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "Built-in Screen"
+msgstr "अंतर्निर्मित स्क्रीन"
+
+#: src/applets-backends/brightness/qml/main.qml
+#, kde-format
+msgctxt "Placeholder is brightness percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "External monitors need DDC/CI turned on in their own menu."
+msgstr "बाहरी मॉनिटर के लिए उसके अपने मेनू में DDC/CI चालू होना चाहिए।"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgctxt "@action:inmenu"
+msgid "Configure Night Light…"
+msgstr "रात्रि प्रकाश कॉन्फ़िगर करें…"
+
+#: src/applets-backends/brightness/qml/main.qml
+msgid "&Configure Display…"
+msgstr "&डिस्प्ले कॉन्फ़िगर करें…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connected, no internet access"
+msgstr "जुड़ा हुआ है, इंटरनेट उपलब्ध नहीं है"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connecting…"
+msgstr "कनेक्ट हो रहा है…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Wi-Fi is deactivated"
+msgstr "वाई-फाई निष्क्रिय है"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Not connected"
+msgstr "जुड़े नहीं हैं"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Networks"
+msgstr "नेटवर्क"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Enable Wi-Fi"
+msgstr "वाई-फाई सक्षम करें"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet"
+msgstr "ईथरनेट"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Ethernet, connected"
+msgstr "ईथरनेट, जुड़ा हुआ है"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Saved"
+msgstr "सहेजा गया"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Disconnect"
+msgstr "डिस्कनेक्ट"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect"
+msgstr "जोड़ना"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Connect…"
+msgstr "कनेक्ट करें…"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "No available connections"
+msgstr "कोई कनेक्शन उपलब्ध नहीं है"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Windows does not allow listing Wi-Fi networks"
+msgstr "Windows वाई-फाई नेटवर्क की सूची दिखाने की अनुमति नहीं देता"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Looking for Wi-Fi networks"
+msgstr "वाई-फाई नेटवर्क खोजे जा रहे हैं"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Turn on location access for desktop apps in the Windows privacy settings."
+msgstr "Windows की गोपनीयता सेटिंग्स में डेस्कटॉप ऐप्स के लिए स्थान तक पहुँच चालू करें।"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "Open Location Settings"
+msgstr "स्थान सेटिंग्स खोलें"
+
+#: src/applets-backends/network/qml/main.qml
+msgid "&Configure Network Connections…"
+msgstr "&नेटवर्क कनेक्शन कॉन्फ़िगर करें…"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgid "Notification Sounds"
+msgstr "अधिसूचना ध्वनियाँ"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "अप्रसन्नता"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "आवाज़ बंद करना"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "%1 के लिए वॉल्यूम समायोजित करें"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: src/applets-backends/volume/qml/AudioItem.qml
+#, kde-format
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Volume"
+msgstr "ऑडियो वॉल्यूम"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Audio Muted"
+msgstr "ऑडियो म्यूट किया गया"
+
+#: src/applets-backends/volume/qml/main.qml
+#, kde-format
+msgid "Volume at %1%"
+msgstr "वॉल्यूम %1% पर"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No output or input devices found"
+msgstr "कोई आउटपुट या इनपुट डिवाइस नहीं मिला"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to unmute"
+msgstr "अनम्यूट करने के लिए मध्य-क्लिक करें"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Middle-click to mute all audio"
+msgstr "सभी ऑडियो म्यूट करने के लिए मध्य-क्लिक करें"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Scroll to adjust volume"
+msgstr "वॉल्यूम समायोजित करने के लिए स्क्रॉल करें"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Devices"
+msgstr "उपकरण"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Applications"
+msgstr "अनुप्रयोग"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Output Devices"
+msgstr "आउटपुट डिवाइस"
+
+#: src/applets-backends/volume/qml/main.qml
+msgctxt "@title:group listview section header"
+msgid "Input Devices"
+msgstr "इनपुट डिवाइस"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "No applications playing or recording audio"
+msgstr "कोई भी एप्लीकेशन ऑडियो नहीं चला रहा या रिकॉर्ड नहीं कर रहा"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "Open Volume Mixer"
+msgstr "वॉल्यूम मिक्सर खोलें"
+
+#: src/applets-backends/volume/qml/main.qml
+msgid "&Configure Audio Devices…"
+msgstr "&ऑडियो डिवाइस कॉन्फ़िगर करें…"
+
+#: src/runners/windowssearch/windowssearchrunner.cpp
+msgid "Open Containing Folder"
+msgstr "युक्त फोल्डर खोलें"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Open"
+msgstr "खोलें"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows notifications are not shown in Plasma"
+msgstr "Windows की सूचनाएँ Plasma में नहीं दिखाई जा रही हैं"
+
+#: src/toastmirror/toastmirror.cpp
+msgctxt "toast"
+msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
+msgstr "Windows सूचनाओं तक पहुँच नहीं देता। Windows सेटिंग्स में “गोपनीयता और सुरक्षा” > “सूचनाएँ” के अंतर्गत इसकी अनुमति दें।"
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
+msgstr "हर स्क्रीन पर Windows में चुना गया वॉलपेपर दिखता है और उसके बदलने पर यहाँ भी बदल जाता है।"
+
+#: src/wallpaper/package/contents/ui/config.qml
+msgid "Open the Windows Settings…"
+msgstr "Windows सेटिंग्स खोलें…"
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+msgctxt "kio"
+msgid "A file can only be moved to the trash, not copied to it."
+msgstr "फ़ाइल को कूड़ेदान में केवल ले जाया जा सकता है, वहाँ उसकी प्रतिलिपि नहीं बनाई जा सकती।"
+
+#: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
+#, kde-format
+msgctxt "kio"
+msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
+msgstr "Windows %1 को रीसायकल बिन में नहीं ले जा सका, इसलिए उसे वहीं रहने दिया गया। हो सकता है कि वह उपयोग में हो, संरक्षित हो या रीसायकल बिन के लिए बहुत बड़ा हो।"
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Name"
+msgid "Power and Battery"
+msgstr "पावर और बैटरी"
+
+#: src/applets-backends/battery/metadata.json
+msgctxt "meta:Description"
+msgid "Battery charge, power mode and sleep"
+msgstr "बैटरी चार्ज, पावर मोड और स्लीप"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Name"
+msgid "Bluetooth"
+msgstr "ब्लूटूथ"
+
+#: src/applets-backends/bluetooth/metadata.json
+msgctxt "meta:Description"
+msgid "Bluetooth switch and paired devices"
+msgstr "ब्लूटूथ स्विच और युग्मित डिवाइस"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Name"
+msgid "Brightness"
+msgstr "चमक"
+
+#: src/applets-backends/brightness/metadata.json
+msgctxt "meta:Description"
+msgid "Brightness of the built-in and external screens"
+msgstr "अंतर्निर्मित और बाहरी स्क्रीन की चमक"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Name"
+msgid "Networks"
+msgstr "नेटवर्क"
+
+#: src/applets-backends/network/metadata.json
+msgctxt "meta:Description"
+msgid "Wi-Fi and Ethernet connections"
+msgstr "वाई-फाई और ईथरनेट कनेक्शन"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Name"
+msgid "Audio Volume"
+msgstr "ऑडियो वॉल्यूम"
+
+#: src/applets-backends/volume/metadata.json
+msgctxt "meta:Description"
+msgid "Adjust the volume of devices and applications"
+msgstr "डिवाइस और एप्लिकेशन का वॉल्यूम समायोजित करें"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Name"
+msgid "File Search"
+msgstr "फ़ाइल खोज"
+
+#: src/runners/windowssearch/plasma-runner-windowssearch.json
+msgctxt "meta:Description"
+msgid "Finds files by name in the index of Windows Search"
+msgstr "Windows Search के इंडेक्स में फ़ाइलों को नाम से खोजता है"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Name"
+msgid "Same as Windows"
+msgstr "Windows जैसा"
+
+#: src/wallpaper/package/metadata.json
+msgctxt "meta:Description"
+msgid "Shows the wallpaper chosen in the Windows settings"
+msgstr "Windows सेटिंग्स में चुना गया वॉलपेपर दिखाता है"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (next to the Windows taskbar)"
+msgstr "KFenetre (Windows टास्कबार के साथ)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre (replaces the Windows taskbar)"
+msgstr "KFenetre (Windows टास्कबार के स्थान पर)"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "KFenetre status and recovery"
+msgstr "KFenetre की स्थिति और पुनर्प्राप्ति"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Restore the Windows taskbar"
+msgstr "Windows टास्कबार पुनर्स्थापित करें"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Uninstall KFenetre"
+msgstr "KFenetre अनइंस्टॉल करें"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Finding the installed apps for the launcher…"
+msgstr "लॉन्चर के लिए इंस्टॉल किए गए ऐप्स खोजे जा रहे हैं…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Stopping KFenetre…"
+msgstr "KFenetre बंद किया जा रहा है…"

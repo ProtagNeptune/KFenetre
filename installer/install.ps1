@@ -26,18 +26,21 @@ function New-Link($name, $target, $arguments) {
     $l.WorkingDirectory = $Dest; $l.WindowStyle = 7; $l.Save()
 }
 $ps = "powershell.exe"
-New-Link "KFenetre (companion mode, simple)" "$Dest\tools\launch-plasmashell.cmd" ""
-New-Link "KFenetre session (companion, watchdog)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode companion"
-New-Link "KFenetre session (hide Explorer taskbar, watchdog)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode hide"
+# English names. The setup program has them in the language of the user (installer\languages.iss).
+New-Link "KFenetre (next to the Windows taskbar)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode companion"
+New-Link "KFenetre (replaces the Windows taskbar)" "$Dest\runtime\bin\kfenetre-session.exe" "--mode hide"
 New-Link "KFenetre status and recovery" "$Dest\runtime\bin\kfenetre-ctl.exe" "status"
 # Works with or without a running session, and after a crash: asks the session to stop, then forces the taskbar back.
-New-Link "Restore Explorer taskbar" "$Dest\runtime\bin\kfenetre-ctl.exe" "restore"
+New-Link "Restore the Windows taskbar" "$Dest\runtime\bin\kfenetre-ctl.exe" "restore"
 # This entry kept no record of the taskbar state, so a crash left the taskbar on auto-hide: the session entry replaces it.
-Remove-Item "$sm\KFenetre (hide Explorer taskbar).lnk" -ErrorAction SilentlyContinue
+foreach ($old in "KFenetre (hide Explorer taskbar)", "KFenetre (companion mode, simple)", "KFenetre session (companion, watchdog)",
+    "KFenetre session (hide Explorer taskbar, watchdog)", "Restore Explorer taskbar") {
+    Remove-Item "$sm\$old.lnk" -ErrorAction SilentlyContinue
+}
 # first-run: Start Menu apps for the launcher, then default config once plasmashell has written its own
 $sync = "$Dest\runtime\bin\kfenetre-appsync.exe"
 if (Test-Path $sync) { & $sync } else { & powershell -NoProfile -ExecutionPolicy Bypass -File "$Dest\tools\gen-start-menu-apps.ps1" }  # PowerShell script = fallback
 Write-Host "Installed to $Dest."
-Write-Host "Start a 'KFenetre session' entry from the Start Menu. The icon theme is set at the first start; the desktop folder"
+Write-Host "Start a 'KFenetre' entry from the Start Menu. The icon theme is set at the first start; the desktop folder"
 Write-Host "and pinned apps are set by themselves at the second start, and never replace your own settings."
-Write-Host "Hide-mode is reversible: press Ctrl+Alt+Shift+E (session mode) or use 'Restore Explorer taskbar' to bring the normal taskbar back."
+Write-Host "Hide-mode is reversible: press Ctrl+Alt+Shift+E (session mode) or use 'Restore the Windows taskbar' to bring the normal taskbar back."
