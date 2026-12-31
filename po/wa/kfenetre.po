@@ -376,10 +376,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 6f92a553
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Éndjins"
 
+# source: KDE 9c777c40
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Programes"

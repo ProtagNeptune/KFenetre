@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE b88e167f
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "電量未知"
 
+# source: KDE 19c8218c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "已充飽"
 
+# source: KDE a663e3b8
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "電量 %1%，充電中"
 
+# source: KDE 35a6d220
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "電量 %1%，未充電"
 
+# source: KDE 41dae683
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "電量 %1%"
 
+# source: KDE 1fee13a6
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "距離充飽還有 %1"
 
+# source: KDE 30ae0308
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "剩餘 %1"
 
+# source: KDE 86d2180a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "電源與電池"
 
+# source: KDE 5505ce93
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "電源管理"
 
+# source: KDE 0c9e0ce8
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "沒有可用的電池"
 
+# source: KDE ca85358c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "自動睡眠與螢幕鎖定已停用；中鍵點擊來重新啟用"
 
+# source: KDE 0c93f2fc
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "中鍵點擊來停用自動睡眠與螢幕鎖定"
 
+# source: AI 32e2e6cc
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "電池健康度：%1%"
 
+# source: AI ebddd0ff
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "節能模式已開啟"
 
+# source: AI 8ed70b00
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "電源模式"
 
+# source: AI 23d11964
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "電源效率"
 
+# source: KDE 2588b5b9
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "均衡"
 
+# source: KDE 8462428e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "效能"
 
+# source: AI b741db40
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "阻擋睡眠與螢幕鎖定"
 
+# source: KDE 2d319585
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "設定電源管理(&C)…"
 
+# source: KDE c2418a9f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "耳麥"
 
+# source: AI 7b2940d9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "耳罩式耳機"
 
+# source: KDE bf8df276
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "音效裝置"
 
+# source: KDE 85c482df
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "鍵盤"
 
+# source: KDE 4830f59f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "滑鼠"
 
+# source: KDE 69cd1553
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "手把"
 
+# source: KDE ed24f0c2
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "繪圖平板"
 
+# source: KDE 5b3db2d8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "手機"
 
+# source: KDE 12c90ce5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "電腦"
 
+# source: KDE d9bab241
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "網路"
 
+# source: KDE d4232d19
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "相機"
 
+# source: KDE c33b830e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "印表機"
 
+# source: KDE 9223cfc9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "藍牙"
 
+# source: KDE 09da4c62
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "沒有可用的轉接器"
 
+# source: KDE e43e3920
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "藍牙已關閉；中鍵點擊以開啟"
 
+# source: KDE ac77a56b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "沒有已連線的裝置"
 
+# source: KDE eb6c1352
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "中鍵點擊以關閉藍牙"
 
+# source: KDE 256b36a1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "開啟藍牙"
 
+# source: KDE 8290fd39
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "配對裝置…"
 
+# source: KDE 866cb506
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "已連線"
 
+# source: KDE 9b5878c3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "沒有可用的藍牙轉接器"
 
+# source: KDE 4d37aac6
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "沒有配對裝置"
 
+# source: KDE 60aaf341
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "藍牙已停用"
 
+# source: KDE 3f62caf6
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "設定藍牙(&B)…"
 
+# source: AI 8e2f643a
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "亮度"
 
+# source: KDE 6bbbd50d
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "螢幕亮度為 %1%"
 
+# source: KDE 0aefb425
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "捲動來調整螢幕亮度"
 
+# source: AI 2b5905df
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "沒有可調整亮度的螢幕"
 
+# source: KDE fe56ec40
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "內建螢幕"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI be21561e
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "外接螢幕需要在其內建選單中開啟 DDC/CI。"
 
+# source: KDE 672a8f8f
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "設定夜光…"
 
+# source: AI a13a670c
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "設定顯示器(&C)…"
 
+# source: AI 5ac2bad8
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "已連線，無法存取網際網路"
 
+# source: AI ebce8ef6
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "正在連線…"
 
+# source: KDE 5b9b3843
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi 已停用"
 
+# source: AI 72c69bc8
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "未連線"
 
+# source: KDE d9bab241
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "網路"
 
+# source: KDE 9834316c
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "啟用 Wi-Fi"
 
+# source: KDE 2c7bc786
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "乙太網路"
 
+# source: AI 30b727b9
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "乙太網路，已連線"
 
+# source: AI 2a4c3223
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "已儲存"
 
+# source: KDE 925153da
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "斷線"
 
+# source: KDE d318a717
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "連線"
 
+# source: AI 2adbc321
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "連線…"
 
+# source: KDE ac596ec5
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "沒有可用連線"
 
+# source: AI f4945173
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows 不允許列出 Wi-Fi 網路"
 
+# source: KDE 2ab86cb5
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "正在尋找 Wi-Fi 網路"
 
+# source: AI a252e7f8
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "請在 Windows 隱私權設定中，允許傳統型應用程式存取位置。"
 
+# source: AI ec871996
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "開啟位置設定"
 
+# source: KDE 7791833d
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "設定網路連線…(&C)"
 
+# source: KDE aa6d49cb
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "通知音效"
 
+# source: KDE 2cca7585
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "取消靜音"
 
+# source: KDE b4113bb5
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "靜音"
 
+# source: KDE 528e1229
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "調整 %1 的音量"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE a8375d0e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "音訊音量"
 
+# source: KDE ed613daa
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "音效靜音"
 
+# source: KDE ecc006fe
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "音量在 %1%"
 
+# source: KDE 6f940476
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "找不到輸出或輸入裝置"
 
+# source: KDE a075be41
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "按中鍵取消靜音"
 
+# source: KDE 18b919eb
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "按中鍵將所有音效靜音"
 
+# source: KDE 90a681a3
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "捲動調整音量"
 
+# source: KDE 995e14cb
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "裝置"
 
+# source: KDE 04f40c4d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "應用程式"
 
+# source: KDE 19a23efb
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "輸出裝置"
 
+# source: KDE 97b8c43a
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "輸入裝置"
 
+# source: KDE 1d746d72
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "沒有正在播放或錄音的應用程式"
 
+# source: AI 58a918d5
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "開啟音量混音程式"
 
+# source: KDE d370d5e3
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "設定音效裝置(&C)…"
 
+# source: AI 641cac4e
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "隱藏模式（取代 Windows 工作列）"
 
+# source: AI 86de3cf9
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "混合模式（與 Windows 工作列並存）"
 
+# source: AI b93adb2d
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "登入時啟動 KFenetre"
 
+# source: AI 1fdfa2a8
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "在 Plasma 中顯示 Windows 通知"
 
+# source: AI d1743209
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre（選項）"
 
+# source: AI 1b175a67
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows 本身也會顯示這些通知。您可以在 Windows 設定中關閉。"
 
+# source: AI 22e0bdae
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "無法儲存設定。"
 
+# source: AI 09f88fba
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "模式會在 Plasma 下次啟動時變更。要立即重新啟動 Plasma 嗎？"
 
+# source: KDE d7035dfc
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "開啟包含資料夾"
 
+# source: AI f290f916
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "開啟"
 
+# source: AI dbeb05ac
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Windows 通知未顯示在 Plasma 中"
 
+# source: AI 5bc39fee
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows 未提供通知的存取權。請在 Windows 設定的「隱私權與安全性」>「通知」中允許存取。"
 
+# source: AI d81b655c
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "每個螢幕都會顯示在 Windows 中選擇的桌布，並隨其變更自動更新。"
 
+# source: AI 4ac9274c
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "開啟 Windows 設定…"
 
+# source: AI b633f353
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "檔案只能移動到垃圾桶，不能複製到垃圾桶。"
 
+# source: AI 1e4e6043
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows 無法將 %1 移至資源回收筒，因此已將其保留。它可能正在使用中、受到保護，或是太大而無法放入資源回收筒。"
 
+# source: AI 194e7940
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "請重新啟動已開啟的 KDE 應用程式以套用工具列變更。"
 
+# source: AI c82795e6
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "這些設定由 Windows 管理。"
 
+# source: AI 7e8c5a77
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "開啟 Windows 設定"
 
+# source: AI 86d2180a
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "電源與電池"
 
+# source: AI 8d7bf9b0
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "電池電量、電源模式與睡眠"
 
+# source: AI 9223cfc9
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "藍牙"
 
+# source: AI 8371193f
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "藍牙開關與已配對的裝置"
 
+# source: AI 8e2f643a
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "亮度"
 
+# source: AI 123f5b02
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "內建與外接螢幕的亮度"
 
+# source: AI d9bab241
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "網路"
 
+# source: AI 1215c174
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi 與乙太網路連線"
 
+# source: AI dc4dc6db
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "音效音量"
 
+# source: AI 673e1221
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "調整裝置與應用程式的音量"
 
+# source: AI 5609b54e
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "檔案搜尋"
 
+# source: AI 84ac5142
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "在 Windows 搜尋的索引中依名稱尋找檔案"
 
+# source: AI dd040aea
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "與 Windows 相同"
 
+# source: AI cae9de5d
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "顯示在 Windows 設定中選擇的桌布"
 
+# source: AI 8caecaa0
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre（啟動 Plasma）"
 
+# source: AI 1a53a6fd
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre（還原 Windows 工作列）"
 
+# source: AI 58a4c929
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "正在為啟動器尋找已安裝的應用程式…"
 
+# source: AI 8c72541d
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

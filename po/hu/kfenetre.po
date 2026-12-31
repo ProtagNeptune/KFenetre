@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE 4554932d
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Akkumulátorszint ismeretlen"
 
+# source: KDE 33b86ba1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Teljesen feltöltve"
 
+# source: KDE 6031f305
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Akkumulátor %1%-on, töltés"
 
+# source: KDE dc5c2d3b
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Akkumulátor %1%-on, nincs töltés"
 
+# source: KDE 0f7528bc
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Akkumulátor %1%-on"
 
+# source: KDE 64c7ccc6
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 a teljes feltöltésig"
 
+# source: KDE 1cb8d52f
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 van hátra"
 
+# source: KDE c8d4644b
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Energia és akkumulátor"
 
+# source: KDE c9546eee
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Energiakezelés"
 
+# source: KDE 483fa4d4
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Nincsenek akkumulátorok"
 
+# source: KDE 62d1b5e9
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Automatikus felfüggesztés és képernyőzárolás kikapcsolva; kattintson a középső gombbal a bekapcsoláshoz"
 
+# source: KDE df6d95ce
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Kattintson középső gombbal az automatikus alvó állapot és képernyőzárolás kikapcsolásához"
 
+# source: AI db01e824
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Akkumulátor állapota: %1%"
 
+# source: AI dc154d8b
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Az energiatakarékos mód be van kapcsolva"
 
+# source: AI d03111f9
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Energiagazdálkodási mód"
 
+# source: AI 815e19c2
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Hatékonyság"
 
+# source: KDE b6151efa
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Kiegyensúlyozott"
 
+# source: KDE b99a5938
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Teljesítmény"
 
+# source: AI f189688a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Alvó állapot és képernyőzárolás letiltása"
 
+# source: KDE 2991bf7c
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Energiakezelési beállítások…"
 
+# source: KDE c3953e2b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Fejhallgató"
 
+# source: AI 38114978
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Fülhallgatók"
 
+# source: KDE 62280ea8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Hangeszköz"
 
+# source: KDE 21c71ebd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Billentyűzet"
 
+# source: KDE 3290429a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Egér"
 
+# source: KDE 7fab47c2
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Játékvezérlő"
 
+# source: KDE 7d58112c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Rajztábla"
 
+# source: KDE fa6906d7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Telefon"
 
+# source: KDE 99387190
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Számítógép"
 
+# source: KDE 9d65d4ba
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Hálózat"
 
+# source: KDE 2fb66e01
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Fényképezőgép"
 
+# source: KDE 37b93ee1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Nyomtató"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE e559ce4f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Nem érhetők el adapterek"
 
+# source: KDE d1fd7d4a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "A Bluetooth ki van kapcsolva; kattintson középső gombbal a bekapcsoláshoz"
 
+# source: KDE 9fcb782e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Nincsenek kapcsolódott eszközök"
 
+# source: KDE ad9b3184
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Kattintson középső gombbal a Bluetooth kikapcsolásához"
 
+# source: KDE 2d971abf
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Bluetooth bekapcsolása"
 
+# source: KDE f5712db5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Eszköz párosítása…"
 
+# source: KDE 4ce1f142
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Kapcsolódva"
 
+# source: KDE a48ea070
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Nem érhetők el Bluetooth adapterek"
 
+# source: KDE 5ffcd96f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Nincs párosított eszköz"
 
+# source: KDE a4e9bc0f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "A Bluetooth ki van kapcsolva"
 
+# source: KDE 6dbd9080
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "A &Bluetooth beállítása…"
 
+# source: AI 924cd591
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Fényesség"
 
+# source: KDE b0c0004f
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Képernyő fényereje: %1%"
 
+# source: KDE 266a8be8
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Görgetés a képernyő fényerejének beállításához"
 
+# source: AI d2a3467d
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Nincs állítható fényerejű képernyő"
 
+# source: AI db602130
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Beépített képernyő"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 02804e06
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "A külső monitorokon a DDC/CI-t a saját menüjükben kell bekapcsolni."
 
+# source: KDE 584c1696
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Éjszakai fény beállítása…"
 
+# source: AI e4c334d2
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Képernyő beállítása…"
 
+# source: AI 62c6d06b
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Kapcsolódva, nincs internetelérés"
 
+# source: AI 96a9b81e
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Kapcsolódás folyamatban…"
 
+# source: KDE 976067a1
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi deaktiválva"
 
+# source: AI a156d2d8
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Nincs kapcsolódva"
 
+# source: KDE b3a73300
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Hálózatok"
 
+# source: KDE 4ac3eef2
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Wi-Fi bekapcsolása"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI fc3c7c36
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, kapcsolódva"
 
+# source: AI 33b1b6c3
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Mentett"
 
+# source: KDE e3690303
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Kapcsolat bontása"
 
+# source: KDE f14d78b2
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Kapcsolódás"
 
+# source: AI d3b47c7d
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Kapcsolódás…"
 
+# source: KDE 2b2a6ab8
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Nincsenek elérhető kapcsolatok"
 
+# source: AI b5664aec
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "A Windows nem engedélyezi a Wi-Fi hálózatok listázását"
 
+# source: KDE 2c1d4e96
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Wi-Fi hálózatok keresése"
 
+# source: AI 8ac26ddb
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Kapcsolja be az asztali alkalmazások helyhozzáférését a Windows adatvédelmi beállításaiban."
 
+# source: AI 4cf5cd47
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Helybeállítások megnyitása"
 
+# source: KDE b68b2204
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "Hálózati kapcsolatok szer&kesztése…"
 
+# source: KDE e4321f32
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Értesítési hangok"
 
+# source: KDE 8bb1d62f
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Visszahangosítás"
 
+# source: KDE dd7a7487
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Némítás"
 
+# source: KDE 03b02a42
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "A(z) %1 hangerejének beállítása"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE 7fdd7872
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Hangerő"
 
+# source: KDE df4cd578
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Hang elnémítva"
 
+# source: KDE 5a70c95f
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Hangerő: %1%"
 
+# source: KDE 9432dd70
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Nem találhatók kimeneti vagy bemeneti eszközök"
 
+# source: KDE cacd0204
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Visszahangosítás a középső gombbal"
 
+# source: KDE 1bee0e43
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Összes hang némítása a középső gombbal"
 
+# source: KDE 3059fb0a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Hangerőállítás görgetéssel"
 
+# source: KDE 658ef7b7
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Eszközök"
 
+# source: KDE a4515d38
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Alkalmazások"
 
+# source: KDE 3c4a99bf
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Kimeneti eszközök"
 
+# source: KDE f0ed8c07
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Bemeneti eszközök"
 
+# source: KDE ee350a6e
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Egy alkalmazás sem játszik le vagy vesz fel hangot"
 
+# source: AI 5757caf1
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Hangerőkeverő megnyitása"
 
+# source: KDE 008efdc1
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "Hangeszközök &beállítása…"
 
+# source: AI 0cab43be
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Rejtett mód (a Windows tálcája helyett)"
 
+# source: AI ce4452fa
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Hibrid mód (a Windows tálcája mellett)"
 
+# source: AI 0df9f30d
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "A KFenetre indítása bejelentkezéskor"
 
+# source: AI bdd9798a
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "A Windows értesítéseinek megjelenítése a Plasmában"
 
+# source: AI 8e75b6d9
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Beállítások)"
 
+# source: AI 0a210b9b
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "A Windows ezeket maga is megjeleníti. Ezt a Windows Gépházban kapcsolhatja ki."
 
+# source: AI 0391fa18
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "A beállításokat nem sikerült menteni."
 
+# source: AI 27d70c6e
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Az üzemmód a Plasma következő indításakor változik meg. Újraindítja most a Plasmát?"
 
+# source: KDE aa88f883
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Tartalmazó mappa megnyitása"
 
+# source: AI b738fcd3
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Megnyitás"
 
+# source: AI 3d4dc6ad
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "A Windows értesítései nem jelennek meg a Plasmában"
 
+# source: AI dc5f28e7
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "A Windows nem ad hozzáférést ezekhez. Engedélyezze a Windows Gépházban, az Adatvédelem és biztonság, Értesítések oldalon."
 
+# source: AI 9c39effd
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Minden képernyőn a Windowsban kiválasztott háttérkép látható, és azzal együtt változik."
 
+# source: AI 91f344fc
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "A Windows Gépház megnyitása…"
 
+# source: AI a1e3f47a
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Egy fájlt csak áthelyezni lehet a Kukába, másolni nem."
 
+# source: AI 1d6b87a9
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "A Windows nem tudta áthelyezni a Lomtárba a következőt: %1, ezért az megmaradt. Lehet, hogy használatban van, védett, vagy túl nagy a Lomtárhoz."
 
+# source: AI e5ad4a12
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Az eszköztárak módosításainak alkalmazásához indítsa újra a megnyitott KDE-alkalmazásokat."
 
+# source: AI 67c48a06
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Ezeket a beállításokat a Windows kezeli."
 
+# source: AI 04cccc1a
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "A Windows Gépház megnyitása"
 
+# source: AI c8d4644b
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Energia és akkumulátor"
 
+# source: AI 196839da
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Akkumulátortöltöttség, energiagazdálkodási mód és alvó állapot"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI e415273b
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Bluetooth-kapcsoló és párosított eszközök"
 
+# source: AI 924cd591
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Fényesség"
 
+# source: AI 467c5482
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "A beépített és a külső képernyők fényereje"
 
+# source: AI b3a73300
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Hálózatok"
 
+# source: AI ca171b73
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi és Ethernet kapcsolatok"
 
+# source: AI 7fdd7872
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Hangerő"
 
+# source: AI 74910b3e
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Beállítja az eszközök és alkalmazások hangerejét"
 
+# source: AI e1d7ea79
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Fájlkeresés"
 
+# source: AI 5bf09055
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Fájlokat keres név alapján a Windows keresés indexében"
 
+# source: AI 051d283d
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Ugyanaz, mint a Windowsban"
 
+# source: AI 7075d245
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "A Windows Gépházban kiválasztott háttérképet jeleníti meg"
 
+# source: AI 435bb897
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Plasma indítása)"
 
+# source: AI 37aa0b0a
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (A Windows tálcájának visszaállítása)"
 
+# source: AI d54086b1
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Telepített alkalmazások keresése az indítóhoz…"
 
+# source: AI 5c8d180d
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

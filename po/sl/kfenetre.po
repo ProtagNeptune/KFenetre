@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n%100==4 ? 3 : 0);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE 733b64c0
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Raven baterije neznana"
 
+# source: KDE add0d18a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Povsem polna"
 
+# source: KDE 36ce6533
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Baterija na %1 %, se polni"
 
+# source: KDE c713bc24
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Baterija na %1 %, se ne polni"
 
+# source: KDE 85296a1d
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Baterija na %1 %"
 
+# source: KDE 9d4bee38
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 do polne napolnjenosti"
 
+# source: KDE d030d837
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 preostalo"
 
+# source: KDE c1ea069e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Moč in baterija"
 
+# source: KDE 6f9bfea9
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Upravljanje z energijo"
 
+# source: KDE ee3fb8b1
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Baterija ni na voljo"
 
+# source: KDE 81e86d4f
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Samodejno spanje in zaklepanje zaslona sta onemogočena; srednji klik za ponovno omogočenje"
 
+# source: KDE 531d24b4
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Srednji klik onemogoči samodejno spanje in zaklepanje zaslona"
 
+# source: AI 8b95521b
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Zdravje baterije: %1 %"
 
+# source: AI 2d2c9706
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Varčevanje z energijo je vklopljeno"
 
+# source: AI ac9732f9
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Način napajanja"
 
+# source: AI 6f68782e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Učinkovitost"
 
+# source: KDE 09bb97bc
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Uravnoteženo"
 
+# source: KDE 92ceca53
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Zmogljivost"
 
+# source: AI bdb86345
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Prepreči spanje in zaklepanje zaslona"
 
+# source: KDE 10bc3210
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Nastavi upravljanje z energijo …"
 
+# source: KDE 390b92ca
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Slušalke"
 
+# source: AI 516b60c1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Slušalke z mikrofonom"
 
+# source: KDE 645d7762
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Zvočna naprava"
 
+# source: KDE c1393fa3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Tipkovnica"
 
+# source: KDE 4611ad63
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Miška"
 
+# source: KDE aca26343
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Joypad"
 
+# source: KDE 74f2592d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Risalna tablica"
 
+# source: KDE fa6906d7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Telefon"
 
+# source: KDE 232a2206
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Računalnik"
 
+# source: KDE e61b4915
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Omrežje"
 
+# source: KDE 32edeecd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Kamera"
 
+# source: KDE d7c9cbc5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Tiskalnik"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE a96ef096
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Ni razpoložljivih vmesnikov"
 
+# source: KDE 44cf30a7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth ni omogočen; s srednjim klikom ga omogočite"
 
+# source: KDE 738615ab
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Ni povezanih naprav"
 
+# source: KDE ebb9918e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "S srednjim klikom onemogočite Bluetooth"
 
+# source: KDE 9ac3de50
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Omogoči Bluetooth"
 
+# source: KDE 652526cb
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Upari napravo…"
 
+# source: KDE 2ad51ce1
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Povezano"
 
+# source: KDE 02404d5b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Ni razpoložljivih Bluetooth vmesnikov"
 
+# source: KDE 701c0dc7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Ni uparjenih naprav"
 
+# source: KDE 42169abe
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth je onemogočen"
 
+# source: KDE a5cadcfe
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Konfiguriraj &Bluetooth…"
 
+# source: AI 3d47faaa
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Svetlost"
 
+# source: KDE 58db2bca
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Svetlost zaslona ob %1%"
 
+# source: KDE ad070127
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Pomaknite, da prilagodite svetlost zaslona"
 
+# source: AI 59427c8b
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Ni zaslona z nastavljivo svetlostjo"
 
+# source: KDE 57fcdafd
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Vgrajeni zaslon"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI fe1703b4
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Na zunanjih monitorjih je treba DDC/CI vklopiti v njihovem lastnem meniju."
 
+# source: KDE 17f4b8eb
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Konfiguriraj nočno svetlobo…"
 
+# source: AI cdb6e710
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Nastavi zaslon…"
 
+# source: AI 3488d8a6
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Povezano, brez dostopa do interneta"
 
+# source: AI d96b565f
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Povezovanje…"
 
+# source: KDE ef72af04
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi omrežje deaktivirano"
 
+# source: AI 6d68b90e
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Brez povezave"
 
+# source: KDE 9b14d62a
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Omrežja"
 
+# source: KDE 61a3f9d6
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Omogoči Wi-Fi"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI f7fa7213
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, povezano"
 
+# source: AI 61035556
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Shranjeno"
 
+# source: KDE 5079d4a0
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Prekini povezavo"
 
+# source: KDE 448d2eb7
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Poveži se"
 
+# source: AI c0d3f303
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Poveži se…"
 
+# source: KDE fe701093
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Ni razpoložljivih povezav"
 
+# source: AI 345310a0
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows ne dovoli prikaza seznama Wi-Fi omrežij"
 
+# source: KDE b540c8e9
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Iskanje Wi-Fi omrežij"
 
+# source: AI a327b974
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "V nastavitvah zasebnosti sistema Windows vklopite dostop do lokacije za namizne aplikacije."
 
+# source: AI d3b6490f
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Odpri nastavitve lokacije"
 
+# source: KDE d53ebbd3
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "Nastavi omrežne povezave…"
 
+# source: KDE ca0fe9b4
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Zvoki obvestil"
 
+# source: KDE 7146ee05
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Odutišaj"
 
+# source: KDE fbad84bb
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Utišaj"
 
+# source: KDE cd9d8e27
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Prilagodi glasnost za %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE a8d5d793
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Glasnost zvoka"
 
+# source: KDE dd975970
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Zvok utišan"
 
+# source: KDE 3ce9af8e
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Glasnost na %1%"
 
+# source: KDE a1882b78
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Ni najdenih izhodnih ali vhodnih naprav"
 
+# source: KDE 9a904225
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "S srednjim klikom odutišaj"
 
+# source: KDE 17d31ba3
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "S srednjim klikom utišaj vse zvočne naprave"
 
+# source: KDE b4f04b7d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Pomaknite za prilagajanje glasnosti"
 
+# source: KDE 40d43e9a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Naprave"
 
+# source: KDE 4e2f697a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Programi"
 
+# source: KDE 0c27cbe2
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Izhodne naprave"
 
+# source: KDE a4c338f4
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Vhodne naprave"
 
+# source: KDE 66db4259
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Noben program ne predvaja ali snema zvoka"
 
+# source: AI 26d03014
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Odpri mešalnik glasnosti"
 
+# source: KDE 7e16ec03
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "Nastavi zvočne naprave…"
 
+# source: AI 91f981dd
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Skriti način (namesto opravilne vrstice sistema Windows)"
 
+# source: AI 2130035f
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Hibridni način (skupaj z opravilno vrstico sistema Windows)"
 
+# source: AI c0d07263
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Zaženi KFenetre ob prijavi"
 
+# source: AI 0a12b821
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Pokaži obvestila sistema Windows v Plasmi"
 
+# source: AI 9784964f
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Možnosti)"
 
+# source: AI d591911d
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Prikazuje jih tudi sam Windows. To lahko izklopite v nastavitvah sistema Windows."
 
+# source: AI f2413122
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Nastavitev ni bilo mogoče shraniti."
 
+# source: AI 763dfc63
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Način se spremeni ob naslednjem zagonu Plasme. Ali želite Plasmo znova zagnati zdaj?"
 
+# source: KDE 6da9ad53
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Odpri vsebovano mapo"
 
+# source: AI ff99298b
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Odpri"
 
+# source: AI 7806e085
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Obvestila sistema Windows niso prikazana v okolju Plasma"
 
+# source: AI 1f9f1aa9
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows ne omogoča dostopa do njih. Dovolite ga v nastavitvah sistema Windows, v razdelku »Zasebnost in varnost« > »Obvestila«."
 
+# source: AI ab082b94
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Na vsakem zaslonu je ozadje, izbrano v sistemu Windows. Ko ga tam spremenite, se spremeni tudi tukaj."
 
+# source: AI 54c02cea
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Odpri nastavitve sistema Windows…"
 
+# source: AI c9339d06
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Datoteko je mogoče le premakniti v smeti, ne pa kopirati vanje."
 
+# source: AI d97f4682
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Sistem Windows ni mogel premakniti %1 v koš, zato je datoteka ostala na svojem mestu. Morda je v uporabi, zaščitena ali prevelika za koš."
 
+# source: AI e5c7e6f5
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Za uveljavitev sprememb orodnih vrstic znova zaženite odprte programe KDE."
 
+# source: AI 297ac594
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Te nastavitve upravlja sistem Windows."
 
+# source: AI 6e807857
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Odpri nastavitve sistema Windows"
 
+# source: AI c1ea069e
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Moč in baterija"
 
+# source: AI 8e2def63
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Napolnjenost baterije, način napajanja in spanje"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI 3d621290
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Stikalo za Bluetooth in uparjene naprave"
 
+# source: AI 3d47faaa
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Svetlost"
 
+# source: AI 59341d63
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Svetlost vgrajenega in zunanjih zaslonov"
 
+# source: AI 9b14d62a
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Omrežja"
 
+# source: AI 2f46d07f
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Povezave Wi-Fi in Ethernet"
 
+# source: AI a8d5d793
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Glasnost zvoka"
 
+# source: AI b8e3f4d3
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Prilagodi glasnost naprav in aplikacij"
 
+# source: AI 87a9fdf5
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Iskanje datotek"
 
+# source: AI 761fdae2
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Najde datoteke po imenu v indeksu storitve Windows Search"
 
+# source: AI cda5f4bc
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Enako kot v sistemu Windows"
 
+# source: AI 676ea314
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Prikazuje ozadje, izbrano v nastavitvah sistema Windows"
 
+# source: AI 374ce407
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Zaženi Plasmo)"
 
+# source: AI ba3b2fc3
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Obnovi opravilno vrstico sistema Windows)"
 
+# source: AI 9b35bc74
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Iskanje nameščenih programov za zaganjalnik…"
 
+# source: AI f5a8ce0e
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

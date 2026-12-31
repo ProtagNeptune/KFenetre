@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: AI 51c73505
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "バッテリ残量不明"
 
+# source: KDE 5cfab1dd
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "フル充電"
 
+# source: KDE 24199346
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "バッテリ %1%, 充電中"
 
+# source: KDE 85bb046c
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "バッテリ %1%, 充電されていません"
 
+# source: KDE c319c7d0
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "バッテリ %1%"
 
+# source: KDE 1f06b796
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "フル充電まで %1"
 
+# source: KDE 58a1edd6
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "残り時間 %1"
 
+# source: KDE 234d17e5
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "電源 & バッテリ"
 
+# source: KDE 5505ce93
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "電源管理"
 
+# source: KDE d6d51bd9
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "バッテリは利用できません"
 
+# source: KDE f8766136
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "自動的なスリープと画面ロックは無効化されています - 中クリックして再有効化"
 
+# source: KDE ef2761de
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "中クリックして自動的なスリープと画面ロックを無効化"
 
+# source: AI 309fe660
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "バッテリの状態: %1%"
 
+# source: AI 645477d0
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "省エネ機能はオンです"
 
+# source: AI b3152f09
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "電源モード"
 
+# source: AI 5bd8de3f
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "電力効率"
 
+# source: KDE b6cf8cad
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "バランス"
 
+# source: KDE cde656af
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "パフォーマンス"
 
+# source: AI fbbd4947
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "スリープと画面ロックを無効化"
 
+# source: KDE 75dde4d5
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "電源管理を設定(&C)..."
 
+# source: KDE 9cabc5f0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "ヘッドセット"
 
+# source: AI 48e12cdd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "ヘッドフォン"
 
+# source: KDE 81d4e8dc
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "音声デバイス"
 
+# source: KDE fb052300
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "キーボード"
 
+# source: KDE bc301e70
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "マウス"
 
+# source: KDE fc296b56
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "ゲームパッド"
 
+# source: KDE 66a71690
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "ペンタブレット"
 
+# source: KDE 5154b7cf
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "電話"
 
+# source: KDE 5fe9c0fb
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "コンピュータ"
 
+# source: KDE ed0eb7bd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "ネットワーク"
 
+# source: KDE 8ed84c23
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "カメラ"
 
+# source: KDE 6e81f109
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "プリンタ"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 13af7102
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "アダプタがありません"
 
+# source: KDE 46c4e3ce
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth は無効です - 中クリックして有効化"
 
+# source: KDE 7f920f96
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "接続されたデバイスなし"
 
+# source: KDE b90ba77f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "中クリックして Bluetooth を無効化"
 
+# source: KDE ac19683c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Bluetooth を有効化"
 
+# source: KDE 95b64cd7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "デバイスをペアリング…"
 
+# source: KDE 5f22f0bb
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "接続済み"
 
+# source: KDE d51c8a53
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "利用可能な Bluetooth アダプタがありません"
 
+# source: KDE 0cfb4f00
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "ペアリングされたデバイスはありません"
 
+# source: KDE afb44ff7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth は無効化されています。"
 
+# source: KDE 34ec2073
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Bluetooth を設定(&B)…"
 
+# source: AI 8c0c3a5f
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "明るさ"
 
+# source: KDE 405f68cf
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "スクリーンの明るさ %1%"
 
+# source: KDE 440a5132
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "スクロールしてスクリーンの明るさを調整"
 
+# source: AI 9002cebc
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "明るさを調整できるスクリーンがありません"
 
+# source: AI 667ff08a
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "内蔵スクリーン"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 53b3747d
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "外部モニターでは、モニター本体のメニューで DDC/CI を有効にする必要があります。"
 
+# source: KDE 7852ecb3
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Night Light を設定…"
 
+# source: AI e8d9151e
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "ディスプレイを設定(&C)…"
 
+# source: AI 957339d4
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "接続済み、インターネットアクセスなし"
 
+# source: AI f2bca118
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "接続中…"
 
+# source: KDE 9b6e7b4d
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi はオフです"
 
+# source: AI 2303507c
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "未接続"
 
+# source: KDE ed0eb7bd
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "ネットワーク"
 
+# source: KDE c2d9530e
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Wi-Fi を有効化"
 
+# source: KDE 6f91da17
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "イーサネット"
 
+# source: AI 6c8430dc
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "イーサネット、接続済み"
 
+# source: AI 62eb40ec
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "保存済み"
 
+# source: KDE 624fadf8
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "切断"
 
+# source: KDE d528fb88
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "接続"
 
+# source: AI bcb4b797
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "接続…"
 
+# source: KDE 3613f46c
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "利用可能な接続なし"
 
+# source: AI 983439f2
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows によって Wi-Fi ネットワークの一覧表示が許可されていません"
 
+# source: KDE 560d3fd2
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Wi-Fi ネットワークを検索中"
 
+# source: AI 03ccfeab
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Windows のプライバシー設定で、デスクトップアプリに位置情報へのアクセスを許可してください。"
 
+# source: AI 92cab6e9
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "位置情報の設定を開く"
 
+# source: KDE b1f0b13d
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "ネットワーク接続を設定(&C)..."
 
+# source: KDE 0d87b80d
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "通知音"
 
+# source: KDE a0a45e78
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "ミュート解除"
 
+# source: KDE c7fe7a92
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "ミュート"
 
+# source: KDE 7ab6f16f
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "%1 の音量を調整"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE cfd3095d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "オーディオの音量"
 
+# source: KDE 0eddc45e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "ミュート済み"
 
+# source: KDE de8497ce
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "音量 %1%"
 
+# source: KDE cb5f4347
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "入力や出力デバイスが見つかりません"
 
+# source: KDE 9fde2938
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "中クリックしてミュート解除"
 
+# source: KDE 9f9e3820
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "中クリックしてすべての音声をミュート"
 
+# source: KDE fb254f81
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "スクロールして音量調整"
 
+# source: KDE 9b0623bd
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "デバイス"
 
+# source: KDE 8908644d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "アプリケーション"
 
+# source: KDE 83d4a06d
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "出力デバイス"
 
+# source: KDE cc78bf47
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "入力デバイス"
 
+# source: KDE 59118c53
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "再生や録音をしているアプリケーションはありません"
 
+# source: AI 06b6109b
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "音量ミキサーを開く"
 
+# source: KDE edce311d
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "音声デバイスを設定(&C)..."
 
+# source: AI 31934db6
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "非表示モード (Windows のタスクバーを置き換え)"
 
+# source: AI aaeb866f
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "ハイブリッドモード (Windows のタスクバーと併用)"
 
+# source: AI 7076a145
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "サインイン時に KFenetre を起動する"
 
+# source: AI f0aa17b2
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Windows の通知を Plasma に表示する"
 
+# source: AI 05324289
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (オプション)"
 
+# source: AI f4807637
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows 自体も通知を表示します。これは Windows の設定でオフにできます。"
 
+# source: AI ae3f75d4
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "設定を保存できませんでした。"
 
+# source: AI 073d1ac4
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "モードは次に Plasma を起動したときに変わります。今すぐ Plasma を再起動しますか?"
 
+# source: KDE 836df715
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "保存フォルダを開く"
 
+# source: AI 3aa692fc
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "開く"
 
+# source: AI b1cf9172
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Windows の通知は Plasma に表示されません"
 
+# source: AI 0635fc15
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows によって通知へのアクセスが許可されていません。Windows の設定の「プライバシーとセキュリティ」>「通知」で許可してください。"
 
+# source: AI 509e5adc
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "すべてのスクリーンに Windows で選択した壁紙を表示し、変更にも追従します。"
 
+# source: AI 1950e065
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows の設定を開く…"
 
+# source: AI 01471f74
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "ファイルはごみ箱への移動のみ可能で、コピーはできません。"
 
+# source: AI 9173b154
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows が %1 をごみ箱に移動できなかったため、元の場所に残しました。使用中か、保護されているか、ごみ箱に入れるには大きすぎる可能性があります。"
 
+# source: AI d9303cb5
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "ツールバーの変更を適用するには、開いている KDE アプリケーションを再起動してください。"
 
+# source: AI 96051d31
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "これらの設定は Windows によって管理されています。"
 
+# source: AI a2bfc566
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows の設定を開く"
 
+# source: AI e9d5e6e2
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "電源とバッテリ"
 
+# source: AI af49c1c4
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "バッテリ残量、電源モード、スリープ"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI d38ea5ab
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Bluetooth のオン/オフとペアリングされたデバイス"
 
+# source: AI 8c0c3a5f
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "明るさ"
 
+# source: AI 34395c78
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "内蔵スクリーンと外部スクリーンの明るさ"
 
+# source: AI ed0eb7bd
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "ネットワーク"
 
+# source: AI 0a2c77cf
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi とイーサネットの接続"
 
+# source: AI 8bf8b978
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "音量"
 
+# source: AI f09284fa
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "デバイスとアプリケーションの音量を調整"
 
+# source: AI f9bafd91
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "ファイル検索"
 
+# source: AI 9a249d73
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Windows Search のインデックスからファイルを名前で検索します"
 
+# source: AI 41f82bd5
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Windows と同じ"
 
+# source: AI 3da10506
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Windows の設定で選択した壁紙を表示します"
 
+# source: AI 0470110b
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Plasma を起動)"
 
+# source: AI a12d5f37
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Windows のタスクバーを復元)"
 
+# source: AI 770d1ed3
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "ランチャー用にインストール済みのアプリを検索中…"
 
+# source: AI ef671a33
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

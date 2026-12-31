@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE 6e9ca5bd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Rrjet"
@@ -224,6 +225,7 @@ msgstr ""
 msgid "Built-in Screen"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
@@ -335,12 +337,14 @@ msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
@@ -351,6 +355,7 @@ msgstr "100%"
 msgid "Audio Volume"
 msgstr ""
 
+# source: AI 635f6390
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Audio e Heshtuar"
@@ -376,10 +381,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 335b4d6d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Pajisje"
 
+# source: KDE 9d6ad2c7
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Aplikimet"
@@ -446,6 +453,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 780e6f2e
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Hap Dosjen Që e Përmban"

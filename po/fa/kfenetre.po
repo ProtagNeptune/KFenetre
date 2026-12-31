@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE 36f82bad
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "شبکه"
@@ -283,6 +284,7 @@ msgstr ""
 msgid "Disconnect"
 msgstr ""
 
+# source: KDE 606af07c
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "اتصال"
@@ -376,10 +378,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI da045515
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "افزاره‌ها"
 
+# source: KDE 84a3e8b1
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "کاربردها"
@@ -446,6 +450,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 1964995f
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "گشودن پروندهٔ محتوی"

@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE 80a66176
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "નેટવર્ક"
@@ -224,6 +225,7 @@ msgstr ""
 msgid "Built-in Screen"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
@@ -335,6 +337,7 @@ msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
@@ -351,6 +354,7 @@ msgstr ""
 msgid "Audio Volume"
 msgstr ""
 
+# source: AI ffc0ec73
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "અવાજ બંધ છે"
@@ -376,10 +380,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 994bc8cc
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "ઉપકરણો"
 
+# source: KDE 2e68a371
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "કાર્યક્રમો"
@@ -446,6 +452,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE b1cdabd1
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "આને સમાવતુ ફોલ્ડર ખોલો"

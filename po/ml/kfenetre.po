@@ -19,31 +19,37 @@ msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr ""
 
+# source: KDE d6202d1c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "മുഴുവനും ചാര്‍ജ്ജ് ചെയ്തിരിയ്ക്കുന്നു"
 
+# source: KDE e733f4c7
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "ബാറ്ററി %1%, ചാർജ് ചെയ്യുന്നു"
 
+# source: KDE a905491e
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "ബാറ്ററി %1%ൽ , ചാർജ്ജ് ആകുന്നില്ല"
 
+# source: KDE 45067201
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "ബാറ്ററി %1%"
 
+# source: KDE 0b3ce293
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "പൂർണ്ണമായി ചാർജ് ചെയ്യാൻ %1"
 
+# source: KDE da3995d1
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
@@ -135,6 +141,7 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+# source: KDE 9356dc6d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "കമ്പ്യൂട്ടര്‍"
@@ -224,6 +231,7 @@ msgstr ""
 msgid "Built-in Screen"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
@@ -259,6 +267,7 @@ msgstr ""
 msgid "Not connected"
 msgstr ""
 
+# source: KDE 92d5edce
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "ശൃംഖലകൾ"
@@ -279,10 +288,12 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
+# source: KDE 38f025af
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "വിഛേദിക്കുക"
 
+# source: KDE a578586f
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "ബന്ധപ്പെടുക"
@@ -335,6 +346,7 @@ msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
@@ -351,6 +363,7 @@ msgstr ""
 msgid "Audio Volume"
 msgstr ""
 
+# source: AI 4703ed8e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "ഒച്ചയില്ലാതാക്കുക"
@@ -376,10 +389,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 34cc0ac2
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "ഉപകരണങ്ങൾ"
 
+# source: KDE f6277ddf
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "ആപ്പുകൾ"
@@ -446,6 +461,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE a7e3288e
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "അടങ്ങിയിരിക്കുന്ന അറ തുറക്കുക"

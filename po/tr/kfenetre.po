@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE 2f27fc6d
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Pil düzeyi bilinmiyor"
 
+# source: KDE ace4d64c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Şarj dolu"
 
+# source: KDE 80f38d0e
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Pil %​%1, şarj oluyor"
 
+# source: KDE e391b7f7
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Pil %​%1, şarj olmuyor"
 
+# source: KDE 50829e57
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Pil %​%1"
 
+# source: KDE e1d370f6
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "Tamamen şarj olana kadar %1"
 
+# source: KDE e9fe49c0
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "Kalan %1"
 
+# source: KDE ed28b24f
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Güç ve Pil"
 
+# source: KDE b399dabf
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Güç Yönetimi"
 
+# source: KDE 2143704c
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Kullanılabilir Pil Yok"
 
+# source: KDE dfc659d6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Kendiliğinden uyku ve ekran kilidi devre dışı, yeniden etkinleştirmek için orta tıklayın"
 
+# source: KDE 94a9c2a6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Kendiliğinden uykuyu ve ekran kilidini devre dışı bırakmak için orta tıklayın"
 
+# source: AI 85c7fc3f
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Pil sağlığı: %​%1"
 
+# source: AI b01e50ce
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Enerji tasarrufu açık"
 
+# source: AI f0e2f422
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Güç modu"
 
+# source: AI a4567507
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Verimlilik"
 
+# source: KDE 04eb32d1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Dengeli"
 
+# source: KDE c5e80dad
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Başarım"
 
+# source: AI 7bf527da
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Uykuyu ve ekran kilidini engelle"
 
+# source: KDE 9ff9b8b6
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Güç Yönetimini Yapılandır…"
 
+# source: KDE 0ba2bf66
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Mikrofonlu Kulaklık"
 
+# source: AI a19329f6
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Baş Üstü Kulaklık"
 
+# source: KDE 8bdf4c3e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Ses aygıtı"
 
+# source: KDE 6887c47c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Klavye"
 
+# source: KDE ce043ad1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Fare"
 
+# source: KDE 3a69f830
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Oyun Kolu"
 
+# source: KDE 67c91aac
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Çizim Tableti"
 
+# source: KDE fa6906d7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Telefon"
 
+# source: KDE 06e44c77
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Bilgisayar"
 
+# source: KDE 10cf415b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Ağ"
 
+# source: KDE 32edeecd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Kamera"
 
+# source: KDE 038dab32
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Yazıcı"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 6e7041e3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Kullanılabilir bağdaştırıcı yok"
 
+# source: KDE 8553981a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth devre dışı; etkinleştirmek için orta tıklayın"
 
+# source: KDE 216949d9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Bağlı aygıt yok"
 
+# source: KDE ec8ce386
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Bluetooth’u devre dışı bırakmak için orta tıklayın"
 
+# source: KDE 62796449
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Bluetooth’u etkinleştir"
 
+# source: KDE 83eeeffe
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Aygıt Eşle…"
 
+# source: KDE 8d649761
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Bağlandı"
 
+# source: KDE 8a4a0e8b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Kullanılabilir Bluetooth bağdaştırıcısı yok"
 
+# source: KDE 8bb3d5eb
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Eşlenmiş aygıt yok"
 
+# source: KDE 8b76874e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth devre dışı"
 
+# source: KDE 0deb745a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "&Bluetooth’u Yapılandır…"
 
+# source: AI c1fa9a9c
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Parlaklık"
 
+# source: KDE 6569529f
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Ekran parlaklığı %​%1"
 
+# source: KDE 59142c78
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Ekran parlaklığını ayarlamak için sarın"
 
+# source: AI 7cefee27
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Parlaklığı ayarlanabilen ekran yok"
 
+# source: KDE 61d67784
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Yerleşik Ekran"
 
+# source: KDE c8df4796
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%​%1"
 
+# source: AI 73ef66c8
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Harici monitörlerde DDC/CI, monitörün kendi menüsünden açılmalıdır."
 
+# source: KDE 246681af
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Gece Işığını Yapılandır…"
 
+# source: AI e32514a5
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Ekranı Yapılandır…"
 
+# source: AI aeef00ff
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Bağlandı, internet erişimi yok"
 
+# source: AI 4969bd47
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Bağlanıyor…"
 
+# source: KDE 107b81bc
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi devre dışı bırakıldı"
 
+# source: AI a6204fb9
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Bağlı değil"
 
+# source: KDE 84633d5b
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Ağlar"
 
+# source: KDE 66238f5f
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Wi-Fi’yi Etkinleştir"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI 123b4762
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, bağlandı"
 
+# source: AI 571e42eb
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Kayıtlı"
 
+# source: KDE ef02a26c
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Bağlantıyı Kes"
 
+# source: KDE 08901b80
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Bağlan"
 
+# source: AI 180cecf0
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Bağlan…"
 
+# source: KDE adfe392d
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Kullanılabilir bağlantı yok"
 
+# source: AI fef90ef3
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows, Wi-Fi ağlarının listelenmesine izin vermiyor"
 
+# source: KDE 2775dd30
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Wi-Fi ağları aranıyor…"
 
+# source: AI a7d82876
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Windows gizlilik ayarlarından masaüstü uygulamaları için konum erişimini açın."
 
+# source: AI 596b075d
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Konum Ayarlarını Aç"
 
+# source: KDE e0e8d0ef
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Ağ Bağlantılarını Yapılandır…"
 
+# source: KDE 110830a6
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Bildirim Sesleri"
 
+# source: KDE f141e6fa
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Sesi Aç"
 
+# source: KDE 7f173270
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Sessize Al"
 
+# source: KDE 7d77625a
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "%1 ses düzeyini ayarla"
 
+# source: KDE c8df4796
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%​%1"
 
+# source: KDE 8c21535e
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "%​100"
 
+# source: KDE db8f340e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Ses Düzeyi"
 
+# source: KDE 1eb4989c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Ses Kapalı"
 
+# source: KDE 3efac744
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Ses Düzeyi %​%1"
 
+# source: KDE 14adcb03
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Hiçbir giriş veya çıkış aygıtı bulunamadı"
 
+# source: KDE 27d6bbe1
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Sesi açmak için orta tıklayın"
 
+# source: KDE bbfb9162
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Tümünü sessize almak için orta tıklayın"
 
+# source: KDE f9ecd12c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Ses düzeyini ayarlamak için sarın"
 
+# source: KDE 879675d4
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Aygıtlar"
 
+# source: KDE 856bc415
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Uygulamalar"
 
+# source: KDE 8e2d78f7
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Çıkış Aygıtları"
 
+# source: KDE 5a3e0205
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Giriş Aygıtları"
 
+# source: KDE 29db2601
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Ses çalan veya ses kaydı yapan hiçbir uygulama yok"
 
+# source: AI e08d5d0f
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Ses Karıştırıcısını Aç"
 
+# source: KDE 64728bd1
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Ses Aygıtlarını Yapılandır…"
 
+# source: AI e81041f7
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Gizli kip (Windows görev çubuğunun yerine)"
 
+# source: AI 4c791788
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Karma kip (Windows görev çubuğunun yanında)"
 
+# source: AI 6f7fcdbb
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Oturum açtığımda KFenetre'yi başlat"
 
+# source: AI f96f8f40
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Windows bildirimlerini Plasma'da göster"
 
+# source: AI 7358b1d2
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Seçenekler)"
 
+# source: AI 92ff6c74
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows da bunları gösterir. Bunu Windows ayarlarından kapatabilirsiniz."
 
+# source: AI cc7b65c9
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Ayarlar kaydedilemedi."
 
+# source: AI ee68d1c3
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Kip, Plasma yeniden başladığında değişir. Plasma şimdi yeniden başlatılsın mı?"
 
+# source: KDE dd60a39d
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Dosyayı İçeren Klasörü Aç"
 
+# source: AI dcc084f9
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Aç"
 
+# source: AI 52990240
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Windows bildirimleri Plasma’da gösterilmiyor"
 
+# source: AI 351fc50f
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows bunlara erişim izni vermiyor. Windows ayarlarında Gizlilik ve güvenlik, Bildirimler bölümünden izin verin."
 
+# source: AI b7afcf43
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Tüm ekranlar Windows’ta seçilen duvar kâğıdını gösterir ve o değiştiğinde onunla birlikte değişir."
 
+# source: AI cf97b4ad
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows Ayarlarını Aç…"
 
+# source: AI 597143be
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Bir dosya çöpe yalnızca taşınabilir, kopyalanamaz."
 
+# source: AI 44c9ebb3
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows, %1 ögesini Geri Dönüşüm Kutusu’na taşıyamadı; bu nedenle öge yerinde bırakıldı. Kullanımda, korumalı veya Geri Dönüşüm Kutusu için çok büyük olabilir."
 
+# source: AI b2920c89
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Araç çubuğu değişikliklerini uygulamak için açık KDE uygulamalarını yeniden başlatın."
 
+# source: AI d3cf13a1
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Bu ayarlar Windows tarafından yönetilir."
 
+# source: AI 0fec6b7c
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows Ayarlarını Aç"
 
+# source: AI ed28b24f
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Güç ve Pil"
 
+# source: AI 2ed9f046
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Pil şarjı, güç modu ve uyku"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI f01c0dfd
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Bluetooth düğmesi ve eşlenmiş aygıtlar"
 
+# source: AI c1fa9a9c
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Parlaklık"
 
+# source: AI d1d64dc0
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Yerleşik ve harici ekranların parlaklığı"
 
+# source: AI 84633d5b
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Ağlar"
 
+# source: AI c6164271
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi ve Ethernet bağlantıları"
 
+# source: AI db8f340e
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Ses Düzeyi"
 
+# source: AI 79383a26
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Aygıtların ve uygulamaların ses düzeyini ayarlayın"
 
+# source: AI 95d5dcd8
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Dosya Arama"
 
+# source: AI 6f206a47
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Windows Arama dizininde dosyaları adlarına göre bulur"
 
+# source: AI eae91569
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Windows ile Aynı"
 
+# source: AI 14c842cc
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Windows ayarlarında seçilen duvar kâğıdını gösterir"
 
+# source: AI d3a58489
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Plasma'yı Başlat)"
 
+# source: AI 136e3f74
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Windows görev çubuğunu geri getir)"
 
+# source: AI 0104ae11
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Başlatıcı için kurulu uygulamalar aranıyor…"
 
+# source: AI 8dae7e1c
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

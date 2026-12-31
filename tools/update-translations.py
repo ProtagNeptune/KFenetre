@@ -4,7 +4,8 @@
 
     python tools/update-translations.py                 rewrite the files below
     python tools/update-translations.py --check         change nothing, fail if a file is out of date or a translation is damaged
-    python tools/update-translations.py --import DIR    also take translations from DIR/<language>.json (or DIR/done)
+    python tools/update-translations.py --import DIR    also take AI translations from DIR/<language>.json
+    python tools/update-translations.py --kde DIR       also take KDE's own translations from the source archives in DIR
 
 The .po files are the only source of the translations. The English texts come from:
     src/                    i18n calls in QML, JavaScript and C++
@@ -16,11 +17,21 @@ It needs nothing but Python. Translations are kept when a text stays the same. T
 For a new language, create an empty po/<language>/kfenetre.po and run it. Once every text is translated, add the header line
 "X-KFenetre-Status: complete\\n": from then on, --check fails if a translation of that language is missing.
 An imported file is a list of {"context", "text", "translation"}.
+
+A comment above each translation says where it comes from:
+    # source: KDE 1a2b3c4d     an official translation of KDE
+    # source: AI 1a2b3c4d      made by AI, not read by a fluent speaker
+    # source: corrected        changed on purpose: by a person, or because KDE's translation has a mistake
+--kde replaces the first two with KDE's current translation of the same text in the same context. --import replaces only
+AI translations. Nothing replaces a corrected one: --kde lists those that differ from KDE's. The number is a checksum of the
+translation. So whoever corrects a translation only changes the text: the checksum is wrong then, and it becomes "corrected".
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
+import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +82,9 @@ INNO = {
     "uk": (0x0422, "Ukrainian", ""), "uz": (0x0443, "Uzbek", "O\u2018zbek"), "vi": (0x042A, "", "Ti\u1ebfng Vi\u1ec7t"),
     "zh_TW": (0x0404, "ChineseTraditional", "\u7e41\u9ad4\u4e2d\u6587"), "zh_CN": (0x0804, "ChineseSimplified", "\u7b80\u4f53\u4e2d\u6587"),
 }
+# Our widgets and the KDE package that has the same texts: its translation comes before those of other packages
+KDE_PACKAGES = {"battery": "powerdevil", "brightness": "powerdevil", "bluetooth": "bluedevil", "network": "plasma-nm", "volume": "plasma-pa"}
+KDE, AI, CORRECTED = "KDE", "AI", "corrected"
 ESCAPES = {"n": "\n", "t": "\t", "\\": "\\", '"': '"', "'": "'"}
 
 
@@ -200,35 +214,82 @@ def write_inno(languages):
     return out + "\n[Languages]\n" + entries + "\n[LangOptions]\n" + options + "\n[CustomMessages]\n" + messages
 
 
-def import_json(folder, found, languages):
-    """Adds the translations of DIR/<language>.json. Texts that are also in KDE take KDE's translation (DIR/../todo)."""
-    base = folder / "done" if (folder / "done").is_dir() else folder
-    for path in sorted(base.glob("*.json")):
+def checksum(strings):
+    return hashlib.sha256("\0".join(strings).encode("utf-8")).hexdigest()[:8]
+
+
+def import_json(folder, found, languages, sources):
+    """Adds the AI translations of DIR/<language>.json."""
+    for path in sorted(folder.glob("*.json")):
         translations = languages.setdefault(path.stem, {})
+        source = sources.setdefault(path.stem, {})
         for item in json.loads(path.read_text(encoding="utf-8-sig")):
             key = (item["context"] or None, item["text"])
-            if key + (None,) in found:
-                translation = item["translation"].strip()
-                if not translation:
-                    continue
-                if item["context"] == "setup":
-                    # A file name cannot have a colon: "KFenetre: status" becomes "KFenetre \u2013 status"
-                    translation = re.sub(r"\s*[:\uff1a]\s*", " \u2013 ", translation)
-                translations[key] = [translation]
-            else:
+            translation = item["translation"].strip()
+            if key + (None,) not in found:
                 print("%s: unknown text left out: %s" % (path.stem, item["text"]))
-        todo = base.parent / "todo" / path.name
-        official = {}
-        if todo.exists():
-            official = next(v for k, v in json.loads(todo.read_text(encoding="utf-8")).items() if k.startswith("official"))
-        same = {text: strings for (_, text), strings in translations.items() if all(strings)}
-        for context, text, plural in found:
-            if plural is None and not all(translations.get((context, text), [""])):
-                known = official.get(text) or same.get(text, [""])[0]
-                if known:
-                    translations[(context, text)] = [known.strip()]
-        for key, strings in translations.items():
-            translations[key] = [s.strip() for s in strings]
+                continue
+            if item["context"] == "setup":
+                # A file name cannot have a colon: "KFenetre: status" becomes "KFenetre \u2013 status"
+                translation = re.sub(r"\s*[:\uff1a]\s*", " \u2013 ", translation)
+            if not translation or translations.get(key) == [translation]:
+                continue
+            if any(translations.get(key, [])) and source.get(key) != AI:
+                print("%s: kept, it is not from AI (%s): %s" % (path.stem, source.get(key), item["text"]))
+                continue
+            translations[key], source[key] = [translation], AI
+
+
+def read_kde(folder, texts):
+    """{language: {(context, text): {package: translations}}} of the source archives (.tar.xz) of KDE in a folder."""
+    official = {}
+    # Most catalogs have none of our texts: look for the English text before reading the whole file
+    needles = re.compile("|".join(sorted((re.escape('msgid "%s"' % escape(text)) for text in texts), key=len, reverse=True)))
+    archives = sorted(folder.glob("*.tar.xz"))
+    if not archives:
+        sys.exit("%s has no .tar.xz file" % folder)
+    for archive in archives:
+        package = re.sub(r"-\d.*", "", archive.name)
+        with tarfile.open(archive) as tar:
+            for member in tar:
+                m = re.search(r"/po/([^/]+)/(?:.*/)?[^/]+\.po$", member.name)
+                if not member.isfile() or not m:
+                    continue
+                content = tar.extractfile(member).read().decode("utf-8", errors="replace")
+                if not needles.search(content):
+                    continue
+                for (context, text), strings in read_po(content)[2].items():
+                    if text in texts and all(strings):
+                        key = official.setdefault(m.group(1), {}).setdefault((context, text), {})
+                        key.setdefault(package, [s.strip() for s in strings])
+    return official
+
+
+def import_kde(folder, found, languages, sources):
+    """KDE's own translations come first, except where ours was corrected on purpose."""
+    official = read_kde(folder, {text for _, text, _ in found})
+    taken = 0
+    for language, translations in sorted(languages.items()):
+        source = sources.setdefault(language, {})
+        for (context, text, plural), places in found.items():
+            packages = official.get(language, {}).get((context, text), {})
+            ours, key = translations.get((context, text), []), (context, text)
+            usable = {n: v for n, v in packages.items() if len(v) == 1 or plural is not None}
+            usable = {n: v for n, v in usable.items() if not damage(context, text, plural, v)}
+            if not usable:
+                continue
+            if ours in usable.values():
+                source[key] = KDE
+                continue
+            # The package that our widget is made after, then the others by name
+            wanted = [KDE_PACKAGES.get(part) for place in places for part in place.split("/")]
+            best = usable[min(usable, key=lambda n: (n not in wanted, n))]
+            if any(ours) and source.get(key) == CORRECTED:
+                print("%s: corrected, but KDE has another one: %s\n    ours: %s\n    KDE:  %s" % (language, text, ours[0], best[0]))
+                continue
+            translations[key], source[key] = best, KDE
+            taken += 1
+    print("%d translations taken from KDE" % taken)
 
 
 def damage(context, text, plural, strings):
@@ -246,9 +307,9 @@ def damage(context, text, plural, strings):
     return None
 
 
-def read_po(path):
-    """Header comment, header text and {(context, text): [translations]}."""
-    comment, header, entries, entry, field = [], "", {}, {}, None
+def read_po(content):
+    """Header comment, header text, {(context, text): [translations]} and {(context, text): where the translation is from}."""
+    comment, header, entries, sources, entry, field = [], "", {}, {}, {}, None
 
     def finish():
         nonlocal header, entry
@@ -257,10 +318,13 @@ def read_po(path):
             if entry["msgid"] == "" and "msgctxt" not in entry:
                 header = strings[0]
             elif "fuzzy" not in entry:
-                entries[(entry.get("msgctxt"), entry["msgid"])] = strings
+                key = (entry.get("msgctxt"), entry["msgid"])
+                entries[key] = strings
+                kind, _, number = entry.get("source", "").partition(" ")
+                sources[key] = kind if kind in (KDE, AI) and number == checksum(strings) else CORRECTED
         entry = {}
 
-    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+    for line in content.splitlines():
         line = line.strip()
         if line.startswith("#"):
             if field and field.startswith("msgstr"):
@@ -270,6 +334,8 @@ def read_po(path):
                 comment.append(line)
             if line.startswith("#,") and "fuzzy" in line:
                 entry["fuzzy"] = "1"
+            if line.startswith("# source: "):
+                entry["source"] = line[len("# source: "):]
             continue
         m = re.match(r'(msgctxt|msgid_plural|msgid|msgstr(?:\[\d\])?)?\s*"(.*)"$', line)
         if not m:
@@ -281,7 +347,7 @@ def read_po(path):
             entry[field] = ""
         entry[field] += unescape(m.group(2))
     finish()
-    return comment, header, entries
+    return comment, header, entries, sources
 
 
 def quote(keyword, text):
@@ -291,17 +357,21 @@ def quote(keyword, text):
     return '%s ""\n' % keyword + "".join('"%s"\n' % escape(line) for line in lines)
 
 
-def write_po(found, comment, header, translations):
+def write_po(found, comment, header, translations, sources):
     plurals = re.search(r"nplurals=(\d)", header)
     out = "\n".join(comment) + '\nmsgid ""\n' + quote("msgstr", header)
     for (context, text, plural), places in found.items():
-        out += "\n" + "".join("#: %s\n" % p for p in places)
+        strings = translations.get((context, text), [])
+        out += "\n"
+        if any(strings):
+            kind = sources.get((context, text), CORRECTED)
+            out += "# source: %s\n" % (kind if kind == CORRECTED else kind + " " + checksum(strings))
+        out += "".join("#: %s\n" % p for p in places)
         if "%" in text + (plural or ""):
             out += "#, kde-format\n"
         if context is not None:
             out += quote("msgctxt", context)
         out += quote("msgid", text)
-        strings = translations.get((context, text), [])
         if plural is None:
             out += quote("msgstr", strings[0] if strings else "")
         else:
@@ -314,9 +384,10 @@ def write_po(found, comment, header, translations):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="change nothing, fail if something is out of date or damaged")
-    parser.add_argument("--import", dest="folder", type=Path, metavar="DIR", help="take translations from DIR/<language>.json")
+    parser.add_argument("--import", dest="folder", type=Path, metavar="DIR", help="take AI translations from DIR/<language>.json")
+    parser.add_argument("--kde", type=Path, metavar="DIR", help="take KDE's translations from the source archives (.tar.xz) in DIR")
     options = parser.parse_args()
-    if options.check and options.folder:
+    if options.check and (options.folder or options.kde):
         parser.error("--check changes nothing, so it cannot import")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     found = extract()
@@ -324,19 +395,15 @@ def main():
              "MIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
     comment = ["# Texts of KFenetre, KDE Plasma for Windows.", "# This file is distributed under the same license as KFenetre.",
                "# Generated by tools/update-translations.py."]
-    heads, languages = {}, {}
+    heads, languages, sources = {}, {}, {}
     for path in sorted(PO.glob("*/kfenetre.po")):
-        *head, translations = read_po(path)
-        heads[path.parent.name], languages[path.parent.name] = head, translations
+        name = path.parent.name
+        *heads[name], languages[name], sources[name] = read_po(path.read_text(encoding="utf-8"))
     if options.folder:
-        # The names that are already in the .json files count too
-        for _, data in metadata():
-            for key, value in data["KPlugin"].items():
-                m = re.match(r"(Name|Description)\[(.+)\]$", key)
-                if m and m.group(2) in languages:
-                    languages[m.group(2)].setdefault(("meta:" + m.group(1), data["KPlugin"][m.group(1)]), [value])
-        import_json(options.folder, found, languages)
-    outputs = {PO / "kfenetre.pot": write_po(found, comment, fields % "", {})}
+        import_json(options.folder, found, languages, sources)
+    if options.kde:
+        import_kde(options.kde, found, languages, sources)
+    outputs = {PO / "kfenetre.pot": write_po(found, comment, fields % "", {}, {})}
     problems, complete = [], []
     for language, translations in sorted(languages.items()):
         old_comment, header = heads.get(language, ([], ""))
@@ -348,13 +415,13 @@ def main():
                 missing.append(text)
             elif damage(context, text, plural, strings):
                 damaged.append("%s: %s: %s" % (language, damage(context, text, plural, strings), text))
-        if options.folder and not missing and not damaged and COMPLETE not in header:
+        if (options.folder or options.kde) and not missing and not damaged and COMPLETE not in header:
             header += COMPLETE
         if COMPLETE in header:
             complete.append(language)
             problems += ["%s: not translated: %s" % (language, text) for text in missing]
         problems += damaged
-        outputs[PO / language / "kfenetre.po"] = write_po(found, old_comment or comment, header, translations)
+        outputs[PO / language / "kfenetre.po"] = write_po(found, old_comment or comment, header, translations, sources.get(language, {}))
     languages = dict(sorted(languages.items()))
     for path, data in metadata():
         outputs[path] = write_metadata(data, languages)

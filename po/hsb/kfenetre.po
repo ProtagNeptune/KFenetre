@@ -14,50 +14,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3;\n"
 
+# source: AI 88e5cece
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Staw baterije njeznaty"
 
+# source: AI bada1d35
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Dospołnje nabita"
 
+# source: AI 1f9f6a68
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Baterija při %1%, nabiwa so"
 
+# source: AI 79e47452
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Baterija při %1%, njenabiwa so"
 
+# source: AI 8eeb6e96
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Baterija při %1%"
 
+# source: AI b7e92a2c
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 hač do dospołneho nabića"
 
+# source: AI 333cd4e3
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "hišće %1"
 
+# source: AI 6071dc2b
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Milina a baterija"
 
+# source: AI bff3b78c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Wobchad z milinu"
 
+# source: AI bce5e804
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Žane baterije k dispoziciji"
@@ -75,22 +85,27 @@ msgstr ""
 msgid "Battery health: %1%"
 msgstr ""
 
+# source: AI 14a24d8f
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Lutowanje energije je zaswěćene"
 
+# source: AI 4c03cc00
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Energijowy modus"
 
+# source: AI 4a59e148
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Efektiwnosć"
 
+# source: AI 3bd6fda8
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Wurunany"
 
+# source: AI d7b7c975
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Wukon"
@@ -99,78 +114,97 @@ msgstr "Wukon"
 msgid "Block sleep and screen locking"
 msgstr ""
 
+# source: AI 452d20af
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "Wobchad z milinu &připrawić…"
 
+# source: AI 79c61880
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Headset"
 
+# source: AI 2238ab75
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Słuchatka"
 
+# source: KDE 11ba8556
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Awdio-grat"
 
+# source: AI cf7cb15f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Tastatura"
 
+# source: AI da662302
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Myš"
 
+# source: AI aca26343
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Joypad"
 
+# source: AI bad0e192
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Rysowanski tablet"
 
+# source: AI fa6906d7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Telefon"
 
+# source: KDE c2f53b03
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Kompjuter"
 
+# source: KDE 47862641
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Syć"
 
+# source: AI 32edeecd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Kamera"
 
+# source: AI 90dd8e67
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Ćišćak"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE dbd1f04d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Žane adaptery k dispoziciji"
 
+# source: AI 3bdb3e2c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth je hasnjeny; ze srjedźnej tastu myše kliknyć za zaswěćenje"
 
+# source: KDE 9a5dfa50
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Žane přizamknjene graty"
 
+# source: AI c8d208c5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Ze srjedźnej tastu myše kliknyć za hasnjenje Bluetooth"
 
+# source: AI 1e01f890
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
@@ -181,11 +215,13 @@ msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr ""
 
+# source: AI 8368895f
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Zwisk"
 
+# source: AI 6d5ad36a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Žane adaptery Bluetooth k dispoziciji"
@@ -194,24 +230,29 @@ msgstr "Žane adaptery Bluetooth k dispoziciji"
 msgid "No devices paired"
 msgstr ""
 
+# source: KDE 74933ad1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth je hasnjeny"
 
+# source: AI 5db790da
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "&Bluetooth připrawić…"
 
+# source: AI 8e822a19
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Swětłosć"
 
+# source: AI eaefc3f1
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Swětłosć wobrazowki při %1%"
 
+# source: AI 13e5d574
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Z koleskom myše swětłosć wobrazowki připrawić"
@@ -220,180 +261,221 @@ msgstr "Z koleskom myše swětłosć wobrazowki připrawić"
 msgid "No screen with adjustable brightness"
 msgstr ""
 
+# source: AI 48f59cd6
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Zatwarjena wobrazowka"
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 1efbdc70
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Pola eksternych wobrazowkow dyrbi DDC/CI w jich swójskim meniju zaswěćene być."
 
+# source: AI 4f567968
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Nócne swětło připrawić…"
 
+# source: AI ca3e467d
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "Wobrazowku &připrawić…"
 
+# source: AI 66b37c15
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Zwjazany, žadyn přistup na internet"
 
+# source: AI e2230bf1
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Zwjazuje so…"
 
+# source: AI ee7b574e
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi je hasnjeny"
 
+# source: AI aa0416a2
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Njezwjazany"
 
+# source: KDE 47862641
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Syć"
 
+# source: KDE 8c06103b
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Wi-Fi zaswěćić"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI 5161dd3b
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, zwjazany"
 
+# source: AI df3186cc
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Składowana"
 
+# source: KDE 006d8ab8
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Wotwjazać"
 
+# source: KDE ee58f2d4
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Zwjazać"
 
+# source: AI eb62f7e7
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Zwjazać…"
 
+# source: KDE f5d77d1d
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Žane zwiski přistupne"
 
+# source: AI eabc9c80
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows njedowola syće Wi-Fi nalistować"
 
+# source: AI 9430e037
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Syće Wi-Fi so pytaja"
 
+# source: AI 90730658
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Zaswěćće přistup na stejnišćo za desktopowe aplikacije w nastajenjach priwatnosće Windows."
 
+# source: AI 8c618d56
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Nastajenja stejnišća wočinić"
 
+# source: KDE 00dd9867
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "Syćowe zwiski &připrawić..."
 
+# source: AI b8bae4f5
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Zynki zdźělenjow"
 
+# source: AI dd85b4a7
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Zynk zaswěćić"
 
+# source: AI be9134cb
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Zynk hasnyć"
 
+# source: KDE 75c5d442
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Wótrosć za %1 připrawić"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE e5f8086b
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Audijo-wótrosć"
 
+# source: KDE 89d7f189
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Awdijo doněmjene"
 
+# source: KDE 9c2102c9
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Wótrosć při  %1%"
 
+# source: KDE edf07223
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Žane outputowe abo inputowe graty"
 
+# source: AI ab835963
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Ze srjedźnej tastu myše kliknyć za zaswěćenje zynka"
 
+# source: AI e241cca4
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Ze srjedźnej tastu myše kliknyć za hasnjenje wšeho zynka"
 
+# source: AI be00ac7c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Z koleskom myše wótrosć připrawić"
 
+# source: KDE 9cddd76d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Graty"
 
+# source: KDE b91c7445
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Aplikacije"
 
+# source: AI 842f6dac
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Outputowe graty"
 
+# source: AI bd73436a
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Inputowe graty"
 
+# source: KDE 3bc83b24
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Žane aplikacije za nahrawanje abo wothrawanje"
@@ -402,6 +484,7 @@ msgstr "Žane aplikacije za nahrawanje abo wothrawanje"
 msgid "Open Volume Mixer"
 msgstr ""
 
+# source: KDE a2781220
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "Awdijo-&graty připrawić..."
@@ -446,38 +529,46 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 5ebab9c3
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Zapisk  z tutym elementom wočinić"
 
+# source: AI 9599f996
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Wočinić"
 
+# source: AI a914c3ff
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Zdźělenja Windows so w Plasma njepokazuja"
 
+# source: AI d8159721
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows přistup na nje njedowola. Dowolće jón w nastajenjach Windows pod „Priwatnosć a wěstota“ > „Zdźělenja“."
 
+# source: AI c25d1f0c
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Kóžda wobrazowka pokazuje pozadkowy wobraz, kotryž je we Windows wubrany, a přewozmuje jeho změny."
 
+# source: AI d54cb830
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Nastajenja Windows wočinić…"
 
+# source: AI 5c2b69c2
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Dataja da so jenož do papjernika přesunyć, nic do njeho kopěrować."
 
+# source: AI 63bee901
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
@@ -496,6 +587,7 @@ msgstr ""
 msgid "Open Windows Settings"
 msgstr ""
 
+# source: AI 6071dc2b
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
@@ -506,6 +598,7 @@ msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr ""
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
@@ -516,51 +609,61 @@ msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr ""
 
+# source: AI 8e822a19
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Swětłosć"
 
+# source: AI 81d8b8b7
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Swětłosć zatwarjeneje wobrazowki a eksternych wobrazowkow"
 
+# source: AI 47862641
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Syć"
 
+# source: AI 92b1f1b5
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Zwiski Wi-Fi a Ethernet"
 
+# source: AI e5f8086b
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Audijo-wótrosć"
 
+# source: AI 6825e8bf
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Wótrosć gratow a aplikacijow připrawić"
 
+# source: AI 5958b0f3
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Pytanje za datajemi"
 
+# source: AI 11db0a57
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Pyta dataje po mjenje w indeksu Windows Search"
 
+# source: AI 90cafc89
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Kaž we Windows"
 
+# source: AI 67b629b5
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
@@ -576,11 +679,13 @@ msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr ""
 
+# source: AI 26f44350
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Instalowane aplikacije za startowak so pytaja…"
 
+# source: AI 40416bae
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

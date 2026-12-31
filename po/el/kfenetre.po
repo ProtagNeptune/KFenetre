@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: AI 881958cd
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Άγνωστη στάθμη μπαταρίας"
 
+# source: KDE b1695a67
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Πλήρως φορτισμένη"
 
+# source: AI 67bc1488
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Μπαταρία στο %1%, φορτίζει"
 
+# source: AI b00a1f7f
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Μπαταρία στο %1%, δεν φορτίζει"
 
+# source: AI a8921859
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Μπαταρία στο %1%"
 
+# source: AI 6a930307
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 μέχρι την πλήρη φόρτιση"
 
+# source: AI cb5c447e
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "Απομένουν %1"
 
+# source: AI 0b1f87c9
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Ισχύς και μπαταρία"
 
+# source: AI 36472aec
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Διαχείριση ισχύος"
 
+# source: KDE 58a55389
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Καμιά μπαταρία διαθέσιμη"
 
+# source: AI f4d51832
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Η αυτόματη αναστολή και το κλείδωμα οθόνης είναι απενεργοποιημένα, ενεργοποιήστε τα ξανά με μεσαίο κλικ"
 
+# source: AI b7a6d965
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Μεσαίο κλικ για απενεργοποίηση της αυτόματης αναστολής και του κλειδώματος οθόνης"
 
+# source: AI 6556e7a4
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Υγεία μπαταρίας: %1%"
 
+# source: AI 9294bc79
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Η εξοικονόμηση ενέργειας είναι ενεργή"
 
+# source: AI 0a083c71
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Λειτουργία παροχής ενέργειας"
 
+# source: AI 94e6fb7c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Αποδοτικότητα"
 
+# source: AI c446bb47
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Ισορροπημένη"
 
+# source: AI 58d146f1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Επιδόσεις"
 
+# source: AI b30e744a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Αποτροπή αναστολής και κλειδώματος οθόνης"
 
+# source: AI e4bfe470
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Διαμόρφωση διαχείρισης ισχύος…"
 
+# source: AI a81cc113
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Ακουστικά και μικρόφωνο"
 
+# source: AI 71206c59
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Ακουστικά"
 
+# source: KDE ebec3bf7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Συσκευή ήχου"
 
+# source: AI a9109ff3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Πληκτρολόγιο"
 
+# source: AI 8bdb05f7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Ποντίκι"
 
+# source: AI ca9751d1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Χειριστήριο παιχνιδιών"
 
+# source: AI 2aff1ecb
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Ταμπλέτα σχεδίασης"
 
+# source: KDE 6b36a61a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Τηλέφωνο"
 
+# source: KDE aeb17b4f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Υπολογιστής"
 
+# source: KDE 9a777654
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Δίκτυο"
 
+# source: AI 79420771
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Κάμερα"
 
+# source: AI ce086654
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Εκτυπωτής"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 5c417ba2
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Μη διαθέσιμοι προσαρμογείς"
 
+# source: KDE ae1d725a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Το Bluetooth είναι απενεργοποιημένο, ενεργοποιήστε το με μεσαίο κλικ"
 
+# source: KDE 8a396a26
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Καμία συνδεδεμένη συσκευή"
 
+# source: KDE fcb93148
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Μεσαίο κλικ για απενεργοποίηση του Bluetooth"
 
+# source: AI 84831714
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Ενεργοποίηση Bluetooth"
 
+# source: AI 682cb13e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Σύζευξη συσκευής…"
 
+# source: KDE bd435dfa
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Συνδέθηκε"
 
+# source: KDE 29464eee
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Μη διαθέσιμοι προσαρμογείς bluetooth"
 
+# source: KDE 439ab226
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Δεν υπάρχουν συζευγμένες συσκευές"
 
+# source: KDE 9261959c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Το Bluetooth είναι ανενεργό"
 
+# source: AI ed7e1227
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Διαμόρφωση &Bluetooth…"
 
+# source: AI 4200f5ec
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Λαμπρότητα"
 
+# source: AI cffad388
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Λαμπρότητα οθόνης στο %1%"
 
+# source: AI 33b9aa4c
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Κύλιση για προσαρμογή της λαμπρότητας οθόνης"
 
+# source: AI 194f1118
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Καμία οθόνη με ρυθμιζόμενη λαμπρότητα"
 
+# source: KDE 87d6639c
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Ενσωματωμένη οθόνη"
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 37be89ee
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Στις εξωτερικές οθόνες, το DDC/CI πρέπει να ενεργοποιηθεί από το δικό τους μενού."
 
+# source: AI c6bc9cbb
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Διαμόρφωση νυχτερινού φωτός…"
 
+# source: AI 8100da2e
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Διαμόρφωση οθόνης…"
 
+# source: AI 86ae302a
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Συνδέθηκε, χωρίς πρόσβαση στο διαδίκτυο"
 
+# source: AI 4815b4b5
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Γίνεται σύνδεση…"
 
+# source: AI cb494f44
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Το Wi-Fi είναι απενεργοποιημένο"
 
+# source: AI 3c74a81b
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Χωρίς σύνδεση"
 
+# source: KDE 56e59f04
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Δίκτυα"
 
+# source: KDE f9eddda8
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Ενεργοποίηση Wi-Fi"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI b312c29e
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, συνδέθηκε"
 
+# source: AI d2cd1dc0
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Αποθηκευμένο"
 
+# source: KDE 616619f2
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
+# source: KDE 71f0f925
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Σύνδεση"
 
+# source: AI bc9844a1
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Σύνδεση…"
 
+# source: KDE 4659a4e8
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Μη διαθέσιμες συνδέσεις"
 
+# source: AI b9d14090
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Τα Windows δεν επιτρέπουν την εμφάνιση των δικτύων Wi-Fi"
 
+# source: AI 786eb497
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Αναζήτηση δικτύων Wi-Fi"
 
+# source: AI 1fce5cdd
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Ενεργοποιήστε την πρόσβαση στην τοποθεσία για τις εφαρμογές υπολογιστή από τις ρυθμίσεις προστασίας προσωπικών δεδομένων των Windows."
 
+# source: AI c7496e44
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Άνοιγμα ρυθμίσεων τοποθεσίας"
 
+# source: KDE d52999cf
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Διαμόρφωση συνδέσεων δικτύου..."
 
+# source: KDE 49ea3dba
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Ήχοι ειδοποίησης"
 
+# source: KDE f6ccbb0b
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Αποσίγαση"
 
+# source: KDE 94d683e2
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Σίγαση"
 
+# source: KDE 28149637
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Προσαρμογή έντασης για το %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE a49333b7
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Ένταση ήχου"
 
+# source: KDE a5ee640c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Χωρίς ήχο"
 
+# source: KDE 501459f0
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Ένταση στο %1%"
 
+# source: KDE 90e93071
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Δε βρέθηκαν συσκευές εισόδου ή εξόδου"
 
+# source: AI c0111a87
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Μεσαίο κλικ για αποσίγαση"
 
+# source: AI 470b6e82
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Μεσαίο κλικ για σίγαση όλων των ήχων"
 
+# source: AI 61a0c801
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Κύλιση για προσαρμογή της έντασης"
 
+# source: KDE 8911261d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Συσκευές"
 
+# source: KDE 56f50971
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Εφαρμογές"
 
+# source: AI 8c48e63e
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Συσκευές εξόδου"
 
+# source: AI b3b55bf3
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Συσκευές εισόδου"
 
+# source: KDE e3ce6d0f
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Καμιά εφαρμογή δεν πραγματοποιεί εγγραφή ή αναπαραγωγή ήχου"
 
+# source: AI 698f3766
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Άνοιγμα μείκτη έντασης ήχου"
 
+# source: KDE cf73076c
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Διαμόρφωση συσκευών ήχου…"
 
+# source: AI 3292b763
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Κρυφή λειτουργία (στη θέση της γραμμής εργασιών των Windows)"
 
+# source: AI 058fe30e
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Υβριδική λειτουργία (δίπλα στη γραμμή εργασιών των Windows)"
 
+# source: AI 90bc0147
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Εκκίνηση του KFenetre κατά τη σύνδεσή μου"
 
+# source: AI 7c6719d3
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Εμφάνιση των ειδοποιήσεων των Windows στο Plasma"
 
+# source: AI b19aacda
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Επιλογές)"
 
+# source: AI 3c2fa675
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Τα Windows τις εμφανίζουν επίσης. Μπορείτε να το απενεργοποιήσετε στις ρυθμίσεις των Windows."
 
+# source: AI 1b90dfcf
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων."
 
+# source: AI 5c9ac044
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Η λειτουργία αλλάζει όταν το Plasma ξεκινήσει ξανά. Επανεκκίνηση του Plasma τώρα;"
 
+# source: KDE 36815178
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Άνοιγμα περιέχοντος φακέλου"
 
+# source: AI c1b0f547
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Άνοιγμα"
 
+# source: AI 163f8fac
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Οι ειδοποιήσεις των Windows δεν εμφανίζονται στο Plasma"
 
+# source: AI 6f73a695
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Τα Windows δεν δίνουν πρόσβαση σε αυτές. Επιτρέψτε την από τις ρυθμίσεις των Windows, στην ενότητα «Προστασία προσωπικών δεδομένων και ασφάλεια», «Ειδοποιήσεις»."
 
+# source: AI 0114250f
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Όλες οι οθόνες εμφανίζουν την ταπετσαρία που έχει επιλεγεί στα Windows και αλλάζουν μαζί της."
 
+# source: AI 7f4b1706
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Άνοιγμα των ρυθμίσεων των Windows…"
 
+# source: AI 04e1c917
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Ένα αρχείο μπορεί μόνο να μετακινηθεί στον κάδο απορριμμάτων, όχι να αντιγραφεί σε αυτόν."
 
+# source: AI f9c2433a
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Τα Windows δεν μπόρεσαν να μετακινήσουν το %1 στον Κάδο Ανακύκλωσης, γι' αυτό διατηρήθηκε. Ίσως χρησιμοποιείται, προστατεύεται ή είναι πολύ μεγάλο για τον Κάδο Ανακύκλωσης."
 
+# source: AI b430679d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Επανεκκινήστε τις ανοιχτές εφαρμογές KDE για να εφαρμοστούν οι αλλαγές στις γραμμές εργαλείων."
 
+# source: AI 40f0de51
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Η διαχείριση αυτών των ρυθμίσεων γίνεται από τα Windows."
 
+# source: AI 85d9ee84
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Άνοιγμα των ρυθμίσεων των Windows"
 
+# source: AI 0b1f87c9
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Ισχύς και μπαταρία"
 
+# source: AI 727c166d
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Φόρτιση μπαταρίας, λειτουργία παροχής ενέργειας και αναστολή"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI e5e2eeb2
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Διακόπτης Bluetooth και συζευγμένες συσκευές"
 
+# source: AI 4200f5ec
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Λαμπρότητα"
 
+# source: AI 6e086309
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Λαμπρότητα της ενσωματωμένης και των εξωτερικών οθονών"
 
+# source: AI 56e59f04
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Δίκτυα"
 
+# source: AI 2df619e1
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Συνδέσεις Wi-Fi και Ethernet"
 
+# source: AI a49333b7
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Ένταση ήχου"
 
+# source: AI bc2b5c7c
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Προσαρμογή της έντασης των συσκευών και εφαρμογών"
 
+# source: AI f9c3eedf
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Αναζήτηση αρχείων"
 
+# source: AI 0e5824bd
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Βρίσκει αρχεία με βάση το όνομα στο ευρετήριο της Αναζήτησης των Windows"
 
+# source: AI 3c3fcecf
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Όπως στα Windows"
 
+# source: AI eec9cbc6
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Εμφανίζει την ταπετσαρία που έχει επιλεγεί στις ρυθμίσεις των Windows"
 
+# source: AI f12f3c6a
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Εκκίνηση Plasma)"
 
+# source: AI 2b1b5af8
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Επαναφορά της γραμμής εργασιών των Windows)"
 
+# source: AI cbf7e3b7
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Εύρεση εγκατεστημένων εφαρμογών για τον εκτελεστή…"
 
+# source: AI 5eb7d7e5
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

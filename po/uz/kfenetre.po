@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE b38827c5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Tarmoq"
@@ -376,10 +377,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI df061479
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Qurilmalar"
 
+# source: KDE 47fa3e9b
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Dasturlar"
@@ -446,6 +449,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE b5952d32
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Saqlovçi jildni oçiş"

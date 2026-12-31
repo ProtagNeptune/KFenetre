@@ -19,6 +19,7 @@ msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr ""
 
+# source: KDE cac59721
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Heel laadt"
@@ -58,6 +59,7 @@ msgstr ""
 msgid "Power Management"
 msgstr ""
 
+# source: KDE 67a87538
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Keen Batterien verföögbor"
@@ -139,6 +141,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: AI fc9d9af2
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Nettwark"
@@ -151,6 +154,7 @@ msgstr ""
 msgid "Printer"
 msgstr ""
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
@@ -181,6 +185,7 @@ msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr ""
 
+# source: AI 4adf4896
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
@@ -224,6 +229,7 @@ msgstr ""
 msgid "Built-in Screen"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
@@ -255,10 +261,12 @@ msgstr ""
 msgid "Wi-Fi is deactivated"
 msgstr ""
 
+# source: AI 0e0ceb9a
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Nich tokoppelt"
 
+# source: KDE 16cf472a
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Nettwarken"
@@ -267,6 +275,7 @@ msgstr "Nettwarken"
 msgid "Enable Wi-Fi"
 msgstr ""
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
@@ -279,10 +288,12 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
+# source: KDE 1c193efb
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Afkoppeln"
 
+# source: KDE f061fae5
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Tokoppeln"
@@ -335,6 +346,7 @@ msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
@@ -376,10 +388,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 503d8e91
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Reedschappen"
 
+# source: KDE 367b6f7f
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Programmen"

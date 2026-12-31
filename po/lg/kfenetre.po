@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE 9fb0d1cc
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Kayungirizi"
@@ -376,6 +377,7 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI fab8b426
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Byuma"
@@ -446,6 +448,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE b8b7a96d
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Bikkula Tterekero Bino Mwe Biri"

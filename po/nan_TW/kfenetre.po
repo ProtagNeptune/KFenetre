@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: AI d9bab241
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "網路"
@@ -376,6 +377,7 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 995e14cb
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "裝置"
@@ -446,6 +448,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 42ae8b76
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "拍開保存資料鋏仔"

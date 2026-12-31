@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE e30f5766
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "ელემენტის დონე უცნობია"
 
+# source: KDE 301d987c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "სრულად დატენილი"
 
+# source: KDE be631cba
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "ელემენტის მუხტია %1%. იტენება"
 
+# source: KDE dfda3f22
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "ელემენტის მუხტია %1%. არ იტენება"
 
+# source: KDE 888d6272
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "ელემენტის მუხტია %1%"
 
+# source: KDE 506de88f
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "სრულად დატენვამდე დარჩენილი დროა %1"
 
+# source: KDE a1497789
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "დარჩენილია %1"
 
+# source: KDE f6b1fe2a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "კვება და ელემენტი"
 
+# source: KDE 362f226c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "ენერგიის მართვა"
 
+# source: KDE 74278d9b
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "ელემენტი ხელმიუწვდომელია"
 
+# source: KDE 2673f59b
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "ავტომატური დაძინება და ეკრანის ჩაკეტვა გამორთულია. შუა წკაპი თავიდან ჩასართავად"
 
+# source: KDE 91b3da8f
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "შუა წკაპი ავტომატური ძილისა და ეკრანის დაბლოკვის გასათიშად"
 
+# source: AI 5f3fb57c
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "ელემენტის მდგომარეობა: %1%"
 
+# source: AI d3eb05a9
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "ენერგიის დაზოგვა ჩართულია"
 
+# source: AI 1d2b8ac2
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "კვების რეჟიმი"
 
+# source: AI e73b4f3f
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "ეფექტურობა"
 
+# source: KDE 8b4f233e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "ბალანსირებული"
 
+# source: KDE 935578fe
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "წარმადობა"
 
+# source: AI 80149ca6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "ძილისა და ეკრანის დაბლოკვის აკრძალვა"
 
+# source: KDE fbbe149e
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&ენერგიის მართვის მორგება…"
 
+# source: KDE fe6f9f31
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "ყურსაცვამები & მიკროფონი"
 
+# source: AI 299c4d4d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "ყურსაცვამები"
 
+# source: KDE 13daeaa7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "აუდიო მოწყობილობა"
 
+# source: KDE 05c6b09e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "კლავიატურა"
 
+# source: KDE fd0ad7ac
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "თაგუნა"
 
+# source: KDE 0a44bd38
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "ჯოისტიკი"
 
+# source: KDE 61db9583
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "სახატავი ტაბლეტი"
 
+# source: KDE 3dc64cc7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "ტელეფონი"
 
+# source: KDE ea5a6b85
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "კომპიუტერი"
 
+# source: KDE 35ec5865
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "ქსელი"
 
+# source: KDE c3e19f23
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "კამერა"
 
+# source: KDE 7ab506a0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "პრინტერი"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE d1a49032
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "ბარათი მიუწვდომელია"
 
+# source: KDE 4556ded9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "ბლუთუზი გამორთულია; ჩასართავად გამოიყენეთ შუა-წკაპი"
 
+# source: KDE 7703060d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "დაკავშირებული მოწყობილობების გარეშე"
 
+# source: KDE 97496bb1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "ბლუთუზის გამოსართავად გამოიყენეთ შუა-წკაპი"
 
+# source: KDE 1bed9e27
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "ბლუთუზის ჩართვა"
 
+# source: KDE b0a677a7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "მოწყობილობის დაწყვილება…"
 
+# source: KDE bba863ad
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "დაკავშირებულია"
 
+# source: KDE bdbf672f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "ბლუთუზის ბარათი ნაპოვნი არაა"
 
+# source: KDE 77dc30c9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "შეწყვილებული მოწყობილობების გარეშე"
 
+# source: KDE 79dd121c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "ბლუთუზი გამორთულია"
 
+# source: KDE ceb52b30
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "&ბლუთუზის მორგება…"
 
+# source: AI 16eab068
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "სიკაშკაშე"
 
+# source: KDE e295957f
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "ეკრანის სიკაშკაშეა %1%"
 
+# source: KDE 159f94ea
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "ეკრანის სიკაშკაშის მოსარგები ჩოჩია"
 
+# source: AI 1f513629
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "ეკრანი რეგულირებადი სიკაშკაშით ნაპოვნი არაა"
 
+# source: KDE c3a036bd
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "ჩაშენებული ეკრანი"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 9286de89
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "გარე მონიტორებზე DDC/CI მათივე მენიუდან უნდა ჩართოთ."
 
+# source: KDE 770f05b8
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "ღამის განათების მორგება…"
 
+# source: AI f2267318
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&ეკრანის მორგება…"
 
+# source: AI 0a19260f
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "დაკავშირებულია, ინტერნეტთან წვდომის გარეშე"
 
+# source: AI 12a551dd
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "მიმდინარეობს დაკავშირება…"
 
+# source: KDE 47b20897
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "უსადენო ქსელი დეაქტივირებულია"
 
+# source: AI d64491b0
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "დაკავშირებული არაა"
 
+# source: KDE ab3f06c9
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "ქსელები"
 
+# source: KDE 4f0108ad
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Wi-Fi-ს ჩართვა"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI e80e2737
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, დაკავშირებულია"
 
+# source: AI d9aa4411
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "შენახულია"
 
+# source: KDE 564a902e
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "გათიშვა"
 
+# source: KDE 9fc59970
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "დაკავშირება"
 
+# source: AI d88e40ad
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "დაკავშირება…"
 
+# source: KDE 68d19229
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "გამოყენებადი შეერთებების გარეშე"
 
+# source: AI 05421dc6
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows უსადენო ქსელების სიის ჩვენების უფლებას არ იძლევა"
 
+# source: KDE d1548c81
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "უსადენო ქსელების ძებნა"
 
+# source: AI a901040d
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "ჩართეთ მდებარეობასთან წვდომა სამუშაო მაგიდის აპლიკაციებისთვის Windows-ის კონფიდენციალურობის პარამეტრებში."
 
+# source: AI 51fc78e9
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "მდებარეობის პარამეტრების გახსნა"
 
+# source: KDE da8043fb
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&ქსელური შეერთებების მართვა…"
 
+# source: KDE 7d312235
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "გაფრთხილების ხმა"
 
+# source: KDE 3d514c3a
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "დადუმების გამორთვა"
 
+# source: KDE bc273ca9
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "დადუმება"
 
+# source: KDE 888e7016
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "%1-ის ხმის მორგება"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE c13ddeaa
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "ხმის დონე"
 
+# source: KDE 8da0da4d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "აუდიო ჩაჩუმებულია"
 
+# source: KDE 412aeb13
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "ხმა: %1%"
 
+# source: KDE 15b51940
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "არც შესატანი, არც გამოსატანი მოწყობილობა ნაპოვნი არაა"
 
+# source: KDE a2b13edd
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "შუა-წკაპი დადუმების გასაუქმებლად"
 
+# source: KDE d432187f
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "შუა-წკაპი ყველა ხმის დასადუმებლად"
 
+# source: KDE 694d2329
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "ხმის მოსარგებად აქაჩეთ"
 
+# source: KDE 75cba03a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "მოწყობილობები"
 
+# source: KDE 8b1c718f
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "პროგრამები"
 
+# source: KDE 41378c14
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "გამოტანის მოწყობილობები"
 
+# source: KDE 08b9401b
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "შეტანის მოწყობილობები"
 
+# source: KDE faf2d83d
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "ამჟამად აუდიოს არც ერთი აპლიკაცია არ უკრავს და არც იწერს"
 
+# source: AI 58ae3137
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "ხმის მიქსერის გახსნა"
 
+# source: KDE cfec5f48
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "აუდიო მოწყობილობების &მორგება…"
 
+# source: AI ce6bc0ca
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "დამალული რეჟიმი (Windows-ის ამოცანათა ზოლის ნაცვლად)"
 
+# source: AI a86ce983
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "ჰიბრიდული რეჟიმი (Windows-ის ამოცანათა ზოლის გვერდით)"
 
+# source: AI e3d90283
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "KFenetre-ს გაშვება სისტემაში შესვლისას"
 
+# source: AI 17cb5d9b
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Windows-ის გაფრთხილებების ჩვენება Plasma-ში"
 
+# source: AI 70cfb291
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (პარამეტრები)"
 
+# source: AI 9c55d3fa
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "მათ Windows-იც აჩვენებს. ამის გამორთვა Windows-ის პარამეტრებში შეგიძლიათ."
 
+# source: AI a1800a59
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "პარამეტრების შენახვა ვერ მოხერხდა."
 
+# source: AI 8a6821ee
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "რეჟიმი შეიცვლება Plasma-ს ხელახლა გაშვებისას. გადავტვირთო Plasma ახლა?"
 
+# source: KDE 0d22ffd3
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "შემცველი საქაღალდის გახსნა"
 
+# source: AI 7fe8c9d1
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "გახსნა"
 
+# source: AI 48517587
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Windows-ის გაფრთხილებები Plasma-ში ნაჩვენები არაა"
 
+# source: AI d4e97a56
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows მათთან წვდომას არ იძლევა. დაუშვით ის Windows-ის პარამეტრებში: „კონფიდენციალურობა და უსაფრთხოება“, „შეტყობინებები“."
 
+# source: AI 468ad290
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "ყველა ეკრანზე ჩანს Windows-ში არჩეული ფონი. თუ მას იქ შეცვლით, აქაც შეიცვლება."
 
+# source: AI 6e080f30
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows-ის პარამეტრების გახსნა…"
 
+# source: AI 97846be8
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "ფაილის სანაგვე ყუთში მხოლოდ გადატანაა შესაძლებელი და არა კოპირება."
 
+# source: AI a8bb0aa1
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows-მა %1 სანაგვე ურნაში ვერ გადაიტანა, ამიტომ ის ადგილზე დარჩა. შეიძლება, ის გამოიყენება, დაცულია ან სანაგვე ურნისთვის ძალიან დიდია."
 
+# source: AI 1a4d9edc
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "ხელსაწყოთა ზოლის ცვლილებების ასამოქმედებლად ხელახლა გაუშვით გახსნილი KDE პროგრამები."
 
+# source: AI 157ef66e
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "ამ პარამეტრებს Windows მართავს."
 
+# source: AI 44730c8c
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows-ის პარამეტრების გახსნა"
 
+# source: AI f6b1fe2a
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "კვება და ელემენტი"
 
+# source: AI b76ab415
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "ელემენტის მუხტი, კვების რეჟიმი და ძილი"
 
+# source: AI 1e4931e2
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "ბლუთუზი"
 
+# source: AI c9e0bc09
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "ბლუთუზის გადამრთველი და დაწყვილებული მოწყობილობები"
 
+# source: AI 16eab068
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "სიკაშკაშე"
 
+# source: AI 44fdf1e1
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "ჩაშენებული და გარე ეკრანების სიკაშკაშე"
 
+# source: AI ab3f06c9
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "ქსელები"
 
+# source: AI 71220036
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi და Ethernet შეერთებები"
 
+# source: AI 7220924c
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "აუდიოს ხმა"
 
+# source: AI b8193d76
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "აუდიო მოწყობილობებისა და აპლიკაციების ხმის მორგება"
 
+# source: AI 853db743
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "ფაილების ძებნა"
 
+# source: AI 08b18c46
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "პოულობს ფაილებს სახელით Windows-ის ძებნის ინდექსში"
 
+# source: AI 3c6101f4
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "როგორც Windows-ში"
 
+# source: AI 9d77d5d6
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "აჩვენებს Windows-ის პარამეტრებში არჩეულ ფონს"
 
+# source: AI 269105f9
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Plasma-ს გაშვება)"
 
+# source: AI 87565855
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Windows-ის ამოცანათა ზოლის დაბრუნება)"
 
+# source: AI 735b07c3
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "დაყენებული აპლიკაციების ძებნა გამშვებისთვის…"
 
+# source: AI 1a2969f0
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

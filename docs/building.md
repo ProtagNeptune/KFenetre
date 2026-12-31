@@ -48,6 +48,16 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 
 The list in `tools/ci-build.ps1` is the reference. Patches are applied to the unpacked sources with `patch -p1 --binary -N`. Parts that would create dotfiles are dropped.
 
+### Translations after an update of Plasma
+
+KDE's translations come before ours. After a change of `$PlasmaTarget`, put the new source archives (`.tar.xz`) of plasma-pa, powerdevil, plasma-nm, bluedevil, plasma-desktop, plasma-workspace and kio in one folder and run:
+
+```
+python tools/update-translations.py --kde <folder>
+```
+
+A comment above each text in `po/*/kfenetre.po` says where its translation comes from. `KDE` and `AI` are replaced when KDE has another translation of the same text. `corrected` was changed on purpose and stays: the command lists those that differ from KDE's. To correct a translation, change only the text and run the script without options.
+
 ## Build on your own PC
 
 This has not been tried on a clean machine.

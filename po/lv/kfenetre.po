@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: AI a9a54777
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Baterijas līmenis nav zināms"
 
+# source: KDE 0f9fb4f1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Pilnībā uzlādēta"
 
+# source: KDE 08e71134
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Baterijas līmenis ir %1 %, lādē"
 
+# source: KDE bede5697
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Baterijas līmenis ir %1 %, nelādē"
 
+# source: KDE 2f6f18f3
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Baterijas līmenis ir %1 %"
 
+# source: KDE 470edc19
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 līdz pilnai uzlādei"
 
+# source: KDE 59f4df4c
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 atlicis"
 
+# source: KDE 3d200fdc
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Energokontrole un baterija"
 
+# source: KDE d977e439
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Energokontrole"
 
+# source: KDE 1c67cf1d
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Baterijas nav pieejamas"
 
+# source: KDE 2ff2d5f0
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Automātiskā ekrāna slēgšana un iesnaudināšana ir izslēgta. Ieslēdziet ar peles vidējo pogu."
 
+# source: KDE cd4fc38b
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Izslēdziet automātisko iesnaudināšanu un ekrāna slēgšanu ar peles vidējo pogu"
 
+# source: AI 2ad116e1
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Baterijas veselība: %1 %"
 
+# source: AI b9eacc31
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Enerģijas taupītājs ir ieslēgts"
 
+# source: AI 1e87f5d4
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Enerģijas režīms"
 
+# source: AI c8240e87
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Efektivitāte"
 
+# source: KDE a6445369
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Balansēta"
 
+# source: KDE 64bf85e1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Veiktspēja"
 
+# source: AI 50c885b1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Bloķēt iesnaudināšanu un ekrāna slēgšanu"
 
+# source: KDE acce738c
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Konfigurēt energokontroli..."
 
+# source: KDE 437125d9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Austiņas ar mikrofonu"
 
+# source: AI 222a9506
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Austiņas"
 
+# source: KDE 2b898110
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Audio ierīce"
 
+# source: KDE ddab22a9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Tastatūra"
 
+# source: KDE ab93a280
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Pele"
 
+# source: KDE a46f3fa1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Spēļu manipulators"
 
+# source: KDE 350029e1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Grafiskā planšete"
 
+# source: KDE cdb10285
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Tālrunis"
 
+# source: KDE 1fd56340
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Dators"
 
+# source: KDE 97953f02
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Tīkls"
 
+# source: KDE 32edeecd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Kamera"
 
+# source: KDE a5109e96
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Printeris"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 1331a241
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Nav pieejamu adapteru"
 
+# source: KDE 7b2d221a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "„Bluetooth“ ir izslēgts. Ieslēdziet ar peles vidējo pogu"
 
+# source: KDE 80ea94ef
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Nav pievienotu ierīču"
 
+# source: KDE 792b6694
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Izslēdziet ar peles vidējo pogu"
 
+# source: KDE ad46de4c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Ieslēgt „Bluetooth“"
 
+# source: KDE 2241593c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Sapārot ierīci…"
 
+# source: KDE 6b98abf0
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Savienots"
 
+# source: KDE 684d5eae
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Nav pieejamu „Bluetooth“ adapteru"
 
+# source: KDE ebd8184b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Nav sapārotu ierīču"
 
+# source: KDE 8cd4def1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "„Bluetooth“ ir izslēgts"
 
+# source: KDE 44a3d0cd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Konfigurēt „&Bluetooth“…"
 
+# source: AI 75054369
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Spilgtums"
 
+# source: KDE 1e34a628
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Ekrāna spilgtums %1 %"
 
+# source: KDE 7285b8fa
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Ritiniet, lai mainītu ekrāna spilgtumu"
 
+# source: AI 8ae2345e
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Nav ekrānu ar regulējamu spilgtumu"
 
+# source: KDE c93e159d
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Iebūvētais ekrāns"
 
+# source: KDE 1829716d
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1 %"
 
+# source: AI 3a8519f7
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Ārējiem monitoriem DDC/CI ir jāieslēdz to pašu izvēlnē."
 
+# source: KDE 6fbc2c30
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Konfigurēt nakts gaismu…"
 
+# source: AI 61ec46bf
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Konfigurēt ekrānu…"
 
+# source: AI 762dfb85
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Savienots, nav interneta piekļuves"
 
+# source: AI c281a208
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Savienojas…"
 
+# source: KDE 29709bc7
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "„Wi-Fi“ ir izslēgts"
 
+# source: AI df6b1d28
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Nav savienots"
 
+# source: KDE ec75dfa0
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Tīkli"
 
+# source: KDE da9f60a7
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Ieslēgt „Wi-Fi“"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI 4c436350
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, savienots"
 
+# source: AI 6b07496f
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Saglabāts"
 
+# source: KDE 76176563
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Atvienoties"
 
+# source: KDE 9f37cd69
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Savienoties"
 
+# source: AI a56fcc26
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Savienoties…"
 
+# source: KDE 3bcfe60d
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Nav pieejamu savienojumu"
 
+# source: AI 7eb94ba5
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "„Windows“ neļauj parādīt „Wi-Fi“ tīklu sarakstu"
 
+# source: KDE dfa6a243
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Meklē „Wi-Fi“ tīklus"
 
+# source: AI 6737a100
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "„Windows“ konfidencialitātes iestatījumos ieslēdziet darbvirsmas programmu piekļuvi atrašanās vietai."
 
+# source: AI 76513145
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Atvērt atrašanās vietas iestatījumus"
 
+# source: KDE c1c071a9
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Konfigurēt tīklu savienojumus..."
 
+# source: KDE 56507884
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Paziņojumu skaņas"
 
+# source: KDE a53152d1
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Atjaunot skaņu"
 
+# source: KDE 762c3455
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Apklusināt"
 
+# source: KDE 3a49457a
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Regulēt „%1“ skaļumu"
 
+# source: KDE 1829716d
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1 %"
 
+# source: KDE 5e1636c0
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100 %"
 
+# source: KDE 2d224cf5
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Skaļums"
 
+# source: KDE 76c099e3
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Skaņa ir apklusināta"
 
+# source: KDE a1fe208e
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Skaļums ir %1%"
 
+# source: KDE 6495ba54
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Nav atrastas ievades vai izvades ierīces"
 
+# source: KDE 37b00c34
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Atjaunojiet skaņu ar vidējo klikšķi"
 
+# source: KDE 66f91b60
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Apklusiniet visu ar vidējo klikšķi"
 
+# source: KDE e16e2ce6
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Ritiniet, lai mainītu skaļumu"
 
+# source: KDE 3aff87fb
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Ierīces"
 
+# source: KDE 7f66e1a9
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Programmas"
 
+# source: KDE ba9b2470
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Izvades ierīces"
 
+# source: KDE 947efc57
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Ievades ierīces"
 
+# source: KDE 24add7be
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Pašlaik neviena programma neatskaņo vai neieraksta audio"
 
+# source: AI 313288a5
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Atvērt skaļuma mikseri"
 
+# source: KDE 1a31b951
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Konfigurēt skaņas ierīces…"
 
+# source: AI 14889f5c
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Slēptais režīms („Windows“ uzdevumjoslas vietā)"
 
+# source: AI 959d50a6
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Hibrīdrežīms (blakus „Windows“ uzdevumjoslai)"
 
+# source: AI ea83108d
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Palaist KFenetre, kad es pierakstos"
 
+# source: AI ed191581
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Rādīt „Windows“ paziņojumus „Plasma“ vidē"
 
+# source: AI 0c75d01d
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Opcijas)"
 
+# source: AI 930b8d47
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Arī pati „Windows“ tos rāda. To var izslēgt „Windows“ iestatījumos."
 
+# source: AI 431d28c0
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Neizdevās saglabāt iestatījumus."
 
+# source: AI 00c2be5b
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Režīms mainās, kad „Plasma“ tiek palaista no jauna. Vai pārstartēt „Plasma“ tagad?"
 
+# source: KDE de507a5b
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Atvērt saturošo mapi"
 
+# source: AI d0bf4363
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Atvērt"
 
+# source: AI d8b7e87c
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "„Windows“ paziņojumi „Plasma“ vidē netiek rādīti"
 
+# source: AI e1a31712
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "„Windows“ nedod tiem piekļuvi. Atļaujiet to „Windows“ iestatījumu sadaļā „Konfidencialitāte un drošība“, „Paziņojumi“."
 
+# source: AI 8a14ec6b
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Katrā ekrānā ir redzams sistēmā „Windows“ izvēlētais fona attēls. Ja to tur nomaina, tas mainās arī šeit."
 
+# source: AI 6b89695b
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Atvērt „Windows“ iestatījumus…"
 
+# source: AI 08a46d06
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Failu uz atkritni var tikai pārvietot, nevis kopēt."
 
+# source: AI 793d3bc1
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "„Windows“ neizdevās pārvietot %1 uz atkritni, tāpēc tas ir paturēts. Iespējams, tas tiek lietots, ir aizsargāts vai ir pārāk liels atkritnei."
 
+# source: AI e835de5d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Pārstartējiet atvērtās KDE programmas, lai lietotu rīkjoslu izmaiņas."
 
+# source: AI e842a6ed
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Šos iestatījumus pārvalda „Windows“."
 
+# source: AI 7c37946d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Atvērt „Windows“ iestatījumus"
 
+# source: AI 3d200fdc
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Energokontrole un baterija"
 
+# source: AI d1bcddb0
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Baterijas uzlāde, enerģijas režīms un iesnaudināšana"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI b1a76a90
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "„Bluetooth“ slēdzis un sapārotās ierīces"
 
+# source: AI 75054369
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Spilgtums"
 
+# source: AI 82198bd5
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Iebūvētā un ārējo ekrānu spilgtums"
 
+# source: AI ec75dfa0
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Tīkli"
 
+# source: AI 2ef9256a
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "„Wi-Fi“ un Ethernet savienojumi"
 
+# source: AI 2d224cf5
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Skaļums"
 
+# source: AI 03f1ac33
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Mainīt ierīču un programmu skaļumu"
 
+# source: AI 83e3bfa7
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Failu meklēšana"
 
+# source: AI e14b56a9
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Atrod failus pēc nosaukuma „Windows“ meklēšanas indeksā"
 
+# source: AI 01b69d09
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Tāds pats kā sistēmā „Windows“"
 
+# source: AI 656a7825
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Rāda „Windows“ iestatījumos izvēlēto fona attēlu"
 
+# source: AI a4b1075c
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Palaist „Plasma“)"
 
+# source: AI 41383374
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Atjaunot „Windows“ uzdevumjoslu)"
 
+# source: AI adcc3d81
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Meklē instalētās programmas palaidējam…"
 
+# source: AI 3b36f624
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

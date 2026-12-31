@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: AI cdd04234
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Мрежа"
@@ -376,10 +377,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI c3c87748
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Уреди"
 
+# source: KDE dc7d71af
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Апликации"

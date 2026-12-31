@@ -14,58 +14,70 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# source: AI 0210b91a
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "توكدان توك مىقدارى نامەلۇم"
 
+# source: KDE f335bc7c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "تولۇق توكلانغان"
 
+# source: KDE 80831721
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "توكدان توكى %1%، توكلاۋاتىدۇ"
 
+# source: KDE 3d2fc75a
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "توكدان توكى %1%، توكلىمايۋاتىدۇ"
 
+# source: KDE cb51a6b1
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "توكدان توكى %1%"
 
+# source: KDE c2cc616c
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "تولۇق توكلىنىشقا %1 كېتىدۇ"
 
+# source: KDE 54fed95e
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 قالدى"
 
+# source: KDE a0159702
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "توك مەنبەسى ۋە توكدان"
 
+# source: KDE 4bf3cd1d
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "توك مەنبە باشقۇرۇش"
 
+# source: KDE 9fee2450
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "ئىشلەتكىلى بولىدىغان توكدان يوق"
 
+# source: KDE 1bea3ffb
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "ئۆزلۈكىدىن ئۇيقۇ ھالىتىگە كىرىش ۋە ئېكران قۇلۇپلاش چەكلەنگەن؛ ئوتتۇرا توپچە چېكىلسە قايتا قوزغىتىدۇ"
 
+# source: KDE 228290cd
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "ئوتتۇرا توپچە چېكىلسە ئۆزلۈكىدىن ئۇيغۇ ھالىتىگە كىرىش ۋە ئېكران قۇلۇپلاشنى چەكلەيدۇ"
@@ -75,10 +87,12 @@ msgstr "ئوتتۇرا توپچە چېكىلسە ئۆزلۈكىدىن ئۇيغۇ
 msgid "Battery health: %1%"
 msgstr ""
 
+# source: AI 1254a024
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "توك تېجەش ئوچۇق"
 
+# source: AI a9464a6e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "توك مەنبە ھالىتى"
@@ -87,10 +101,12 @@ msgstr "توك مەنبە ھالىتى"
 msgid "Efficiency"
 msgstr ""
 
+# source: KDE 94de7651
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "تەڭپۇڭ"
 
+# source: KDE a881c333
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "ئۈنۈم"
@@ -99,198 +115,245 @@ msgstr "ئۈنۈم"
 msgid "Block sleep and screen locking"
 msgstr ""
 
+# source: KDE 3c5ff408
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "توك مەنبە باشقۇرغۇچنى سەپلە(&C)…"
 
+# source: AI a99bc175
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "مىكروفونلۇق تىڭشىغۇچ"
 
+# source: AI 29bdddad
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "تىڭشىغۇچ"
 
+# source: AI f4f9841e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "ئاۋاز ئۈسكۈنىسى"
 
+# source: KDE f0d0dd4a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "ھەرپتاختا"
 
+# source: KDE 4c2719fd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "چاشقىنەك"
 
+# source: AI 2b54e39f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "ئويۇن دەستىسى"
 
+# source: AI a9583c56
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "سىزىش تاختىسى"
 
+# source: KDE 5f3158f9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "تېلېفون"
 
+# source: KDE 11bf456a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "كومپيۇتېر"
 
+# source: KDE cfe2f5db
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "تور"
 
+# source: KDE cd3a7475
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "كامېرا"
 
+# source: KDE 5d66078c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "باسقۇ"
 
+# source: KDE 6f5d1b84
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "كۆكچىش"
 
+# source: AI 3df3c154
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "ئىشلەتكىلى بولىدىغان ماسلاشتۇرغۇچ يوق"
 
+# source: AI 74d48fba
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "كۆكچىش چەكلەنگەن؛ ئوتتۇرا توپچە چېكىلسە قوزغىتىدۇ"
 
+# source: AI 468176ea
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "باغلانغان ئۈسكۈنە يوق"
 
+# source: AI 0ed9ca71
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "ئوتتۇرا توپچە چېكىلسە كۆكچىشنى چەكلەيدۇ"
 
+# source: AI d575bb00
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "كۆكچىشنى قوزغات"
 
+# source: AI d7ce7f68
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "ئۈسكۈنە جۈپلە…"
 
+# source: KDE ad2b2a08
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "باغلاندى"
 
+# source: AI 7e8f206e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "ئىشلەتكىلى بولىدىغان كۆكچىش ماسلاشتۇرغۇچ يوق"
 
+# source: AI 65e8eb27
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "جۈپلەنگەن ئۈسكۈنە يوق"
 
+# source: AI b0b63d67
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "كۆكچىش چەكلەنگەن"
 
+# source: AI 581d8b75
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "كۆكچىشنى سەپلە(&B)…"
 
+# source: AI 65d1f0dd
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "يورۇقلۇق"
 
+# source: KDE 47ebe477
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "ئېكران يورۇقلۇقى %1%"
 
+# source: KDE a1f4b610
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "سىيرىلسا ئېكران يورۇقلۇق دەرىجىسى تەڭشىلىدۇ"
 
+# source: AI a129cb38
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "يورۇقلۇقىنى تەڭشىگىلى بولىدىغان ئېكران يوق"
 
+# source: AI f5468856
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "ئىچكى ئېكران"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 927f301d
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "سىرتقى ئېكرانلاردا DDC/CI نى ئۇلارنىڭ ئۆز تىزىملىكىدىن ئېچىش كېرەك."
 
+# source: KDE 973a3f64
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "كېچە يورۇقلۇقىنى سەپلە…"
 
+# source: AI a1ef16a8
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "ئېكراننى سەپلە(&C)…"
 
+# source: AI c1307f40
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "باغلاندى، ئىنتېرنېت يوق"
 
+# source: AI 9eef9d0d
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "باغلىنىۋاتىدۇ…"
 
+# source: KDE 49ec04fb
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi ئاكتىپسىزلاندى"
 
+# source: AI 5590cac3
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "باغلانمىغان"
 
+# source: KDE cfe2f5db
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "تور"
 
+# source: KDE 7970238e
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Wi-Fi نى قوزغات"
 
+# source: KDE 9eed09e6
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "دائىرىلىك تور"
 
+# source: AI 48992642
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "دائىرىلىك تور، باغلاندى"
 
+# source: AI 3ba4d22e
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "ساقلانغان"
 
+# source: KDE 12c116db
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "ئۈز"
 
+# source: KDE 9f64ad36
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "باغلان"
 
+# source: AI a6260810
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "باغلان…"
 
+# source: KDE 19fd8e96
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "ئىشلەتكىلى بولىدىغان باغلىنىش يوق"
@@ -299,6 +362,7 @@ msgstr "ئىشلەتكىلى بولىدىغان باغلىنىش يوق"
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr ""
 
+# source: KDE 02867fd8
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Wi-Fi تورىنى ئىزدەۋاتىدۇ"
@@ -307,93 +371,113 @@ msgstr "Wi-Fi تورىنى ئىزدەۋاتىدۇ"
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr ""
 
+# source: AI b06ceced
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "ئورۇن تەڭشىكىنى ئاچ"
 
+# source: KDE c37b584b
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "تور باغلىنىشىنى سەپلەيدۇ(&C)…"
 
+# source: KDE c5d88d04
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "ئۇقتۇرۇش ئاۋازى"
 
+# source: KDE bd849c6d
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "ئۈنلۈك"
 
+# source: KDE 9ada4225
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "ئۈنسىز"
 
+# source: KDE 9633e8f3
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "%1 نىڭ ئاۋاز تەڭشىكى"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE 7f264e5e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "ئاۋاز كۈچلۈكلۈكى"
 
+# source: KDE 468f145a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "ئاۋاز ئۈنسىزلەندى"
 
+# source: KDE f3d14c06
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "%1% دىكى ئاۋاز"
 
+# source: KDE 20df0056
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "ھېچقانداق كىرگۈزۈش ياكى چىقىرىش ئۈسكۈنىسى تېپىلمىدى"
 
+# source: KDE 067d5e06
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "ئوتتۇرا چېكىشتە ئۈنلۈك"
 
+# source: KDE d56e80ac
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "ئوتتۇرا چېكىشتە ھەممە ئاۋاز ئۈنسىز"
 
+# source: KDE 9fa2881d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "ئاۋاز مىقدارىنى تەڭشەشتە چاشقىنەك غالتىكى سىيرىلىدۇ"
 
+# source: KDE 98e54e4f
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "ئۈسكۈنە"
 
+# source: KDE 39184700
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "پىروگرامما"
 
+# source: KDE 5da26d91
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "چىقىرىش ئۈسكۈنىسى"
 
+# source: KDE 4f6fb6f3
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "كىرگۈزۈش ئۈسكۈنىسى"
 
+# source: KDE c091e1ab
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "ئاۋاز ياڭرىتىۋاتقان ياكى خاتىرىلەۋاتقان پىروگرامما يوق"
@@ -402,6 +486,7 @@ msgstr "ئاۋاز ياڭرىتىۋاتقان ياكى خاتىرىلەۋاتق�
 msgid "Open Volume Mixer"
 msgstr ""
 
+# source: KDE 99cdec31
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "ئاۋاز ئۈسكۈنىسىنى سەپلە(&C)…"
@@ -446,15 +531,18 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 50ca56c6
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "ئىچىدىكى قىسقۇچنى ئاچ"
 
+# source: AI a53a8e96
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "ئاچ"
 
+# source: AI 1bb1dfd5
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
@@ -469,10 +557,12 @@ msgstr ""
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr ""
 
+# source: AI 01c27d45
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows تەڭشىكىنى ئاچ…"
 
+# source: AI 0793c803
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
@@ -496,16 +586,19 @@ msgstr ""
 msgid "Open Windows Settings"
 msgstr ""
 
+# source: AI a0159702
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "توك مەنبەسى ۋە توكدان"
 
+# source: AI cb23e254
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "توكدان توكى، توك مەنبە ھالىتى ۋە ئۇيقۇ"
 
+# source: AI 6f5d1b84
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
@@ -516,51 +609,61 @@ msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr ""
 
+# source: AI 65d1f0dd
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "يورۇقلۇق"
 
+# source: AI 9986c5b2
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "ئىچكى ۋە سىرتقى ئېكرانلارنىڭ يورۇقلۇقى"
 
+# source: AI cfe2f5db
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "تور"
 
+# source: AI e4725998
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi ۋە دائىرىلىك تور باغلىنىشى"
 
+# source: AI 7f264e5e
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "ئاۋاز كۈچلۈكلۈكى"
 
+# source: AI 87999060
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "ئۈسكۈنە ۋە پىروگراممىنىڭ ئاۋاز مىقدارىنى تەڭشەيدۇ"
 
+# source: AI d3d11dc2
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "ھۆججەت ئىزدەش"
 
+# source: AI d4d808b4
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Windows ئىزدەش ئىندېكسىدىن ھۆججەتلەرنى ئاتى بويىچە تاپىدۇ"
 
+# source: AI b66299ef
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Windows بىلەن ئوخشاش"
 
+# source: AI 5e0752a9
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
@@ -581,6 +684,7 @@ msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr ""
 
+# source: AI 9d6a06f1
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

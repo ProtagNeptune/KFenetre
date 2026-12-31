@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE bf77a9f8
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Невідомий рівень заряду"
 
+# source: KDE 264e1ae0
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Повністю заряджено"
 
+# source: KDE e6443059
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Акумулятор заряджено на %1%, заряджається"
 
+# source: KDE 493de01f
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Акумулятор заряджено на %1%, не заряджається"
 
+# source: KDE e861016c
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Акумулятор заряджено на %1%"
 
+# source: KDE eca3b0cf
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 до повного заряджання"
 
+# source: KDE 7be8bbb2
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "Лишилося %1"
 
+# source: KDE 5634883b
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Живлення і акумулятор"
 
+# source: KDE bd85c992
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Керування живленням"
 
+# source: KDE f7bafbe5
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Акумуляторів не виявлено"
 
+# source: KDE a950bd76
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Автоматичне присипляння та блокування екрана вимкнено; клацніть середньою кнопкою миші, щоб увімкнути знову"
 
+# source: KDE 10a11593
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Клацніть середньою кнопкою миші, щоб вимкнути автоматичне присипляння і блокування екрана"
 
+# source: AI 48c32f38
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Стан акумулятора: %1%"
 
+# source: AI e2fc45b2
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Заощадження енергії увімкнено"
 
+# source: AI 74661ce1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Режим живлення"
 
+# source: AI adfa8c22
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Енергоефективність"
 
+# source: KDE 6805d424
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Збалансований"
 
+# source: KDE 5acf83c6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Швидкодія"
 
+# source: AI b48344f7
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Заборонити присипляння і блокування екрана"
 
+# source: KDE 077e6f66
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Налаштувати керування живленням…"
 
+# source: KDE 11893d03
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Гарнітура"
 
+# source: AI 598dbb3c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Навушники"
 
+# source: KDE 461ed3bf
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Звуковий пристрій"
 
+# source: KDE aa67d868
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Клавіатура"
 
+# source: KDE a2011a92
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Миша"
 
+# source: KDE 32a37e8c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Ігровий пульт"
 
+# source: KDE e653a551
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Планшет для малювання"
 
+# source: KDE 822f9fd9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Телефон"
 
+# source: KDE 85b04f06
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Комп’ютер"
 
+# source: KDE 1b5d375f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Мережа"
 
+# source: KDE ac9b1450
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Камера"
 
+# source: KDE b1fcc1fe
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Принтер"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE c945a836
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Немає доступних адаптерів"
 
+# source: KDE 4f0d980e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth вимкнено; клацніть середньою кнопкою, щоб увімкнути"
 
+# source: KDE 09152c4b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Немає з’єднаних пристроїв"
 
+# source: KDE 8c3af8fc
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Клацніть середньою, щоб вимкнути Bluetooth"
 
+# source: KDE 70a0c6da
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Увімкнути Bluetooth"
 
+# source: KDE bec375a3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Пов'язати пристрій…"
 
+# source: KDE e8384deb
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "З’єднано"
 
+# source: KDE 0cf6c6a9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Немає доступних адаптерів Bluetooth"
 
+# source: KDE f0ceb823
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Не пов'язано жодного пристрою"
 
+# source: KDE 19ff55fb
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth вимкнено"
 
+# source: KDE 2a2a74aa
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Нала&штувати Bluetooth…"
 
+# source: AI da30c221
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Яскравість"
 
+# source: KDE 1fd7ee64
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Яскравість екрана — %1%"
 
+# source: KDE 86a2df79
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Прокрутіть, щоб скоригувати яскравість екрана"
 
+# source: AI 9b0a1721
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Немає екранів із регульованою яскравістю"
 
+# source: KDE e2a91078
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Вбудований екран"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI dad7cb15
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Щоб керувати яскравістю зовнішніх моніторів, увімкніть DDC/CI у їхньому власному меню."
 
+# source: KDE 98848969
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Налаштувати нічний режим…"
 
+# source: AI 578c4439
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Налаштувати екран…"
 
+# source: AI 834aed74
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "З'єднано, немає доступу до інтернету"
 
+# source: AI 46f91cac
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Встановлюємо з'єднання…"
 
+# source: KDE 52519e83
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi вимкнено"
 
+# source: AI dc86e8e4
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Не з'єднано"
 
+# source: KDE 6f8a3daa
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Мережі"
 
+# source: KDE 9482fc9a
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Увімкнути Wi-Fi"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI fc4e3f23
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, з'єднано"
 
+# source: AI 2cac6aec
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Збережено"
 
+# source: KDE ea7edc67
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Від'єднатися"
 
+# source: KDE 0918830f
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "З'єднатися"
 
+# source: AI 6c62636c
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "З'єднатися…"
 
+# source: KDE b1de0ac8
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Немає доступних з'єднань"
 
+# source: AI f6c450b2
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows не дозволяє переглядати список мереж Wi-Fi"
 
+# source: KDE 35a78272
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Шукаємо мережі Wi-Fi"
 
+# source: AI 17f048cc
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Увімкніть доступ до розташування для класичних програм у параметрах конфіденційності Windows."
 
+# source: AI 764d0d7d
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Відкрити параметри розташування"
 
+# source: KDE f32ac6fd
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Налаштувати з'єднання мережі…"
 
+# source: KDE 45f87f5f
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Звуки сповіщень"
 
+# source: KDE b84a95db
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Увімкнути звук"
 
+# source: KDE 8da6fee1
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Вимкнути звук"
 
+# source: KDE d4d9c83e
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Скоригувати гучність для %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE a444ea6c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Гучність"
 
+# source: KDE bac44d59
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Звук вимкнено"
 
+# source: KDE a43e4c42
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Гучність на %1%"
 
+# source: KDE 7b1a074b
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Не знайдено пристроїв отримання та виведення даних"
 
+# source: KDE 8fb11363
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Клацання середньою для вмикання звуку"
 
+# source: KDE b0b2f40e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Клацання середньою для вимикання усього звуку"
 
+# source: KDE a0ab5eab
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Гортання для коригування гучності"
 
+# source: KDE 9bb0a11d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Пристрої"
 
+# source: KDE 4abf03aa
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Програми"
 
+# source: KDE 2e968b93
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Пристрої відтворення"
 
+# source: KDE b1287ff5
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Пристрої введення"
 
+# source: KDE af5606d9
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Жодна програма не відтворює і не записує звук"
 
+# source: AI 7cdd68b8
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Відкрити мікшер гучності"
 
+# source: KDE 1b94d2c9
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Налаштувати звукові пристрої…"
 
+# source: AI ec7a5d6a
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Прихований режим (замість панелі завдань Windows)"
 
+# source: AI 62f756f4
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Гібридний режим (разом із панеллю завдань Windows)"
 
+# source: AI 37527231
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Запускати KFenetre під час входу до системи"
 
+# source: AI ee5e8f48
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Показувати сповіщення Windows у Plasma"
 
+# source: AI 825948fc
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Параметри)"
 
+# source: AI 1dd86b09
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows теж показує їх. Це можна вимкнути в параметрах Windows."
 
+# source: AI 0aa7a1b6
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Не вдалося зберегти параметри."
 
+# source: AI 73df7e16
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Режим зміниться після перезапуску Plasma. Перезапустити Plasma зараз?"
 
+# source: KDE a5fcfe60
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Відкрити теку, яка містить дані"
 
+# source: AI 85b90732
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Відкрити"
 
+# source: AI 79de59d1
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Сповіщення Windows не показуються у Plasma"
 
+# source: AI 4d2bf890
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows не надає доступу до них. Дозвольте доступ у параметрах Windows, у розділі «Конфіденційність і безпека» > «Сповіщення»."
 
+# source: AI c250805e
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "На кожному екрані показано шпалери, вибрані у Windows. Якщо змінити їх у Windows, вони зміняться і тут."
 
+# source: AI d7ea8028
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Відкрити параметри Windows…"
 
+# source: AI 755f53ca
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Файл можна лише перемістити до смітника, але не скопіювати до нього."
 
+# source: AI 89fa2f1a
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows не вдалося перемістити %1 до кошика, тому файл залишено на місці. Можливо, він використовується, захищений або завеликий для кошика."
 
+# source: AI fbe9a479
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Перезапустіть відкриті програми KDE, щоб застосувати зміни панелей інструментів."
 
+# source: AI b7b3d76c
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Цими параметрами керує Windows."
 
+# source: AI 37b7c8df
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Відкрити параметри Windows"
 
+# source: AI 5634883b
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Живлення і акумулятор"
 
+# source: AI 247f67b2
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Заряд акумулятора, режим живлення і присипляння"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI 9361cde3
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Перемикач Bluetooth і пов'язані пристрої"
 
+# source: AI da30c221
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Яскравість"
 
+# source: AI e98ace49
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Яскравість вбудованого і зовнішніх екранів"
 
+# source: AI 6f8a3daa
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Мережі"
 
+# source: AI 62a8e13a
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "З'єднання Wi-Fi та Ethernet"
 
+# source: AI a444ea6c
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Гучність"
 
+# source: AI 5c4d59c1
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Коригування гучності пристроїв і звуків програм"
 
+# source: AI 2cd8dae0
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Пошук файлів"
 
+# source: AI b316944c
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Шукає файли за назвою в індексі Windows Search"
 
+# source: AI 21085fba
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Як у Windows"
 
+# source: AI 3cea7a35
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Показує шпалери, вибрані у параметрах Windows"
 
+# source: AI cb99e491
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Запустити Plasma)"
 
+# source: AI c069168c
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Повернути панель завдань Windows)"
 
+# source: AI aa294555
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Шукаємо встановлені програми для меню запуску…"
 
+# source: AI 78725952
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

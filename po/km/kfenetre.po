@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: AI 07c69a01
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "បណ្តាញ"
@@ -283,6 +284,7 @@ msgstr ""
 msgid "Disconnect"
 msgstr ""
 
+# source: KDE 2d209393
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "តភ្ជាប់​​"
@@ -376,10 +378,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 96aefe06
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "ឧបករណ៍"
 
+# source: KDE b593de70
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "កម្មវិធី"

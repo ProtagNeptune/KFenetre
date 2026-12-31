@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: AI c3fd5227
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Hleðsla rafhlöðu óþekkt"
 
+# source: KDE d913949a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Fullhlaðin"
 
+# source: KDE a6b82143
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Rafhlaða í %1%, í hleðslu"
 
+# source: KDE 17629a40
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Rafhlaða í %1%, ekki að hlaðast"
 
+# source: KDE e6a23f64
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Rafhlaða í %1%"
 
+# source: KDE 40721104
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 þar til fullri hleðslu er náð"
 
+# source: KDE c999c5b3
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 eftir"
 
+# source: KDE 1f0a5ec0
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Orka og rafhlaða"
 
+# source: KDE 10c7116b
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Gangstýring"
 
+# source: KDE d59008fc
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Engar rafhlöður tiltækar"
 
+# source: KDE fb8fc2fc
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Sjálfvirk svæfing og skjálæsing eru óvirk; miðjusmelltu til að gera þau virk"
 
+# source: KDE 3e2e05c6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Miðjusmelltu til að afvirkja sjálfvirka svæfingu og skjálæsingu"
 
+# source: AI ec3e5f06
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Ástand rafhlöðu: %1%"
 
+# source: AI 297f9d69
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Kveikt er á orkusparnaði"
 
+# source: AI d215496a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Orkustilling"
 
+# source: AI 4ca5c5d5
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Skilvirkni"
 
+# source: KDE ae80a4f2
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Jafnvægi"
 
+# source: KDE 8d6e7079
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Afköst"
 
+# source: AI 6893f71d
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Hindra svæfingu og skjálæsingu"
 
+# source: KDE 8216cbb7
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Grunnstilla gangstýringu…"
 
+# source: KDE 29b3360d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Höfuðtól"
 
+# source: AI 5eb0c238
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Heyrnartól"
 
+# source: KDE 598a85f4
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Hljóðtæki"
 
+# source: KDE 54b01642
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Lyklaborð"
 
+# source: KDE fe105f34
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Mús"
 
+# source: KDE 777d3f6f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Leikjastýring"
 
+# source: KDE de728418
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Teikniborð"
 
+# source: KDE dd195028
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Sími"
 
+# source: KDE 717fd0ec
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Tölva"
 
+# source: KDE e2346d09
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Netkerfi"
 
+# source: KDE 5bcc62d8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Myndavél"
 
+# source: KDE a52f62d2
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Prentari"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 9de4ecb3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Enginn búnaður fannst"
 
+# source: KDE af4c26ed
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Slökkt er á Bluetooth. Miðjusmelltu til að kveikja"
 
+# source: KDE f25a0852
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Engin tengd tæki"
 
+# source: KDE c3e331b0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Miðjusmelltu til að slökkva á Bluetooth"
 
+# source: KDE 2158206c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Virkja Bluetooth"
 
+# source: KDE a1a99295
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Para tæki…"
 
+# source: KDE 4f48ef37
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Tengt"
 
+# source: KDE 296267d8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Enginn Bluetooth-búnaður fannst"
 
+# source: KDE 8c0e5548
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Engin tæki pöruð"
 
+# source: KDE 632226b0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Slökkt er á Bluetooth"
 
+# source: KDE e6dad344
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Grunnstilla &Bluetooth…"
 
+# source: AI a5dcfd85
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Birtustig"
 
+# source: KDE 881875c4
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Birtustig skjás %1%"
 
+# source: KDE aaf54feb
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Skruna til að stilla birtustig skjásins"
 
+# source: AI ed03cae5
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Enginn skjár með stillanlegu birtustigi"
 
+# source: AI 17fd6dcb
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Innbyggður skjár"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 20b6b044
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Kveikt þarf að vera á DDC/CI í valmynd ytri skjáa."
 
+# source: KDE 9f46206d
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Grunnstilla Næturliti..."
 
+# source: AI c03841b0
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Grunnstilla skjá…"
 
+# source: AI 627d9d40
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Tengt, enginn internetaðgangur"
 
+# source: AI 944c4c16
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Tengist…"
 
+# source: KDE b6be0a98
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Slökkt er á Wi-Fi neti"
 
+# source: AI 4bd2c511
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Ekki tengt"
 
+# source: KDE e2346d09
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Netkerfi"
 
+# source: KDE 59a8fc3e
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Kveikja á Wi-Fi"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI 3415ab8b
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, tengt"
 
+# source: AI 2fd32b7e
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Vistað"
 
+# source: KDE 2a0bf749
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Aftengjast"
 
+# source: KDE 9c499e76
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Tengjast"
 
+# source: AI 837821aa
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Tengjast…"
 
+# source: KDE c7cc56b5
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Engar tiltækar tengingar"
 
+# source: AI 66a3e6a5
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows leyfir ekki að Wi-Fi net séu birt"
 
+# source: KDE 5264338b
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Leita að Wi-Fi neti"
 
+# source: AI 8e53b38b
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Kveiktu á staðsetningaraðgangi fyrir skjáborðsforrit í persónuverndarstillingum Windows."
 
+# source: AI bfd6334b
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Opna staðsetningarstillingar"
 
+# source: KDE 72718492
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "Stilla netten&gingar…"
 
+# source: KDE fe68c4a8
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Tilkynningahljóð"
 
+# source: KDE db5ba431
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Afþagga"
 
+# source: KDE c58e5f61
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Þagga"
 
+# source: KDE bddadcef
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Stilla hljóðstyrk fyrir %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE 980a7fa0
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Hljóðstyrkur"
 
+# source: KDE 2dd7b2f3
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Hljóð þaggað"
 
+# source: KDE 89b1346c
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Hljóðstyrkur á %1%"
 
+# source: KDE a1ad2ab4
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Ekkert úttaks- eða inntakstæki fannst"
 
+# source: KDE 1c7adfbe
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Miðjusmelltu til að afþagga"
 
+# source: KDE 44ad18c1
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Miðjusmelltu til að þagga allt hljóð"
 
+# source: KDE 2261bfd9
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Skrunaðu til að stilla hljóðstyrkinn"
 
+# source: KDE 070ac4fd
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Tæki"
 
+# source: KDE 9712e081
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Forrit"
 
+# source: KDE 20b6b4c1
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Úttakstæki"
 
+# source: KDE 17904725
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Inntakstæki"
 
+# source: KDE 7684e336
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Engin forrit spila eða taka upp hljóð"
 
+# source: AI fc5952a7
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Opna hljóðblandara"
 
+# source: KDE 786255c9
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Grunnstilla hljóðtæki…"
 
+# source: AI 6c00bb81
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Falinn hamur (kemur í stað verkstiku Windows)"
 
+# source: AI 78d2f05c
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Blandaður hamur (ásamt verkstiku Windows)"
 
+# source: AI 533d7a9d
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Ræsa KFenetre þegar ég skrái mig inn"
 
+# source: AI ed805451
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Birta tilkynningar Windows í Plasma"
 
+# source: AI a21a5bee
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Valkostir)"
 
+# source: AI d2a9ae66
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows birtir þær líka sjálft. Þú getur slökkt á því í stillingum Windows."
 
+# source: AI 635c8e25
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Ekki tókst að vista stillingarnar."
 
+# source: AI 70520fc6
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Hamurinn breytist þegar Plasma er ræst aftur. Endurræsa Plasma núna?"
 
+# source: KDE 2f659803
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Opna möppu sem skráin er í"
 
+# source: AI 57be805e
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Opna"
 
+# source: AI 150e3ab8
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Tilkynningar frá Windows birtast ekki í Plasma"
 
+# source: AI ef15fb49
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows veitir ekki aðgang að þeim. Leyfðu það í stillingum Windows, undir „Persónuvernd og öryggi“ > „Tilkynningar“."
 
+# source: AI 6361610e
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Allir skjáir sýna veggfóðrið sem valið er í Windows og fylgja því þegar það breytist."
 
+# source: AI 30ec0347
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Opna stillingar Windows…"
 
+# source: AI 07713e1e
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Aðeins er hægt að færa skrá í ruslið, ekki afrita hana þangað."
 
+# source: AI f764e229
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows gat ekki fært %1 í ruslafötuna svo það var ekki fjarlægt. Það gæti verið í notkun, varið eða of stórt fyrir ruslafötuna."
 
+# source: AI 5213269b
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Endurræstu opin KDE-forrit til að virkja breytingar á verkfærastikum."
 
+# source: AI 4ceab5da
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Windows stjórnar þessum stillingum."
 
+# source: AI e88ad4cb
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Opna stillingar Windows"
 
+# source: AI 1f0a5ec0
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Orka og rafhlaða"
 
+# source: AI f8bda15f
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Hleðsla rafhlöðu, orkustilling og svæfing"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI c58a547f
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Bluetooth-rofi og pöruð tæki"
 
+# source: AI a5dcfd85
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Birtustig"
 
+# source: AI 230f070e
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Birtustig innbyggðra og ytri skjáa"
 
+# source: AI 660fb2c4
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Net"
 
+# source: AI 1c21ca94
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi- og Ethernet-tengingar"
 
+# source: AI 980a7fa0
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Hljóðstyrkur"
 
+# source: AI c607717d
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Stilla hljóðstyrk í tækjum og forritum"
 
+# source: AI 687359ac
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Skráaleit"
 
+# source: AI b89a6fc8
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Finnur skrár eftir heiti í atriðaskrá Windows-leitar"
 
+# source: AI f48f6686
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Eins og í Windows"
 
+# source: AI f5390a62
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Sýnir veggfóðrið sem valið er í stillingum Windows"
 
+# source: AI 1d694cc1
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Ræsa Plasma)"
 
+# source: AI 15bab2e6
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Endurheimta verkstiku Windows)"
 
+# source: AI c5378924
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Finn uppsett forrit fyrir forritaræsinn…"
 
+# source: AI 7792f4ad
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

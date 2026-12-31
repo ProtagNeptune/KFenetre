@@ -19,6 +19,7 @@ msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr ""
 
+# source: KDE 72802b27
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Әбден толды"
@@ -139,6 +140,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: AI 98c91377
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Желі"
@@ -224,6 +226,7 @@ msgstr ""
 msgid "Built-in Screen"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
@@ -335,6 +338,7 @@ msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
@@ -376,10 +380,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI e3c1615e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Құрлығылар"
 
+# source: KDE 884212ca
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Қолданбалар"

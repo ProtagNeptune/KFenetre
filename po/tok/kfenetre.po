@@ -135,10 +135,12 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+# source: AI a5e6f8c4
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "ilo sina"
 
+# source: KDE 3afd951a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "kulupu ilo"
@@ -376,10 +378,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 6e1cf696
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "ilo ale"
 
+# source: KDE 38bec860
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "ilo"
@@ -446,6 +450,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 180e096d
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "o open e poki pi jo lipu ni"

@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE dcad1cfe
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "เครือข่าย"
@@ -351,6 +352,7 @@ msgstr ""
 msgid "Audio Volume"
 msgstr ""
 
+# source: AI 37b27e31
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "ปิดเสียง"
@@ -376,10 +378,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 1997be83
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "อุปกรณ์ต่าง ๆ"
 
+# source: KDE 46e73b5a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "แอปพลิเคชั่น"
@@ -446,6 +450,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 2db58eb9
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "เปิดโฟลเดอร์ที่บรรจุ"
@@ -546,6 +551,7 @@ msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr ""
 
+# source: AI cab89b9f
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"

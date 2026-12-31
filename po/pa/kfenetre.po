@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: AI 7238dbbf
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "ਬੈਟਰੀ ਦਾ ਪੱਧਰ ਅਣਪਛਾਤਾ ਹੈ"
 
+# source: KDE 68709919
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "ਪੂਰੀ ਚਾਰਜ"
 
+# source: KDE 684e2f69
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "ਬੈਟਰੀ %1 ਉੱਤੇ ਹੈ, ਚਾਰਜ ਹੋ ਰਹੀ ਹੈ"
 
+# source: KDE 52702ebd
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "ਬੈਟਰੀ %1 ਉੱਤੇ ਹੈ, ਚਾਰਜ ਨਹੀਂ ਹੋ ਰਹੀ ਹੈ"
 
+# source: KDE 72e6fdf5
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "ਬੈਟਰੀ %1 ਉੱਤੇ ਹੈ"
 
+# source: KDE 08ac3be9
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "ਪੂਰੀ ਚਾਰਜ ਹੋਣ ਲਈ %1"
 
+# source: KDE e176f834
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 ਬਾਕੀ"
 
+# source: KDE 80c08214
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "ਪਾਵਰ ਅਤੇ ਬੈਟਰੀ"
 
+# source: KDE ca68b361
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "ਪਾਵਰ ਮੈਨਜੇਮੈਂਟ"
 
+# source: KDE 6ce8b0ca
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "ਕੋਈ ਬੈਟਰੀ ਮੌਜੂਦ ਨਹੀਂ"
 
+# source: KDE 1abc666e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "ਆਪਣੇ-ਆਪ ਸਲੀਪ ਅਤੇ ਸਕਰੀਨ ਲਾਕ ਕਰਨਾ ਅਸਮਰੱਥ ਹੈ; ਮੁੜ-ਚਾਲੂ ਕਰਨ ਲਈ ਵਿਚਕਾਰਲਾ ਬਟਨ ਦੱਬੋ"
 
+# source: KDE ac9741b4
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "ਆਟੋਮੈਟਿਕ ਸਲੀਪ ਕਰਨ ਤੇ ਸਕਰੀਨ ਲਾਕ ਕਰਨ ਨੂੰ ਅਸਮਰੱਥ ਕਰਨ ਲਈ ਮਿਡਲ-ਕਲਿੱਕ ਕਰੋ"
 
+# source: AI 06a3818b
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "ਬੈਟਰੀ ਦੀ ਹਾਲਤ: %1%"
 
+# source: AI 50fb2087
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "ਊਰਜਾ ਸੇਵਰ ਚਾਲੂ ਹੈ"
 
+# source: AI 34dcfdfb
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "ਪਾਵਰ ਮੋਡ"
 
+# source: AI 5272d264
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "ਕਿਫ਼ਾਇਤੀ"
 
+# source: KDE 59272bea
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "ਸੰਤੁਲਿਤ"
 
+# source: KDE c08be5a8
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "ਕਾਰਗੁਜ਼ਾਰੀ"
 
+# source: AI a14b15b4
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "ਸਲੀਪ ਅਤੇ ਸਕਰੀਨ ਲਾਕ ਹੋਣ ਤੋਂ ਰੋਕੋ"
 
+# source: KDE d472ecc7
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "…ਪਾਵਰ ਬੱਚਤ ਦਾ ਇੰਤਜ਼ਾਮ(&C)"
 
+# source: AI a23d6bb2
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "ਹੈੱਡਸੈੱਟ"
 
+# source: AI ee133c57
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "ਹੈੱਡ-ਫ਼ੋਨ"
 
+# source: KDE b1f26733
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "ਆਡੀਓ ਜੰਤਰ"
 
+# source: AI 052f0d10
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "ਕੀਬੋਰਡ"
 
+# source: AI 980fb66b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "ਮਾਊਸ"
 
+# source: AI 6709933b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "ਜੌਏਪੈਡ"
 
+# source: AI 10d2699d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "ਡਰਾਇੰਗ ਟੇਬਲੇਟ"
 
+# source: KDE 6a8a1940
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "ਫ਼ੋਨ"
 
+# source: KDE 0db5d191
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "ਕੰਪਿਊਟਰ"
 
+# source: KDE 6badfbf0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "ਨੈੱਟਵਰਕ"
 
+# source: AI d60545e0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "ਕੈਮਰਾ"
 
+# source: AI fe6299b9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "ਪਰਿੰਟਰ"
 
+# source: KDE b785833f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "ਬਲੂਟੁੱਥ"
 
+# source: KDE a6e168b4
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "ਕੋਈ ਐਡਪਟਰ ਉਪਲੱਬਧ ਨਹੀਂ"
 
+# source: KDE 889da038
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "ਬਲੂਟੁੱਥ ਅਸਮਰੱਥ ਹੈ; ਸਮਰੱਥ ਕਰਨ ਲਈ ਮੱਧ-ਕਲਿੱਕ ਕਰੋ"
 
+# source: KDE e24118f0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "ਕੋਈ ਕਨੈਕਟ ਹੋਇਆ ਡਿਵਾਈਸ ਨਹੀਂ ਹੈ"
 
+# source: KDE 46ef1571
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "ਬਲੂਟੁੱਥ ਅਸਮਰੱਥ ਕਰਨ ਲਈ ਮੱਧ-ਕਲਿੱਕ"
 
+# source: AI d289b413
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "ਬਲੂਟੁੱਥ ਸਮਰੱਥ ਕਰੋ"
 
+# source: AI e226c3d3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "ਡਿਵਾਈਸ ਪੇਅਰ ਕਰੋ…"
 
+# source: AI 7c0250a7
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "ਕਨੈਕਟ ਹੈ"
 
+# source: KDE 06a9f0fb
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "ਕੋਈ ਬਲੂਟੁੱਥ ਐਡਪਟਰ ਉਪਲੱਬਧ ਨਹੀਂ"
 
+# source: KDE e57cf1a8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "ਕੋਈ ਡਿਵਾਈਸ ਪੇਅਰ ਨਹੀਂ ਕੀਤਾ ਹੈ"
 
+# source: KDE c012c059
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "ਬਲੂਟੁੱਥ ਅਸਮਰੱਥ ਹੈ"
 
+# source: AI 4d69af98
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "ਬਲੂਟੁੱਥ ਦੀ ਸੰਰਚਨਾ(&B)…"
 
+# source: AI 4b52a6a1
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "ਚਮਕ"
 
+# source: KDE 9be51d8e
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "ਸਕਰੀਨ ਚਮਕ %1% ਉੱਤੇ ਹੈ"
 
+# source: KDE 0f6a55fa
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "ਸਕਰੀਨ ਚਮਕ ਨੂੰ ਅਡਜੱਸਟ ਕਰਨ ਲਈ ਸਕਰੋਲ ਕਰੋ"
 
+# source: AI a5ef1f6f
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "ਅਡਜੱਸਟ ਹੋਣ ਯੋਗ ਚਮਕ ਵਾਲੀ ਕੋਈ ਸਕਰੀਨ ਨਹੀਂ ਹੈ"
 
+# source: KDE cba58089
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "ਬਿਲਟ-ਇਨ ਸਕਰੀਨ"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 84454a84
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "ਬਾਹਰੀ ਮਾਨੀਟਰਾਂ ਲਈ ਉਹਨਾਂ ਦੇ ਆਪਣੇ ਮੇਨੂ ਵਿੱਚ DDC/CI ਚਾਲੂ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
 
+# source: KDE 5a9983c9
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "ਰਾਤ ਦੇ ਰੰਗ ਦੀ ਸੰਰਚਨਾ…"
 
+# source: AI 6ea2ffc1
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "ਡਿਸਪਲੇਅ ਦੀ ਸੰਰਚਨਾ(&C)…"
 
+# source: AI 10d063e3
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "ਕਨੈਕਟ ਹੈ, ਇੰਟਰਨੈੱਟ ਪਹੁੰਚ ਨਹੀਂ ਹੈ"
 
+# source: AI fe282a7b
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…"
 
+# source: AI ec9124f3
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "ਵਾਈ-ਫਾਈ ਬੰਦ ਹੈ"
 
+# source: AI cb633648
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "ਕਨੈਕਟ ਨਹੀਂ ਹੈ"
 
+# source: KDE 6badfbf0
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "ਨੈੱਟਵਰਕ"
 
+# source: KDE c3b21ce6
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "ਵਾਈ-ਫਾਈ ਸਮਰੱਥ ਕਰੋ"
 
+# source: KDE 599c54b3
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "ਈਥਰਨੈੱਟ"
 
+# source: AI 0acc8de9
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "ਈਥਰਨੈੱਟ, ਕਨੈਕਟ ਹੈ"
 
+# source: AI e8926cc3
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "ਸੰਭਾਲਿਆ ਹੋਇਆ"
 
+# source: KDE 9f41790d
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "ਡਿਸ-ਕਨੈਕਟ"
 
+# source: KDE 114e5a8c
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "ਕਨੈਕਟ"
 
+# source: AI ac908ab8
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "ਕਨੈਕਟ ਕਰੋ…"
 
+# source: KDE 0eb31358
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "ਕੋਈ ਕਨੈਕਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ ਹਨ"
 
+# source: AI c419c23c
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows ਵਾਈ-ਫਾਈ ਨੈੱਟਵਰਕਾਂ ਦੀ ਸੂਚੀ ਵੇਖਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦਾ"
 
+# source: AI 97c1c2fe
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "ਵਾਈ-ਫਾਈ ਨੈੱਟਵਰਕ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ"
 
+# source: AI b1b70d8b
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Windows ਦੀਆਂ ਪਰਦੇਦਾਰੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਡੈਸਕਟਾਪ ਐਪਾਂ ਲਈ ਟਿਕਾਣੇ ਤੱਕ ਪਹੁੰਚ ਚਾਲੂ ਕਰੋ।"
 
+# source: AI 7d1ade05
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "ਟਿਕਾਣਾ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ"
 
+# source: KDE 392dae11
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "…ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨਾਂ ਦੀ ਸੰਰਚਨਾ(&C)"
 
+# source: KDE 71359382
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "ਨੋਟੀਫਿਕੇਸ਼ਨ ਸਾਊਂਡ"
 
+# source: KDE a0c1de5d
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "ਨਾ-ਚੁੱਪ"
 
+# source: KDE 4868b4ee
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "ਚੁੱਪ"
 
+# source: KDE 7e30f859
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "%1 ਲਈ ਵਾਲੀਅਮ ਅਡਜੱਸਟ ਕਰੋ"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE 54f76097
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "ਆਡੀਓ ਵਾਲੀਅਮ"
 
+# source: KDE 5aad7a2a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "ਆਡੀਓ ਚੁੱਪ ਹੈ"
 
+# source: KDE db168276
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "ਵਾਲੀਅਮ %1%"
 
+# source: KDE 76d5c4fc
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "ਕੋਈ ਆਉਟਪੁੱਟ ਜਾਂ ਇਨਪੁੱਟ ਡਿਵਾਈਸ ਨਹੀਂ ਲੱਭਿਆ"
 
+# source: KDE f0a32d84
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "ਨਾ-ਚੁੱਪ ਕਰਨ ਲਈ ਮਿਡਲ ਕਲਿੱਕ"
 
+# source: KDE 9704cc0f
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "ਸਾਰੇ ਆਡੀਓ ਚੁੱਪ ਕਰਨ ਲਈ ਮਿਡਲ ਕਲਿੱਕ"
 
+# source: KDE 721c5db0
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "ਵਾਲੀਅਮ ਕੰਟਰੋਲ ਕਰਨ ਲਈ ਸਕਰੋਲ ਕਰੋ"
 
+# source: KDE d5a0f09a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "ਡਿਵਾਈਸ"
 
+# source: KDE 447a72a9
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "ਐਪਲੀਕੇਸ਼ਨਾਂ"
 
+# source: AI ce0e20fc
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "ਆਉਟਪੁੱਟ ਡਿਵਾਈਸ"
 
+# source: AI 2547ce13
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "ਇਨਪੁੱਟ ਡਿਵਾਈਸ"
 
+# source: KDE 8e4a5843
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "ਕੋਈ ਵੀ ਐਪਲੀਕੇਸ਼ਨ ਆਡੀਓ ਚਲਾ ਜਾਂ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਰਹੀ ਹੈ"
 
+# source: AI f3513795
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "ਵਾਲੀਅਮ ਮਿਕਸਰ ਖੋਲ੍ਹੋ"
 
+# source: KDE afaeb3f1
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "…ਆਡੀਓ ਡਿਵਾਈਸਾਂ ਦੀ ਸੰਰਚਨਾ(&C)"
 
+# source: AI 9e1acce1
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "ਲੁਕਵਾਂ ਮੋਡ (Windows ਟਾਸਕਬਾਰ ਦੀ ਥਾਂ)"
 
+# source: AI 97d8842f
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "ਹਾਈਬ੍ਰਿਡ ਮੋਡ (Windows ਟਾਸਕਬਾਰ ਦੇ ਨਾਲ)"
 
+# source: AI 1a2101cb
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "ਮੇਰੇ ਸਾਈਨ ਇਨ ਕਰਨ ਉੱਤੇ KFenetre ਸ਼ੁਰੂ ਕਰੋ"
 
+# source: AI 48043370
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Plasma ਵਿੱਚ Windows ਨੋਟੀਫਿਕੇਸ਼ਨ ਵੇਖਾਓ"
 
+# source: AI c8fdf7c5
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (ਚੋਣਾਂ)"
 
+# source: AI 7e10559a
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows ਵੀ ਇਹਨਾਂ ਨੂੰ ਆਪ ਵੇਖਾਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਇਸ ਨੂੰ Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।"
 
+# source: AI b978095c
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।"
 
+# source: AI d9aab953
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Plasma ਦੇ ਮੁੜ ਸ਼ੁਰੂ ਹੋਣ ਉੱਤੇ ਮੋਡ ਬਦਲਦਾ ਹੈ। ਕੀ Plasma ਹੁਣੇ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਹੈ?"
 
+# source: KDE c4f1b0c9
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "ਰੱਖਣ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ"
 
+# source: AI 6e90b461
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "ਖੋਲ੍ਹੋ"
 
+# source: AI 98b29f27
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Windows ਦੇ ਨੋਟੀਫਿਕੇਸ਼ਨ Plasma ਵਿੱਚ ਨਹੀਂ ਵੇਖਾਏ ਜਾ ਰਹੇ ਹਨ"
 
+# source: AI d2f972c0
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows ਉਹਨਾਂ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਦਿੰਦਾ। Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ 'ਪਰਦੇਦਾਰੀ ਅਤੇ ਸੁਰੱਖਿਆ' > 'ਸੂਚਨਾਵਾਂ' ਹੇਠ ਇਸ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।"
 
+# source: AI 962162e1
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "ਹਰ ਸਕਰੀਨ Windows ਵਿੱਚ ਚੁਣਿਆ ਵਾਲਪੇਪਰ ਵੇਖਾਉਂਦੀ ਹੈ ਅਤੇ ਉਸ ਦੇ ਬਦਲਣ ਨਾਲ ਆਪ ਵੀ ਬਦਲ ਜਾਂਦੀ ਹੈ।"
 
+# source: AI 104b8889
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ…"
 
+# source: AI ea1ee5fb
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "ਫਾਈਲ ਨੂੰ ਰੱਦੀ ਵਿੱਚ ਸਿਰਫ਼ ਭੇਜਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਉੱਥੇ ਕਾਪੀ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
 
+# source: AI c9955227
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows %1 ਨੂੰ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਨਹੀਂ ਭੇਜ ਸਕਿਆ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਉੱਥੇ ਹੀ ਰਹਿਣ ਦਿੱਤਾ ਗਿਆ। ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਇਹ ਵਰਤੋਂ ਵਿੱਚ ਹੋਵੇ, ਸੁਰੱਖਿਅਤ ਹੋਵੇ ਜਾਂ ਰੀਸਾਈਕਲ ਬਿਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੋਵੇ।"
 
+# source: AI 4745d89d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "ਟੂਲਬਾਰ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰਨ ਲਈ ਖੁੱਲ੍ਹੀਆਂ KDE ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰੋ।"
 
+# source: AI 2a0c6ebc
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "ਇਹ ਸੈਟਿੰਗਾਂ Windows ਵੱਲੋਂ ਪ੍ਰਬੰਧਿਤ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।"
 
+# source: AI 74df0dd5
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ"
 
+# source: AI 80c08214
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "ਪਾਵਰ ਅਤੇ ਬੈਟਰੀ"
 
+# source: AI 7b627ee5
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "ਬੈਟਰੀ ਚਾਰਜ, ਪਾਵਰ ਮੋਡ ਅਤੇ ਸਲੀਪ"
 
+# source: AI b785833f
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "ਬਲੂਟੁੱਥ"
 
+# source: AI 9b3a57ea
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "ਬਲੂਟੁੱਥ ਸਵਿੱਚ ਅਤੇ ਪੇਅਰ ਕੀਤੇ ਡਿਵਾਈਸ"
 
+# source: AI 4b52a6a1
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "ਚਮਕ"
 
+# source: AI da4ce5f9
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "ਬਿਲਟ-ਇਨ ਅਤੇ ਬਾਹਰੀ ਸਕਰੀਨਾਂ ਦੀ ਚਮਕ"
 
+# source: AI 6badfbf0
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "ਨੈੱਟਵਰਕ"
 
+# source: AI 50c8f7fb
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "ਵਾਈ-ਫਾਈ ਅਤੇ ਈਥਰਨੈੱਟ ਕਨੈਕਸ਼ਨ"
 
+# source: AI 54f76097
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "ਆਡੀਓ ਵਾਲੀਅਮ"
 
+# source: AI a6283616
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "ਡਿਵਾਈਸ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ ਵਾਲੀਅਮ ਨੂੰ ਠੀਕ ਕਰੋ"
 
+# source: AI c27ed5a9
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "ਫਾਈਲ ਖੋਜ"
 
+# source: AI 52c8f950
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Windows Search ਦੇ ਇੰਡੈਕਸ ਵਿੱਚ ਫਾਈਲਾਂ ਨੂੰ ਨਾਂ ਨਾਲ ਲੱਭਦਾ ਹੈ"
 
+# source: AI 8fab9987
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Windows ਵਾਲਾ ਹੀ"
 
+# source: AI f6b4a333
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚੁਣਿਆ ਵਾਲਪੇਪਰ ਵੇਖਾਉਂਦਾ ਹੈ"
 
+# source: AI a9368b5c
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Plasma ਸ਼ੁਰੂ ਕਰੋ)"
 
+# source: AI 8a3a182a
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Windows ਟਾਸਕਬਾਰ ਨੂੰ ਬਹਾਲ ਕਰੋ)"
 
+# source: AI 44445b23
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "ਲਾਂਚਰ ਲਈ ਇੰਸਟਾਲ ਕੀਤੀਆਂ ਐਪਾਂ ਲੱਭੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ…"
 
+# source: AI 73d2b2c9
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

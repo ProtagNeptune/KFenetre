@@ -54,6 +54,7 @@ msgstr ""
 msgid "Power & Battery"
 msgstr ""
 
+# source: AI 951e7f40
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Идоракунии барқ"
@@ -135,10 +136,12 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+# source: KDE 0e2d184d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Компютер"
 
+# source: KDE d5110dfa
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Шабака"
@@ -151,6 +154,7 @@ msgstr ""
 msgid "Printer"
 msgstr ""
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
@@ -181,6 +185,7 @@ msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr ""
 
+# source: AI e6aee975
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
@@ -267,6 +272,7 @@ msgstr ""
 msgid "Enable Wi-Fi"
 msgstr ""
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
@@ -376,10 +382,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 71f2a67a
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Дастгоҳҳо"
 
+# source: KDE 01f07626
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Барномаҳо"
@@ -446,6 +454,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE b44c0560
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Кушодани ҷузвадони марбут"

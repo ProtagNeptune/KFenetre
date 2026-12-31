@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE 3a790e62
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "ဆ.သ.ရ-ကွန်ရက်"
@@ -376,6 +377,7 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 7ca13dc0
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "စက်များ"
@@ -446,6 +448,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE b19825e4
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "ဖိုင်ပါဝင်သောဖိုင်တွဲကို ဖွင့်မည်"

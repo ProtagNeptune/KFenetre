@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: AI a73fdd39
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "संजाळ"
@@ -259,6 +260,7 @@ msgstr ""
 msgid "Not connected"
 msgstr ""
 
+# source: KDE 2983a44c
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "नेटवर्क्स"
@@ -279,10 +281,12 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
+# source: KDE c2e206cf
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "तोडा"
 
+# source: KDE 24b8c517
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "जोडा"
@@ -376,10 +380,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 1f05ba9e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "साधने"
 
+# source: KDE dd399518
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "अनुप्रयोग"

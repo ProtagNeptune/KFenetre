@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE ac65c761
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "배터리 잔량 알 수 없음"
 
+# source: KDE 44591aba
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "완전히 충전됨"
 
+# source: KDE 40448661
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "배터리 %1%, 충전 중"
 
+# source: KDE 655b90e8
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "배터리 %1%, 충전하지 않음"
 
+# source: KDE e344360b
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "배터리 %1%"
 
+# source: KDE 6a88731e
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "완전히 충전되기까지 %1 남음"
 
+# source: KDE 10282214
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 남음"
 
+# source: KDE bba82bc0
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "전원과 배터리"
 
+# source: KDE 6735de15
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "전원 관리"
 
+# source: KDE 6dc00b50
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "배터리 없음"
 
+# source: KDE 91f2c3a7
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "자동 절전 모드 진입과 화면 잠금이 비활성화됨. 가운데 단추로 클릭하여 다시 활성화"
 
+# source: KDE 6371ae0d
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "가운데 단추로 클릭하여 자동 절전과 화면 잠금 비활성화"
 
+# source: AI f0a5cfa5
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "배터리 성능 상태: %1%"
 
+# source: AI 92f093c1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "에너지 절약 모드 켜짐"
 
+# source: AI 8cde54fa
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "전원 모드"
 
+# source: AI f54c9c35
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "전원 효율성"
 
+# source: KDE d61e7f77
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "균형 조정"
 
+# source: KDE 3bae56d5
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "성능"
 
+# source: AI e928be66
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "절전 모드 진입과 화면 잠금 차단"
 
+# source: KDE c09f6aed
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "전원 관리 설정(&C)…"
 
+# source: KDE fe8e6368
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "헤드셋"
 
+# source: AI 58517042
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "헤드폰"
 
+# source: KDE f867e364
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "오디오 장치"
 
+# source: KDE a6379332
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "키보드"
 
+# source: KDE 0755bb16
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "마우스"
 
+# source: KDE 52f6100d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "조이스틱"
 
+# source: KDE d0f5c8e9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "그래픽 태블릿"
 
+# source: KDE 2a675ee9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "휴대폰"
 
+# source: KDE cff8b016
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "컴퓨터"
 
+# source: KDE d09e977b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "네트워크"
 
+# source: KDE 6e2b5304
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "카메라"
 
+# source: KDE e2d19a0b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "프린터"
 
+# source: KDE 8a230f75
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "블루투스"
 
+# source: KDE 66d8a834
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "사용 가능한 어댑터 없음"
 
+# source: KDE 22da870f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "블루투스가 비활성화되어 있음, 활성화하려면 가운데 단추로 클릭"
 
+# source: KDE b8a327c8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "연결된 장치 없음"
 
+# source: KDE bdcba2a6
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "가운데 단추로 클릭하여 블루투스 비활성화"
 
+# source: KDE caa1ae79
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "블루투스 활성화"
 
+# source: KDE 212a055e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "장치 페어링…"
 
+# source: KDE 90704df7
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "연결됨"
 
+# source: KDE 6b9ecd75
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "사용 가능한 블루투스 어댑터 없음"
 
+# source: KDE e8cb9971
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "페어링된 장치 없음"
 
+# source: KDE b29e828c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "블루투스가 비활성화되어 있음"
 
+# source: KDE cb5ad2c5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "블루투스 설정(&B)…"
 
+# source: AI 4b60ba38
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "밝기"
 
+# source: KDE 79ac81f8
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "화면 밝기: %1%"
 
+# source: KDE 768cd0c4
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "스크롤하여 화면 밝기 조정"
 
+# source: AI c6dc5860
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "밝기를 조정할 수 있는 화면 없음"
 
+# source: KDE ffa7c163
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "내장 화면"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI c65861b8
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "외부 모니터는 모니터 자체 메뉴에서 DDC/CI를 켜야 합니다."
 
+# source: KDE dafc3ed4
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "야간 조명 설정…"
 
+# source: AI 238f4e66
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "디스플레이 설정(&C)…"
 
+# source: AI 9d6ae2f6
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "연결됨, 인터넷에 접근할 수 없음"
 
+# source: AI 1eaa373c
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "연결 중…"
 
+# source: KDE 7d1b9e7f
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi가 비활성화됨"
 
+# source: AI c75b9593
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "연결되지 않음"
 
+# source: KDE d09e977b
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "네트워크"
 
+# source: KDE c46bf92b
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Wi-Fi 활성화"
 
+# source: KDE 3a9b4ae0
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "이더넷"
 
+# source: AI 291d8d2e
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "이더넷, 연결됨"
 
+# source: AI f700b8ce
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "저장됨"
 
+# source: KDE 085132af
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "연결 해제"
 
+# source: KDE 32dd2947
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "연결"
 
+# source: AI c0612a8a
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "연결…"
 
+# source: KDE 42d53e9d
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "사용 가능한 연결 없음"
 
+# source: AI d1b49180
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows에서 Wi-Fi 네트워크 목록 표시를 허용하지 않음"
 
+# source: KDE f62cf14f
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Wi-Fi 네트워크 검색 중"
 
+# source: AI b97cbf64
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Windows 개인 정보 설정에서 데스크톱 앱의 위치 접근을 허용하십시오."
 
+# source: AI 4f2de845
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "위치 설정 열기"
 
+# source: KDE 311ce32c
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "네트워크 연결 설정(&C)…"
 
+# source: KDE f219700f
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "알림음"
 
+# source: KDE 325e9c35
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "음소거 해제"
 
+# source: KDE 9b5760f8
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "음소거"
 
+# source: KDE e87c5c35
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "%1 음량 조정"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE 3bde1de6
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "오디오 음량"
 
+# source: KDE 7e362178
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "오디오 음소거됨"
 
+# source: KDE bb122372
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "음량 %1%"
 
+# source: KDE 3def9ade
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "입력이나 출력 장치를 찾을 수 없음"
 
+# source: KDE 681afefa
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "가운데 단추로 클릭하여 음소거 해제"
 
+# source: KDE de7d0067
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "가운데 단추로 클릭하여 모든 오디오를 음소거"
 
+# source: KDE 92ef5b97
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "스크롤하여 음량 조정"
 
+# source: KDE e13f0cd9
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "장치"
 
+# source: KDE 1ccc7940
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "앱"
 
+# source: KDE 6627a03c
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "출력 장치"
 
+# source: KDE 5954a7c8
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "입력 장치"
 
+# source: KDE 8f0726db
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "오디오를 재생하거나 녹음하는 앱 없음"
 
+# source: AI dcf8d30b
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "볼륨 믹서 열기"
 
+# source: KDE 3eb4fefe
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "오디오 장치 설정(&C)…"
 
+# source: AI 6ccf4d25
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "숨김 모드(Windows 작업 표시줄 대체)"
 
+# source: AI f404b262
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "하이브리드 모드(Windows 작업 표시줄과 함께 사용)"
 
+# source: AI 8854237e
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "로그인할 때 KFenetre 시작"
 
+# source: AI 7dc00a05
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Plasma에 Windows 알림 표시"
 
+# source: AI 39e953a1
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre(옵션)"
 
+# source: AI 2cd6e953
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows에서도 알림을 직접 표시합니다. Windows 설정에서 끌 수 있습니다."
 
+# source: AI 3edb77b3
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "설정을 저장할 수 없습니다."
 
+# source: AI f005c892
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "모드는 Plasma를 다시 시작하면 바뀝니다. 지금 Plasma를 다시 시작하시겠습니까?"
 
+# source: KDE 8d43f468
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "포함하는 폴더 열기"
 
+# source: AI 2668bc81
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "열기"
 
+# source: AI 9084ea2a
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Windows 알림이 Plasma에 표시되지 않음"
 
+# source: AI 276f2c28
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows에서 알림 접근을 허용하지 않습니다. Windows 설정의 '개인 정보 및 보안' > '알림'에서 허용하십시오."
 
+# source: AI 955af560
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "모든 화면에 Windows에서 선택한 배경 그림을 표시하고, 배경 그림이 바뀌면 함께 바꿉니다."
 
+# source: AI 41ad3508
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows 설정 열기…"
 
+# source: AI 68ee35e4
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "파일을 휴지통으로 이동할 수만 있으며 복사할 수는 없습니다."
 
+# source: AI 820ff1a2
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows에서 %1을(를) 휴지통으로 이동할 수 없어서 그대로 두었습니다. 사용 중이거나, 보호되어 있거나, 휴지통에 넣기에 너무 클 수 있습니다."
 
+# source: AI 648a04b5
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "도구 모음 변경 사항을 적용하려면 열려 있는 KDE 앱을 다시 시작하십시오."
 
+# source: AI 0e04e4db
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "이 설정은 Windows에서 관리합니다."
 
+# source: AI fdc00693
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows 설정 열기"
 
+# source: AI bba82bc0
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "전원과 배터리"
 
+# source: AI 538bc155
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "배터리 잔량, 전원 모드, 절전"
 
+# source: AI 8a230f75
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "블루투스"
 
+# source: AI 6a635934
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "블루투스 스위치와 페어링된 장치"
 
+# source: AI 4b60ba38
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "밝기"
 
+# source: AI 52a1bfa7
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "내장 화면과 외부 화면의 밝기"
 
+# source: AI d09e977b
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "네트워크"
 
+# source: AI bbd6e107
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Wi-Fi와 이더넷 연결"
 
+# source: AI 3bde1de6
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "오디오 음량"
 
+# source: AI 161807f8
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "장치와 앱의 음량 조정"
 
+# source: AI e55c42c8
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "파일 검색"
 
+# source: AI d8183889
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Windows 검색 색인에서 이름으로 파일 찾기"
 
+# source: AI 993f07ed
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Windows와 동일"
 
+# source: AI 1552bff1
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Windows 설정에서 선택한 배경 그림 표시"
 
+# source: AI 90a35307
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre(Plasma 시작)"
 
+# source: AI 30e9ca24
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre(Windows 작업 표시줄 복원)"
 
+# source: AI 64b8ace0
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "실행기에 표시할 설치된 앱을 찾는 중…"
 
+# source: AI 9d882a37
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

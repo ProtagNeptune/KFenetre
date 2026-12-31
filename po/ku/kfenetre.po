@@ -380,6 +380,7 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
+# source: KDE 8b644809
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Sepan"

@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE f5b356fc
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Nível de bateria desconhecido"
 
+# source: KDE 6ebbeec5
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Completamente carregada"
 
+# source: KDE 8271788c
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Bateria em %1%, carregando"
 
+# source: KDE f9c72da6
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Bateria em %1%, não está carregando"
 
+# source: KDE 0f9e374b
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Bateria em %1%"
 
+# source: KDE 871c22d5
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 até carregar completamente"
 
+# source: KDE 27d373cf
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 restantes"
 
+# source: KDE 3e5ed923
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Fonte de energia e bateria"
 
+# source: KDE 951c3638
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Gerenciamento de energia"
 
+# source: KDE a26861a7
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Nenhuma bateria disponível"
 
+# source: KDE 308a2ee3
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "A suspensão automática e bloqueio de tela estão desabilitados; clique com o botão do meio para habilitar"
 
+# source: KDE 1743e93e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Clique com o botão do meio para desabilitar a suspensão e o bloqueio da tela"
 
+# source: AI 27d80449
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Saúde da bateria: %1%"
 
+# source: AI b6982088
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "A economia de energia está ativada"
 
+# source: AI 37855de6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Modo de energia"
 
+# source: AI 47ab1aa1
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Eficiência"
 
+# source: KDE 85c19159
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Balanceado"
 
+# source: KDE ce274629
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Desempenho"
 
+# source: AI 437b2d35
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Bloquear a suspensão e o bloqueio de tela"
 
+# source: KDE 7b54dc27
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Configurar o gerenciamento de energia…"
 
+# source: KDE 48ed0650
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Fone de ouvido com microfone"
 
+# source: AI 11d13ec6
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Fone de ouvido"
 
+# source: KDE 2d85d58a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Dispositivo de áudio"
 
+# source: KDE f023f7dd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Teclado"
 
+# source: KDE 55c15208
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Mouse"
 
+# source: KDE aca26343
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Joypad"
 
+# source: KDE a2518425
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Mesa digitalizadora"
 
+# source: KDE f2516d1f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Celular"
 
+# source: KDE 35cd6bf4
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Computador"
 
+# source: KDE 25c7658b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Rede"
 
+# source: KDE dafb61ac
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Câmera"
 
+# source: KDE d6112dd5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Impressora"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 36be786f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Nenhum adaptador disponível"
 
+# source: KDE 9b94f70d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "O Bluetooth está desativado; clique com o botão do meio para ativar"
 
+# source: KDE fa302b7d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Nenhum dispositivo conectado"
 
+# source: KDE 05b85817
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Clique com o botão do meio para desabilitar o Bluetooth"
 
+# source: KDE f3cb81a4
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Habilitar o Bluetooth"
 
+# source: KDE 55ac1f7f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Parear dispositivo…"
 
+# source: KDE 7444e37e
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Conectado"
 
+# source: KDE 22dcd504
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Nenhum adaptador Bluetooth disponível"
 
+# source: KDE 3a880c7e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Nenhum dispositivo pareado"
 
+# source: KDE d130f70f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "O Bluetooth está desativado"
 
+# source: KDE 5fd4f6a8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Configurar o &Bluetooth…"
 
+# source: AI ff070ada
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Brilho"
 
+# source: KDE 590538c0
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Brilho da tela em %1%"
 
+# source: KDE b0fdafc8
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Rolar para ajustar o brilho da tela"
 
+# source: AI 087bdb6e
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Nenhuma tela com brilho ajustável"
 
+# source: KDE 6cf334b3
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Tela embutida"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI dadd6717
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Os monitores externos precisam que o DDC/CI esteja ativado no menu do próprio monitor."
 
+# source: KDE 18ac5486
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Configurar luz noturna…"
 
+# source: AI 006e8a9a
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Configurar a tela…"
 
+# source: AI 79887546
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Conectado, sem acesso à Internet"
 
+# source: AI cc190ab9
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Conectando…"
 
+# source: KDE 6cf76daf
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "A rede sem fio está desativada"
 
+# source: AI 879b0124
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Desconectado"
 
+# source: KDE 443c22e0
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Redes"
 
+# source: KDE 67ff4d2f
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Habilitar Wi-Fi"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI 49cc9df2
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, conectado"
 
+# source: AI c5997e85
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Salva"
 
+# source: KDE 89130f77
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Desconectar"
 
+# source: KDE 3b0b0fdf
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Conectar"
 
+# source: AI 8354ab7a
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Conectar…"
 
+# source: KDE 163f9c25
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Nenhuma conexão disponível"
 
+# source: AI 0492ce6c
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "O Windows não permite listar as redes Wi-Fi"
 
+# source: KDE 93fbe8ab
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Procurando por redes sem fio"
 
+# source: AI aa1b07da
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Ative o acesso à localização para aplicativos da área de trabalho nas configurações de privacidade do Windows."
 
+# source: AI 441b69a2
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Abrir as configurações de localização"
 
+# source: KDE 8c71a0ee
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Configurar as conexões de rede…"
 
+# source: KDE 5496ee9b
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Sons de notificação"
 
+# source: KDE 0fef0d7b
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Ativar o som"
 
+# source: KDE 8953cc8c
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Silenciar"
 
+# source: KDE c6088972
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Ajustar volume de %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE 57c3520c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Volume do áudio"
 
+# source: KDE 093e6277
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Áudio silenciado"
 
+# source: KDE 561f19b5
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Volume em %1%"
 
+# source: KDE 3ab7ad5f
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Nenhum dispositivo de entrada ou saída encontrado"
 
+# source: KDE 06c6588c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Clique do meio para ativar som"
 
+# source: KDE 436b2b03
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Clique do meio para silenciar todo o áudio"
 
+# source: KDE 70691303
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Rolar para ajustar volume"
 
+# source: KDE a70a1e62
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Dispositivos"
 
+# source: KDE b77bcdac
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Aplicativos"
 
+# source: KDE 7646bef1
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Dispositivos de saída"
 
+# source: KDE 1675c202
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Dispositivos de entrada"
 
+# source: KDE aeb58881
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Nenhum aplicativo reproduzindo ou gravando áudio"
 
+# source: AI 02d74545
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Abrir o mixer de volume"
 
+# source: KDE e102a1fc
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Configurar dispositivos de áudio…"
 
+# source: AI 1e471d18
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Modo oculto (substitui a barra de tarefas do Windows)"
 
+# source: AI 5b2539f2
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Modo híbrido (ao lado da barra de tarefas do Windows)"
 
+# source: AI 3d3c29f3
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Iniciar o KFenetre quando eu entrar"
 
+# source: AI 92c04c82
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Mostrar as notificações do Windows no Plasma"
 
+# source: AI 4c9101ae
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Opções)"
 
+# source: AI 19e7570e
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "O Windows também as mostra. Você pode desativar isso nas configurações do Windows."
 
+# source: AI f413b10c
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Não foi possível salvar as configurações."
 
+# source: AI b554caf4
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "O modo muda quando o Plasma for iniciado novamente. Reiniciar o Plasma agora?"
 
+# source: KDE 64d3ec34
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Abrir pasta de gravação"
 
+# source: AI a01a5fce
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Abrir"
 
+# source: AI 001ca03c
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "As notificações do Windows não são mostradas no Plasma"
 
+# source: AI edd5747d
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "O Windows não dá acesso a elas. Permita o acesso nas configurações do Windows, em Privacidade e segurança > Notificações."
 
+# source: AI 36941551
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Todas as telas mostram o papel de parede escolhido no Windows e acompanham suas alterações."
 
+# source: AI 7704c9a3
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Abrir as configurações do Windows…"
 
+# source: AI 7ba4dac5
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Um arquivo só pode ser movido para a lixeira, não copiado para ela."
 
+# source: AI e98250b0
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "O Windows não conseguiu mover %1 para a Lixeira, por isso ele foi mantido. Ele pode estar em uso, protegido ou ser grande demais para a Lixeira."
 
+# source: AI b9ccb787
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Reinicie os aplicativos abertos do KDE para aplicar as alterações nas barras de ferramentas."
 
+# source: AI a3444401
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Estas configurações são gerenciadas pelo Windows."
 
+# source: AI f64d3c1d
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Abrir as configurações do Windows"
 
+# source: AI 96cef5e9
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Energia e bateria"
 
+# source: AI 46406638
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Carga da bateria, modo de energia e suspensão"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI c7445c4d
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Botão do Bluetooth e dispositivos pareados"
 
+# source: AI ff070ada
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Brilho"
 
+# source: AI cb9cd710
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Brilho das telas embutida e externas"
 
+# source: AI 443c22e0
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Redes"
 
+# source: AI 3c052023
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Conexões Wi-Fi e Ethernet"
 
+# source: AI 57c3520c
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Volume do áudio"
 
+# source: AI 0e44904b
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Ajuste o volume dos dispositivos e aplicativos"
 
+# source: AI 84816c59
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Pesquisa de arquivos"
 
+# source: AI 19c5cc73
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Encontra arquivos pelo nome no índice da Pesquisa do Windows"
 
+# source: AI 1251dfbe
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Igual ao Windows"
 
+# source: AI b40b2ffe
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Mostra o papel de parede escolhido nas configurações do Windows"
 
+# source: AI 3066e745
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Iniciar o Plasma)"
 
+# source: AI 27345fdd
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Restaurar a barra de tarefas do Windows)"
 
+# source: AI 5af7b0c7
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Procurando os aplicativos instalados para o lançador…"
 
+# source: AI a9ec20a5
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

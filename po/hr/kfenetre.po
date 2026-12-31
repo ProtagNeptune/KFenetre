@@ -54,6 +54,7 @@ msgstr ""
 msgid "Power & Battery"
 msgstr ""
 
+# source: KDE e77d2db6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Upravljanje potrošnjom energije"
@@ -139,6 +140,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE ade78ac0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Mreža"
@@ -376,10 +378,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 9ad42a00
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Uređaji"
 
+# source: KDE b91c7445
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Aplikacije"
@@ -446,6 +450,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE bfac2698
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Otvori mapu koja sadrži"

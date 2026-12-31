@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE c0bb9ae5
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Nežinomas akumuliatoriaus įkrovos lygis"
 
+# source: KDE d31cfd03
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Pilnai įkrautas"
 
+# source: KDE 6673a8f5
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Akumuliatorius ties %1%, įkraunamas"
 
+# source: KDE e357e3d3
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Akumuliatorius ties %1%, nekraunamas"
 
+# source: KDE 887c708a
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Akumuliatorius ties %1%"
 
+# source: KDE cb2de0f2
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 iki pilnai įkrauto"
 
+# source: KDE 537234d5
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "Liko %1"
 
+# source: KDE a6c2d91d
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Maitinimas ir akumuliatorius"
 
+# source: KDE 07366a21
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Maitinimo valdymas"
 
+# source: KDE 9dc40842
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Nėra jokių prieinamų akumuliatorių"
 
+# source: KDE 1ee312c6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Automatinis pristabdymas ir ekrano užrakinimas yra išjungti; spustelėkite viduriniuoju pelės mygtuku norėdami įjungti iš naujo"
 
+# source: KDE 697953d8
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Spustelėkite viduriniuoju pelės mygtuku norėdami išjungti automatinį pristabdymą ir ekrano užrakinimą"
 
+# source: AI 8c205bc7
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Akumuliatoriaus būklė: %1%"
 
+# source: AI af5c5ddf
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Įjungtas energijos taupymas"
 
+# source: AI bbabca2c
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Maitinimo režimas"
 
+# source: AI 2fa71b5e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Efektyvumas"
 
+# source: KDE 5ebc6351
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Subalansuotas"
 
+# source: KDE 4b2e13b2
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Našumas"
 
+# source: AI d4c494b3
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Neleisti pristabdymo ir ekrano užrakinimo"
 
+# source: KDE e40fb973
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Konfigūruoti maitinimo valdymą…"
 
+# source: KDE 40c41876
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Ausinės su mikrofonu"
 
+# source: AI 9e6f2dd5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Ausinės"
 
+# source: KDE 491956af
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Garso įrenginys"
 
+# source: KDE e5f1fd94
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Klaviatūra"
 
+# source: KDE 60a54c51
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Pelė"
 
+# source: KDE 4c901f5c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Žaidimų pultas"
 
+# source: KDE d6b9dd85
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Piešimo planšetė"
 
+# source: KDE 816ab44e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Telefonas"
 
+# source: KDE f4d219ac
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Kompiuteris"
 
+# source: KDE d080c549
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Tinklas"
 
+# source: KDE 32edeecd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Kamera"
 
+# source: KDE e24c6500
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Spausdintuvas"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE e80db571
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Nėra prieinamų adapterių"
 
+# source: KDE 94fceefc
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth yra išjungtas; spustelėkite viduriniuoju pelės mygtuku, norėdami įjungti"
 
+# source: KDE ffc3fd0c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Nėra prijungtų įrenginių"
 
+# source: KDE 8759d459
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Spustelėkite viduriniuoju pelės mygtuku, norėdami išjungti Bluetooth"
 
+# source: KDE b27f8d3d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Įjungti Bluetooth"
 
+# source: KDE 0dbc1160
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Suporuoti įrenginį…"
 
+# source: KDE f51275fe
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Prisijungta"
 
+# source: KDE 04c1ec66
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Nėra prieinamų Bluetooth adapterių"
 
+# source: KDE 973da1bf
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Nėra suporuotų įrenginių"
 
+# source: KDE 4a411834
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth yra išjungtas"
 
+# source: KDE cf044333
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Konfigūruoti &Bluetooth…"
 
+# source: AI e23a61ad
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Ryškumas"
 
+# source: KDE e2af8dd2
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Ekrano ryškumas ties %1%"
 
+# source: KDE e2494a6f
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Slinkite norėdami reguliuoti ryškumą"
 
+# source: AI 8385703d
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Nėra ekrano su reguliuojamu ryškumu"
 
+# source: KDE 4607c7ca
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Įtaisytas ekranas"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI f3483f13
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Išoriniuose monitoriuose DDC/CI reikia įjungti jų pačių meniu."
 
+# source: KDE af5b829b
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Konfigūruoti naktinę šviesą…"
 
+# source: AI 0ef51774
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Konfigūruoti ekraną…"
 
+# source: AI efb10f77
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Prisijungta, nėra interneto prieigos"
 
+# source: AI 44f6268b
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Jungiamasi…"
 
+# source: KDE 1a7f1349
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Belaidis ryšys (Wi-Fi) yra pasyvintas"
 
+# source: AI c87b2471
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Neprisijungta"
 
+# source: KDE e4d80ce3
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Tinklai"
 
+# source: KDE 1f979114
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Įjungti belaidį (Wi-Fi)"
 
+# source: KDE 1dd0d22b
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Eternetas"
 
+# source: AI 9fd2f65c
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Eternetas, prisijungta"
 
+# source: AI 84c42b25
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Įrašytas"
 
+# source: KDE a277988c
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Atsijungti"
 
+# source: KDE 61e00e03
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Prisijungti"
 
+# source: AI 6a1ba167
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Prisijungti…"
 
+# source: KDE be19b6da
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Nėra prieinamų ryšių"
 
+# source: AI 6824816e
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows neleidžia rodyti belaidžių (Wi-Fi) tinklų sąrašo"
 
+# source: KDE 9d56659e
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Ieškoma belaidžių (Wi-Fi) tinklų"
 
+# source: AI 046712af
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Windows privatumo parametruose įjunkite prieigą prie vietos darbalaukio programoms."
 
+# source: AI 1a734389
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Atverti vietos parametrus"
 
+# source: KDE b4b39c14
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Konfigūruoti tinklo ryšius…"
 
+# source: KDE 556140dc
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Pranešimų garsai"
 
+# source: KDE 26e14cc4
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Įjungti garsą"
 
+# source: KDE df3b28a7
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Nutildyti"
 
+# source: KDE c4e433f9
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Reguliuoti %1 garsumą"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE 8000b992
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Garsumas"
 
+# source: KDE c2ea9fbc
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Nutildyta"
 
+# source: KDE fbef0ec2
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "%1% garsumas"
 
+# source: KDE 46e9a6f7
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Nerasta jokių įvesties ar išvesties įrenginių"
 
+# source: KDE dad6aeb8
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Spustelėkite viduriniuoju pelės mygtuku, norėdami įjungti garsą"
 
+# source: KDE 63616774
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Spustelėkite viduriniuoju pelės mygtuku, norėdami nutildyti visą garsą"
 
+# source: KDE f722914e
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Slinkite norėdami reguliuoti garsumą"
 
+# source: KDE 2244d5b0
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Įrenginiai"
 
+# source: KDE a84cfeda
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Programos"
 
+# source: KDE 12512fba
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Išvesties įrenginiai"
 
+# source: KDE d37303ea
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Įvesties įrenginiai"
 
+# source: KDE 1af56380
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Šiuo metu jokios programos neatkuria ir neįrašinėja garso"
 
+# source: AI 4e2f8178
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Atverti garsumo maišytuvą"
 
+# source: KDE 73980cc8
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Konfigūruoti garso įrenginius…"
 
+# source: AI ff677606
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Paslėptoji veiksena (vietoj Windows užduočių juostos)"
 
+# source: AI 89e9d243
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Mišrioji veiksena (šalia Windows užduočių juostos)"
 
+# source: AI 93726100
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Paleisti KFenetre man prisijungus"
 
+# source: AI 7919f701
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Rodyti Windows pranešimus Plasma aplinkoje"
 
+# source: AI aa3d3602
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Parinktys)"
 
+# source: AI 44afb156
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows juos rodo ir pati. Tai galite išjungti Windows parametruose."
 
+# source: AI 78cbd7a0
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Nepavyko įrašyti nuostatų."
 
+# source: AI 638e5dc6
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Veiksena pasikeis iš naujo paleidus Plasma. Paleisti Plasma iš naujo dabar?"
 
+# source: corrected
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Atverti aplanką, kuriame yra failas"
 
+# source: AI 512ca884
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Atverti"
 
+# source: AI 58bfcdbd
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Windows pranešimai nerodomi Plasma aplinkoje"
 
+# source: AI d47e011e
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows nesuteikia prieigos prie jų. Leiskite ją Windows parametruose, skiltyje „Privatumas ir sauga“, „Pranešimai“."
 
+# source: AI 10a032c4
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Kiekviename ekrane rodomas sistemoje Windows pasirinktas darbalaukio fonas. Jį ten pakeitus, jis pasikeičia ir čia."
 
+# source: AI d2a2ff27
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Atverti Windows parametrus…"
 
+# source: AI ce8b31a7
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Failą į šiukšlinę galima tik perkelti, o ne kopijuoti."
 
+# source: AI 038a8795
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows nepavyko perkelti %1 į šiukšlinę, todėl failas paliktas. Gali būti, kad jis naudojamas, apsaugotas arba per didelis šiukšlinei."
 
+# source: AI 46f64475
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Norėdami pritaikyti įrankių juostų pakeitimus, iš naujo paleiskite atvertas KDE programas."
 
+# source: AI 2dc12c02
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Šiuos parametrus tvarko Windows."
 
+# source: AI 9bd0b7ee
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Atverti Windows parametrus"
 
+# source: AI a6c2d91d
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Maitinimas ir akumuliatorius"
 
+# source: AI ae572431
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Akumuliatoriaus įkrova, maitinimo režimas ir pristabdymas"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI d98398bb
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Bluetooth jungiklis ir suporuoti įrenginiai"
 
+# source: AI e23a61ad
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Ryškumas"
 
+# source: AI f47019a8
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Įtaisyto ir išorinių ekranų ryškumas"
 
+# source: AI e4d80ce3
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Tinklai"
 
+# source: AI fa3bd6ef
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Belaidžiai (Wi-Fi) ir eterneto ryšiai"
 
+# source: AI 8000b992
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Garsumas"
 
+# source: AI b368c78b
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Reguliuoti įrenginių ir programų garsumą"
 
+# source: AI b6cf592d
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Failų paieška"
 
+# source: AI ba51d406
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Randa failus pagal pavadinimą Windows paieškos indekse"
 
+# source: AI 8d1448c0
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Toks pat kaip sistemoje Windows"
 
+# source: AI ce6e8f96
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Rodo Windows parametruose pasirinktą darbalaukio foną"
 
+# source: AI eb1e8dde
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Paleisti Plasma)"
 
+# source: AI 6705dafb
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Atkurti Windows užduočių juostą)"
 
+# source: AI 524c22cf
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Ieškoma įdiegtų programų paleidyklei…"
 
+# source: AI ffcb9551
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

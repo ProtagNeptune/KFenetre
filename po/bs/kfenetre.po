@@ -19,6 +19,7 @@ msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr ""
 
+# source: KDE 4c66a8fe
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Potpuno napunjeno"
@@ -58,6 +59,7 @@ msgstr ""
 msgid "Power Management"
 msgstr ""
 
+# source: KDE 0f5e4600
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Nema dostupnh baterija"
@@ -139,6 +141,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE ade78ac0
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Mreža"
@@ -151,6 +154,7 @@ msgstr ""
 msgid "Printer"
 msgstr ""
 
+# source: KDE 482d716c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Blutut"
@@ -181,6 +185,7 @@ msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr ""
 
+# source: AI b546a980
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
@@ -224,6 +229,7 @@ msgstr ""
 msgid "Built-in Screen"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
@@ -255,10 +261,12 @@ msgstr ""
 msgid "Wi-Fi is deactivated"
 msgstr ""
 
+# source: AI 3a5bc3a0
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Nije povezano"
 
+# source: KDE 4f6e2ca5
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Mreže"
@@ -267,6 +275,7 @@ msgstr "Mreže"
 msgid "Enable Wi-Fi"
 msgstr ""
 
+# source: KDE 29b7633a
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Eternet"
@@ -279,10 +288,12 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
+# source: KDE f4855a2e
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Prekini vezu"
 
+# source: KDE a3ffb08f
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Spoji"
@@ -335,6 +346,7 @@ msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr ""
 
+# source: AI 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
@@ -376,10 +388,12 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 9ad42a00
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Uređaji"
 
+# source: KDE b91c7445
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Aplikacije"
@@ -446,6 +460,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 25534ab7
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Otvorite fasciklu koja sadrži"

@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: AI ae4c24f5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Тармоқ"
@@ -380,6 +381,7 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
+# source: KDE 5818438b
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Дастурлар"

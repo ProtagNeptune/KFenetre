@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\n"
 "X-KFenetre-Status: complete\n"
 
+# source: KDE 2ecd325a
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "רמת הסוללה לא ידועה"
 
+# source: KDE 16f5ed28
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "טעונה במלואה"
 
+# source: KDE b4fe8466
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "סוללה על %1%, נטענת"
 
+# source: KDE e9b23859
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "סוללה על %1%, לא נטענת"
 
+# source: KDE 18100aa7
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "הסוללה טעונה ב־%1%"
 
+# source: KDE 453fe212
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 עד לטעינה מלאה"
 
+# source: KDE c84e5604
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "נותרו %1"
 
+# source: KDE 1d303279
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "צריכת חשמל וסוללה"
 
+# source: KDE dac63f26
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "ניהול צריכת חשמל"
 
+# source: KDE b85c938b
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "סוללה לא זמינה"
 
+# source: KDE 0db46061
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "שינה ונעילת מסך אוטומטית מושבתות, לחיצת עכבר אמצעית תפעיל מחדש"
 
+# source: KDE e28acadb
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "לחיצת עכבר אמצעית תשבית שינה ונעילת מסך"
 
+# source: AI 0dc50dec
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "תקינות הסוללה: %1%"
 
+# source: AI fda4fdcf
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "חיסכון באנרגיה פעיל"
 
+# source: AI 4f26ec26
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "מצב צריכת חשמל"
 
+# source: AI a0d01d64
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "יעילות"
 
+# source: KDE a707fcb7
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "מאוזן"
 
+# source: KDE ee9c9849
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "ביצועים משופרים"
 
+# source: AI 6d6f4807
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "חסימת שינה ונעילת מסך"
 
+# source: KDE 414fe986
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "ניהול צריכת &חשמל…"
 
+# source: KDE 889e2f50
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "אוזניות עם מיקרופון"
 
+# source: AI cbd4d956
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "אוזניות"
 
+# source: KDE 0d874835
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "התקן שמע"
 
+# source: KDE 0e209a18
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "מקלדת"
 
+# source: KDE 8283b0d5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "עכבר"
 
+# source: KDE dd3b703a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "בקר משחקים"
 
+# source: KDE 87b59bb8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "לוח ציור"
 
+# source: KDE 4e443bc9
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "טלפון"
 
+# source: KDE 34fe592f
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "מחשב"
 
+# source: KDE dab10652
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "רשת"
 
+# source: KDE 65fe26cf
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "מצלמה"
 
+# source: KDE 0161d319
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "מדפסת"
 
+# source: KDE faced4c2
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "בלוטות׳"
 
+# source: KDE 13d5c0b8
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "אין מתאמים זמינים"
 
+# source: KDE 295b50fb
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "הבלוטות׳ מושבת, לחיצה אמצעית תפעיל אותו"
 
+# source: KDE 1abc3e2d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "אין התקנים מחוברים"
 
+# source: KDE 0b1c069e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "לחיצה אמצעית משביתה בלוטות׳"
 
+# source: KDE 0cb24911
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "הפעלת בלוטות׳"
 
+# source: KDE 731fa5ff
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "צימוד התקן…"
 
+# source: KDE 6f37f543
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "מחובר"
 
+# source: KDE 97b15670
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "אין מתאמי בלוטות׳ זמינים"
 
+# source: KDE 6d3b9434
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "אין התקנים מצומדים"
 
+# source: KDE af5d5851
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "בלוטות׳ מושבת"
 
+# source: KDE a3ed9c9b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "ה&גדרת בלוטות׳…"
 
+# source: AI 03d08cd1
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "בהירות"
 
+# source: KDE 71f805c0
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "בהירות המסך עומדת על %1%"
 
+# source: KDE 2e6c5245
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "גלילה תכוון את בהירות המסך"
 
+# source: AI 9ff4263a
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "אין מסך עם בהירות מתכווננת"
 
+# source: KDE afb11553
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "מסך מובנה"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI cbd952a0
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "במסכים חיצוניים צריך להפעיל את DDC/CI בתפריט של המסך עצמו."
 
+# source: KDE b37ae32a
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "הגדרת תאורת לילה…"
 
+# source: AI 7dd687ea
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "ה&גדרת תצוגה…"
 
+# source: AI f2dd0f58
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "מחובר, אין גישה לאינטרנט"
 
+# source: AI 4c5ab16b
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "מתבצע חיבור…"
 
+# source: KDE 9e8a9caf
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "הרשת האלחוטית מושבתת"
 
+# source: AI 09b3f3c4
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "לא מחובר"
 
+# source: KDE 31fdd414
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "רשתות"
 
+# source: KDE 983211ad
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "הפעלת רשת אלחוטית"
 
+# source: KDE c2b36ef3
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "רשת קווית"
 
+# source: AI 8b18dfbb
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "רשת קווית, מחוברת"
 
+# source: AI f1bdc906
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "שמורה"
 
+# source: KDE 2d3157b6
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "ניתוק"
 
+# source: KDE 69cf485d
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "חיבור"
 
+# source: AI 45de6bea
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "חיבור…"
 
+# source: KDE 5639a53e
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "אין חיבורים זמינים"
 
+# source: AI 9f5f8f54
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "מערכת Windows לא מאפשרת להציג את רשימת הרשתות האלחוטיות"
 
+# source: KDE f6091c5c
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "מתבצע חיפוש אחר רשתות אלחוטיות"
 
+# source: AI 792a7a85
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "יש להפעיל גישה למיקום ליישומי שולחן עבודה בהגדרות הפרטיות של Windows."
 
+# source: AI 358f8f4d
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "פתיחת הגדרות המיקום"
 
+# source: KDE 58389d3e
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "ה&גדרת חיבורי רשת…"
 
+# source: KDE f9e7edc5
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "צלילי התראה"
 
+# source: KDE 4e4022ce
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "ביטול השתקה"
 
+# source: KDE 498516b6
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "השתקה"
 
+# source: KDE 4f089691
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "כיוון עוצמת השמע עבור %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE fae48546
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "עוצמת שמע"
 
+# source: KDE 4ae7e6d7
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "השמע מושתק"
 
+# source: KDE d5b7eaec
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "עוצמת השמע ב־%1%"
 
+# source: KDE 5e32a64e
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "לא נמצאו התקני פלט או קלט"
 
+# source: corrected
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "לחיצה אמצעית מבטלת את ההשתקה"
 
+# source: KDE d035eaad
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "לחיצה אמצעית משתיקה את כל השמע"
 
+# source: KDE 56c11769
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "גלילה משנה את עוצמת השמע"
 
+# source: KDE e7741e35
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "התקנים"
 
+# source: KDE 3531e5a5
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "יישומים"
 
+# source: KDE 8d013b54
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "התקני פלט"
 
+# source: KDE 2ba9a384
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "התקני קלט"
 
+# source: KDE 6216703d
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "אין יישומים שמשמיעים או מקליטים שמע"
 
+# source: AI a9b18af0
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "פתיחת מערבל עוצמת הקול"
 
+# source: KDE 9565a0dc
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "ה&גדרת התקני שמע…"
 
+# source: AI 80a22d14
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "מצב מוסתר (במקום שורת המשימות של Windows)"
 
+# source: AI 9bcc45f7
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "מצב היברידי (לצד שורת המשימות של Windows)"
 
+# source: AI 7176c1be
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "הפעלת KFenetre בעת הכניסה למערכת"
 
+# source: AI ed765cbc
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "הצגת התראות של Windows ב־Plasma"
 
+# source: AI 8003061e
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (אפשרויות)"
 
+# source: AI b874284e
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "גם Windows מציגה אותן בעצמה. אפשר לכבות זאת בהגדרות של Windows."
 
+# source: AI fa0e90e5
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "לא ניתן לשמור את ההגדרות."
 
+# source: AI 8de37c90
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "המצב ישתנה כאשר Plasma תופעל שוב. להפעיל את Plasma מחדש כעת?"
 
+# source: KDE 7fff1d5d
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "פתיחת התיקייה המכילה"
 
+# source: AI 4f354f41
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "פתיחה"
 
+# source: AI e68285f9
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "ההתראות של Windows לא מוצגות ב־Plasma"
 
+# source: AI 28faab84
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "מערכת Windows לא נותנת גישה אליהן. אפשר להתיר זאת בהגדרות של Windows, תחת \"פרטיות ואבטחה\", \"הודעות\"."
 
+# source: AI 25b64f6f
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "בכל המסכים מוצגת תמונת הרקע שנבחרה ב־Windows, והיא מתחלפת כשהיא משתנה שם."
 
+# source: AI e76deb9c
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "פתיחת ההגדרות של Windows…"
 
+# source: AI 4d8b8681
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "אפשר רק להעביר קובץ לאשפה, לא להעתיק אותו אליה."
 
+# source: AI 02bd7bba
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "ל־Windows לא הייתה אפשרות להעביר את %1 לסל המיחזור, לכן הפריט נשמר במקומו. יכול להיות שהוא בשימוש, מוגן או גדול מדי לסל המיחזור."
 
+# source: AI 08b151a5
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "יש להפעיל מחדש את יישומי KDE הפתוחים כדי להחיל את השינויים בסרגלי הכלים."
 
+# source: AI 3d2d15f4
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "הגדרות אלה מנוהלות על ידי Windows."
 
+# source: AI 436aa612
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "פתיחת ההגדרות של Windows"
 
+# source: AI 1d303279
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "צריכת חשמל וסוללה"
 
+# source: AI d9eacc38
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "טעינת הסוללה, מצב צריכת חשמל ושינה"
 
+# source: AI faced4c2
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "בלוטות׳"
 
+# source: AI c1c9fa97
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "מתג בלוטות׳ והתקנים מצומדים"
 
+# source: AI 03d08cd1
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "בהירות"
 
+# source: AI 12e3343d
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "בהירות המסך המובנה והמסכים החיצוניים"
 
+# source: AI 31fdd414
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "רשתות"
 
+# source: AI 54dee4a5
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "חיבורי רשת אלחוטית ורשת קווית"
 
+# source: AI fae48546
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "עוצמת שמע"
 
+# source: AI 8433799d
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "כיוון עוצמת השמע של התקנים ויישומים"
 
+# source: AI 947ace28
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "חיפוש קבצים"
 
+# source: AI e51ce5fb
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "איתור קבצים לפי שם באינדקס החיפוש של Windows"
 
+# source: AI add570c0
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "כמו ב־Windows"
 
+# source: AI 8e6c032c
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "הצגת תמונת הרקע שנבחרה בהגדרות של Windows"
 
+# source: AI 1b14f209
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (הפעלת Plasma)"
 
+# source: AI 6ac4e711
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (שחזור שורת המשימות של Windows)"
 
+# source: AI a2fe5ae4
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "מתבצע איתור היישומים המותקנים עבור המשגר…"
 
+# source: AI a69876b7
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

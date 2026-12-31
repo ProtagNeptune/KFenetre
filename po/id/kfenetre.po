@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-KFenetre-Status: complete\n"
 
+# source: AI 7cc7f1fc
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Level baterai tidak diketahui"
 
+# source: KDE 54ff48eb
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Tercas Penuh"
 
+# source: KDE c09a7967
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Baterai %1%, Mengisi Daya"
 
+# source: KDE 76240054
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Baterai %1%, tidak Mengisi Daya"
 
+# source: KDE 466ff0da
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Baterai di %1%"
 
+# source: KDE 9063e365
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 sampai terisi penuh"
 
+# source: KDE 0f7fdbdf
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "Tersisa %1"
 
+# source: AI bbe39fe8
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Daya & Baterai"
 
+# source: KDE e9a6ac18
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Pengelolaan Daya"
 
+# source: KDE ed8d862b
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Tidak Ada Baterai Tersedia"
 
+# source: KDE dcea48c5
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Otomatis tidur dan penguncian layar dinonfungsikan; klik tengah untuk memfungsikan ulang"
 
+# source: KDE bba0290d
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Klik tengah untuk menonfungsikan otomatis tidur dan penguncian layar"
 
+# source: AI 32d7f3e7
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Kesehatan baterai: %1%"
 
+# source: AI 6611165d
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Penghemat energi aktif"
 
+# source: AI d34bd4d3
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Mode daya"
 
+# source: AI 897bde33
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Efisiensi"
 
+# source: KDE 2c5bf5b6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Seimbang"
 
+# source: KDE f091e345
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Performa"
 
+# source: AI 63049286
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Cegah tidur dan penguncian layar"
 
+# source: KDE 42da22ac
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Konfigurasi Pengelolaan Daya..."
 
+# source: AI 79c61880
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Headset"
 
+# source: AI 88a73682
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Headphone"
 
+# source: KDE 55d2b131
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Perangkat audio"
 
+# source: AI 2316810a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Keyboard"
 
+# source: AI 55c15208
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Mouse"
 
+# source: AI aca26343
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Joypad"
 
+# source: AI d276a960
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Tablet gambar"
 
+# source: KDE 46901fd5
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Telepon"
 
+# source: KDE 356f5880
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Komputer"
 
+# source: KDE 883df55b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Jaringan"
 
+# source: AI 32edeecd
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Kamera"
 
+# source: AI 024eac5b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Printer"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 56adf715
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Tidak ada adaptor yang tersedia"
 
+# source: KDE 5779300e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth telah dinonaktifkan; klik tengah untuk mengaktifkan"
 
+# source: KDE 1532cd46
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Tidak ada peranti terhubung"
 
+# source: KDE 7f5cc51b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Klik tengah untuk menonaktifkan Bluetooth"
 
+# source: AI 09063c6b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Aktifkan Bluetooth"
 
+# source: AI 71e7722a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Sandingkan Peranti…"
 
+# source: KDE 57277a38
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Terkoneksi"
 
+# source: KDE a5718d65
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Tidak Ada adaptor Bluetooth yang tersedia"
 
+# source: KDE 4b060f54
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Tidak ada peranti yang disandingkan"
 
+# source: KDE 6786f5de
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth telah dinonfungsikan"
 
+# source: AI 51c58821
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Konfigurasi &Bluetooth…"
 
+# source: AI 83d599f1
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Kecerahan"
 
+# source: AI 0d8d255a
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Kecerahan layar pada %1%"
 
+# source: AI 4f14006c
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Gulir untuk menyesuaikan kecerahan layar"
 
+# source: AI 24287dd2
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Tidak ada layar yang kecerahannya dapat disesuaikan"
 
+# source: AI e53e7be2
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Layar Bawaan"
 
+# source: AI 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 8b6d05b6
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "Pada monitor eksternal, DDC/CI harus dinyalakan melalui menu monitor itu sendiri."
 
+# source: AI 8f9db3b4
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Konfigurasi Cahaya Malam…"
 
+# source: AI 5005849a
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Konfigurasi Tampilan…"
 
+# source: AI 5aa68e4c
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Terkoneksi, tidak ada akses internet"
 
+# source: AI 96671607
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Menghubungkan…"
 
+# source: AI 528826d7
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi dinonaktifkan"
 
+# source: AI 2f2b0325
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Tidak terkonek"
 
+# source: KDE 883df55b
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Jaringan"
 
+# source: KDE 2e208fb8
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Aktifkan Wi-Fi"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI 986369e7
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, terkoneksi"
 
+# source: AI 88fd07d7
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Tersimpan"
 
+# source: KDE 9f05e589
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Putuskan"
 
+# source: KDE dea824a4
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Hubungkan"
 
+# source: AI 17507e51
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Hubungkan…"
 
+# source: KDE 8250e034
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Tidak ada koneksi yang tersedia"
 
+# source: AI 7468bb56
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows tidak mengizinkan penampilan daftar jaringan Wi-Fi"
 
+# source: AI ac8f72ce
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Mencari jaringan Wi-Fi"
 
+# source: AI 7c2a8b38
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Aktifkan akses lokasi untuk aplikasi desktop di pengaturan privasi Windows."
 
+# source: AI f1e793c5
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Buka Pengaturan Lokasi"
 
+# source: KDE 41bd2ab7
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Konfigurasikan Koneksi Jaringan..."
 
+# source: KDE 563741c1
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Suara Notifikasi"
 
+# source: KDE 8f2110dd
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Bunyikan"
 
+# source: KDE 7e3e505b
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Senyapkan"
 
+# source: KDE ad06ceb0
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Sesuaikan volume untuk %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE fe7e692c
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Volume Audio"
 
+# source: KDE 89d4325d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Audio Disenyapkan"
 
+# source: KDE d62ab937
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Volume pada %1%"
 
+# source: KDE 19278cae
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Tidak ada peranti input atau output yang ditemukan"
 
+# source: KDE 5a8bb1e1
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Klik tengah untuk membunyikan"
 
+# source: KDE a4c1fdb8
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Klik tengah untuk menyenyapkan semua audio"
 
+# source: KDE 23fe8488
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Gulir untuk menyetel volume"
 
+# source: KDE 8f9eb17b
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Peranti"
 
+# source: KDE 1bda9999
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Aplikasi"
 
+# source: AI 3050f58d
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Peranti Output"
 
+# source: AI c321e66c
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Peranti Input"
 
+# source: KDE 0855d208
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Tidak ada aplikasi yang memutar atau merekam audio"
 
+# source: AI be919259
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Buka Mixer Volume"
 
+# source: KDE b9f11142
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Konfigurasikan Peranti Audio..."
 
+# source: AI 32af1fb3
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Mode Tersembunyi (menggantikan taskbar Windows)"
 
+# source: AI 3c8413a7
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Mode Hibrida (di samping taskbar Windows)"
 
+# source: AI 719b463a
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Jalankan KFenetre saat saya masuk"
 
+# source: AI c6f63754
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Tampilkan notifikasi Windows di Plasma"
 
+# source: AI 562c918a
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Opsi)"
 
+# source: AI 4716555e
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows juga menampilkannya sendiri. Anda dapat mematikannya di pengaturan Windows."
 
+# source: AI aae6b551
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Pengaturan tidak dapat disimpan."
 
+# source: AI 6e2a9a21
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Mode berubah saat Plasma dijalankan lagi. Jalankan ulang Plasma sekarang?"
 
+# source: KDE 9f0a1fb6
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Buka Folder Konten"
 
+# source: AI 49297e54
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Buka"
 
+# source: AI 7863a767
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Notifikasi Windows tidak ditampilkan di Plasma"
 
+# source: AI c89a1ef2
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows tidak memberikan akses ke notifikasi. Izinkan di pengaturan Windows, pada Privasi & keamanan > Pemberitahuan."
 
+# source: AI 865c0c5f
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Setiap layar menampilkan wallpaper yang dipilih di Windows dan ikut berganti saat wallpaper itu berubah."
 
+# source: AI 097825f4
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Buka Pengaturan Windows…"
 
+# source: AI 293eb2bd
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "File hanya dapat dipindahkan ke tong sampah, tidak dapat disalin ke sana."
 
+# source: AI 639bd32a
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows tidak dapat memindahkan %1 ke Keranjang Sampah, jadi item tersebut dibiarkan di tempatnya. Item itu mungkin sedang digunakan, dilindungi, atau terlalu besar untuk Keranjang Sampah."
 
+# source: AI ebd97639
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Jalankan ulang aplikasi KDE yang terbuka untuk menerapkan perubahan bilah alat."
 
+# source: AI 5c8025eb
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Pengaturan ini dikelola oleh Windows."
 
+# source: AI 79ffba72
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Buka Pengaturan Windows"
 
+# source: AI d0e177fe
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Daya dan Baterai"
 
+# source: AI 37b77344
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Level baterai, mode daya, dan tidur"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI afbd3019
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Sakelar Bluetooth dan peranti yang disandingkan"
 
+# source: AI 83d599f1
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Kecerahan"
 
+# source: AI 52295269
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Kecerahan layar bawaan dan layar eksternal"
 
+# source: AI 883df55b
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Jaringan"
 
+# source: AI 553f883e
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Koneksi Wi-Fi dan Ethernet"
 
+# source: AI fe7e692c
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Volume Audio"
 
+# source: AI 9db9735c
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Sesuaikan volume peranti dan aplikasi"
 
+# source: AI 1f829c5e
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Pencarian File"
 
+# source: AI efddc771
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Mencari file berdasarkan nama dalam indeks Windows Search"
 
+# source: AI 1b58e2a6
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "Sama seperti Windows"
 
+# source: AI 32531c75
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Menampilkan wallpaper yang dipilih di pengaturan Windows"
 
+# source: AI db750492
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Jalankan Plasma)"
 
+# source: AI 10ec1fcb
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Pulihkan taskbar Windows)"
 
+# source: AI 7460d1f5
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Mencari aplikasi terinstal untuk peluncur…"
 
+# source: AI f8b019fb
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

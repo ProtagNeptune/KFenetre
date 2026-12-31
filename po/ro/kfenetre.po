@@ -15,573 +15,701 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
 "X-KFenetre-Status: complete\n"
 
+# source: AI fbdd1bd4
 #: src/applets-backends/battery/qml/main.qml
 msgctxt "@info:status"
 msgid "Battery level unknown"
 msgstr "Nivelul acumulatorului este necunoscut"
 
+# source: KDE e9668c6a
 #: src/applets-backends/battery/qml/main.qml
 msgid "Fully Charged"
 msgstr "Încărcat deplin"
 
+# source: KDE 003dc027
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, Charging"
 msgstr "Acumulator la %1%, se încarcă"
 
+# source: KDE d7ba3104
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%, not Charging"
 msgstr "Acumulator la %1%, nu se încarcă"
 
+# source: KDE 8faf3cb8
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery at %1%"
 msgstr "Acumulator la %1%"
 
+# source: KDE a57ece8a
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "time until fully charged - HH:MM"
 msgid "%1 until fully charged"
 msgstr "%1 până la încărcare deplină"
 
+# source: KDE bd1bd222
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgctxt "remaining time left of battery usage - HH:MM"
 msgid "%1 remaining"
 msgstr "%1 rămase"
 
+# source: KDE e147ebf0
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power & Battery"
 msgstr "Alimentare și acumulator"
 
+# source: KDE 2e1015f6
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power Management"
 msgstr "Gestiunea alimentării"
 
+# source: KDE 5225b2ca
 #: src/applets-backends/battery/qml/main.qml
 msgid "No Batteries Available"
 msgstr "Niciun acumulator disponibil"
 
+# source: KDE 1ef435ef
 #: src/applets-backends/battery/qml/main.qml
 msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
 msgstr "Adormirea și blocarea ecranului automate sunt dezactivate; clic mijlociu pentru reactivare"
 
+# source: KDE 521b519e
 #: src/applets-backends/battery/qml/main.qml
 msgid "Middle-click to disable automatic sleep and screen locking"
 msgstr "Faceți clic mijlociu pentru a dezactiva adormirea și blocarea ecranului automate"
 
+# source: AI 55cfd364
 #: src/applets-backends/battery/qml/main.qml
 #, kde-format
 msgid "Battery health: %1%"
 msgstr "Sănătatea acumulatorului: %1%"
 
+# source: AI 8097650f
 #: src/applets-backends/battery/qml/main.qml
 msgid "Energy saver is on"
 msgstr "Economizorul de energie este activat"
 
+# source: AI 5a7d6f18
 #: src/applets-backends/battery/qml/main.qml
 msgid "Power mode"
 msgstr "Mod de alimentare"
 
+# source: AI f1c3c0cf
 #: src/applets-backends/battery/qml/main.qml
 msgid "Efficiency"
 msgstr "Eficiență"
 
+# source: KDE 61fa4b73
 #: src/applets-backends/battery/qml/main.qml
 msgid "Balanced"
 msgstr "Echilibrat"
 
+# source: KDE 6ce57f1d
 #: src/applets-backends/battery/qml/main.qml
 msgid "Performance"
 msgstr "Performanță"
 
+# source: AI 728ab4fe
 #: src/applets-backends/battery/qml/main.qml
 msgid "Block sleep and screen locking"
 msgstr "Blochează adormirea și blocarea ecranului"
 
+# source: KDE 1ab73898
 #: src/applets-backends/battery/qml/main.qml
 msgid "&Configure Power Management…"
 msgstr "&Configurează gestiunea alimentării…"
 
+# source: KDE 213a6d9b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headset"
 msgstr "Set cu cască"
 
+# source: AI 6f6e5cc7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Headphones"
 msgstr "Căști"
 
+# source: KDE e47bc03d
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Audio device"
 msgstr "Dispozitiv audio"
 
+# source: KDE e061cf91
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Tastatură"
 
+# source: KDE 51c62d69
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
 msgstr "Maus"
 
+# source: KDE aca26343
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Joypad"
 msgstr "Joypad"
 
+# source: KDE 9ff80b2c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Drawing tablet"
 msgstr "Planșetă grafică"
 
+# source: KDE fa6906d7
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Phone"
 msgstr "Telefon"
 
+# source: KDE 668b8045
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Computer"
 msgstr "Calculator"
 
+# source: KDE e5e4dd39
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "Rețea"
 
+# source: KDE 4bfbe171
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Camera"
 msgstr "Cameră"
 
+# source: KDE 44737881
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Printer"
 msgstr "Imprimantă"
 
+# source: KDE 8bb29098
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: KDE 93b27e06
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No adapters available"
 msgstr "Niciun adaptor disponibil"
 
+# source: KDE 9f966ba1
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled; middle-click to enable"
 msgstr "Bluetooth este dezactivat; clic mijlociu pentru activare"
 
+# source: KDE e4e588fa
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No connected devices"
 msgstr "Niciun dispozitiv conectat"
 
+# source: KDE b1121680
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Middle-click to disable Bluetooth"
 msgstr "Faceți clic mijlociu pentru a dezactiva Bluetooth"
 
+# source: KDE 80dd0f79
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@option:check"
 msgid "Enable Bluetooth"
 msgstr "Activează Bluetooth"
 
+# source: KDE 24d35321
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:button"
 msgid "Pair Device…"
 msgstr "Asociază dispozitiv…"
 
+# source: KDE b0290086
 #: src/applets-backends/bluetooth/qml/main.qml
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected"
 msgstr "Conectat"
 
+# source: KDE a2cfe709
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No Bluetooth adapters available"
 msgstr "Niciun adaptor Bluetooth disponibil"
 
+# source: KDE 01dad780
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "No devices paired"
 msgstr "Niciun dispozitiv asociat"
 
+# source: KDE ab995eb6
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Bluetooth is disabled"
 msgstr "Bluetooth este dezactivat"
 
+# source: KDE ff267875
 #: src/applets-backends/bluetooth/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure &Bluetooth…"
 msgstr "Configurează &Bluetooth…"
 
+# source: AI 628880c8
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Brightness"
 msgstr "Luminozitate"
 
+# source: KDE c0cb6503
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgid "Screen brightness at %1%"
 msgstr "Luminozitate ecran la %1%"
 
+# source: KDE 806d47ac
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Scroll to adjust screen brightness"
 msgstr "Derulați pentru a ajusta luminozitatea ecranului"
 
+# source: AI c3205d31
 #: src/applets-backends/brightness/qml/main.qml
 msgid "No screen with adjustable brightness"
 msgstr "Niciun ecran cu luminozitate ajustabilă"
 
+# source: AI 9db81a13
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Ecran încorporat"
 
+# source: KDE 5c432942
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
 msgctxt "Placeholder is brightness percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: AI 92d44395
 #: src/applets-backends/brightness/qml/main.qml
 msgid "External monitors need DDC/CI turned on in their own menu."
 msgstr "La monitoarele externe, DDC/CI trebuie activat din meniul propriu al acestora."
 
+# source: KDE 6ffe0928
 #: src/applets-backends/brightness/qml/main.qml
 msgctxt "@action:inmenu"
 msgid "Configure Night Light…"
 msgstr "Configurează lumina nocturnă…"
 
+# source: AI 9f58286c
 #: src/applets-backends/brightness/qml/main.qml
 msgid "&Configure Display…"
 msgstr "&Configurează afișajul…"
 
+# source: AI 0b880d99
 #: src/applets-backends/network/qml/main.qml
 msgid "Connected, no internet access"
 msgstr "Conectată, fără acces la internet"
 
+# source: AI 8bd70a85
 #: src/applets-backends/network/qml/main.qml
 msgid "Connecting…"
 msgstr "Se conectează…"
 
+# source: AI 37b10941
 #: src/applets-backends/network/qml/main.qml
 msgid "Wi-Fi is deactivated"
 msgstr "Wi-Fi este dezactivat"
 
+# source: AI 5e1aed92
 #: src/applets-backends/network/qml/main.qml
 msgid "Not connected"
 msgstr "Neconectată"
 
+# source: KDE a5125e81
 #: src/applets-backends/network/qml/main.qml
 msgid "Networks"
 msgstr "Rețele"
 
+# source: KDE 6020b413
 #: src/applets-backends/network/qml/main.qml
 msgid "Enable Wi-Fi"
 msgstr "Activează Wi-Fi"
 
+# source: KDE 681e1209
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet"
 msgstr "Ethernet"
 
+# source: AI dc1a5228
 #: src/applets-backends/network/qml/main.qml
 msgid "Ethernet, connected"
 msgstr "Ethernet, conectată"
 
+# source: AI 210113f4
 #: src/applets-backends/network/qml/main.qml
 msgid "Saved"
 msgstr "Salvată"
 
+# source: KDE 146eda2f
 #: src/applets-backends/network/qml/main.qml
 msgid "Disconnect"
 msgstr "Deconectează"
 
+# source: KDE 7a6ca7c6
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect"
 msgstr "Conectează"
 
+# source: AI 603fb5c4
 #: src/applets-backends/network/qml/main.qml
 msgid "Connect…"
 msgstr "Conectează…"
 
+# source: KDE c9eb81c4
 #: src/applets-backends/network/qml/main.qml
 msgid "No available connections"
 msgstr "Nicio conexiune disponibilă"
 
+# source: AI 864015e2
 #: src/applets-backends/network/qml/main.qml
 msgid "Windows does not allow listing Wi-Fi networks"
 msgstr "Windows nu permite afișarea listei de rețele Wi-Fi"
 
+# source: AI 99d4f553
 #: src/applets-backends/network/qml/main.qml
 msgid "Looking for Wi-Fi networks"
 msgstr "Se caută rețele Wi-Fi"
 
+# source: AI 5438bd22
 #: src/applets-backends/network/qml/main.qml
 msgid "Turn on location access for desktop apps in the Windows privacy settings."
 msgstr "Activați accesul la locație pentru aplicațiile desktop în setările de confidențialitate din Windows."
 
+# source: AI 0bb889ff
 #: src/applets-backends/network/qml/main.qml
 msgid "Open Location Settings"
 msgstr "Deschide setările de locație"
 
+# source: KDE 85dfe5bb
 #: src/applets-backends/network/qml/main.qml
 msgid "&Configure Network Connections…"
 msgstr "&Configurare conexiuni de rețea…"
 
+# source: KDE 89b04bd5
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgid "Notification Sounds"
 msgstr "Sunete de notificare"
 
+# source: KDE d693cff8
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Unmute"
 msgstr "Sonorizează"
 
+# source: KDE 0ba98e5a
 #: src/applets-backends/volume/qml/AudioItem.qml
 msgctxt "@action:button"
 msgid "Mute"
 msgstr "Muțește"
 
+# source: KDE e68cd52f
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "Accessibility data on volume slider"
 msgid "Adjust volume for %1"
 msgstr "Ajustează volumul pentru %1"
 
+# source: KDE 5c432942
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
 msgstr "%1%"
 
+# source: KDE 32e48995
 #: src/applets-backends/volume/qml/AudioItem.qml
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
 msgstr "100%"
 
+# source: KDE d7c6dfa2
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Volume"
 msgstr "Volum audio"
 
+# source: KDE 0e6b15dc
 #: src/applets-backends/volume/qml/main.qml
 msgid "Audio Muted"
 msgstr "Audio muțit"
 
+# source: KDE 9a7a0bf4
 #: src/applets-backends/volume/qml/main.qml
 #, kde-format
 msgid "Volume at %1%"
 msgstr "Volum la %1%"
 
+# source: KDE aaee1cb2
 #: src/applets-backends/volume/qml/main.qml
 msgid "No output or input devices found"
 msgstr "Nu a fost găsit niciun dispozitiv de ieșire sau intrare"
 
+# source: KDE b68aaada
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to unmute"
 msgstr "Clic mijlociu pentru sonorizare"
 
+# source: KDE 349dab6d
 #: src/applets-backends/volume/qml/main.qml
 msgid "Middle-click to mute all audio"
 msgstr "Clic mijlociu pentru muțirea tuturor sunetelor"
 
+# source: KDE a7e806f8
 #: src/applets-backends/volume/qml/main.qml
 msgid "Scroll to adjust volume"
 msgstr "Derulează pentru ajustarea volumului"
 
+# source: KDE 8d8b0cfe
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "Dispozitive"
 
+# source: KDE 6c786ba8
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "Aplicații"
 
+# source: KDE ea27f430
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Output Devices"
 msgstr "Dispozitive de ieșire"
 
+# source: KDE e85d93f2
 #: src/applets-backends/volume/qml/main.qml
 msgctxt "@title:group listview section header"
 msgid "Input Devices"
 msgstr "Dispozitive de intrare"
 
+# source: KDE 99538ec6
 #: src/applets-backends/volume/qml/main.qml
 msgid "No applications playing or recording audio"
 msgstr "Nicio aplicație nu redă sau înregistrează sunet"
 
+# source: AI 591cafc4
 #: src/applets-backends/volume/qml/main.qml
 msgid "Open Volume Mixer"
 msgstr "Deschide mixerul de volum"
 
+# source: KDE 762776be
 #: src/applets-backends/volume/qml/main.qml
 msgid "&Configure Audio Devices…"
 msgstr "&Configurează dispozitive audio…"
 
+# source: AI 24234f6c
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
 msgstr "Mod ascuns (înlocuiește bara de activități Windows)"
 
+# source: AI be8869a3
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hybrid Mode (next to the Windows taskbar)"
 msgstr "Mod hibrid (lângă bara de activități Windows)"
 
+# source: AI e0ed8bc5
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
 msgstr "Pornește KFenetre când mă conectez"
 
+# source: AI 639a8d22
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
 msgstr "Arată notificările Windows în Plasma"
 
+# source: AI 55e44cbc
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
 msgstr "KFenetre (Opțiuni)"
 
+# source: AI aa0b5ea6
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
 msgstr "Windows le arată și el. Puteți dezactiva acest lucru în setările Windows."
 
+# source: AI 3866c0b9
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
 msgstr "Configurările nu au putut fi salvate."
 
+# source: AI b33aa7e7
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr "Modul se schimbă când Plasma pornește din nou. Reporniți Plasma acum?"
 
+# source: KDE 4b3a38ce
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "Deschide dosarul conținător"
 
+# source: AI f85d1cc4
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Open"
 msgstr "Deschide"
 
+# source: AI 77002ab8
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows notifications are not shown in Plasma"
 msgstr "Notificările Windows nu sunt afișate în Plasma"
 
+# source: AI 55fbb4ee
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
 msgid "Windows does not give access to them. Allow it in the Windows settings, under Privacy & security, Notifications."
 msgstr "Windows nu oferă acces la ele. Permiteți accesul în setările Windows, la Confidențialitate și securitate > Notificări."
 
+# source: AI 443845c3
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Every screen shows the wallpaper chosen in Windows, and follows it when it changes."
 msgstr "Toate ecranele afișează tapetul ales în Windows și se actualizează când acesta se schimbă."
 
+# source: AI 3b2f9350
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Deschide setările Windows…"
 
+# source: AI 9eb9d1ce
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"
 msgid "A file can only be moved to the trash, not copied to it."
 msgstr "Un fișier poate fi doar mutat la gunoi, nu și copiat acolo."
 
+# source: AI c59102f3
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 #, kde-format
 msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows nu a putut muta %1 în Coșul de reciclare, așa că a fost păstrat. Este posibil să fie în uz, protejat sau prea mare pentru Coșul de reciclare."
 
+# source: AI 6d7f309c
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Restart open KDE applications to apply toolbar changes."
 msgstr "Reporniți aplicațiile KDE deschise pentru a aplica modificările barelor de unelte."
 
+# source: AI c501e33b
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "These settings are managed by Windows."
 msgstr "Aceste setări sunt gestionate de Windows."
 
+# source: AI 1692f6b3
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Deschide setările Windows"
 
+# source: AI e147ebf0
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
 msgstr "Alimentare și acumulator"
 
+# source: AI 838c24f9
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Description"
 msgid "Battery charge, power mode and sleep"
 msgstr "Încărcarea acumulatorului, modul de alimentare și adormirea"
 
+# source: AI 8bb29098
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Name"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+# source: AI 59755006
 #: src/applets-backends/bluetooth/metadata.json
 msgctxt "meta:Description"
 msgid "Bluetooth switch and paired devices"
 msgstr "Comutator Bluetooth și dispozitive asociate"
 
+# source: AI 628880c8
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Name"
 msgid "Brightness"
 msgstr "Luminozitate"
 
+# source: AI efdf84a3
 #: src/applets-backends/brightness/metadata.json
 msgctxt "meta:Description"
 msgid "Brightness of the built-in and external screens"
 msgstr "Luminozitatea ecranului încorporat și a celor externe"
 
+# source: AI a5125e81
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Name"
 msgid "Networks"
 msgstr "Rețele"
 
+# source: AI 9d7055fd
 #: src/applets-backends/network/metadata.json
 msgctxt "meta:Description"
 msgid "Wi-Fi and Ethernet connections"
 msgstr "Conexiuni Wi-Fi și Ethernet"
 
+# source: AI d7c6dfa2
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Name"
 msgid "Audio Volume"
 msgstr "Volum audio"
 
+# source: AI 604b284f
 #: src/applets-backends/volume/metadata.json
 msgctxt "meta:Description"
 msgid "Adjust the volume of devices and applications"
 msgstr "Ajustează volumul dispozitivelor și aplicațiilor"
 
+# source: AI c7cb3085
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Name"
 msgid "File Search"
 msgstr "Căutare de fișiere"
 
+# source: AI 659e5955
 #: src/runners/windowssearch/plasma-runner-windowssearch.json
 msgctxt "meta:Description"
 msgid "Finds files by name in the index of Windows Search"
 msgstr "Găsește fișiere după nume în indexul căutării Windows"
 
+# source: AI dd0d3e8b
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Name"
 msgid "Same as Windows"
 msgstr "La fel ca în Windows"
 
+# source: AI ad2bd811
 #: src/wallpaper/package/metadata.json
 msgctxt "meta:Description"
 msgid "Shows the wallpaper chosen in the Windows settings"
 msgstr "Afișează tapetul ales în setările Windows"
 
+# source: AI 1ca6d747
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
 msgstr "KFenetre (Pornește Plasma)"
 
+# source: AI 0e287c77
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Restore Taskbar)"
 msgstr "KFenetre (Restabilește bara de activități Windows)"
 
+# source: AI 36a87afb
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Finding the installed apps for the launcher…"
 msgstr "Se caută aplicațiile instalate pentru lansator…"
 
+# source: AI 2238d9f3
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Stopping KFenetre…"

@@ -139,6 +139,7 @@ msgstr ""
 msgid "Computer"
 msgstr ""
 
+# source: KDE 66b1c82b
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Network"
 msgstr "አውታረ መረብ"
@@ -376,6 +377,7 @@ msgstr ""
 msgid "Scroll to adjust volume"
 msgstr ""
 
+# source: AI 90801545
 #: src/applets-backends/volume/qml/main.qml
 msgid "Devices"
 msgstr "መሳሪያዎች"
@@ -446,6 +448,7 @@ msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
 msgstr ""
 
+# source: KDE 918d26ed
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
 msgstr "የያዘ አቃፊ ይክፈቱ"

@@ -380,6 +380,7 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
+# source: KDE bc8e03ae
 #: src/applets-backends/volume/qml/main.qml
 msgid "Applications"
 msgstr "යෙදුම්"
