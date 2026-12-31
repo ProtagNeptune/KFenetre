@@ -22,7 +22,7 @@ State as of 31 December 2026.
 - The pages for fonts and the widget style (patch 0053) are not tested. They work for Dolphin and System Settings after a restart of the program. The notifications page has no sounds.
 - The pages for night light, pointers, system sounds, autostart, users and default applications (patches 0059 to 0061) change the settings of Windows itself. Only the Users page is tested. Each has a button for the Windows page, because some things can only be changed there:
   - Night light: only on Windows versions where it is known to work, 26H2 included. Elsewhere the page shows the state. It must have been turned on once in Windows Settings.
-  - Pointers: the color. The size is on the page (patch 0095, not tested). It uses a Windows function that Microsoft does not document, so an update of Windows can break it. Sounds: the sound of a single event.
+  - Pointers: the color. The size is on the page (patch 0095). It uses a Windows function that Microsoft does not document, so an update of Windows can break it. Sounds: the sound of a single event.
   - Autostart: entries for all users and of Store apps are only shown.
   - Users: the picture, removing an account, and the name and password of a Microsoft account, which are kept online. New local accounts, administrator or standard, and the name and password of local accounts are on the page (patch 0096). Listing, creating and renaming a local account and making it an administrator work on the page. Changing a password is only tested by the CI.
   - Default applications: Windows lets only its own page change them. "Change" opens it at the right program.
@@ -68,7 +68,7 @@ State as of 31 December 2026.
 - Folders opened from the desktop open in Explorer.
 
 **Keyboard shortcuts**
-- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not tested). Typing on the desktop opens KRunner. Alt+F2 does too, but this is not tested. It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner. Typing on the desktop opens KRunner. Alt+F2 does too, but this is not tested. It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
 

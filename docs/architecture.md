@@ -38,7 +38,8 @@
 | patch 0026 | Clipboard history without Wayland. Works in the virtual machine |
 | patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
 | patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Work in the virtual machine |
-| patches 0062, 0099 and 0104 | The same theme in Windows and Plasma, see below. Both directions work in the virtual machine. 0104 marks the matching theme in Quick Settings, not tested yet |
+| patches 0062, 0099 and 0104 | The same theme in Windows and Plasma, see below. Both directions work in the virtual machine. 0104 marks the matching theme in Quick Settings, which works there too |
+| patch 0105 | `plasmashell` loads the icon engine of KDE, which gives the Breeze icons the color of the text, and uses KDE's style for plain QML controls. The platform theme does both on Linux. Not tested |
 | patch 0086 | The edge of the first panel: opposite the Windows taskbar in Hybrid Mode, in its place in Hidden Mode. Both work in the virtual machine |
 | patch 0083 | At the start, the desktop of Explorer stays visible until the one of Plasma is loaded. Works in the virtual machine |
 | patch 0082 | Without a window in front, and with Windows+D, the desktop of Plasma gets the keyboard, not the hidden desktop of Explorer. A click on the desktop also gives it the keyboard. Not tested |
