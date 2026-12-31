@@ -21,15 +21,14 @@ set "QT_FORCE_STDERR_LOGGING=1"
 set "QT_ASSUME_STDERR_HAS_CONSOLE=1"
 set "QT_LOGGING_TO_CONSOLE=1"
 set "QT_LOGGING_RULES=*.debug=false;kde.plasmashell.debug=true;kf.plasma.quick.debug=true%KFENETRE_EXTRA_LOG%"
-rem Process checks must stay in the interactive session of this launcher.
-for /f %%I in ('powershell -NoProfile -NonInteractive -Command "(Get-Process -Id $PID).SessionId"') do set "KF_SESSION_ID=%%I"
-if not defined KF_SESSION_ID exit /b 1
+rem A helper ends at once when one already runs in this session, so no check is needed here: starting PowerShell or
+rem tasklist takes many seconds right after sign-in.
 rem Windows media sessions as MPRIS players (media widget)
-if exist "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe" (tasklist /fi "session eq %KF_SESSION_ID%" /fi "imagename eq kfenetre-mprisbridge.exe" | find /i "kfenetre-mprisbridge.exe" >nul || start "" /b "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe")
+if exist "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe"
 rem sensors of the system monitor widgets (it measures only while a widget asks)
-if exist "%CRAFTROOT%\bin\kfenetre-sysstats.exe" (tasklist /fi "session eq %KF_SESSION_ID%" /fi "imagename eq kfenetre-sysstats.exe" | find /i "kfenetre-sysstats.exe" >nul || start "" /b "%CRAFTROOT%\bin\kfenetre-sysstats.exe")
+if exist "%CRAFTROOT%\bin\kfenetre-sysstats.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-sysstats.exe"
 rem notifications of Windows programs in Plasma: ends at once unless "kfenetre-ctl notifications on" was used
-if exist "%CRAFTROOT%\bin\kfenetre-toastmirror.exe" (tasklist /fi "session eq %KF_SESSION_ID%" /fi "imagename eq kfenetre-toastmirror.exe" | find /i "kfenetre-toastmirror.exe" >nul || start "" /b "%CRAFTROOT%\bin\kfenetre-toastmirror.exe")
+if exist "%CRAFTROOT%\bin\kfenetre-toastmirror.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-toastmirror.exe"
 rem keeps the launcher up to date when a program is installed or removed; a second one ends at once
 if exist "%CRAFTROOT%\bin\kfenetre-appsync.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-appsync.exe" --watch >nul 2>&1
 rem Unique log per run: child apps (Dolphin...) inherit the handle and would block a fixed file next time.
