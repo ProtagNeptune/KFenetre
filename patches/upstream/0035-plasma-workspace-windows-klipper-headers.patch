@@ -1,0 +1,80 @@
+plasma-workspace: klipper, explicit standard headers and IGNORE
+
+A precaution on top of 0026. It fixes no known error and changes no behaviour.
+
+- updateclipboardjob.h, updateclipboardjob.cpp, historymodel.cpp and
+  systemclipboard.cpp use std::list, std::array and std::accumulate without
+  including <list>, <array> and <numeric>. GCC gets them through other
+  headers; it was not confirmed that MSVC does.
+- urlgrabber.h: winbase.h defines IGNORE as a macro, which would break
+  ClipCommand::IGNORE in a file that includes windows.h first.
+
+Not compiled.
+
+diff --git a/klipper/historymodel.cpp b/klipper/historymodel.cpp
+index 1e4d62a..ef0a016 100644
+--- a/klipper/historymodel.cpp
++++ b/klipper/historymodel.cpp
+@@ -9,6 +9,7 @@
+ 
+ #include <algorithm>
+ #include <chrono>
++#include <numeric>
+ #include <zlib.h>
+ 
+ #include <QBuffer>
+diff --git a/klipper/systemclipboard.cpp b/klipper/systemclipboard.cpp
+index fb1eb2a..8987a86 100644
+--- a/klipper/systemclipboard.cpp
++++ b/klipper/systemclipboard.cpp
+@@ -10,6 +10,7 @@
+ #include "systemclipboard.h"
+ 
+ #include <chrono>
++#include <list>
+ 
+ #include <QApplication>
+ #include <QBuffer>
+diff --git a/klipper/updateclipboardjob.cpp b/klipper/updateclipboardjob.cpp
+index 32fe7c1..a485d63 100644
+--- a/klipper/updateclipboardjob.cpp
++++ b/klipper/updateclipboardjob.cpp
+@@ -19,6 +19,9 @@
+ #include <KIO/MkdirJob>
+ #include <KIO/StoredTransferJob>
+ #include <algorithm>
++#include <array>
++#include <list>
++#include <numeric>
+ 
+ #include "historymemorystore.h"
+ 
+diff --git a/klipper/updateclipboardjob.h b/klipper/updateclipboardjob.h
+index d02ed62..8a443ba 100644
+--- a/klipper/updateclipboardjob.h
++++ b/klipper/updateclipboardjob.h
+@@ -8,6 +8,8 @@
+ 
+ #include <KCompositeJob>
+ 
++#include <list>
++
+ class QMimeData;
+ class QSqlDatabase;
+ 
+diff --git a/klipper/urlgrabber.h b/klipper/urlgrabber.h
+index 251e27b..e30e962 100644
+--- a/klipper/urlgrabber.h
++++ b/klipper/urlgrabber.h
+@@ -93,6 +93,11 @@ Q_SIGNALS:
+     void sigPopup(QMenu *);
+ };
+ 
++// KFenetre: winbase.h defines IGNORE as a macro
++#ifdef IGNORE
++#undef IGNORE
++#endif
++
+ struct ClipCommand {
+     /**
+      * What to do with output of command

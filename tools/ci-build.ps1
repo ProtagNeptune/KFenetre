@@ -101,7 +101,7 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008", "0045") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0046") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
@@ -177,7 +177,14 @@ Invoke-Craft @pre
 Invoke-Craft kde/plasma/plasma-activities kde/plasma/knighttime kde/unreleased/kirigami-addons kde/applications/libkexiv2
 EndStep
 
-foreach ($b in $later) { Build-Patched $b }
+foreach ($b in $later) {
+    if ($b.pkg -eq "plasma-workspace") {
+        # System monitor widgets: the sensor libraries of libksysguard. Without them plasma-workspace leaves those widgets out.
+        try { Build-Patched @{ pkg = "libksysguard"; target = $PlasmaTarget; patches = @("0044") } }
+        catch { EndStep; Write-Host "::warning::libksysguard was not built, the system monitor widgets are left out: $_" }
+    }
+    Build-Patched $b
+}
 # Applications (their dependencies are all installed by now)
 Step "KAuth"; Invoke-Craft kde/frameworks/tier2/kauth; EndStep
 Build-Patched @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040") }
@@ -233,6 +240,18 @@ cmake -S "$repo\src\mprisbridge" -B "$repo\build\mprisbridge" -G Ninja -DCMAKE_B
 cmake --build "$repo\build\mprisbridge"
 if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-mprisbridge was not built, the media widget will find no players" }
 else { Copy-Item "$repo\build\mprisbridge\kfenetre-mprisbridge.exe" "$CraftRoot\bin\" -Force }
+# Sensors for the system monitor widgets. Only useful with libksysguard.
+if (Test-Path "$CraftRoot\lib\cmake\KSysGuard\KSysGuardConfig.cmake") {
+    cmake -S "$repo\src\sysstats" -B "$repo\build\sysstats" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
+    if (-not $LASTEXITCODE) { cmake --build "$repo\build\sysstats" }
+    if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-sysstats was not built, the system monitor widgets will show no values" }
+    else {
+        Copy-Item "$repo\build\sysstats\kfenetre-sysstats.exe" "$CraftRoot\bin\" -Force
+        # lets dbus-daemon start it again if it ever stops
+        New-Item -ItemType Directory -Force "$CraftRoot\bin\data\dbus-1\services" | Out-Null
+        Copy-Item "$repo\src\sysstats\org.kde.ksystemstats1.service" "$CraftRoot\bin\data\dbus-1\services\" -Force
+    }
+}
 # Notifications of Windows programs in Plasma, off by default: without it, the package is still usable
 cmake -S "$repo\src\toastmirror" -B "$repo\build\toastmirror" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
 if (-not $LASTEXITCODE) { cmake --build "$repo\build\toastmirror" }

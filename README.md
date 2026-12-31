@@ -30,6 +30,9 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | Tray widgets: volume, battery, network, Bluetooth, brightness | not tested |
 | More widgets: clipboard history, notifications, media player, clocks, lock and log out, and others | not tested |
 | More System Settings pages, live colors and icons | not tested |
+| System monitor widgets (processor, memory, disks, network) | not tested |
+| Shortcuts that leave Windows its own keys | not tested |
+| Dolphin: Recycle Bin, junctions, Windows shortcuts, OneDrive files | not tested |
 | Blur behind panels and popups, live window previews | not tested |
 | KDE app notifications shown by Plasma | not tested |
 | Several screens, real graphics cards, sleep and wake, full-screen games | not tested |

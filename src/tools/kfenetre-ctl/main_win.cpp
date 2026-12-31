@@ -164,7 +164,7 @@ std::string status()
     o << "Explorer taskbar window: " << (kfenetre::explorer::explorerRunning() ? "present" : "MISSING") << "\n";
     const std::wstring state = stateDir();
     o << "session:  " << (sessionRunning() ? "running" : "not running") << "\n";
-    for (const wchar_t *n : {L"plasmashell.exe", L"kfenetre-tray.exe", L"kfenetre-globalaccel.exe", L"kfenetre-mprisbridge.exe", L"kfenetre-toastmirror.exe", L"explorer.exe"}) {
+    for (const wchar_t *n : {L"plasmashell.exe", L"kfenetre-tray.exe", L"kfenetre-globalaccel.exe", L"kfenetre-mprisbridge.exe", L"kfenetre-sysstats.exe", L"kfenetre-toastmirror.exe", L"explorer.exe"}) {
         const auto ps = processes({n});
         o << "  " << narrow(n) << ": ";
         if (ps.empty()) {

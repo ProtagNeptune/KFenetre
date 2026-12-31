@@ -35,6 +35,7 @@ State as of 31 December 2026.
 - Bluetooth: shows paired devices. Pairing and connecting open the Windows settings.
 - Brightness: some monitors do not answer over DDC/CI and are not listed.
 - The five tray widgets are mostly in English.
+- System monitor: no temperatures, no graphics card, no list of processes. "Open System Monitor" opens Task Manager. The processor speed may stay at its nominal value.
 - Choosing the default audio device and the power mode uses undocumented Windows calls.
 
 **Clipboard history**

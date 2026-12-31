@@ -16,6 +16,8 @@
 | `kfenetre-tray` | `src/tray` | Receives Windows tray icons and publishes them as StatusNotifierItems; also runs the watcher (`--watcher`) |
 | `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
 | `kfenetre-mprisbridge` | `src/mprisbridge` | Publishes Windows media sessions as MPRIS players |
+| `kfenetre-sysstats` | `src/sysstats` | Processor, memory, disk and network numbers for the system monitor widgets |
+| `kfenetre-toastmirror` | `src/toastmirror` | Shows notifications of Windows programs in Plasma (off by default) |
 | `kfenetre-appsync` | `src/apps` | Turns Start menu and Store apps into `.desktop` files; starts Store apps |
 | `kfenetre-ctl` | `src/tools/kfenetre-ctl` | Status, start, stop, restore Explorer, dump |
 | `dbus-daemon` | D-Bus | Private session bus used by all of the above |

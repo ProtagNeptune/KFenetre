@@ -1,0 +1,72 @@
+KFenetre: build the system monitor widgets on Windows
+
+Add applets/systemmonitor (org.kde.plasma.systemmonitor and its CPU, memory, disk and network presets) to the
+Windows list of subdirectories, when the sensor libraries of libksysguard are installed. Their numbers come from
+kfenetre-sysstats, which answers as org.kde.ksystemstats1. "Open System Monitor" opens Task Manager on Windows:
+Plasma's own program is not there. Name KF6::Notifications for the MSVC linker.
+Written for KFenetre. Plasma-in-Win11 (xXKuroiKenshiXx) replaces the org.kde.ksysguard.sensors QML module instead;
+no code was taken from it or from another port.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index eb0adc9..2d78093 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -446,6 +446,11 @@ if(WIN32)
+     add_subdirectory(libdbusmenuqt)
+     add_subdirectory(runners/services)
+     add_subdirectory(applets/systemtray)
++    # KFenetre: system monitor widgets (CPU, memory, disks, network, sensor). kfenetre-sysstats gives them their
++    # numbers. They need the sensor libraries of libksysguard, which is built for Windows without its process list.
++    if(KSysGuard_FOUND AND TARGET KSysGuard::SensorFaces)
++        add_subdirectory(applets/systemmonitor)
++    endif()
+     add_subdirectory(kcms) # only the pages listed in the WIN32 block of kcms/CMakeLists.txt
+     return()
+ endif()
+diff --git a/applets/systemmonitor/systemmonitor/CMakeLists.txt b/applets/systemmonitor/systemmonitor/CMakeLists.txt
+index 3f80540..5ee6ccf 100644
+--- a/applets/systemmonitor/systemmonitor/CMakeLists.txt
++++ b/applets/systemmonitor/systemmonitor/CMakeLists.txt
+@@ -15,5 +15,9 @@ target_link_libraries(org.kde.plasma.systemmonitor
+                       KSysGuard::Sensors
+                       KSysGuard::SensorFaces
+                      )
++if(WIN32)
++    # KNotificationJobUiDelegate: the linker of MSVC wants its library named
++    target_link_libraries(org.kde.plasma.systemmonitor KF6::Notifications)
++endif()
+ 
+ plasma_install_package(package org.kde.plasma.systemmonitor)
+diff --git a/applets/systemmonitor/systemmonitor/systemmonitor.cpp b/applets/systemmonitor/systemmonitor/systemmonitor.cpp
+index d30295d..f5fc113 100644
+--- a/applets/systemmonitor/systemmonitor/systemmonitor.cpp
++++ b/applets/systemmonitor/systemmonitor/systemmonitor.cpp
+@@ -22,6 +22,12 @@
+ #include <KService>
+ #include <PlasmaQuick/PlasmaQuick>
+ 
++#ifdef Q_OS_WIN
++#include <qt_windows.h>
++
++#include <shellapi.h>
++#endif
++
+ using namespace Qt::StringLiterals;
+ 
+ SystemMonitor::SystemMonitor(QObject *parent, const KPluginMetaData &data, const QVariantList &args)
+@@ -67,9 +73,15 @@ void SystemMonitor::configChanged()
+ 
+ void SystemMonitor::openSystemMonitor()
+ {
++#ifdef Q_OS_WIN
++    // KFenetre: Plasma's System Monitor program is not there, and a launcher job without a program fails badly.
++    // Windows has Task Manager for this. ShellExecute, because Task Manager may ask for elevation.
++    ShellExecuteW(nullptr, L"open", L"taskmgr.exe", nullptr, nullptr, SW_SHOWNORMAL);
++#else
+     auto job = new KIO::ApplicationLauncherJob(KService::serviceByDesktopName(u"org.kde.plasma-systemmonitor"_s));
+     job->setUiDelegate(new KNotificationJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled));
+     job->start();
++#endif
+ }
+ 
+ K_PLUGIN_CLASS(SystemMonitor)

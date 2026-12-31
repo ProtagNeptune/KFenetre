@@ -16,6 +16,7 @@ int main()
     CHECK(kind("kfenetre-tray.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-globalaccel.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-mprisbridge.exe") == SessionProcess::Shell);
+    CHECK(kind("kfenetre-sysstats.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-toastmirror.exe") == SessionProcess::Shell);
     CHECK(kind("ksmserver-logout-greeter.exe") == SessionProcess::Shell);
 

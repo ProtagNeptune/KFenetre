@@ -1,0 +1,145 @@
+KFenetre: build libksysguard's sensor libraries on Windows
+
+Windows gets formatter, systemstats, sensors and faces. The process list (processcore) and the tests are left out:
+they read /proc and need KAuth, zlib and libdrm. Formatter.cpp no longer needs unistd.h there. SensorDaemonInterface
+connects to the generated D-Bus interface by name on Windows, because that class is in a static library inside the
+system stats DLL and is not exported. Written for KFenetre; no code from other ports.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 564fd15..612be48 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -33,9 +33,15 @@ include(GenerateExportHeader)
+ 
+ find_package(Qt6 ${QT_MIN_VERSION} REQUIRED CONFIG COMPONENTS DBus Network Widgets Qml Quick)
+ 
++if(WIN32)
++    # KFenetre: Windows gets the sensor libraries only (formatter, systemstats, sensors, faces). The process
++    # list (processcore) reads /proc and needs KAuth, zlib and libdrm.
++    find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS CoreAddons Config I18n Package Solid)
++else()
+ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS CoreAddons Config I18n Auth Service Package NewStuff Solid)
+ 
+ find_package(ZLIB REQUIRED)
++endif()
+ set_package_properties(ZLIB PROPERTIES DESCRIPTION "Support for gzip compressed files and data streams"
+                        URL "https://zlib.net/"
+                        TYPE REQUIRED
+@@ -86,7 +92,9 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
+     )
+ endif()
+ 
+-find_package(Libdrm REQUIRED)
++if(NOT WIN32)
++    find_package(Libdrm REQUIRED)
++endif()
+ 
+ option(ENABLE_KAUTH_HELPER "Build and install ksysguardprocesslist_helper KAuth helper" ON)
+ add_feature_info(KAUTH_HELPER ${ENABLE_KAUTH_HELPER} "Build and install ksysguardprocesslist_helper KAuth helper")
+@@ -102,12 +110,14 @@ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
+ 
+ add_subdirectory( formatter )
+-add_subdirectory( processcore )
++if(NOT WIN32)
++    add_subdirectory( processcore )
++endif()
+ add_subdirectory( sensors )
+ add_subdirectory( faces )
+ add_subdirectory( systemstats )
+ 
+-if(BUILD_TESTING)
++if(BUILD_TESTING AND NOT WIN32)
+     add_subdirectory( autotests )
+ endif()
+ 
+diff --git a/formatter/Formatter.cpp b/formatter/Formatter.cpp
+index e42210b..31edb54 100644
+--- a/formatter/Formatter.cpp
++++ b/formatter/Formatter.cpp
+@@ -22,7 +22,11 @@
+ #include <ctime>
+ 
+ #include <time.h>
++#ifdef Q_OS_WIN
++#include <qt_windows.h>
++#else
+ #include <unistd.h>
++#endif
+ 
+ #include "formatter_debug.h"
+ 
+@@ -539,12 +543,22 @@ static QString formatTime(const QVariant &value)
+ 
+ static QString formatTicks(const QVariant &value)
+ {
++#ifdef Q_OS_WIN
++    // Windows has no clock ticks: count them as milliseconds, like GetTickCount64(). No Windows sensor uses this unit.
++    auto seconds = value.toLongLong() / 1000;
++#else
+     auto seconds = value.toLongLong() / sysconf(_SC_CLK_TCK);
++#endif
+     return KFormat().formatDuration(seconds * 1000);
+ }
+ 
+ static QString formatBootTimestamp(const QVariant &value)
+ {
++#ifdef Q_OS_WIN
++    const QDateTime systemBootTime = QDateTime::currentDateTime().addSecs(-qint64(GetTickCount64() / 1000));
++
++    const qreal secondsSinceSystemBoot = value.toReal() / 1000;
++#else
+     timespec tp;
+ #ifdef Q_OS_LINUX
+     clock_gettime(CLOCK_BOOTTIME, &tp);
+@@ -555,6 +569,7 @@ static QString formatBootTimestamp(const QVariant &value)
+     const QDateTime systemBootTime = QDateTime::currentDateTime().addSecs(-tp.tv_sec);
+ 
+     const qreal secondsSinceSystemBoot = value.toReal() / sysconf(_SC_CLK_TCK);
++#endif
+     const QDateTime absoluteTimeSinceBoot = systemBootTime.addSecs(secondsSinceSystemBoot);
+ 
+     return KFormat().formatRelativeDateTime(absoluteTimeSinceBoot, QLocale::ShortFormat);
+diff --git a/sensors/SensorDaemonInterface.cpp b/sensors/SensorDaemonInterface.cpp
+index 88f65fb..e3d7f12 100644
+--- a/sensors/SensorDaemonInterface.cpp
++++ b/sensors/SensorDaemonInterface.cpp
+@@ -38,10 +38,22 @@ SensorDaemonInterface::SensorDaemonInterface(QObject *parent)
+ void KSysGuard::SensorDaemonInterface::reconnect()
+ {
+     d->dbusInterface = std::make_unique<SystemStats::DBusInterface>();
++#ifdef Q_OS_WIN
++    // The signals belong to the generated interface class. It is in a static library inside the system stats DLL
++    // and is not exported, so nothing outside that DLL can name its signals. Connect by name instead.
++    connect(d->dbusInterface.get(),
++            SIGNAL(sensorMetaDataChanged(QHash<QString,KSysGuard::SensorInfo>)),
++            this,
++            SLOT(onMetaDataChanged(QHash<QString,KSysGuard::SensorInfo>)));
++    connect(d->dbusInterface.get(), SIGNAL(newSensorData(KSysGuard::SensorDataList)), this, SLOT(onValueChanged(KSysGuard::SensorDataList)));
++    connect(d->dbusInterface.get(), SIGNAL(sensorAdded(QString)), this, SIGNAL(sensorAdded(QString)));
++    connect(d->dbusInterface.get(), SIGNAL(sensorRemoved(QString)), this, SIGNAL(sensorRemoved(QString)));
++#else
+     connect(d->dbusInterface.get(), &SystemStats::DBusInterface::sensorMetaDataChanged, this, &SensorDaemonInterface::onMetaDataChanged);
+     connect(d->dbusInterface.get(), &SystemStats::DBusInterface::newSensorData, this, &SensorDaemonInterface::onValueChanged);
+     connect(d->dbusInterface.get(), &SystemStats::DBusInterface::sensorAdded, this, &SensorDaemonInterface::sensorAdded);
+     connect(d->dbusInterface.get(), &SystemStats::DBusInterface::sensorRemoved, this, &SensorDaemonInterface::sensorRemoved);
++#endif
+     subscribe(d->subscribedSensors);
+ }
+ 
+diff --git a/sensors/SensorDaemonInterface_p.h b/sensors/SensorDaemonInterface_p.h
+index 3731b02..6496560 100644
+--- a/sensors/SensorDaemonInterface_p.h
++++ b/sensors/SensorDaemonInterface_p.h
+@@ -48,8 +48,9 @@ public:
+     static SensorDaemonInterface *instance();
+ 
+ private:
+-    void onMetaDataChanged(const QHash<QString, SensorInfo> &metaData);
+-    void onValueChanged(const SensorDataList &values);
++    // Slots, with the types spelled as in the D-Bus interface: on Windows reconnect() connects them by name.
++    Q_SLOT void onMetaDataChanged(const QHash<QString, KSysGuard::SensorInfo> &metaData);
++    Q_SLOT void onValueChanged(const KSysGuard::SensorDataList &values);
+     void reconnect();
+ 
+     class Private;
