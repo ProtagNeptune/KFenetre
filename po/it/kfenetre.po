@@ -549,3 +549,8 @@ msgstr "Ricerca delle applicazioni installate per l'avviatore…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Arresto di KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Avvia KFenetre all'accesso"

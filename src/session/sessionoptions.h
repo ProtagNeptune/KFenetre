@@ -18,6 +18,7 @@ struct SessionOptions {
     std::string launcher; ///< launch-plasmashell.cmd; empty = discover next to the executable
     std::size_t maxCrashes = 3;
     int windowSeconds = 30;
+    bool autostart = false; ///< started by Windows at sign-in: do nothing if the last starts failed
     bool help = false;
     std::string error; ///< non-empty when the arguments were invalid
 

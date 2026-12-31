@@ -549,3 +549,8 @@ msgstr "Finding the installed apps for the launcher…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stopping KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Start KFenetre when I sign in"

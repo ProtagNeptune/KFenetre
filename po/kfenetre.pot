@@ -543,3 +543,8 @@ msgstr ""
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr ""
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr ""

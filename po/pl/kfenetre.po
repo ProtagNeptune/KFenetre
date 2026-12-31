@@ -549,3 +549,8 @@ msgstr "Wyszukiwanie zainstalowanych programów do menu programów…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Zatrzymywanie KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Uruchamiaj KFenetre po zalogowaniu"

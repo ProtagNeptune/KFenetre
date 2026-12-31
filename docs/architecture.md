@@ -49,7 +49,9 @@
 
 `kfenetre-session --mode companion|hide`. In hide mode Explorer keeps running; its taskbar is set to auto-hide and its windows are hidden, then restored at the end. `KFENETRE_MODE` is `companion` by default.
 
-Full replacement (Plasma as the per-user Winlogon shell, in `HKCU` only) is planned and not started. It would also need autostart handling and virtual desktop support.
+Explorer stays the Windows shell in both modes. Registering Plasma as the shell is not a goal: the user would see the same desktop, and Windows notifications, startup programs, virtual desktops and parts of Store apps would have to be replaced.
+
+`tools/autostart.ps1 -Action On|Off|Status [-Mode hide|companion]` starts KFenetre at sign-in, with a scheduled task of the user, or the startup list of Windows if the task is refused. The installer has a box for it. Every start counts as failed in `%LOCALAPPDATA%\kfenetre\failed-starts.txt` until Plasma has run for two minutes. A sign-out does not count. After three failures, `kfenetre-session --autostart` shows a message and does not start Plasma. A start by hand that lasts two minutes resets the count.
 
 ## Build
 

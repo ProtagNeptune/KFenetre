@@ -549,3 +549,8 @@ msgstr "正在为启动器查找已安装的应用…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "正在停止 KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "登录时启动 KFenetre"

@@ -7,12 +7,14 @@
 //                 Ending the session stops Plasma's own processes; apps opened from Plasma stay open
 //   - watchdog:   exit code != 0 counts as a crash (WatchdogPolicy); too many crashes => Explorer fallback
 //   - hide mode:  Explorer's taskbar is hidden/auto-hidden while Plasma runs, restored afterwards
+//   - sign-in:    with --autostart, Plasma does not start if the last three starts failed (StartGuard)
 //   - recovery:   Ctrl+Alt+Shift+E (RegisterHotKey, works even if Plasma is frozen) or the flag file
 //                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
 //   - end of the Windows session: Explorer's taskbar is put back before Windows ends us, because Explorer saves its
 //                 auto-hide setting for the next session. Nothing is touched while the shutdown can still be cancelled
 #include "sessionoptions.h"
 #include "shellprocesses.h"
+#include "startguard.h"
 #include "taskbar.h"
 #include "watchdogpolicy.h"
 
@@ -34,6 +36,7 @@ namespace
 {
 using kfenetre::SessionOptions;
 using kfenetre::SessionProcess;
+using kfenetre::StartGuard;
 using kfenetre::WatchdogPolicy;
 
 constexpr int kHotkeyId = 1;
@@ -46,8 +49,21 @@ struct EndSession {
     bool asked = false; ///< WM_QUERYENDSESSION came: it may still be cancelled.
     bool ended = false; ///< WM_ENDSESSION: Windows ends this process as soon as the message is handled.
     bool cancelled = false; ///< Another program or the user stopped the shutdown.
+    std::wstring failuresFile; ///< Empty once the start of Plasma counts as good.
+    unsigned failuresAfterNormalEnd = 0;
 };
 EndSession g_endSession;
+
+bool writeNumber(const std::wstring &path, unsigned number);
+
+/// The session ends early without a problem: this start does not count as failed.
+void forgetThisStart()
+{
+    if (!g_endSession.failuresFile.empty()) {
+        writeNumber(g_endSession.failuresFile, g_endSession.failuresAfterNormalEnd);
+        g_endSession.failuresFile.clear();
+    }
+}
 
 std::wstring widen(const std::string &s)
 {
@@ -123,6 +139,7 @@ LRESULT CALLBACK endSessionProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         }
         logf("the Windows session ends: restoring the taskbar");
         g_endSession.ended = true;
+        forgetThisStart();
         if (g_endSession.hider && g_endSession.hider->hidden()) {
             // Keep the file for the next session if there is no Explorer to give the state back to.
             const bool restored = g_endSession.hider->stateKnown() && kfenetre::explorer::explorerRunning();
@@ -345,8 +362,8 @@ bool restoreRequested(const std::wstring &flag)
     return fileExists(flag);
 }
 
-/// Reads the AppBar state that a hide-mode session wrote. False if there is no usable file.
-bool readTaskbarState(const std::wstring &path, unsigned *state)
+/// Reads a number from a file. False if there is no usable file.
+bool readNumber(const std::wstring &path, unsigned *number)
 {
     FILE *f = nullptr;
     if (_wfopen_s(&f, path.c_str(), L"r") != 0 || !f) {
@@ -358,17 +375,25 @@ bool readTaskbarState(const std::wstring &path, unsigned *state)
     if (!got || line[0] < '0' || line[0] > '9') {
         return false;
     }
-    *state = static_cast<unsigned>(std::strtoul(line, nullptr, 10)) & 3u; // bit0 auto-hide, bit1 always-on-top
+    *number = static_cast<unsigned>(std::strtoul(line, nullptr, 10));
     return true;
 }
 
-bool writeTaskbarState(const std::wstring &path, unsigned state)
+/// Reads the AppBar state that a hide-mode session wrote. False if there is no usable file.
+bool readTaskbarState(const std::wstring &path, unsigned *state)
+{
+    const bool got = readNumber(path, state);
+    *state &= 3u; // bit0 auto-hide, bit1 always-on-top
+    return got;
+}
+
+bool writeNumber(const std::wstring &path, unsigned number)
 {
     FILE *f = nullptr;
     if (_wfopen_s(&f, path.c_str(), L"w") != 0 || !f) {
         return false;
     }
-    std::fprintf(f, "%u\n", state);
+    std::fprintf(f, "%u\n", number);
     std::fclose(f);
     return true;
 }
@@ -396,7 +421,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     const SessionOptions opts = SessionOptions::parse(args);
     if (opts.help || !opts.error.empty()) {
         const std::wstring msg = opts.error.empty() ? L"kfenetre-session [--mode companion|hide] [--launcher <launch-plasmashell.cmd>] "
-                                                      L"[--max-crashes N] [--window SECONDS]\n\nRecovery hotkey: Ctrl+Alt+Shift+E"
+                                                      L"[--max-crashes N] [--window SECONDS] [--autostart]\n\nRecovery hotkey: Ctrl+Alt+Shift+E"
                                                     : widen(opts.error);
         MessageBoxW(nullptr, msg.c_str(), L"kfenetre-session", opts.error.empty() ? MB_OK : MB_OK | MB_ICONERROR);
         return opts.error.empty() ? 0 : 2;
@@ -417,6 +442,24 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         logf("another kfenetre-session is already running in this logon session: leaving");
         return 6;
     }
+
+    const std::wstring failuresFile = state + L"\\failed-starts.txt";
+    unsigned failures = 0;
+    readNumber(failuresFile, &failures);
+    const StartGuard guard(failures);
+    if (opts.autostart && !guard.mayStartAtSignIn()) {
+        logf("the last %u starts failed: not starting at sign-in", failures);
+        CloseHandle(single); // the message must not block a start from the Start Menu
+        MessageBoxW(nullptr,
+                    L"KFenetre did not start, because its last three starts failed.\n\n"
+                    L"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again.",
+                    L"KFenetre", MB_OK | MB_ICONWARNING | MB_SETFOREGROUND);
+        return 7;
+    }
+    writeNumber(failuresFile, guard.whileStarting());
+    g_endSession.failuresFile = failuresFile;
+    g_endSession.failuresAfterNormalEnd = guard.afterNormalEnd();
+    const auto sessionStart = std::chrono::steady_clock::now();
 
     const bool hide = opts.mode == SessionOptions::Mode::Hide;
     SetEnvironmentVariableW(L"KFENETRE_MODE", hide ? L"replace" : L"companion");
@@ -455,7 +498,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             hider.hide();
         }
         if (hider.stateKnown()) {
-            stateSaved = writeTaskbarState(stateFile, hider.originalState());
+            stateSaved = writeNumber(stateFile, hider.originalState());
         }
     } else if (haveLeftState && kfenetre::explorer::explorerRunning()) {
         logf("restoring the taskbar state (%u) that an earlier hide-mode session left behind", leftState);
@@ -521,9 +564,13 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                 shellExited = true;
                 break;
             }
+            if (!g_endSession.failuresFile.empty() && StartGuard::isGood(std::chrono::steady_clock::now() - sessionStart)) {
+                g_endSession.failuresFile.clear();
+                DeleteFileW(failuresFile.c_str());
+            }
             hider.tick(); // also hides the taskbar of a screen that was added meanwhile
             if (hide && !stateSaved && hider.stateKnown()) {
-                stateSaved = writeTaskbarState(stateFile, hider.originalState()); // Explorer started after us
+                stateSaved = writeNumber(stateFile, hider.originalState()); // Explorer started after us
             }
 
             // A shutdown that is cancelled halfway may have ended a part of Plasma, such as D-Bus or the tray.
@@ -594,6 +641,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     }
 
     logf("ending session: %s", reason);
+    if (!emergency && exitCode == 0) {
+        forgetThisStart();
+    }
     if (g_endSession.ended) {
         // Already restored. Do not start Explorer or wait for anything: Windows is ending every program.
         if (g_log) {

@@ -549,3 +549,8 @@ msgstr "מתבצע איתור היישומים המותקנים עבור המש�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "מתבצעת עצירה של KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "הפעלת KFenetre בעת הכניסה שלי"

@@ -549,3 +549,8 @@ msgstr "Na feidhmchláir shuiteáilte á n-aimsiú don tosaitheoir…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre á stopadh…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Tosaigh KFenetre nuair a logálaim isteach"

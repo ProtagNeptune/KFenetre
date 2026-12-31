@@ -549,3 +549,8 @@ msgstr "Se caută aplicațiile instalate pentru lansator…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Se oprește KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Pornește KFenetre când mă conectez"

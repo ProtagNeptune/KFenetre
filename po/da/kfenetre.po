@@ -549,3 +549,8 @@ msgstr "Finder de installerede programmer til programstarteren…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stopper KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Start KFenetre, når jeg logger på"

@@ -1,8 +1,8 @@
 <#
  Install KFenetre for the current user (no admin rights, nothing under HKLM, Winlogon untouched).
-   powershell -ExecutionPolicy Bypass -File install.ps1 [-Dest "$env:LOCALAPPDATA\Programs\KFenetre"]
+   powershell -ExecutionPolicy Bypass -File install.ps1 [-Dest "$env:LOCALAPPDATA\Programs\KFenetre"] [-StartAtSignIn]
 #>
-param([string]$Dest = "$env:LOCALAPPDATA\Programs\KFenetre")
+param([string]$Dest = "$env:LOCALAPPDATA\Programs\KFenetre", [switch]$StartAtSignIn)
 $ErrorActionPreference = "Stop"
 $src = $PSScriptRoot
 if ((Resolve-Path $src).Path -ne (Resolve-Path -ErrorAction SilentlyContinue $Dest).Path) {
@@ -40,6 +40,7 @@ foreach ($old in "KFenetre (hide Explorer taskbar)", "KFenetre (companion mode, 
 # first-run: Start Menu apps for the launcher, then default config once plasmashell has written its own
 $sync = "$Dest\runtime\bin\kfenetre-appsync.exe"
 if (Test-Path $sync) { & $sync } else { & powershell -NoProfile -ExecutionPolicy Bypass -File "$Dest\tools\gen-start-menu-apps.ps1" }  # PowerShell script = fallback
+if ($StartAtSignIn) { Write-Host "Start at sign-in: $(& "$Dest\tools\autostart.ps1" -Action On)" }
 Write-Host "Installed to $Dest."
 Write-Host "Start a 'KFenetre' entry from the Start Menu. The icon theme is set at the first start; the desktop folder"
 Write-Host "and pinned apps are set by themselves at the second start, and never replace your own settings."

@@ -549,3 +549,8 @@ msgstr "Đang tìm các ứng dụng đã cài đặt để đưa vào trình kh
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Đang dừng KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Khởi động KFenetre khi tôi đăng nhập"

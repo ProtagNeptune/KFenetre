@@ -549,3 +549,8 @@ msgstr "ਲਾਂਚਰ ਲਈ ਇੰਸਟਾਲ ਕੀਤੀਆਂ ਐਪਾ�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre ਨੂੰ ਰੋਕਿਆ ਜਾ ਰਿਹਾ ਹੈ…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "ਮੇਰੇ ਸਾਈਨ ਇਨ ਕਰਨ ਉੱਤੇ KFenetre ਸ਼ੁਰੂ ਕਰੋ"

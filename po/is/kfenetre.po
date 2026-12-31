@@ -549,3 +549,8 @@ msgstr "Finn uppsett forrit fyrir forritaræsinn…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stöðva KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Ræsa KFenetre þegar ég skrái mig inn"

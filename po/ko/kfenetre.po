@@ -549,3 +549,8 @@ msgstr "실행기에 표시할 설치된 앱을 찾는 중…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre 중지 중…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "로그인할 때 KFenetre 시작"

@@ -549,3 +549,8 @@ msgstr "Ieškoma įdiegtų programų paleidyklei…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stabdoma KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Paleisti KFenetre man prisijungus"

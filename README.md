@@ -9,7 +9,9 @@ It is early software. Try it in a virtual machine first.
 - **Companion mode:** Explorer's taskbar stays. Plasma adds its desktop and panel. Today Plasma's panel covers Explorer's taskbar and both show through, so hide mode looks better.
 - **Hide mode:** Explorer's taskbar is hidden while Plasma runs, and comes back when it ends. Nothing is changed for good.
 
-Replacing Explorer as the Windows shell is not done.
+KFenetre always runs on top of Windows. It does not replace Explorer as the Windows shell.
+
+**Start at sign-in:** tick "Start KFenetre when I sign in" in the installer. It uses hide mode. After three failed starts in a row, KFenetre no longer starts by itself, and you get the normal Windows desktop.
 
 **To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "Restore the Windows taskbar" in the Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
 
@@ -37,6 +39,7 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | Blur behind panels and popups, live window previews | not tested |
 | KDE app notifications shown by Plasma | not tested |
 | Several screens, real graphics cards, sleep and wake, full-screen games | not tested |
+| Start at sign-in | not tested |
 | Uninstalling and updating | not tested |
 
 "Not tested" work may not even build yet. See [docs/known-issues.md](docs/known-issues.md).

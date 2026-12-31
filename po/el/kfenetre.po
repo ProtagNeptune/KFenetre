@@ -549,3 +549,8 @@ msgstr "Εύρεση εγκατεστημένων εφαρμογών για το
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Διακοπή του KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Εκκίνηση του KFenetre κατά τη σύνδεσή μου"

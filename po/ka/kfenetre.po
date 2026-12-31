@@ -549,3 +549,8 @@ msgstr "დაყენებული აპლიკაციების ძ�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre-ს გაჩერება…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "KFenetre-ის გაშვება სისტემაში შესვლისას"

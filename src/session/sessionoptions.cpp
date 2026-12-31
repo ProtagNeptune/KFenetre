@@ -20,6 +20,8 @@ SessionOptions SessionOptions::parse(const std::vector<std::string> &args)
         };
         if (a == "--help" || a == "-h") {
             o.help = true;
+        } else if (a == "--autostart") {
+            o.autostart = true;
         } else if (a == "--mode") {
             const std::string *v = value();
             if (!v) {

@@ -28,6 +28,9 @@ ShowLanguageDialog=auto
 ; [Languages], [LangOptions] and [CustomMessages], made from po\*\kfenetre.po by tools\update-translations.py
 #include "languages.iss"
 
+[Tasks]
+Name: "autostart"; Description: "{cm:StartAtSignIn}"; Flags: unchecked
+
 [Files]
 Source: "{#Stage}\runtime\*"; DestDir: "{app}\runtime"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "{#Stage}\tools\*"; DestDir: "{app}\tools"; Flags: recursesubdirs ignoreversion
@@ -73,6 +76,10 @@ Name: "{group}\{cm:UninstallKFenetre}"; Filename: "{uninstallexe}"
 [Run]
 Filename: "{app}\runtime\bin\kfenetre-appsync.exe"; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: AppSyncExists
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\gen-start-menu-apps.ps1"""; Flags: runhidden; StatusMsg: "{cm:FindingApps}"; Check: not AppSyncExists
+; hide mode: Plasma is what the user sees, Explorer keeps running underneath
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action On -Mode hide"; Flags: runhidden; Tasks: autostart
+; the box was unticked. Not in a silent update: it may have been turned on with the script since
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action Off"; Flags: runhidden; Tasks: not autostart; Check: not WizardSilent
 
 [Code]
 function AppSyncExists: Boolean;
@@ -104,6 +111,7 @@ begin
 end;
 
 [UninstallRun]
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\autostart.ps1"" -Action Off"; Flags: runhidden; RunOnceId: "NoStartAtSignIn"
 ; ends the session (which restores Explorer's taskbar), then stops only the programs that run from this installation
 ; (never another Plasma instance), and makes sure Explorer is back
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\tools\stop-kfenetre.ps1"" -Dest ""{app}"""; Flags: runhidden; RunOnceId: "StopKFenetre"
@@ -116,5 +124,6 @@ Type: dirifempty; Name: "{app}"
 Type: files; Name: "{localappdata}\applications\kfenetre-*.desktop"
 Type: files; Name: "{localappdata}\kfenetre\restore-explorer.flag"
 Type: files; Name: "{localappdata}\kfenetre\taskbar-state.txt"
+Type: files; Name: "{localappdata}\kfenetre\failed-starts.txt"
 Type: filesandordirs; Name: "{localappdata}\kfenetre\logs"
 Type: filesandordirs; Name: "{localappdata}\kfenetre\icons"

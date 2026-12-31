@@ -549,3 +549,8 @@ msgstr "लॉन्चर के लिए इंस्टॉल किए ग�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre बंद किया जा रहा है…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "मेरे साइन इन करने पर KFenetre प्रारंभ करें"

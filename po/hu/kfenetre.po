@@ -549,3 +549,8 @@ msgstr "Telepített alkalmazások keresése az indítóhoz…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre leállítása…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "A KFenetre indítása bejelentkezéskor"

@@ -548,3 +548,8 @@ msgstr "Instalowane aplikacije za startowak so pytaja…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre so zastaja…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr ""

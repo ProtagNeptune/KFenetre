@@ -12,6 +12,7 @@ int main()
         CHECK(o.mode == SessionOptions::Mode::Companion);
         CHECK(o.maxCrashes == 3);
         CHECK(o.windowSeconds == 30);
+        CHECK(!o.autostart);
     }
     {
         const auto o = SessionOptions::parse({"--mode", "hide", "--launcher", "C:/x/launch.cmd", "--max-crashes", "5", "--window", "60"});
@@ -21,6 +22,7 @@ int main()
         CHECK(o.maxCrashes == 5);
         CHECK(o.windowSeconds == 60);
     }
+    CHECK(SessionOptions::parse({"--mode", "hide", "--autostart"}).autostart);
     CHECK(SessionOptions::parse({"--help"}).help);
     CHECK(!SessionOptions::parse({"--mode", "replace"}).error.empty());
     CHECK(!SessionOptions::parse({"--mode"}).error.empty());

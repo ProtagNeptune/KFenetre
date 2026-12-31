@@ -549,3 +549,8 @@ msgstr "Başlatıcı için kurulu uygulamalar aranıyor…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre durduruluyor…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Oturum açtığımda KFenetre'yi başlat"

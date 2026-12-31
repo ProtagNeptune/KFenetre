@@ -549,3 +549,8 @@ msgstr "Mencari aplikasi terinstal untuk peluncur…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Menghentikan KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Jalankan KFenetre saat saya masuk"

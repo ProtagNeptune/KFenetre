@@ -549,3 +549,8 @@ msgstr "ஏவிக்காக, நிறுவப்பட்ட செயல
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre நிறுத்தப்படுகிறது…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "நான் உள்நுழையும்போது KFenetre-ஐத் தொடங்கு"

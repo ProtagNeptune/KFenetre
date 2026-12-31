@@ -549,3 +549,8 @@ msgstr "Abiarazlerako instalatutako aplikazioak bilatzen…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre gelditzen…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Abiarazi KFenetre saioa hastean"

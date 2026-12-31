@@ -39,6 +39,7 @@ SETUP = {
     "UninstallKFenetre": "Uninstall KFenetre",
     "FindingApps": "Finding the installed apps for the launcher\u2026",
     "StoppingKFenetre": "Stopping KFenetre\u2026",
+    "StartAtSignIn": "Start KFenetre when I sign in",
 }
 COMPLETE = "X-KFenetre-Status: complete\n"
 # KDE language -> Windows language ID, file of Inno Setup ("" = none: the installer is in English and only our own texts are

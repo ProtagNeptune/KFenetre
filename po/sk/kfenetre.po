@@ -549,3 +549,8 @@ msgstr "Vyhľadávanie nainštalovaných aplikácií pre spúšťač…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Ukončovanie KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Spustiť KFenetre po prihlásení"

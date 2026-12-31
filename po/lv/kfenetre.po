@@ -549,3 +549,8 @@ msgstr "Meklē instalētās programmas palaidējam…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Aptur KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Palaist KFenetre, kad es pierakstos"

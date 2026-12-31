@@ -549,3 +549,8 @@ msgstr "ランチャー用にインストール済みのアプリを検索中…
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre を停止中…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "サインイン時に KFenetre を起動する"

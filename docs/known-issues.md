@@ -19,7 +19,6 @@ State as of 31 December 2026.
 
 ## Missing
 
-- Replacing Explorer as the Windows shell.
 - Settings pages for application style, cursors, fonts, sounds, notifications, night light, default apps, autostart, users.
 - Window shadows from Plasma, sliding popup animations.
 - Previews of minimized windows.
@@ -27,10 +26,17 @@ State as of 31 December 2026.
 
 ## Limits of the new features (from reading the code, none tested)
 
+**Start at sign-in**
+
+- The Windows taskbar may show for a moment after signing in.
+- To turn it on or off later, run the installer again, or `tools\autostart.ps1 -Action On` or `Off`.
+- The message after three failed starts is in English.
+
 **Languages**
 
 - KFenetre follows the first language in the Windows language list. Plasma itself is translated by KDE: about 37 languages are nearly complete, 25 are partly in English and the others are mostly in English.
 - Our own texts are complete in 54 languages. Most of what KDE had not translated was translated by AI and needs readers. Upper Sorbian, Interlingue, Sanskrit and Uyghur need them most.
+- Region & Language: Qt on Windows takes one format for numbers, dates and currency together. If only the formats were changed, some GTK programs started from Plasma may show English.
 - Uyghur stays left to right, because Qt has no Uyghur texts.
 - `kfenetre-ctl`, `kfenetre-session` and the sensor names of the system monitor are in English.
 
@@ -41,7 +47,6 @@ State as of 31 December 2026.
 - Network: connects only to networks Windows has saved. Listing Wi-Fi networks needs Windows location access on recent versions.
 - Bluetooth: shows paired devices. Pairing and connecting open the Windows settings.
 - Brightness: some monitors do not answer over DDC/CI and are not listed.
-- The five tray widgets are mostly in English.
 - System monitor: no temperatures, no graphics card, no list of processes. "Open System Monitor" opens Task Manager. The processor speed may stay at its nominal value.
 - Choosing the default audio device and the power mode uses undocumented Windows calls.
 
@@ -68,6 +73,5 @@ State as of 31 December 2026.
 ## Development notes
 
 - A tool that runs in Windows session 0 cannot show anything on the desktop or reserve screen space. Start Plasma in the logged-in user's session.
-- Region & Language: Qt on Windows takes one format for numbers, dates and currency together. If only the formats were changed, some GTK programs started from Plasma may show English.
 - KDE's Craft binary cache has no libplasma, plasma-workspace or plasma-desktop. They are built from source.
 - With Qt's default Windows 11 style, selected items in Dolphin became invisible. `tools\run-kapp.cmd` sets `QT_STYLE_OVERRIDE=windowsvista`. Do not set it for plasmashell: every widget then fails to load.

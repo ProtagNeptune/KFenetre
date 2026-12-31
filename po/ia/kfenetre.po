@@ -549,3 +549,8 @@ msgstr "Cercante le applicationes installate pro le lanceator…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "Stoppante KFenetre…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "Initiar KFenetre quando io aperi session"

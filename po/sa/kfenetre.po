@@ -548,3 +548,8 @@ msgstr "प्रक्षेपकस्य कृते संस्थाप�
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre स्थगितं क्रियते…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr ""

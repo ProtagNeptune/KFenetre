@@ -549,3 +549,8 @@ msgstr "Paigaldatud rakenduste otsimine käivitaja jaoks…"
 msgctxt "setup"
 msgid "Stopping KFenetre…"
 msgstr "KFenetre peatamine…"
+
+#: installer/kfenetre.iss
+msgctxt "setup"
+msgid "Start KFenetre when I sign in"
+msgstr "KFenetre käivitamine sisselogimisel"

@@ -5,6 +5,8 @@ if (-not (Test-Path -LiteralPath (Join-Path $Dest "runtime\bin\plasmashell.exe")
     Write-Host "$Dest is not a KFenetre installation (runtime\bin\plasmashell.exe and tools\launch-plasmashell.cmd expected). Nothing was removed."
     exit 1
 }
+$autostart = Join-Path $Dest "tools\autostart.ps1"
+if (Test-Path -LiteralPath $autostart) { & $autostart -Action Off | Out-Null }
 # Stop the session first (it restores Explorer's taskbar), then everything else that runs from this installation.
 $stop = Join-Path $Dest "tools\stop-kfenetre.ps1"
 if (Test-Path -LiteralPath $stop) { & $stop -Dest $Dest } else {
