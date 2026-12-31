@@ -10,6 +10,7 @@ add_subdirectory(apps)
 
 if(WIN32)
     add_subdirectory(exitguard)
+    add_subdirectory(accounts)
 endif()
 
 if(KFENETRE_BUILD_SESSION)

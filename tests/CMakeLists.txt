@@ -33,4 +33,11 @@ if(WIN32)
     kfenetre_target_defaults(test_exitguard)
     add_dependencies(test_exitguard kfenetre-exit)
     add_test(NAME test_exitguard COMMAND test_exitguard $<TARGET_FILE:kfenetre-exit>)
+
+    # Not a test for ctest: it makes a real account. Only the CI runs it.
+    add_executable(test_accounts win/test_accounts.cpp)
+    target_include_directories(test_accounts PRIVATE "${PROJECT_SOURCE_DIR}/src/core")
+    target_link_libraries(test_accounts PRIVATE advapi32 netapi32 ole32 shell32)
+    target_compile_definitions(test_accounts PRIVATE UNICODE _UNICODE)
+    kfenetre_target_defaults(test_accounts)
 endif()

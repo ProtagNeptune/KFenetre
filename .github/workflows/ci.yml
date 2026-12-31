@@ -33,6 +33,13 @@ jobs:
         run: cmake --build build --config Release
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+      - name: Make and change a real account
+        timeout-minutes: 3
+        run: |
+          $program = (Get-ChildItem build -Recurse -Filter kfenetre-accounts.exe | Select-Object -First 1).FullName
+          $test = (Get-ChildItem build -Recurse -Filter test_accounts.exe | Select-Object -First 1).FullName
+          & $test $program --change-this-pc
+          if ($LASTEXITCODE) { throw "the accounts test failed" }
       - name: A Plasma that fails does not start at every sign-in
         timeout-minutes: 5
         run: |
