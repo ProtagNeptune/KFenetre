@@ -256,7 +256,7 @@ def fetch_archive(archive, dest, mirrors, deadline=None):
             raise
         except OSError as e:
             errors.append(str(e))
-    raise OSError(errors[0])
+    raise OSError("; ".join(errors))
 
 
 def git_archive(source, dest, name, deadline=None):

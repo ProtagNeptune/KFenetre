@@ -4,10 +4,11 @@
  "craft": "https://invent.kde.org/packaging/craft",
  "blueprints": "https://invent.kde.org/packaging/craft-blueprints-kde",
  "own": "^bin/kfenetre-[^/]+\\.exe$",
- "notShipped": "^(virtual|dev-utils|python-modules|perl-modules|craft|core)/|^libs/(llvm|python|mingw-crt4msvc)$|/extra-cmake-modules$",
+ "notShipped": "^(virtual|dev-utils|python-modules|perl-modules|craft|core)/|^libs/(llvm|python|mingw-crt4msvc)$|^libs/qt/|/extra-cmake-modules$",
  "forbidden": "non-?free|unredistributable|proprietary|non-?commercial",
  "mirrors": [
-  "https://distfiles.macports.org/{name}/{file}"
+  "https://distfiles.macports.org/{name}/{file}",
+  "https://ftp.gnu.org/gnu/{name}/{file}"
  ],
  "families": {
   "kde/": "GPL and LGPL, per file (see its folder)"
@@ -69,6 +70,7 @@
   "libs/libcurl": "curl",
   "libs/libdmtx": "BSD-2-Clause",
   "libs/libffi": "MIT",
+  "libs/libfftw": "GPL-2.0-or-later",
   "libs/libgit2": "GPL-2.0-only WITH GCC-exception-2.0",
   "libs/libgmp": "LGPL-3.0-or-later OR GPL-2.0-or-later",
   "libs/libheif": "LGPL-3.0-or-later",
@@ -107,6 +109,7 @@
    }
   },
   "libs/mpdecimal": "BSD-2-Clause",
+  "libs/nettle": "LGPL-3.0-or-later OR GPL-2.0-or-later",
   "libs/npth": "LGPL-2.1-or-later",
   "libs/nss": "MPL-2.0",
   "libs/ntbtls": "GPL-3.0-or-later",
