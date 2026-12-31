@@ -18,6 +18,7 @@
 #include <QObject>
 #include <QPalette>
 #include <QPixmap>
+#include <QQuickStyle>
 #include <QSize>
 #include <QStandardPaths>
 #include <QStringList>
@@ -338,6 +339,12 @@ public:
         std::unique_ptr<QPlatformTheme> native(integration->createPlatformTheme(u"windows"_s));
         if (!native) {
             return nullptr;
+        }
+
+        // The pages of System Settings and the "Get New" windows are QML. Without this they have the controls of
+        // Windows, which stay light with dark KDE colors. plasma-integration does the same on Linux.
+        if (!qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_STYLE")) {
+            QQuickStyle::setStyle(u"org.kde.desktop"_s);
         }
         return new WindowsPlatformTheme(std::move(native), exe.fileName().compare(u"dolphin.exe"_s, Qt::CaseInsensitive) == 0);
     }
