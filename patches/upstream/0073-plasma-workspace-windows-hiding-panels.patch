@@ -1,0 +1,211 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: panels that hide
+
+Goes on top of 0003.
+
+"Auto hide" and "Dodge windows" did nothing on Windows. The panel now hides,
+and comes back when the pointer rests at the edge of the screen, unless a
+program runs in full screen. In Hybrid Mode it also stays while the pointer is
+on a Windows taskbar between the panel and the edge.
+
+diff -ruN a/shell/autohidescreenedge.cpp b/shell/autohidescreenedge.cpp
+--- a/shell/autohidescreenedge.cpp	2026-12-31 11:20:08.246493600 +0100
++++ b/shell/autohidescreenedge.cpp	2026-12-31 11:20:36.614731600 +0100
+@@ -17,28 +17,185 @@
+ #include <KWindowSystem>
+ 
+ #include <QDebug>
++#ifdef Q_OS_WIN
++#include <QTimer>
++#endif
+ #include <QWindow>
+ #ifndef Q_OS_WIN
+ #include <QtWaylandClient/QWaylandClientExtension>
+ #include <QtWaylandClient/QtWaylandClientVersion>
+ #include <qpa/qplatformwindow_p.h>
++#else
++#include <qt_windows.h>
+ #endif
+ 
+ #ifdef Q_OS_WIN
+-// Auto-hide edge detection for panels is not available on Windows yet (AppBar auto-hide comes later).
+-class NoopAutoHideScreenEdge : public AutoHideScreenEdge
++// Windows has no compositor that hides a panel for us: hide the native window, and show it again when the pointer
++// rests at the edge of the screen. For Plasma the panel stays visible, as on Wayland, so that nothing moves around it.
++class WindowsAutoHideScreenEdge : public AutoHideScreenEdge
+ {
+ public:
+-    explicit NoopAutoHideScreenEdge(PanelView *view)
++    explicit WindowsAutoHideScreenEdge(PanelView *view)
+         : AutoHideScreenEdge(view)
+     {
++        m_timer.setInterval(s_interval);
++        connect(&m_timer, &QTimer::timeout, this, &WindowsAutoHideScreenEdge::check);
++    }
++
++    ~WindowsAutoHideScreenEdge() override
++    {
++        showPanel();
+     }
++
+     void activate() override
+     {
++        m_ticks = 0;
++        if (!pointerIsAtPanel()) {
++            hidePanel();
++        }
++        m_timer.start();
+     }
++
+     void deactivate() override
+     {
++        m_timer.stop();
++        showPanel();
++    }
++
++private:
++    static constexpr int s_interval = 50; // ms
++    static constexpr int s_showAfter = 3; // ticks at the edge
++    static constexpr int s_hideAfter = 6; // ticks away from the panel
++
++    HWND panel() const
++    {
++        return m_view && m_view->handle() ? reinterpret_cast<HWND>(m_view->winId()) : nullptr;
++    }
++
++    void hidePanel()
++    {
++        const HWND hwnd = panel();
++        if (hwnd && ::IsWindowVisible(hwnd)) {
++            ::ShowWindow(hwnd, SW_HIDE);
++            m_hidden = true;
++        }
++    }
++
++    void showPanel()
++    {
++        const HWND hwnd = panel();
++        if (m_hidden && hwnd && m_view->isVisible()) {
++            ::SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
++            m_view->requestUpdate();
++        }
++        m_hidden = false;
+     }
++
++    // The panel's place and its screen, in physical pixels
++    bool place(RECT &rect, RECT &screen, POINT &pointer) const
++    {
++        const HWND hwnd = panel();
++        MONITORINFO info{};
++        info.cbSize = sizeof(info);
++        if (!hwnd || !::GetWindowRect(hwnd, &rect) || !::GetMonitorInfoW(::MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &info)
++            || !::GetCursorPos(&pointer)) { // no pointer while the screen is locked
++            return false;
++        }
++        screen = info.rcMonitor;
++        return true;
++    }
++
++    // Over the panel, or between it and the edge of the screen, where the taskbar of Windows may be
++    bool pointerIsAtPanel() const
++    {
++        RECT rect;
++        RECT screen;
++        POINT pointer;
++        if (!place(rect, screen, pointer)) {
++            return false;
++        }
++        switch (m_view->location()) {
++        case Plasma::Types::LeftEdge:
++            rect.left = screen.left;
++            break;
++        case Plasma::Types::RightEdge:
++            rect.right = screen.right;
++            break;
++        case Plasma::Types::TopEdge:
++            rect.top = screen.top;
++            break;
++        default:
++            rect.bottom = screen.bottom;
++            break;
++        }
++        return ::PtInRect(&rect, pointer);
++    }
++
++    bool pointerIsAtEdge() const
++    {
++        RECT rect;
++        RECT screen;
++        POINT pointer;
++        if (!place(rect, screen, pointer) || !::PtInRect(&screen, pointer)) {
++            return false;
++        }
++        const bool inWidth = pointer.x >= rect.left && pointer.x < rect.right;
++        const bool inHeight = pointer.y >= rect.top && pointer.y < rect.bottom;
++        switch (m_view->location()) {
++        case Plasma::Types::LeftEdge:
++            return inHeight && pointer.x <= screen.left;
++        case Plasma::Types::RightEdge:
++            return inHeight && pointer.x >= screen.right - 1;
++        case Plasma::Types::TopEdge:
++            return inWidth && pointer.y <= screen.top;
++        default:
++            return inWidth && pointer.y >= screen.bottom - 1;
++        }
++    }
++
++    // A game or a video in full screen. A maximized window is no reason: it has a title bar, even if it draws its own.
++    bool fullScreenProgram() const
++    {
++        const HWND active = ::GetForegroundWindow();
++        DWORD process = 0;
++        DWORD explorer = 0;
++        ::GetWindowThreadProcessId(active, &process);
++        ::GetWindowThreadProcessId(::GetShellWindow(), &explorer);
++        RECT rect;
++        RECT window;
++        RECT screen;
++        POINT pointer;
++        if (!active || process == ::GetCurrentProcessId() || process == explorer || ::IsZoomed(active)
++            || (::GetWindowLongPtrW(active, GWL_STYLE) & WS_CAPTION) == WS_CAPTION || !::GetWindowRect(active, &window) || !place(rect, screen, pointer)) {
++            return false;
++        }
++        return window.left <= screen.left && window.top <= screen.top && window.right >= screen.right && window.bottom >= screen.bottom;
++    }
++
++    void check()
++    {
++        const HWND hwnd = panel();
++        if (m_hidden && hwnd && !::IsWindowVisible(hwnd)) {
++            m_ticks = pointerIsAtEdge() ? m_ticks + 1 : 0;
++            if (m_ticks >= s_showAfter && !fullScreenProgram()) {
++                m_ticks = 0;
++                showPanel();
++            }
++            return;
++        }
++        // On screen, because of the pointer or because the panel moved to another screen
++        m_hidden = false;
++        m_ticks = pointerIsAtPanel() ? 0 : m_ticks + 1;
++        if (m_ticks >= s_hideAfter) {
++            m_ticks = 0;
++            // Asks whether a menu or something else still needs the panel, and calls activate() or deactivate()
++            QMetaObject::invokeMethod(m_view.data(), "restoreAutoHide", Qt::QueuedConnection);
++        }
++    }
++
++    QTimer m_timer;
++    int m_ticks = 0;
++    bool m_hidden = false;
+ };
+ #else
+ class WaylandScreenEdgeManagerV1 : public QWaylandClientExtensionTemplate<WaylandScreenEdgeManagerV1>, public QtWayland::kde_screen_edge_manager_v1
+@@ -202,7 +359,7 @@
+ AutoHideScreenEdge *AutoHideScreenEdge::create(PanelView *view)
+ {
+ #ifdef Q_OS_WIN
+-    return new NoopAutoHideScreenEdge(view);
++    return new WindowsAutoHideScreenEdge(view);
+ #else
+     return new WaylandAutoHideScreenEdge(view);
+ #endif

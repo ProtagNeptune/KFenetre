@@ -1,0 +1,35 @@
+From: KFenetre
+Subject: [PATCH] libplasma 6.8.4: no taskbar button for Plasma's own dialogs
+
+Goes on top of 0002. The widget list had a button on both taskbars.
+
+diff -ruN a/src/plasmaquick/dialog.cpp b/src/plasmaquick/dialog.cpp
+--- a/src/plasmaquick/dialog.cpp	2026-12-31 11:20:36.145400600 +0100
++++ b/src/plasmaquick/dialog.cpp	2026-12-31 11:20:36.616410400 +0100
+@@ -34,6 +34,10 @@
+ 
+ #include "plasmashellwaylandintegration.h"
+ 
++#ifdef Q_OS_WIN
++#include <qt_windows.h>
++#endif
++
+ // Unfortunately QWINDOWSIZE_MAX is not exported
+ #define DIALOGSIZE_MAX ((1 << 24) - 1)
+ 
+@@ -324,6 +328,15 @@
+         q->raise();
+ 
+         applyType();
++
++#ifdef Q_OS_WIN
++        // No button on the taskbar, like the dialogs of Plasma on Linux. Windows looks at this when the window
++        // appears, which comes after this event. Qt::Tool would do the same, but shows windows without the keyboard.
++        if (q->handle()) {
++            const HWND hwnd = reinterpret_cast<HWND>(q->winId());
++            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, (GetWindowLongPtrW(hwnd, GWL_EXSTYLE) | WS_EX_TOOLWINDOW) & ~WS_EX_APPWINDOW);
++        }
++#endif
+     }
+ }
+ 
