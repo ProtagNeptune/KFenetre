@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows không thể chuyển %1 vào Thùng Rác nên mục này đã được giữ lại. Có thể mục này đang được dùng, được bảo vệ hoặc quá lớn so với Thùng Rác."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "Hãy khởi động lại các ứng dụng KDE đang mở để áp dụng thay đổi đối với thanh công cụ."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "Các cài đặt này do Windows quản lý."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "Mở phần Cài đặt của Windows"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"

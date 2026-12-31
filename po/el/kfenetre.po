@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Τα Windows δεν μπόρεσαν να μετακινήσουν το %1 στον Κάδο Ανακύκλωσης, γι' αυτό διατηρήθηκε. Ίσως χρησιμοποιείται, προστατεύεται ή είναι πολύ μεγάλο για τον Κάδο Ανακύκλωσης."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "Επανεκκινήστε τις ανοιχτές εφαρμογές KDE για να εφαρμοστούν οι αλλαγές στις γραμμές εργαλείων."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "Η διαχείριση αυτών των ρυθμίσεων γίνεται από τα Windows."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "Άνοιγμα των ρυθμίσεων των Windows"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"

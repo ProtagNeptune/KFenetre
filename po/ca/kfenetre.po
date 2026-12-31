@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "El Windows no ha pogut moure %1 a la Paperera de reciclatge i, per tant, s'ha conservat. Pot ser que estigui en ús, que estigui protegit o que sigui massa gran per a la Paperera de reciclatge."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "Reinicieu les aplicacions obertes del KDE per a aplicar els canvis a les barres d'eines."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "Aquesta configuració la gestiona el Windows."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "Obre la configuració del Windows"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"

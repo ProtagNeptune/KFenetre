@@ -19,7 +19,7 @@ State as of 31 December 2026.
 
 ## Missing
 
-- Settings pages for application style, cursors, fonts, sounds, notifications, night light, default apps, autostart, users.
+- Settings pages for fonts and the widget style. Night light, sounds, users, default applications, autostart and pointers have a page that opens the Windows settings. The notifications page has no sounds.
 - Window shadows from Plasma, sliding popup animations.
 - Previews of minimized windows.
 - Notification sounds. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).

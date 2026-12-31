@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "A Windows nem tudta áthelyezni a Lomtárba a következőt: %1, ezért az megmaradt. Lehet, hogy használatban van, védett, vagy túl nagy a Lomtárhoz."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "Az eszköztárak módosításainak alkalmazásához indítsa újra a megnyitott KDE-alkalmazásokat."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "Ezeket a beállításokat a Windows kezeli."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "A Windows Gépház megnyitása"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"

@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows tidak dapat memindahkan %1 ke Keranjang Sampah, jadi item tersebut dibiarkan di tempatnya. Item itu mungkin sedang digunakan, dilindungi, atau terlalu besar untuk Keranjang Sampah."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "Jalankan ulang aplikasi KDE yang terbuka untuk menerapkan perubahan bilah alat."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "Pengaturan ini dikelola oleh Windows."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "Buka Pengaturan Windows"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"

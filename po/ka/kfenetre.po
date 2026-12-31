@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows-მა %1 სანაგვე ურნაში ვერ გადაიტანა, ამიტომ ის ადგილზე დარჩა. შეიძლება, ის გამოიყენება, დაცულია ან სანაგვე ურნისთვის ძალიან დიდია."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "ხელსაწყოთა ზოლის ცვლილებების ასამოქმედებლად ხელახლა გაუშვით გახსნილი KDE პროგრამები."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "ამ პარამეტრებს Windows მართავს."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "Windows-ის პარამეტრების გახსნა"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"

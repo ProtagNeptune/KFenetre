@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Windows, %1 ögesini Geri Dönüşüm Kutusu’na taşıyamadı; bu nedenle öge yerinde bırakıldı. Kullanımda, korumalı veya Geri Dönüşüm Kutusu için çok büyük olabilir."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "Araç çubuğu değişikliklerini uygulamak için açık KDE uygulamalarını yeniden başlatın."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "Bu ayarlar Windows tarafından yönetilir."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "Windows Ayarlarını Aç"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"

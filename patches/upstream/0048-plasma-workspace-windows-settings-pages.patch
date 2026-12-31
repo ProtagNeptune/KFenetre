@@ -1,0 +1,695 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: more System Settings pages on Windows
+
+Notifications (kcms/notifications) is built with what works on Windows: the
+shortcut of Do Not Disturb, which notifications are shown and kept, position
+and duration of the pop-ups, progress, badges, and the settings of each
+application. Left out on Windows: Do Not Disturb for mirrored screens and
+fullscreen windows (not detected), sounds (no libcanberra) and "Configure for
+System". The page is not changed on Linux.
+
+Application Style (kcms/style/windows) sets the two toolbar label defaults that
+KXMLGUI reads from kdeglobals. Fonts, the widget style and the icons of menus
+need a KDE platform theme, which the Windows package does not have.
+
+kcms/windowslink is a small page with one button that opens a page of Windows
+Settings. Night Light, System Sounds, Users, Default Applications, Autostart
+and Pointers use it, with the name, icon, category and translations of KDE's
+page of the same name.
+
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index 511123fd6f37..1c31e9b2f175 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -1,10 +1,13 @@
+ if(WIN32)
+     # KFenetre: the System Settings pages that make sense next to the Windows shell.
+-    # Left out: style (needs Union and kded), cursortheme (X cursor themes), fonts and
+-    # kfontinst (fontconfig, X11), notifications and soundtheme (libcanberra), and the
+-    # pages that belong to Windows Settings (users, autostart, night light, default
+-    # applications). Region & Language has a version of its own for Windows.
++    # Left out: fonts (no KDE platform theme) and kfontinst (fontconfig, X11).
++    # style, notifications and region_language have parts or versions for Windows.
++    # windowslink has the pages that open Windows Settings: night light, system
++    # sounds, users, default applications, autostart and pointers.
+     add_subdirectory(desktoptheme)
++    add_subdirectory(notifications)
++    add_subdirectory(windowslink)
++    add_subdirectory(style/windows)
+     add_subdirectory(colors)
+     add_subdirectory(icons)
+     add_subdirectory(lookandfeel)
+diff --git a/kcms/notifications/CMakeLists.txt b/kcms/notifications/CMakeLists.txt
+index a1c7aca3ec48..10c4772de79c 100644
+--- a/kcms/notifications/CMakeLists.txt
++++ b/kcms/notifications/CMakeLists.txt
+@@ -6,8 +6,10 @@ target_sources(kcm_notifications PRIVATE
+     sourcesmodel.cpp sourcesmodel.h
+     filterproxymodel.cpp
+     notificationsdata.cpp notificationsdata.h
+-    soundthemeconfig.cpp soundthemeconfig.h
+ )
++if(NOT WIN32) # KFenetre: no notification sounds on Windows
++    target_sources(kcm_notifications PRIVATE soundthemeconfig.cpp soundthemeconfig.h)
++endif()
+ 
+ ecm_qt_declare_logging_category(kcm_notifications
+     HEADER kcm_notifications_debug.h
+@@ -26,5 +28,10 @@ target_link_libraries(kcm_notifications PRIVATE
+     KF6::KCMUtilsQuick
+     KF6::Service
+     PW::LibNotificationManager
+-    Canberra::Canberra
+ )
++if(WIN32)
++    # KFenetre: libcanberra is not available. The model of the sources talks to D-Bus directly.
++    target_link_libraries(kcm_notifications PRIVATE Qt::DBus)
++else()
++    target_link_libraries(kcm_notifications PRIVATE Canberra::Canberra)
++endif()
+diff --git a/kcms/notifications/kcm.cpp b/kcms/notifications/kcm.cpp
+index 41c63aee9087..23730fd0607b 100644
+--- a/kcms/notifications/kcm.cpp
++++ b/kcms/notifications/kcm.cpp
+@@ -23,7 +23,9 @@
+ 
+ #include "kcm_notifications_debug.h"
+ #include "notificationsdata.h"
++#ifndef Q_OS_WIN
+ #include "soundthemeconfig.h"
++#endif
+ 
+ #include <libnotificationmanager/badgesettings.h>
+ #include <libnotificationmanager/behaviorsettings.h>
+@@ -31,7 +33,9 @@
+ #include <libnotificationmanager/jobsettings.h>
+ #include <libnotificationmanager/notificationsettings.h>
+ 
++#ifndef Q_OS_WIN // KFenetre: no notification sounds on Windows (no libcanberra)
+ #include <canberra.h>
++#endif
+ 
+ K_PLUGIN_FACTORY_WITH_JSON(KCMNotificationsFactory, "kcm_notifications.json", registerPlugin<KCMNotifications>(); registerPlugin<NotificationsData>();)
+ 
+@@ -41,7 +45,9 @@ KCMNotifications::KCMNotifications(QObject *parent, const KPluginMetaData &data,
+     , m_filteredModel(new FilterProxyModel(this))
+     , m_data(new NotificationsData(this))
+     , m_toggleDoNotDisturbAction(new QAction(this))
++#ifndef Q_OS_WIN
+     , m_soundThemeConfig(new SoundThemeConfig(this))
++#endif
+ {
+     const char uri[] = "org.kde.private.kcms.notifications";
+     qmlRegisterUncreatableType<SourcesModel>(uri, 1, 0, "SourcesModel", QStringLiteral("Cannot create instances of SourcesModel"));
+@@ -288,13 +294,19 @@ void KCMNotifications::createConnections(NotificationManager::BehaviorSettings *
+ 
+ QUrl KCMNotifications::soundsLocation()
+ {
+-    const QString soundsPath =
+-        QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("sounds"), QStandardPaths::LocateDirectory).constLast();
+-    return QUrl::fromLocalFile(soundsPath);
++    const QStringList soundsPaths = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("sounds"), QStandardPaths::LocateDirectory);
++    if (soundsPaths.isEmpty()) {
++        return {};
++    }
++    return QUrl::fromLocalFile(soundsPaths.constLast());
+ }
+ 
+ void KCMNotifications::playSound(const QString &soundName)
+ {
++#ifdef Q_OS_WIN
++    // The page does not offer sounds on Windows
++    Q_UNUSED(soundName)
++#else
+     // Legacy implementation. Fallback lookup for a full path within the `$XDG_DATA_LOCATION/sounds` dirs
+     QUrl fallbackUrl;
+     const auto dataLocations = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
+@@ -349,6 +361,7 @@ void KCMNotifications::playSound(const QString &soundName)
+         qCWarning(KCM_NOTIFICATIONS) << "Failed to play sound" << soundName << "with canberra:" << ca_strerror(ret);
+         return;
+     }
++#endif // Q_OS_WIN
+ }
+ 
+ #include "kcm.moc"
+diff --git a/kcms/notifications/kcm.h b/kcms/notifications/kcm.h
+index b34bfabf0db3..3c3d70cfbbde 100644
+--- a/kcms/notifications/kcm.h
++++ b/kcms/notifications/kcm.h
+@@ -28,7 +28,9 @@ namespace NotificationManager
+ class BehaviorSettings;
+ }
+ 
++#ifndef Q_OS_WIN
+ struct ca_context;
++#endif
+ 
+ class KCMNotifications : public KQuickManagedConfigModule
+ {
+@@ -106,6 +108,8 @@ private:
+     QString m_initialNotifyRcName;
+     QString m_initialEventId;
+ 
++#ifndef Q_OS_WIN // KFenetre: no notification sounds on Windows
+     ca_context *m_canberraContext = nullptr;
+     SoundThemeConfig *m_soundThemeConfig = nullptr;
++#endif
+ };
+diff --git a/kcms/notifications/ui/ApplicationConfiguration.qml b/kcms/notifications/ui/ApplicationConfiguration.qml
+index 1a9ae55663c9..5535c4767e45 100644
+--- a/kcms/notifications/ui/ApplicationConfiguration.qml
++++ b/kcms/notifications/ui/ApplicationConfiguration.qml
+@@ -25,6 +25,7 @@ ColumnLayout {
+ 
+     readonly property string otherAppsId: "@other"
+     readonly property bool eventsConfigVisible: desktopEntry !== otherAppsId
++    readonly property bool soundsSupported: Qt.platform.os !== "windows"
+ 
+     readonly property string appDisplayName: rootIndex ? kcm.sourcesModel.data(rootIndex, Qt.DisplayRole) || "" : ""
+     readonly property string appIconName: rootIndex ? kcm.sourcesModel.data(rootIndex, Qt.DecorationRole) || "" : ""
+@@ -248,6 +249,7 @@ ColumnLayout {
+                                 Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+ 
+                                 source: "audio-speakers-symbolic"
++                                visible: configColumn.soundsSupported
+                                 opacity: model?.actions?.includes("Sound") ? 1 : 0.2
+                             }
+ 
+@@ -284,6 +286,8 @@ ColumnLayout {
+ 
+                             RowLayout {
+                                 id: soundRow
++                                // KFenetre: notification sounds do not work on Windows
++                                visible: configColumn.soundsSupported
+ 
+                                 ActionCheckBox {
+                                     id: soundCheckBox
+diff --git a/kcms/notifications/ui/main.qml b/kcms/notifications/ui/main.qml
+index 83dc77275cac..dcd1ad40de41 100644
+--- a/kcms/notifications/ui/main.qml
++++ b/kcms/notifications/ui/main.qml
+@@ -23,6 +23,9 @@ KCM.SimpleKCM {
+     readonly property string ourServerVendor: "KDE"
+     readonly property string ourServerName: "Plasma"
+ 
++    // KFenetre: on Windows, screen mirroring and fullscreen windows are not detected, so there is no automatic Do Not Disturb mode
++    readonly property bool automaticDoNotDisturbSupported: Qt.platform.os !== "windows"
++
+     readonly property NotificationManager.ServerInfo currentOwnerInfo: NotificationManager.Server.currentOwner
+ 
+     readonly property bool notificationsAvailable: currentOwnerInfo.status === NotificationManager.ServerInfo.Running
+@@ -46,6 +49,8 @@ KCM.SimpleKCM {
+         Kirigami.Action {
+             text: i18nc("@action:button Plasma-specific notifications", "Configure for System…")
+             icon.name: "plasma-symbolic"
++            // KFenetre: the events of the Plasma shell (login sounds, and so on) do not exist on Windows
++            visible: Qt.platform.os !== "windows"
+             enabled: root.notificationsAvailable
+             onTriggered: root.openSystemNotificationSettings()
+         },
+@@ -132,6 +137,7 @@ KCM.SimpleKCM {
+             text: i18nc("Automatically enable Do Not Disturb mode when screens are mirrored", "When screens are mirrored")
+             checked: kcm.dndSettings.whenScreensMirrored
+             onClicked: kcm.dndSettings.whenScreensMirrored = checked
++            visible: root.automaticDoNotDisturbSupported
+ 
+             KCM.SettingStateBinding {
+                 configObject: kcm.dndSettings
+@@ -158,6 +164,7 @@ KCM.SimpleKCM {
+             text: i18nc("Automatically enable Do Not Disturb mode while a fullscreen application is focused", "While a fullscreen application is focused")
+             checked: kcm.dndSettings.whenFullscreen
+             onClicked: kcm.dndSettings.whenFullscreen = checked
++            visible: root.automaticDoNotDisturbSupported
+ 
+             KCM.SettingStateBinding {
+                 configObject: kcm.dndSettings
+diff --git a/kcms/style/windows/CMakeLists.txt b/kcms/style/windows/CMakeLists.txt
+new file mode 100644
+index 000000000000..e68322b81192
+--- /dev/null
++++ b/kcms/style/windows/CMakeLists.txt
+@@ -0,0 +1,22 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++kcmutils_add_qml_kcm(kcm_style DISABLE_DESKTOP_FILE_GENERATION SOURCES kcmstyle_win.cpp)
++kconfig_add_kcfg_files(kcm_style toolbarsettings_win.kcfgc GENERATE_MOC)
++target_link_libraries(kcm_style PRIVATE
++    Qt::Qml
++    KF6::ConfigCore
++    KF6::ConfigGui
++    KF6::CoreAddons
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++)
++
++# Generate the desktop file from the shared, translated metadata.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../kcm_style.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_style.desktop")
++add_custom_target(kcm_style-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_style kcm_style-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/style/windows/kcmstyle_win.cpp b/kcms/style/windows/kcmstyle_win.cpp
+new file mode 100644
+index 000000000000..efc4c53991ff
+--- /dev/null
++++ b/kcms/style/windows/kcmstyle_win.cpp
+@@ -0,0 +1,37 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "toolbarsettings_win.h"
++
++#include <KPluginFactory>
++#include <KQuickManagedConfigModule>
++#include <QtQml/qqml.h>
++
++class WindowsApplicationStyle : public KQuickManagedConfigModule
++{
++    Q_OBJECT
++    Q_PROPERTY(WindowsToolbarSettings *toolbarSettings READ toolbarSettings CONSTANT)
++
++public:
++    WindowsApplicationStyle(QObject *parent, const KPluginMetaData &data)
++        : KQuickManagedConfigModule(parent, data)
++        , m_toolbarSettings(new WindowsToolbarSettings(this))
++    {
++        setButtons(Apply | Default);
++        qmlRegisterAnonymousType<WindowsToolbarSettings>("org.kde.private.kcms.style", 1);
++    }
++
++    WindowsToolbarSettings *toolbarSettings() const
++    {
++        return m_toolbarSettings;
++    }
++
++private:
++    WindowsToolbarSettings *const m_toolbarSettings;
++};
++
++K_PLUGIN_CLASS_WITH_JSON(WindowsApplicationStyle, "../kcm_style.json")
++
++#include "kcmstyle_win.moc"
+diff --git a/kcms/style/windows/toolbarsettings_win.kcfg b/kcms/style/windows/toolbarsettings_win.kcfg
+new file mode 100644
+index 000000000000..f8b0d423351f
+--- /dev/null
++++ b/kcms/style/windows/toolbarsettings_win.kcfg
+@@ -0,0 +1,18 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++-->
++<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
++      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 https://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
++  <kcfgfile name="kdeglobals" />
++  <group name="Toolbar style">
++    <entry name="toolButtonStyle" key="ToolButtonStyle" type="String">
++      <default>TextBesideIcon</default>
++    </entry>
++    <entry name="toolButtonStyleOtherToolbars" key="ToolButtonStyleOtherToolbars" type="String">
++      <default>TextBesideIcon</default>
++    </entry>
++  </group>
++</kcfg>
+diff --git a/kcms/style/windows/toolbarsettings_win.kcfgc b/kcms/style/windows/toolbarsettings_win.kcfgc
+new file mode 100644
+index 000000000000..4b8d6eb2b36a
+--- /dev/null
++++ b/kcms/style/windows/toolbarsettings_win.kcfgc
+@@ -0,0 +1,6 @@
++File=toolbarsettings_win.kcfg
++ClassName=WindowsToolbarSettings
++Mutators=true
++DefaultValueGetters=true
++GenerateProperties=true
++ParentInConstructor=true
+diff --git a/kcms/style/windows/ui/main.qml b/kcms/style/windows/ui/main.qml
+new file mode 100644
+index 000000000000..d22b11686531
+--- /dev/null
++++ b/kcms/style/windows/ui/main.qml
+@@ -0,0 +1,67 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++import QtQuick
++import QtQuick.Controls as QQC2
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.SimpleKCM {
++    id: root
++
++    readonly property var labelStyles: [
++        { text: i18n("None"), value: "IconOnly" },
++        { text: i18n("Text only"), value: "TextOnly" },
++        { text: i18n("Beside icons"), value: "TextBesideIcon" },
++        { text: i18n("Below icon"), value: "TextUnderIcon" },
++    ]
++
++    function indexForStyle(style: string): int {
++        // Match KToolBar's case-insensitive keys, including legacy names.
++        let key = style.toLowerCase();
++        if (key === "icontextright") {
++            key = "textbesideicon";
++        } else if (key === "icontextbottom") {
++            key = "textundericon";
++        }
++        const index = labelStyles.findIndex(entry => entry.value.toLowerCase() === key);
++        return Math.max(0, index);
++    }
++
++    header: Kirigami.InlineMessage {
++        visible: true
++        text: i18nd("kfenetre", "Restart open KDE applications to apply toolbar changes.")
++    }
++
++    Kirigami.FormLayout {
++        QQC2.ComboBox {
++            Kirigami.FormData.label: i18n("Main toolbar label:")
++            model: root.labelStyles
++            textRole: "text"
++            valueRole: "value"
++            currentIndex: root.indexForStyle(kcm.toolbarSettings.toolButtonStyle)
++            onActivated: index => kcm.toolbarSettings.toolButtonStyle = valueAt(index)
++
++            KCM.SettingStateBinding {
++                configObject: kcm.toolbarSettings
++                settingName: "toolButtonStyle"
++            }
++        }
++
++        QQC2.ComboBox {
++            Kirigami.FormData.label: i18n("Secondary toolbar label:")
++            model: root.labelStyles
++            textRole: "text"
++            valueRole: "value"
++            currentIndex: root.indexForStyle(kcm.toolbarSettings.toolButtonStyleOtherToolbars)
++            onActivated: index => kcm.toolbarSettings.toolButtonStyleOtherToolbars = valueAt(index)
++
++            KCM.SettingStateBinding {
++                configObject: kcm.toolbarSettings
++                settingName: "toolButtonStyleOtherToolbars"
++            }
++        }
++    }
++}
+diff --git a/kcms/windowslink/CMakeLists.txt b/kcms/windowslink/CMakeLists.txt
+new file mode 100644
+index 000000000000..a1e91bb711f7
+--- /dev/null
++++ b/kcms/windowslink/CMakeLists.txt
+@@ -0,0 +1,36 @@
++# SPDX-License-Identifier: BSD-2-Clause
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++# KFenetre: System Settings pages that only open the matching page of Windows Settings.
++# Each one is a plugin with the id, the metadata and the translations of the page of the same name on
++# Linux, which is not built on Windows. They share the class in windowslinkmodule.h and the QML in ui/.
++#
++# kfenetre_add_windows_link_kcm(<plugin id> <metadata file of the page on Linux> <source file>)
++function(kfenetre_add_windows_link_kcm target json source)
++    kcmutils_add_qml_kcm(${target} DISABLE_DESKTOP_FILE_GENERATION
++        SOURCES ${source} windowslinkmodule.h
++    )
++    target_link_libraries(${target} PRIVATE
++        Qt::Qml
++        KF6::CoreAddons
++        KF6::I18n
++        KF6::KCMUtils
++        KF6::KCMUtilsQuick
++    )
++
++    # Same steps as kcmutils_generate_desktop_file(), for a metadata file in another folder
++    set(_kcm_json ${CMAKE_CURRENT_SOURCE_DIR}/${json})
++    set(_kcm_desktop ${CMAKE_CURRENT_BINARY_DIR}/${target}.desktop)
++    add_custom_target(${target}-kcm-desktop-gen
++        COMMAND KF6::kcmdesktopfilegenerator ${_kcm_json} ${_kcm_desktop}
++        DEPENDS ${_kcm_json})
++    add_dependencies(${target} ${target}-kcm-desktop-gen)
++    install(FILES ${_kcm_desktop} DESTINATION ${KDE_INSTALL_APPDIR})
++endfunction()
++
++kfenetre_add_windows_link_kcm(kcm_nightlight ../nightlight/kcm_nightlight.json link_nightlight.cpp)
++kfenetre_add_windows_link_kcm(kcm_soundtheme ../soundtheme/kcm_soundtheme.json link_sounds.cpp)
++kfenetre_add_windows_link_kcm(kcm_users ../users/src/kcm_users.json link_users.cpp)
++kfenetre_add_windows_link_kcm(kcm_componentchooser ../componentchooser/kcm_componentchooser.json link_defaultapps.cpp)
++kfenetre_add_windows_link_kcm(kcm_autostart ../autostart/kcm_autostart.json link_autostart.cpp)
++kfenetre_add_windows_link_kcm(kcm_cursortheme ../cursortheme/kcm_cursortheme.json link_pointers.cpp)
+diff --git a/kcms/windowslink/link_autostart.cpp b/kcms/windowslink/link_autostart.cpp
+new file mode 100644
+index 000000000000..4c87dd7e6a6e
+--- /dev/null
++++ b/kcms/windowslink/link_autostart.cpp
+@@ -0,0 +1,20 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowslinkmodule.h"
++
++#include <KPluginFactory>
++
++// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
++
++QString KCMWindowsLink::windowsSettingsUri() const
++{
++    return QStringLiteral("ms-settings:startupapps");
++}
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../autostart/kcm_autostart.json")
++
++#include "link_autostart.moc"
+diff --git a/kcms/windowslink/link_defaultapps.cpp b/kcms/windowslink/link_defaultapps.cpp
+new file mode 100644
+index 000000000000..9f585e867f92
+--- /dev/null
++++ b/kcms/windowslink/link_defaultapps.cpp
+@@ -0,0 +1,20 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowslinkmodule.h"
++
++#include <KPluginFactory>
++
++// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
++
++QString KCMWindowsLink::windowsSettingsUri() const
++{
++    return QStringLiteral("ms-settings:defaultapps");
++}
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../componentchooser/kcm_componentchooser.json")
++
++#include "link_defaultapps.moc"
+diff --git a/kcms/windowslink/link_nightlight.cpp b/kcms/windowslink/link_nightlight.cpp
+new file mode 100644
+index 000000000000..8bccb31508a9
+--- /dev/null
++++ b/kcms/windowslink/link_nightlight.cpp
+@@ -0,0 +1,20 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowslinkmodule.h"
++
++#include <KPluginFactory>
++
++// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
++
++QString KCMWindowsLink::windowsSettingsUri() const
++{
++    return QStringLiteral("ms-settings:nightlight");
++}
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../nightlight/kcm_nightlight.json")
++
++#include "link_nightlight.moc"
+diff --git a/kcms/windowslink/link_pointers.cpp b/kcms/windowslink/link_pointers.cpp
+new file mode 100644
+index 000000000000..2b24c6d6029e
+--- /dev/null
++++ b/kcms/windowslink/link_pointers.cpp
+@@ -0,0 +1,20 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowslinkmodule.h"
++
++#include <KPluginFactory>
++
++// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
++
++QString KCMWindowsLink::windowsSettingsUri() const
++{
++    return QStringLiteral("ms-settings:easeofaccess-mousepointer");
++}
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../cursortheme/kcm_cursortheme.json")
++
++#include "link_pointers.moc"
+diff --git a/kcms/windowslink/link_sounds.cpp b/kcms/windowslink/link_sounds.cpp
+new file mode 100644
+index 000000000000..de97601c095d
+--- /dev/null
++++ b/kcms/windowslink/link_sounds.cpp
+@@ -0,0 +1,20 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowslinkmodule.h"
++
++#include <KPluginFactory>
++
++// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
++
++QString KCMWindowsLink::windowsSettingsUri() const
++{
++    return QStringLiteral("ms-settings:sound");
++}
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../soundtheme/kcm_soundtheme.json")
++
++#include "link_sounds.moc"
+diff --git a/kcms/windowslink/link_users.cpp b/kcms/windowslink/link_users.cpp
+new file mode 100644
+index 000000000000..1ca3203f3e1e
+--- /dev/null
++++ b/kcms/windowslink/link_users.cpp
+@@ -0,0 +1,20 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "windowslinkmodule.h"
++
++#include <KPluginFactory>
++
++// The page has the metadata (name, icon, category and its translations) of the page of the same name on Linux
++
++QString KCMWindowsLink::windowsSettingsUri() const
++{
++    return QStringLiteral("ms-settings:otherusers");
++}
++
++K_PLUGIN_CLASS_WITH_JSON(KCMWindowsLink, "../users/src/kcm_users.json")
++
++#include "link_users.moc"
+diff --git a/kcms/windowslink/ui/main.qml b/kcms/windowslink/ui/main.qml
+new file mode 100644
+index 000000000000..21031054f5de
+--- /dev/null
++++ b/kcms/windowslink/ui/main.qml
+@@ -0,0 +1,31 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++import QtQuick
++
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.AbstractKCM {
++    id: root
++
++    implicitHeight: Kirigami.Units.gridUnit * 20
++    implicitWidth: Kirigami.Units.gridUnit * 30
++
++    Kirigami.PlaceholderMessage {
++        anchors.centerIn: parent
++        width: parent.width - (Kirigami.Units.largeSpacing * 4)
++
++        icon.name: kcm.pageIcon
++        text: i18nd("kfenetre", "These settings are managed by Windows.")
++        explanation: kcm.pageDescription
++
++        helpfulAction: Kirigami.Action {
++            text: i18nd("kfenetre", "Open Windows Settings")
++            onTriggered: Qt.openUrlExternally(kcm.windowsSettingsUri)
++        }
++    }
++}
+diff --git a/kcms/windowslink/windowslinkmodule.h b/kcms/windowslink/windowslinkmodule.h
+new file mode 100644
+index 000000000000..533a4b3c1586
+--- /dev/null
++++ b/kcms/windowslink/windowslinkmodule.h
+@@ -0,0 +1,49 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <KPluginMetaData>
++#include <KQuickConfigModule>
++
++#include <QString>
++
++/**
++ * A System Settings page that only opens the matching page of Windows Settings.
++ *
++ * The name, the icon and the description come from the metadata of the page that has the
++ * same name on Linux, so the translations of KDE are used. The address of the page of
++ * Windows Settings (ms-settings:...) is given by the file that builds the plugin.
++ */
++class KCMWindowsLink : public KQuickConfigModule
++{
++    Q_OBJECT
++
++    Q_PROPERTY(QString windowsSettingsUri READ windowsSettingsUri CONSTANT)
++    Q_PROPERTY(QString pageIcon READ pageIcon CONSTANT)
++    Q_PROPERTY(QString pageDescription READ pageDescription CONSTANT)
++
++public:
++    explicit KCMWindowsLink(QObject *parent, const KPluginMetaData &data)
++        : KQuickConfigModule(parent, data)
++    {
++        // Nothing to apply or reset
++        setButtons(NoAdditionalButton);
++    }
++
++    /// Defined in the file of each plugin
++    QString windowsSettingsUri() const;
++
++    QString pageIcon() const
++    {
++        return metaData().iconName();
++    }
++
++    QString pageDescription() const
++    {
++        return metaData().description();
++    }
++};

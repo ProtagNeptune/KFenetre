@@ -485,6 +485,18 @@ msgctxt "kio"
 msgid "Windows could not move %1 to the Recycle Bin, so it was kept. It may be in use, protected, or too large for the Recycle Bin."
 msgstr "Níorbh fhéidir le Windows %1 a bhogadh go dtí an Bosca Athchúrsála, mar sin coinníodh é. B'fhéidir go bhfuil sé in úsáid, faoi chosaint, nó rómhór don Bhosca Athchúrsála."
 
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Restart open KDE applications to apply toolbar changes."
+msgstr "Atosaigh feidhmchláir KDE atá oscailte chun athruithe ar an mbarra uirlisí a chur i bhfeidhm."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "These settings are managed by Windows."
+msgstr "Bainistíonn Windows na socruithe seo."
+
+#: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
+msgid "Open Windows Settings"
+msgstr "Oscail Socruithe Windows"
+
 #: src/applets-backends/battery/metadata.json
 msgctxt "meta:Name"
 msgid "Power and Battery"
