@@ -102,7 +102,9 @@ function Copy-Tree($rel, [string[]]$excludeFiles = @()) {
 Copy-Tree "bin\data"
 Copy-Tree "plugins"
 Copy-Tree "qml"
-Copy-Tree "translations"
+# Not the files of Qt's tools, which are not in the package. Not qt_*.qm either: they only name the other files, and KDE then
+# loads neither them nor qtbase_*.qm ("Apply" and "Cancel" in English).
+Copy-Tree "translations" @("qt_*.qm", "assistant_*.qm", "designer_*.qm", "linguist_*.qm")
 # Every language of KDE, Qt and our own texts: only warnings, the package is usable without them (those parts are in English)
 try { & "$PSScriptRoot\check-translations.ps1" -Root $rt } catch { Write-Host "::warning::the translations were not checked: $_" }
 # GnuPG helpers (only gpg and gpg-agent start them, and those are not in the package) and Clang analyzer scripts

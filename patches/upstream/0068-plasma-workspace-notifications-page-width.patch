@@ -1,0 +1,20 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: room for the text in the Notifications page
+
+Goes on top of 0048.
+
+The field "Hide after" cut off its text in some languages.
+
+diff -ruN a/kcms/notifications/ui/main.qml b/kcms/notifications/ui/main.qml
+--- a/kcms/notifications/ui/main.qml	2026-12-31 10:14:16.931558400 +0100
++++ b/kcms/notifications/ui/main.qml	2026-12-31 10:14:29.745180900 +0100
+@@ -288,7 +288,8 @@
+         QtControls.SpinBox {
+             id: timeoutSpinner
+             Kirigami.FormData.label: i18nc("Part of a sentence like, 'Hide popup after n seconds'", "Hide after:")
+-            Layout.preferredWidth: timeoutSpinnerMetrics.width + leftPadding + rightPadding
++            // some styles do not count their buttons in the padding
++            Layout.preferredWidth: Math.max(implicitWidth, timeoutSpinnerMetrics.width + leftPadding + rightPadding + Kirigami.Units.gridUnit * 2)
+             from: 1000 // 1 second
+             to: 120000 // 2 minutes
+             stepSize: 1000

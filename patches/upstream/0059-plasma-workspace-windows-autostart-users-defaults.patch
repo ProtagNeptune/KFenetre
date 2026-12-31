@@ -1487,7 +1487,7 @@ new file mode 100644
 index 0000000..0f844e4
 --- /dev/null
 +++ b/kcms/componentchooser/windows/ui/main.qml
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,103 @@
 +/*
 +    SPDX-FileCopyrightText: 2020 Tobias Fella <fella@posteo.de>
 +    SPDX-FileCopyrightText: 2026 KFenetre contributors
@@ -1521,49 +1521,56 @@ index 0000000..0f844e4
 +        }
 +    }
 +
-+    Kirigami.FormLayout {
-+        Repeater {
-+            model: kcm.associations
++    // The button is outside the form: a form puts entries that arrive later below it
++    ColumnLayout {
++        spacing: Kirigami.Units.largeSpacing
 +
-+            RowLayout {
-+                id: row
-+                required property var modelData
++        Kirigami.FormLayout {
++            Layout.fillWidth: true
 +
-+                Kirigami.FormData.label: row.modelData.category
++            Repeater {
++                model: kcm.associations
 +
-+                Image {
-+                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-+                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
-+                    source: row.modelData.icon
-+                    fillMode: Image.PreserveAspectFit
-+                    visible: status === Image.Ready
-+                }
-+                Kirigami.Icon {
-+                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-+                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
-+                    source: "application-x-executable"
-+                    visible: row.modelData.icon.length === 0
-+                }
-+                ColumnLayout {
-+                    Layout.fillWidth: true
-+                    spacing: 0
++                RowLayout {
++                    id: row
++                    required property var modelData
 +
-+                    QQC2.Label {
++                    Kirigami.FormData.label: row.modelData.category
++
++                    Image {
++                        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
++                        Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
++                        source: row.modelData.icon
++                        fillMode: Image.PreserveAspectFit
++                        visible: status === Image.Ready
++                    }
++                    Kirigami.Icon {
++                        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
++                        Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
++                        source: "application-x-executable"
++                        visible: row.modelData.icon.length === 0
++                    }
++                    ColumnLayout {
 +                        Layout.fillWidth: true
-+                        text: row.modelData.name || i18nd("kfenetre", "No default application")
-+                        textFormat: Text.PlainText
-+                        wrapMode: Text.Wrap
++                        spacing: 0
++
++                        QQC2.Label {
++                            Layout.fillWidth: true
++                            text: row.modelData.name || i18nd("kfenetre", "No default application")
++                            textFormat: Text.PlainText
++                            wrapMode: Text.Wrap
++                        }
++                        QQC2.Label {
++                            text: row.modelData.key
++                            color: Kirigami.Theme.disabledTextColor
++                        }
 +                    }
-+                    QQC2.Label {
-+                        text: row.modelData.key
-+                        color: Kirigami.Theme.disabledTextColor
-+                    }
-+                }
-+                QQC2.Button {
-+                    text: i18nd("kfenetre", "Change")
-+                    onClicked: {
-+                        if (!Qt.openUrlExternally(row.modelData.settingsUri)) {
-+                            Qt.openUrlExternally("ms-settings:defaultapps");
++                    QQC2.Button {
++                        text: i18nd("kfenetre", "Change")
++                        onClicked: {
++                            if (!Qt.openUrlExternally(row.modelData.settingsUri)) {
++                                Qt.openUrlExternally("ms-settings:defaultapps");
++                            }
 +                        }
 +                    }
 +                }
@@ -1573,9 +1580,11 @@ index 0000000..0f844e4
 +        QQC2.BusyIndicator {
 +            running: kcm.busy && kcm.associations.length === 0
 +            visible: running
++            Layout.alignment: Qt.AlignHCenter
 +        }
 +
 +        QQC2.Button {
++            Layout.alignment: Qt.AlignHCenter
 +            icon.name: "configure"
 +            text: i18nd("kfenetre", "Open Windows Settings")
 +            onClicked: Qt.openUrlExternally("ms-settings:defaultapps")
