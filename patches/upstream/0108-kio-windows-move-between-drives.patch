@@ -1,0 +1,81 @@
+From: KFenetre
+Subject: [PATCH] Windows: move folders to another drive
+
+Windows can only move files between drives. The error for a folder made KIO give up, instead of copying the folder and
+deleting the original as on other systems.
+
+A folder with a junction or a link to a folder in it is still refused, also when it is merged into a folder of the same
+name: KIO follows junctions while it copies, and would move the files out of the folder they point to.
+
+diff -ruN a/src/core/kiowindowsfiles_p.h b/src/core/kiowindowsfiles_p.h
+--- a/src/core/kiowindowsfiles_p.h
++++ b/src/core/kiowindowsfiles_p.h
+@@ -136,6 +136,26 @@
+     } // The iterator keeps the directory open.
+     return removeWindowsDirectory(path) && removed;
+ }
++
++/*!
++ * True when the path is, or has somewhere under it, a junction or a link to a directory.
++ */
++inline bool containsWindowsDirectoryLink(const QString &path)
++{
++    if (!isWindowsDirectory(windowsAttributes(path))) {
++        return false;
++    }
++    if (isWindowsDirectoryLink(path)) {
++        return true;
++    }
++    QDirIterator it(path, QDir::Dirs | QDir::NoDotAndDotDot | QDir::System | QDir::Hidden);
++    while (it.hasNext()) {
++        if (containsWindowsDirectoryLink(it.next())) {
++            return true;
++        }
++    }
++    return false;
++}
+ } // namespace KIOPrivate
+ 
+ #endif
+diff -ruN a/src/kioworkers/file/file_win.cpp b/src/kioworkers/file/file_win.cpp
+--- a/src/kioworkers/file/file_win.cpp
++++ b/src/kioworkers/file/file_win.cpp
+@@ -313,8 +313,15 @@
+         return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _src.filePath());
+     }
+ 
++    // When a directory cannot be renamed, KIO moves its files one by one. It lists a junction like any other directory,
++    // so it would also take the files out of the directory that a junction points to.
++    const bool isDirectory = isDirOnDisk(_src);
++
+     if (existsOnDisk(_dest)) {
+         if (isDirOnDisk(_dest)) {
++            if (isDirectory && KIOPrivate::containsWindowsDirectoryLink(_src.absoluteFilePath())) {
++                return WorkerResult::fail(KIO::ERR_CANNOT_RENAME, _src.filePath());
++            }
+             return WorkerResult::fail(KIO::ERR_DIR_ALREADY_EXIST, _dest.filePath());
+         }
+ 
+@@ -324,8 +331,10 @@
+ 
+         dwFlags = MOVEFILE_REPLACE_EXISTING;
+     }
+-    // To avoid error 17 - The system cannot move the file to a different disk drive.
+-    dwFlags |= MOVEFILE_COPY_ALLOWED;
++    if (!isDirectory) {
++        // To avoid error 17 - The system cannot move the file to a different disk drive. Windows does this for files only.
++        dwFlags |= MOVEFILE_COPY_ALLOWED;
++    }
+ 
+     const QString srcPath = KIOPrivate::windowsPath(_src.absoluteFilePath());
+     const QString destPath = KIOPrivate::windowsPath(_dest.absoluteFilePath());
+@@ -335,6 +344,9 @@
+             return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, _src.filePath());
+         } else if (dwLastErr == ERROR_ACCESS_DENIED) {
+             return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, _dest.filePath());
++        } else if (dwLastErr == ERROR_NOT_SAME_DEVICE && isDirectory && !KIOPrivate::containsWindowsDirectoryLink(_src.absoluteFilePath())) {
++            // Tells KIO to copy the directory and then delete the original.
++            return WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION, _src.filePath());
+         } else {
+             qCDebug(KIO_FILE) << "Renaming file " << _src.filePath() << " failed (" << dwLastErr << ")";
+             return WorkerResult::fail(KIO::ERR_CANNOT_RENAME, _src.filePath());

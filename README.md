@@ -65,7 +65,7 @@ The Windows Start menu then has three entries:
 
 ## How it works
 
-Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0101). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
+Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (numbers 0001 to 0108). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
 
 The platform-neutral cores and their tests build on any system:
 
