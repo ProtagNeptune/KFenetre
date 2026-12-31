@@ -1,0 +1,28 @@
+From: KFenetre
+Subject: [PATCH] kwindowsystem 6.33.0: blur stays behind its window
+
+Goes on top of 0019 and 0056.
+
+While an error box of Windows was open, the blur covered the panel and popups.
+
+diff -ruN a/src/platforms/windows/blurbackdrop.cpp b/src/platforms/windows/blurbackdrop.cpp
+--- a/src/platforms/windows/blurbackdrop.cpp	2026-12-31 10:34:40.511388600 +0100
++++ b/src/platforms/windows/blurbackdrop.cpp	2026-12-31 10:41:47.519185400 +0100
+@@ -382,5 +382,17 @@
+                  target.right - target.left,
+                  target.bottom - target.top,
+                  SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_SHOWWINDOW);
++    // While an error box of Windows itself is open, a topmost window that is
++    // put behind another topmost window lands in front of it. The backdrop then
++    // covers the window: bring the window to the top again.
++    if (topmost) {
++        HWND above = GetWindow(m_backdrop, GW_HWNDPREV);
++        while (above && above != m_hwnd) {
++            above = GetWindow(above, GW_HWNDPREV);
++        }
++        if (!above) {
++            SetWindowPos(m_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
++        }
++    }
+     m_syncing = false;
+ }
