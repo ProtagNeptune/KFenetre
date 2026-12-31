@@ -1,0 +1,130 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: right-click menu of the desktop and the panel on Windows
+
+Goes on top of 0062.
+
+Builds the plugins for clicks on the desktop and the panel. Without them, a right
+click did nothing. Display Configuration opens the page of Windows.
+
+Menus of Plasma use the application style chosen in System Settings, Breeze by
+default. They were black boxes.
+
+--- a/CMakeLists.txt	2026-12-31 09:59:18.630925100 +0100
++++ b/CMakeLists.txt	2026-12-31 10:00:14.789894900 +0100
+@@ -454,6 +454,7 @@
+     if(KSysGuard_FOUND AND TARGET KSysGuard::SensorFaces)
+         add_subdirectory(applets/systemmonitor)
+     endif()
++    add_subdirectory(containmentactions) # the right-click menu of the desktop and the panel
+     add_subdirectory(kcms) # only the pages listed in the WIN32 block of kcms/CMakeLists.txt
+     return()
+ endif()
+--- a/containmentactions/CMakeLists.txt	2026-12-31 09:59:18.719070700 +0100
++++ b/containmentactions/CMakeLists.txt	2026-12-31 10:00:14.791893300 +0100
+@@ -1,6 +1,8 @@
+ add_subdirectory(contextmenu)
+ add_subdirectory(switchdesktop)
+-add_subdirectory(switchactivity)
++if(NOT WIN32) # no activities on Windows
++    add_subdirectory(switchactivity)
++endif()
+ add_subdirectory(paste)
+ add_subdirectory(switchwindow)
+ add_subdirectory(applauncher)
+--- a/containmentactions/contextmenu/CMakeLists.txt	2026-12-31 09:59:18.765682400 +0100
++++ b/containmentactions/contextmenu/CMakeLists.txt	2026-12-31 10:00:14.792894800 +0100
+@@ -10,7 +10,9 @@
+ set(krunner_xml ${plasma-workspace_SOURCE_DIR}/krunner/dbus/org.kde.krunner.App.xml)
+ qt_add_dbus_interface(contextmenu_SRCS ${krunner_xml} krunner_interface)
+ 
+-qt_add_dbus_interface(contextmenu_SRCS ${SCREENSAVER_DBUS_INTERFACE} screensaver_interface)
++if(NOT WIN32) # not used by this plugin
++    qt_add_dbus_interface(contextmenu_SRCS ${SCREENSAVER_DBUS_INTERFACE} screensaver_interface)
++endif()
+ 
+ kcoreaddons_add_plugin(plasma_containmentactions_contextmenu SOURCES ${contextmenu_SRCS} INSTALL_NAMESPACE "plasma/containmentactions")
+ 
+--- a/containmentactions/contextmenu/menu.cpp	2026-12-31 09:59:18.791259500 +0100
++++ b/containmentactions/contextmenu/menu.cpp	2026-12-31 10:00:14.793901100 +0100
+@@ -19,6 +19,11 @@
+ #include <KTerminalLauncherJob>
+ #include <PlasmaActivities/Consumer>
+ #include <QDebug>
++#ifdef Q_OS_WIN
++#include <QDesktopServices>
++#include <QDir>
++#include <QUrl>
++#endif
+ #include <QIcon>
+ #include <QQmlListProperty>
+ 
+@@ -212,6 +217,9 @@
+             return m_logoutAction;
+         }
+     } else if (name == QLatin1String("_display_settings")) {
++#ifdef Q_OS_WIN
++        return m_configureDisplaysAction; // the page of Windows
++#endif
+         if (KAuthorized::authorizeControlModule(QStringLiteral("kcm_kscreen.desktop")) && KService::serviceByStorageId(QStringLiteral("kcm_kscreen"))) {
+             return m_configureDisplaysAction;
+         }
+@@ -264,6 +272,10 @@
+ 
+ void ContextMenu::configureDisplays()
+ {
++#ifdef Q_OS_WIN
++    QDesktopServices::openUrl(QUrl(QStringLiteral("ms-settings:display")));
++    return;
++#endif
+     if (auto service = KService::serviceByDesktopName(QStringLiteral("kcm_kscreen"))) {
+         auto job = new KIO::ApplicationLauncherJob(service);
+         job->start();
+--- a/shell/windowslook.cpp	2026-12-31 09:59:18.674535500 +0100
++++ b/shell/windowslook.cpp	2026-12-31 10:00:14.795901000 +0100
+@@ -20,6 +20,8 @@
+ #include <QQuickItem>
+ #include <QQuickWindow>
+ #include <QStandardPaths>
++#include <QStyle>
++#include <QStyleFactory>
+ #include <QStyleHints>
+ 
+ namespace
+@@ -59,6 +61,18 @@
+     QIcon::setFallbackThemeName(dark ? QStringLiteral("breeze-dark") : QStringLiteral("breeze"));
+ }
+ 
++// The menus are Qt widgets. Qt's own Windows 11 style shows them as black boxes here.
++void applyStyle(const KSharedConfigPtr &globals)
++{
++    QString style = KConfigGroup(globals, QStringLiteral("KDE")).readEntry("widgetStyle", QString());
++    if (!QStyleFactory::keys().contains(style, Qt::CaseInsensitive)) {
++        style = QStringLiteral("Breeze");
++    }
++    if (QApplication::style()->name().compare(style, Qt::CaseInsensitive) != 0) {
++        QApplication::setStyle(style);
++    }
++}
++
+ // Qt does not look for icon themes where KDE keeps them on Windows: next to the
+ // executable (bin/data) and, for downloaded ones, in %LOCALAPPDATA%/icons.
+ void applyIconTheme(const KSharedConfigPtr &globals)
+@@ -133,6 +147,7 @@
+ 
+ void WindowsLook::apply()
+ {
++    applyStyle(freshGlobals());
+     const auto applyAll = []() {
+         const KSharedConfigPtr globals = freshGlobals();
+         applyColors(globals);
+@@ -153,7 +168,10 @@
+     Q_UNUSED(arg)
+     switch (type) {
+     case PaletteChanged:
++        applyColors(freshGlobals());
++        break;
+     case StyleChanged:
++        applyStyle(freshGlobals());
+         applyColors(freshGlobals());
+         break;
+     case IconChanged:
