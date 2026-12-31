@@ -16,5 +16,5 @@ add_library(kfenetre-platformtheme MODULE windowsplatformtheme.cpp kfenetre.json
 set_target_properties(kfenetre-platformtheme PROPERTIES AUTOMOC ON)
 target_compile_features(kfenetre-platformtheme PRIVATE cxx_std_20)
 target_compile_definitions(kfenetre-platformtheme PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
-target_link_libraries(kfenetre-platformtheme PRIVATE Qt6::DBus Qt6::GuiPrivate Qt6::QuickControls2 KF6::ConfigCore KF6::ColorScheme)
+target_link_libraries(kfenetre-platformtheme PRIVATE Qt6::DBus Qt6::GuiPrivate Qt6::QuickControls2 KF6::ConfigCore KF6::ColorScheme dwmapi)
 install(TARGETS kfenetre-platformtheme DESTINATION plugins/kfenetre-apps/platformthemes)

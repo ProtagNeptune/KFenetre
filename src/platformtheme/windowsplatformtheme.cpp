@@ -9,6 +9,7 @@
 #include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDir>
+#include <QEvent>
 #include <QFileInfo>
 #include <QFont>
 #include <QGuiApplication>
@@ -18,12 +19,14 @@
 #include <QObject>
 #include <QPalette>
 #include <QPixmap>
+#include <QPlatformSurfaceEvent>
 #include <QQuickStyle>
 #include <QSize>
 #include <QStandardPaths>
 #include <QStringList>
 #include <QStyleHints>
 #include <QVariant>
+#include <QWindow>
 #include <private/qguiapplication_p.h>
 #include <qpa/qplatformintegration.h>
 #include <qpa/qplatformtheme.h>
@@ -39,8 +42,22 @@
 #include <optional>
 #include <utility>
 #include <windows.h>
+#include <dwmapi.h>
 
 using namespace Qt::StringLiterals;
+
+// Light or dark title bars, by the colors of the program. Qt decides this before the new colors are there, and keeps them
+// light with dark KDE colors while Windows is light.
+static void setTitleBar(QWindow *window)
+{
+    if (!window->handle() || !window->isTopLevel() || window->flags().testFlag(Qt::FramelessWindowHint)
+        || QGuiApplication::styleHints()->accessibility()->contrastPreference() == Qt::ContrastPreference::HighContrast) {
+        return;
+    }
+    const QPalette palette = QGuiApplication::palette();
+    const BOOL dark = palette.color(QPalette::Window).lightness() < palette.color(QPalette::WindowText).lightness();
+    DwmSetWindowAttribute(reinterpret_cast<HWND>(window->winId()), DWMWA_USE_IMMERSIVE_DARK_MODE, &dark, sizeof(dark));
+}
 
 // Calls back when KDE's colors change, and when KColorSchemeManager has replaced them after a change of the Windows theme.
 class ColorWatcher final : public QObject
@@ -53,6 +70,19 @@ public:
     {
         // The theme is created inside the constructor of the application: connect once that is done.
         QMetaObject::invokeMethod(this, &ColorWatcher::start, Qt::QueuedConnection);
+    }
+
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (event->type() == QEvent::ApplicationPaletteChange) {
+            updateTitleBars();
+        } else if (event->type() == QEvent::PlatformSurface
+                   && static_cast<QPlatformSurfaceEvent *>(event)->surfaceEventType() == QPlatformSurfaceEvent::SurfaceCreated) {
+            if (auto *window = qobject_cast<QWindow *>(watched)) {
+                setTitleBar(window);
+            }
+        }
+        return QObject::eventFilter(watched, event);
     }
 
 private Q_SLOTS:
@@ -70,11 +100,33 @@ private:
         QDBusConnection::sessionBus().connect(QString(), u"/KGlobalSettings"_s, u"org.kde.KGlobalSettings"_s, u"notifyChange"_s,
                                               this, SLOT(notifyChange(int,int)));
         const auto *hints = QGuiApplication::styleHints();
-        connect(hints, &QStyleHints::colorSchemeChanged, this, [this] { m_changed(); }, Qt::QueuedConnection);
+        connect(hints, &QStyleHints::colorSchemeChanged, this, [this] {
+            m_changed();
+            updateTitleBars();
+        }, Qt::QueuedConnection);
         connect(hints->accessibility(), &QAccessibilityHints::contrastPreferenceChanged, this, [this] { m_changed(); }, Qt::QueuedConnection);
+        QCoreApplication::instance()->installEventFilter(this);
+        updateTitleBars();
+    }
+
+    // Afterwards, so that Qt has done its own part.
+    void updateTitleBars()
+    {
+        if (m_titleBarsPending) {
+            return;
+        }
+        m_titleBarsPending = true;
+        QMetaObject::invokeMethod(this, [this] {
+            m_titleBarsPending = false;
+            const QWindowList windows = QGuiApplication::topLevelWindows();
+            for (QWindow *window : windows) {
+                setTitleBar(window);
+            }
+        }, Qt::QueuedConnection);
     }
 
     const std::function<void()> m_changed;
+    bool m_titleBarsPending = false;
 };
 
 namespace
