@@ -220,22 +220,33 @@ catch { EndStep; Write-Host "::warning::Breeze was not built, its style is missi
 # Not patched but built from the overlays
 foreach ($pkg in "kauth", "krunner", "breeze-icons", "knighttime") { Step "Build $pkg"; Invoke-Craft $pkg; EndStep }
 
+# Win+E and Win+I in Hidden Mode: KDE installs these as links, which Craft cannot make on Windows
+$dst = "$CraftRoot\bin\data\kglobalaccel"
+New-Item -ItemType Directory -Force $dst | Out-Null
+foreach ($n in "org.kde.dolphin.desktop", "systemsettings.desktop") {
+    if (Test-Path "$CraftRoot\bin\data\applications\$n") { Copy-Item "$CraftRoot\bin\data\applications\$n" $dst -Force }
+    else { Write-Host "::warning::$n was not found, its global shortcut is missing" }
+}
+
 # ---- 5. helper processes ---------------------------------------------------------------------------------------------
+# A failure here is noted, and the rest is still built and packaged to find all errors. The build then fails at the end.
+$coreFailed = @($script:failed)
+function Note-Failure($what) { Write-Host "::error::$what"; $script:failed += $what }
 Step "kfenetre helpers"
 foreach ($p in "globalaccel", "tray") {
     cmake -S "$repo\src\$p" -B "$repo\build\$p" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
     cmake --build "$repo\build\$p"
-    if ($LASTEXITCODE) { throw "build of kfenetre-$p failed" }
-    Copy-Item "$repo\build\$p\kfenetre-$p.exe" "$CraftRoot\bin\" -Force
+    if ($LASTEXITCODE) { Note-Failure "build of kfenetre-$p failed" }
+    else { Copy-Item "$repo\build\$p\kfenetre-$p.exe" "$CraftRoot\bin\" -Force }
 }
 # The default wallpaper type of our libplasma, so it has to be there
 $build = "$repo\build\wallpaper"
 cmake -S "$repo\src\wallpaper" -B $build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot" -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
 if (-not $LASTEXITCODE) { cmake --build $build -- -k 0 }
 if (-not $LASTEXITCODE) { cmake --install $build }
-if ($LASTEXITCODE) { throw "build of the wallpaper type failed" }
+if ($LASTEXITCODE) { Note-Failure "build of the wallpaper type failed" }
 foreach ($f in "qml\org\kfenetre\wallpaper\qmldir", "bin\data\plasma\wallpapers\org.kfenetre.windowswallpaper\metadata.json") {
-    if (-not (Test-Path "$CraftRoot\$f")) { throw "the wallpaper type did not install $f" }
+    if (-not (Test-Path "$CraftRoot\$f")) { Note-Failure "the wallpaper type did not install $f" }
 }
 # KDE's fonts, style, icons and colors in Dolphin and System Settings. Without it, they look like other Windows programs.
 $build = "$repo\build\platformtheme"
@@ -300,14 +311,14 @@ cmake -S $repo -B "$repo\build\repo" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo 
 cmake --build "$repo\build\repo"
 if ($LASTEXITCODE) { throw "build of kfenetre-session / kfenetre-ctl failed" }
 ctest --test-dir "$repo\build\repo" --output-on-failure
-if ($LASTEXITCODE) { throw "unit tests failed" }
+if ($LASTEXITCODE) { Note-Failure "unit tests failed" }
 Copy-Item "$repo\build\repo\src\session\kfenetre-session.exe", "$repo\build\repo\src\tools\kfenetre-ctl\kfenetre-ctl.exe", "$repo\build\repo\src\apps\kfenetre-appsync.exe" "$CraftRoot\bin\" -Force
 # The texts of the message boxes of kfenetre-session in all languages (the program has no KI18n). bin\data is packaged whole
 New-Item -ItemType Directory -Force "$CraftRoot\bin\data\kfenetre" | Out-Null
 Copy-Item "$repo\po\session-messages.txt" "$CraftRoot\bin\data\kfenetre\" -Force
 EndStep
 
-if ($script:failed) { throw "not built: $($script:failed -join ', '). The errors are above" }
+if ($coreFailed) { throw "not built: $($script:failed -join ', '). The errors are above" }
 
 # ---- 5b. notification sounds -----------------------------------------------------------------------------------------
 # KNotifications plays its sounds with PlaySound, which cannot play Ogg Vorbis. Convert the Ocean sound theme of Plasma
@@ -361,6 +372,7 @@ $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
 if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
 & $iscc "/DStage=$stage" "/DVersion=$Version" "/O$out" "$repo\installer\kfenetre.iss"
 if ($LASTEXITCODE) { throw "Inno Setup failed" }
+if ($script:failed) { throw "failed: $($script:failed -join ', '). The errors are above" }
 EndStep
 } catch {
     $msg = $_.Exception.Message + " || last output: " + (($script:tail.ToArray() | ForEach-Object { $_ -replace '[\r\n%]', ' ' }) -join " // ")

@@ -61,13 +61,15 @@ jobs:
         shell: pwsh
         run: tools\ci-build.ps1 -Version ${{ steps.v.outputs.version }} -Release:$${{ startsWith(github.ref, 'refs/tags/v') || inputs.sources == true }}
 
+      # Also after a failure of a small part, for tests: the package then lacks that part. A release needs a build without failures.
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
-          name: KFenetre-${{ steps.v.outputs.version }}
+          name: KFenetre-${{ steps.v.outputs.version }}${{ job.status == 'failure' && '-incomplete' || '' }}
           path: |
             dist/*.zip
             dist/*-setup.exe
-          if-no-files-found: error
+          if-no-files-found: ${{ job.status == 'failure' && 'ignore' || 'error' }}
 
       # The GPL and LGPL parts may only be published together with their source. If this step fails, nothing is attached to
       # the release. The test package above is still there.

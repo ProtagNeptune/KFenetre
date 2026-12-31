@@ -67,7 +67,7 @@ State as of 31 December 2026.
 - Folders opened from the desktop open in Explorer.
 
 **Keyboard shortcuts**
-- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not in the build yet). Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not tested). Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
 
