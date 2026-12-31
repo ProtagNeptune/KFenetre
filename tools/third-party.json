@@ -3,7 +3,7 @@
  "repository": "https://github.com/ProtagNeptune/KFenetre",
  "craft": "https://invent.kde.org/packaging/craft",
  "blueprints": "https://invent.kde.org/packaging/craft-blueprints-kde",
- "own": "^bin/kfenetre-[^/]+\\.exe$",
+ "own": "^bin/kfenetre-[^/]+\\.(exe|dll)$",
  "notShipped": "^(virtual|dev-utils|python-modules|perl-modules|craft|core)/|^libs/(llvm|python|mingw-crt4msvc)$|^libs/qt/|/extra-cmake-modules$",
  "forbidden": "non-?free|unredistributable|proprietary|non-?commercial",
  "mirrors": [
