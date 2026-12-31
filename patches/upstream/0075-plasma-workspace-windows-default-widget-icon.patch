@@ -1,0 +1,17 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: icons of widgets that use the default one
+
+Goes on top of 0003. Widgets without an icon of their own, such as the clipboard,
+were empty in the tray: org.kde.plasma.workspace.components was not built.
+
+diff -ruN a/components/CMakeLists.txt b/components/CMakeLists.txt
+--- a/components/CMakeLists.txt	2026-12-31 11:24:15.141814100 +0100
++++ b/components/CMakeLists.txt	2026-12-31 11:24:15.590346300 +0100
+@@ -11,6 +11,7 @@
+     add_subdirectory(lookandfeelqml)
+     add_subdirectory(trianglemousefilter)
+     add_subdirectory(calendar)
++    add_subdirectory(workspace) # the default icon of a widget in the tray or in a panel needs it
+     return()
+ endif()
+ 
