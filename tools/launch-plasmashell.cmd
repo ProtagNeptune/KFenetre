@@ -22,9 +22,13 @@ rem NOTE: do NOT set QT_STYLE_OVERRIDE here: it also hits QtQuick Controls and b
 set "QT_FORCE_STDERR_LOGGING=1"
 set "QT_ASSUME_STDERR_HAS_CONSOLE=1"
 set "QT_LOGGING_TO_CONSOLE=1"
+set "QT_MESSAGE_PATTERN=%%{time hh:mm:ss.zzz} %%{if-category}%%{category}: %%{endif}%%{message}"
 set "QT_LOGGING_RULES=*.debug=false;kde.plasmashell.debug=true;kf.plasma.quick.debug=true%KFENETRE_EXTRA_LOG%"
 rem A helper ends at once when one already runs in this session, so no check is needed here: starting PowerShell or
 rem tasklist takes many seconds right after sign-in.
+rem Programs started from Plasma begin in this folder: the user's own one, as with Explorer. After the last
+rem %%~dp0, which a script started with a relative path would then look up here.
+cd /d "%USERPROFILE%"
 rem Windows media sessions as MPRIS players (media widget)
 if exist "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe"
 rem sensors of the system monitor widgets (it measures only while a widget asks)

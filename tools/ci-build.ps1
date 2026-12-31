@@ -114,7 +114,7 @@ $builds = @(
     @{ pkg = "kiconthemes";             target = $FrameworksTarget; patches = @("0076") },
     @{ pkg = "kpackage";                target = $FrameworksTarget; patches = @("0077") },
     @{ pkg = "sonnet";                  target = $FrameworksTarget; patches = @("0085") },
-    @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028", "0057", "0063", "0074") },
+    @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028", "0057", "0063", "0074", "0102") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019", "0056", "0069") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027", "0049") },
     @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041", "0088", "0097") },

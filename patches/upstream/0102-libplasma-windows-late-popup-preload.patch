@@ -1,0 +1,24 @@
+libplasma 6.8.4: let the panel appear before the popups are loaded on Windows.
+
+Plasma loads the popups of the panel in the background during the first seconds.
+Right after sign-in this took up to three seconds for one popup, and the panel
+stayed invisible or frozen meanwhile. Wait 1.5 seconds for the launcher and 15
+seconds more for the others.
+
+--- a/src/plasmaquick/appletquickitem.cpp
++++ b/src/plasmaquick/appletquickitem.cpp
+@@ -758,7 +758,13 @@
+                     // to be the delay, smaller minimum walue, smaller spread
+                     const int min = (100 - preloadWeight) * 20;
+                     const int max = (100 - preloadWeight) * 100;
+-                    const int delay = QRandomGenerator::global()->bounded((max + 1) - min) + min;
++                    int delay = QRandomGenerator::global()->bounded((max + 1) - min) + min;
++#ifdef Q_OS_WIN
++                    // Right after sign-in, Windows is busy and a popup can take seconds to load. Nothing is drawn and no click
++                    // is answered meanwhile. The panel comes first, then the launcher, the others much later. A click before
++                    // that loads the popup at once.
++                    delay += preloadWeight >= AppletQuickItemPrivate::DefaultLauncherPreloadWeight ? 1500 : 15000;
++#endif
+                     QTimer::singleShot(delay, this, [this, delay]() {
+                         qCDebug(LOG_PLASMAQUICK) << "Delayed preload of " << d->applet->title() << "after" << (qreal)delay / 1000 << "seconds";
+                         d->preloadForExpansion();

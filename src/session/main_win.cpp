@@ -229,6 +229,17 @@ std::string windowsLanguage()
     return narrow(buf); // up to the first end of string: the first language
 }
 
+/// Gives tools\language.cmd the two values of Windows that it needs. Without them it starts ten programs to read them, which
+/// takes more than four seconds right after sign-in.
+void setLanguageVariables()
+{
+    SetEnvironmentVariableW(L"KFENETRE_WINDOWS_LANGUAGE", widen(windowsLanguage()).c_str());
+    wchar_t locale[32] = {}; // "0000040C"
+    DWORD size = static_cast<DWORD>(sizeof(locale));
+    const bool known = RegGetValueW(HKEY_CURRENT_USER, L"Control Panel\\International", L"Locale", RRF_RT_REG_SZ, nullptr, locale, &size) == ERROR_SUCCESS;
+    SetEnvironmentVariableW(L"KFENETRE_WINDOWS_LCID", known ? locale : nullptr);
+}
+
 /// The text of a message box in the language of the user. The program has no Qt and no KI18n, so that it still shows its
 /// message when those are damaged: the texts are in a plain UTF-8 file next to the program (bin\data\kfenetre), made by
 /// tools/update-translations.py from po/*/kfenetre.po. The language is chosen by the rules of tools\language.cmd. If anything
@@ -311,6 +322,7 @@ struct Shell {
             logf("could not create the Plasma job (%lu)", GetLastError());
             return false;
         }
+        setLanguageVariables();
         std::wstring cmd = L"cmd.exe /c \"\"" + launcher + L"\"\"";
         STARTUPINFOW si{};
         si.cb = sizeof(si);
