@@ -1,4 +1,5 @@
 add_subdirectory(core)
+add_subdirectory(nightlight)
 
 if(KFENETRE_BUILD_EXPLORER)
     add_subdirectory(explorer)
