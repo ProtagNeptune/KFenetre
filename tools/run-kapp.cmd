@@ -13,7 +13,6 @@ rem Some KDE entries and shortcuts are only for a KDE desktop, others only for o
 set "XDG_CURRENT_DESKTOP=KDE"
 rem Language: Plasma follows the languages and the regional format of Windows, unless plasma-localerc has a choice made in Plasma.
 call "%~dp0language.cmd"
-set QSG_RHI_PREFER_SOFTWARE_RENDERER=1
 rem Qt's windows11 style does not paint Dolphin's item selection (selected labels vanish); windowsvista does.
 rem Dolphin and System Settings take their style from the KDE settings if our platform theme is there.
 set "QT_STYLE_OVERRIDE=windowsvista"
