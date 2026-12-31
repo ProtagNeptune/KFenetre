@@ -1,0 +1,20 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: no panel buttons for Start and Search of Windows
+
+Goes on top of 0054.
+
+--- a/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 10:02:40.610685500 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 10:02:40.964393900 +0100
+@@ -448,6 +448,12 @@
+     if (GetWindow(hwnd, GW_OWNER) && !appWindow) {
+         return false;
+     }
++    // Parts of Windows such as Start and Search. The windows of Store apps are inside an ApplicationFrameWindow.
++    wchar_t name[64] = {};
++    GetClassNameW(hwnd, name, static_cast<int>(std::size(name)));
++    if (!std::wcscmp(name, L"Windows.UI.Core.CoreWindow")) {
++        return false;
++    }
+     return GetWindowTextLengthW(hwnd) > 0;
+ }
+ } // namespace

@@ -443,6 +443,12 @@ bool isTaskbarWindow(HWND hwnd)
     if (GetWindow(hwnd, GW_OWNER) && !appWindow) {
         return false;
     }
+    // Parts of Windows such as Start and Search. The windows of Store apps are inside an ApplicationFrameWindow.
+    wchar_t name[64] = {};
+    GetClassNameW(hwnd, name, static_cast<int>(std::size(name)));
+    if (!std::wcscmp(name, L"Windows.UI.Core.CoreWindow")) {
+        return false;
+    }
     return GetWindowTextLengthW(hwnd) > 0;
 }
 } // namespace

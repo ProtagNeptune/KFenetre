@@ -1,0 +1,315 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: Windows+D shows the desktop of Plasma
+
+Goes on top of 0011.
+
+Explorer puts its own desktop above all windows. Plasma follows and stays
+directly above it. Explorer no longer takes the desktop for a full-screen
+program, which hid its taskbar while the launcher was open. Menus of its
+taskbar stay above the panel.
+
+diff -ruN a/shell/CMakeLists.txt b/shell/CMakeLists.txt
+--- a/shell/CMakeLists.txt	2026-12-31 10:05:42.177952400 +0100
++++ b/shell/CMakeLists.txt	2026-12-31 10:05:42.178951400 +0100
+@@ -141,7 +141,7 @@
+     # KFenetre: AppBar-backed stand-in for LayerShellQt::Window
+     target_include_directories(plasmashell PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/windows/layershell)
+     target_sources(plasmashell PRIVATE windows/layershell/LayerShellQt/window.h windows/layershell/LayerShellQt/zorder_win.cpp) # for AUTOMOC
+-    target_link_libraries(plasmashell PRIVATE shell32 user32)
++    target_link_libraries(plasmashell PRIVATE shell32 user32 dwmapi)
+     # colors and icon theme from kdeglobals (no KDE platform theme on Windows)
+     target_sources(plasmashell PRIVATE windowslook.cpp windowslook.h)
+     target_link_libraries(plasmashell PRIVATE KF6::ColorScheme)
+diff -ruN a/shell/windows/layershell/LayerShellQt/window.h b/shell/windows/layershell/LayerShellQt/window.h
+--- a/shell/windows/layershell/LayerShellQt/window.h	2026-12-31 10:03:51.725451900 +0100
++++ b/shell/windows/layershell/LayerShellQt/window.h	2026-12-31 10:03:52.132761800 +0100
+@@ -35,6 +35,7 @@
+ };
+ 
+ void kfenetreApplyLayerZOrder(quintptr winId, int layer);
++void kfenetrePlaceDesktop(quintptr winId);
+ void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx, int screenX, int screenY, bool force, KFenetreAppBarState *state);
+ void kfenetreKeepOnTop(quintptr winId);
+ int kfenetreTaskbarInset(int screenX, int screenY, int edge);
+@@ -207,6 +208,8 @@
+                 // A screen was added, removed, resized or rescaled, the panel moved, or its zone changed:
+                 // reserve the right strip of the right monitor again. Does nothing when all is as before.
+                 applyAppBar(false);
++            } else if (m_window && m_window->isVisible()) {
++                kfenetrePlaceDesktop(static_cast<quintptr>(m_window->winId()));
+             }
+         });
+         keepOnTop->start();
+diff -ruN a/shell/windows/layershell/LayerShellQt/zorder_win.cpp b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+--- a/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 10:03:51.742985700 +0100
++++ b/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 10:09:55.012895200 +0100
+@@ -6,10 +6,13 @@
+ 
+ #include <cwchar>
+ #include <initializer_list>
++#include <QTimer>
+ #include <QtGlobal>
+ #include <windows.h>
+ #include <shellapi.h>
+ 
++#include <dwmapi.h>
++
+ namespace
+ {
+ // Hidden Mode ("hidden"): Explorer's taskbars are hidden. Hybrid Mode: they stay visible.
+@@ -44,8 +47,183 @@
+     a[2] = r.right;
+     a[3] = r.bottom;
+ }
++
++// Explorer's desktop, which always lies at the very bottom, except while Windows+D shows it above all windows.
++bool kfenetreIsExplorerDesktop(HWND hwnd)
++{
++    wchar_t cls[16] = {};
++    GetClassNameW(hwnd, cls, 16);
++    if ((wcscmp(cls, L"Progman") != 0 && wcscmp(cls, L"WorkerW") != 0) || !IsWindowVisible(hwnd)) {
++        return false;
++    }
++    DWORD pid = 0;
++    DWORD explorer = 0;
++    GetWindowThreadProcessId(hwnd, &pid);
++    GetWindowThreadProcessId(GetShellWindow(), &explorer);
++    return explorer && pid == explorer;
++}
++
++// The next window below that can be seen and is not ours
++HWND kfenetreVisibleBelow(HWND hwnd)
++{
++    for (HWND below = GetWindow(hwnd, GW_HWNDNEXT); below; below = GetWindow(below, GW_HWNDNEXT)) {
++        DWORD pid = 0;
++        GetWindowThreadProcessId(below, &pid);
++        RECT rect{};
++        if (pid == GetCurrentProcessId() || !IsWindowVisible(below) || IsIconic(below) || !GetWindowRect(below, &rect) || IsRectEmpty(&rect)) {
++            continue;
++        }
++        BOOL cloaked = FALSE;
++        if (SUCCEEDED(DwmGetWindowAttribute(below, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked) {
++            continue;
++        }
++        return below;
++    }
++    return nullptr;
++}
++
++// A menu or flyout of Explorer's taskbar that is open and reaches into the panel
++bool kfenetreIsExplorerPopup(HWND hwnd, DWORD explorer, const RECT &panel)
++{
++    DWORD pid = 0;
++    GetWindowThreadProcessId(hwnd, &pid);
++    if (!pid || pid != explorer || !IsWindowVisible(hwnd)) {
++        return false;
++    }
++    wchar_t cls[64] = {};
++    GetClassNameW(hwnd, cls, 64);
++    bool popup = false;
++    for (const wchar_t *name : {L"#32768", L"Xaml_WindowedPopupClass", L"TopLevelWindowForOverflowXamlIsland", L"tooltips_class32"}) {
++        popup = popup || wcscmp(cls, name) == 0;
++    }
++    RECT rect{};
++    RECT common{};
++    if (!popup || !GetWindowRect(hwnd, &rect) || !IntersectRect(&common, &rect, &panel)) {
++        return false;
++    }
++    BOOL cloaked = FALSE;
++    return FAILED(DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) || !cloaked;
++}
++
++constexpr int kMaxPanels = 32;
++HWND s_panels[kMaxPanels] = {};
++
++void CALLBACK popupShown(HWINEVENTHOOK, DWORD, HWND hwnd, LONG object, LONG child, DWORD, DWORD)
++{
++    if (object != OBJID_WINDOW || child != CHILDID_SELF || !hwnd || GetAncestor(hwnd, GA_ROOT) != hwnd) {
++        return;
++    }
++    for (HWND panel : s_panels) {
++        if (panel && IsWindow(panel) && IsWindowVisible(panel)) {
++            kfenetreKeepOnTop(reinterpret_cast<quintptr>(panel));
++        }
++    }
++}
++
++// Learns at once when Explorer opens a menu, instead of at the next regular check
++void rememberPanel(HWND hwnd, DWORD explorer)
++{
++    static DWORD watched = 0;
++    static HWINEVENTHOOK hooks[2] = {};
++    if (explorer != watched) { // the first time, or Explorer was restarted
++        for (HWINEVENTHOOK &hook : hooks) {
++            if (hook) {
++                UnhookWinEvent(hook);
++                hook = nullptr;
++            }
++        }
++        watched = explorer;
++        if (explorer) {
++            hooks[0] = SetWinEventHook(EVENT_OBJECT_SHOW, EVENT_OBJECT_SHOW, nullptr, popupShown, explorer, 0, WINEVENT_OUTOFCONTEXT);
++            hooks[1] = SetWinEventHook(EVENT_OBJECT_UNCLOAKED, EVENT_OBJECT_UNCLOAKED, nullptr, popupShown, explorer, 0, WINEVENT_OUTOFCONTEXT);
++        }
++    }
++    HWND *free = nullptr;
++    for (HWND &panel : s_panels) {
++        if (panel == hwnd) {
++            return;
++        }
++        if (!free && (!panel || !IsWindow(panel))) {
++            free = &panel;
++        }
++    }
++    if (free) {
++        *free = hwnd;
++    }
++}
++
++constexpr int kMaxDesktops = 16;
++HWND s_desktops[kMaxDesktops] = {}; // Plasma's desktop on every screen
++
++void placeAllDesktops()
++{
++    for (HWND desktop : s_desktops) {
++        if (desktop && IsWindow(desktop)) {
++            kfenetrePlaceDesktop(reinterpret_cast<quintptr>(desktop));
++        }
++    }
++}
++
++void CALLBACK foregroundChanged(HWINEVENTHOOK, DWORD, HWND, LONG, LONG, DWORD, DWORD)
++{
++    placeAllDesktops();
++    // Explorer moves its desktop shortly before or after this event
++    QTimer::singleShot(150, []() {
++        placeAllDesktops();
++    });
++}
++
++void rememberDesktop(HWND hwnd)
++{
++    static const HWINEVENTHOOK hook =
++        SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr, foregroundChanged, 0, 0, WINEVENT_OUTOFCONTEXT);
++    Q_UNUSED(hook)
++    HWND *free = nullptr;
++    for (HWND &desktop : s_desktops) {
++        if (desktop == hwnd) {
++            return;
++        }
++        if (!free && (!desktop || !IsWindow(desktop))) {
++            free = &desktop;
++        }
++    }
++    if (free) {
++        *free = hwnd;
++    }
++}
+ } // namespace
+ 
++// Keeps Plasma's desktop directly above Explorer's: at the bottom, and above all windows while Windows+D shows the desktop.
++void kfenetrePlaceDesktop(quintptr winId)
++{
++    HWND hwnd = reinterpret_cast<HWND>(winId);
++    if (!hwnd || !IsWindowVisible(hwnd)) {
++        return;
++    }
++    constexpr UINT flags = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE;
++    HWND shown = nullptr;
++    for (HWND above = GetWindow(hwnd, GW_HWNDPREV); above; above = GetWindow(above, GW_HWNDPREV)) {
++        if (kfenetreIsExplorerDesktop(above)) {
++            shown = above;
++        }
++    }
++    if (shown) {
++        const HWND previous = GetWindow(shown, GW_HWNDPREV);
++        if (previous && !(GetWindowLongPtr(previous, GWL_EXSTYLE) & WS_EX_TOPMOST)) {
++            SetWindowPos(hwnd, previous, 0, 0, 0, 0, flags);
++        } else {
++            // On top of the ordinary windows, below the panel. HWND_TOP does not always work for a program in the background.
++            SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, flags);
++            SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, flags);
++        }
++        return;
++    }
++    const HWND below = kfenetreVisibleBelow(hwnd);
++    if (below && !kfenetreIsExplorerDesktop(below)) {
++        SetWindowPos(hwnd, HWND_BOTTOM, 0, 0, 0, 0, flags);
++    }
++}
++
+ // Maps a layer-shell layer onto Win32 z-order. Background/Bottom sit below every normal window
+ // (so the Plasma desktop never covers other apps, Explorer's taskbar stays usable); Top/Overlay are topmost.
+ void kfenetreApplyLayerZOrder(quintptr winId, int layer)
+@@ -56,30 +234,69 @@
+     }
+     LONG_PTR ex = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
+     HWND after = HWND_TOPMOST;
++    UINT order = 0;
+     if (layer <= 1) { // Background, Bottom
+         ex |= WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
+         after = HWND_BOTTOM;
++        rememberDesktop(hwnd);
++        // It fills the screen: without this, Explorer takes it for a full-screen program and hides its taskbar
++        // whenever Plasma is the active program.
++        SetPropW(hwnd, L"NonRudeHWND", reinterpret_cast<HANDLE>(static_cast<INT_PTR>(1)));
++        const HWND below = kfenetreVisibleBelow(hwnd);
++        if (below && kfenetreIsExplorerDesktop(below)) {
++            order = SWP_NOZORDER; // in the right place already, maybe above all windows because of Windows+D
++        }
+     } else {
+         ex |= WS_EX_TOOLWINDOW; // keep panels out of Alt-Tab / taskbar
+     }
+     SetWindowLongPtr(hwnd, GWL_EXSTYLE, ex);
+-    SetWindowPos(hwnd, after, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED);
++    SetWindowPos(hwnd, after, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED | order);
+ }
+ 
+ // Moves a panel back above Explorer's taskbar without activating it. Only acts when a taskbar window
+ // is actually above us, so it never fights Plasma's own popups or other topmost windows.
++// Menus of Explorer's taskbar that reach into the panel stay above it.
+ void kfenetreKeepOnTop(quintptr winId)
+ {
+     HWND hwnd = reinterpret_cast<HWND>(winId);
+     if (!hwnd) {
+         return;
+     }
++    DWORD explorer = 0;
++    GetWindowThreadProcessId(GetShellWindow(), &explorer);
++    rememberPanel(hwnd, explorer);
++
++    // Its own menus stay above the panel
++    RECT panel{};
++    GetWindowRect(hwnd, &panel);
++    HWND popup = nullptr;
+     int guard = 0;
++    for (HWND below = GetWindow(hwnd, GW_HWNDNEXT); below && guard < 64; below = GetWindow(below, GW_HWNDNEXT), ++guard) {
++        if (!(GetWindowLongPtr(below, GWL_EXSTYLE) & WS_EX_TOPMOST)) {
++            break; // the ordinary windows start here
++        }
++        if (kfenetreIsExplorerPopup(below, explorer, panel)) {
++            popup = below;
++        }
++    }
++    constexpr UINT flags = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE;
++    if (popup) {
++        SetWindowPos(hwnd, popup, 0, 0, 0, 0, flags);
++        return;
++    }
++
++    guard = 0;
++    for (HWND above = GetWindow(hwnd, GW_HWNDPREV); above && guard < 64; above = GetWindow(above, GW_HWNDPREV), ++guard) {
++        if (kfenetreIsExplorerPopup(above, explorer, panel)) {
++            return; // in the right place already
++        }
++    }
++    guard = 0;
+     for (HWND above = GetWindow(hwnd, GW_HWNDPREV); above && guard < 64; above = GetWindow(above, GW_HWNDPREV), ++guard) {
+         wchar_t cls[32] = {};
+         GetClassNameW(above, cls, 32);
+         if (wcscmp(cls, L"Shell_TrayWnd") == 0 || wcscmp(cls, L"Shell_SecondaryTrayWnd") == 0) {
+-            SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
++            SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, flags);
+             return;
+         }
+     }
