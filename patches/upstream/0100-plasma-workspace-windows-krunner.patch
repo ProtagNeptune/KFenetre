@@ -1,0 +1,235 @@
+Plasma Workspace 6.8.4: build KRunner on Windows, with the runners for commands and
+locations.
+
+Windows has no layer shell and no KWin: KRunner places its window itself, at the
+top of the screen with the pointer, and takes the keyboard. It uses the same
+platform theme as Dolphin and System Settings. The list of results comes from the
+Milou package.
+
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt	2026-12-31 16:13:12.054836200 +0100
++++ b/CMakeLists.txt	2026-12-31 16:13:39.887710700 +0100
+@@ -448,6 +448,10 @@
+     add_subdirectory(wallpapers)
+     add_subdirectory(libdbusmenuqt)
+     add_subdirectory(runners/services)
++    add_subdirectory(runners/shell)
++    add_subdirectory(runners/locations)
++    # KFenetre: Alt+Space, Alt+F2 or typing on the desktop. The list of results is in the Milou package.
++    add_subdirectory(krunner)
+     add_subdirectory(applets/systemtray)
+     # KFenetre: system monitor widgets (CPU, memory, disks, network, sensor). kfenetre-sysstats gives them their
+     # numbers. They need the sensor libraries of libksysguard, which is built for Windows without its process list.
+diff -ruN a/krunner/CMakeLists.txt b/krunner/CMakeLists.txt
+--- a/krunner/CMakeLists.txt	2026-12-31 16:13:12.167412900 +0100
++++ b/krunner/CMakeLists.txt	2026-12-31 16:13:39.933246100 +0100
+@@ -27,8 +27,14 @@
+     KF6::Crash
+     KF6::Runner
+     PW::KWorkspace
+-    LayerShellQt::Interface
+ )
++if(WIN32)
++    target_link_libraries(krunner PRIVATE KF6::IconThemes user32)
++    set(KRUNNER_EXEC krunner) # the package can be in any folder
++else()
++    target_link_libraries(krunner PRIVATE LayerShellQt::Interface)
++    set(KRUNNER_EXEC ${CMAKE_INSTALL_PREFIX}/bin/krunner)
++endif()
+ target_compile_definitions(krunner PRIVATE -DPROJECT_VERSION="${PROJECT_VERSION}")
+ 
+ install(TARGETS krunner ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+@@ -45,6 +51,10 @@
+ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/KRunnerAppDBusInterfaceConfig.cmake
+     DESTINATION ${CMAKECONFIG_INSTALL_DIR})
+ 
++if(WIN32)
++    return() # neither systemd nor zsh
++endif()
++
+ ecm_install_configured_files(
+     INPUT plasma-krunner.service.in
+     @ONLY
+diff -ruN a/krunner/main.cpp b/krunner/main.cpp
+--- a/krunner/main.cpp	2026-12-31 16:13:12.185946200 +0100
++++ b/krunner/main.cpp	2026-12-31 16:13:39.894711400 +0100
+@@ -28,10 +28,22 @@
+ 
+ #include "view.h"
+ 
++#ifdef Q_OS_WIN
++#include "../kfenetreplatformtheme.h"
++#include <KIconTheme>
++#endif
++
+ using namespace Qt::StringLiterals;
+ 
+ int main(int argc, char **argv)
+ {
++#ifdef Q_OS_WIN
++    // KDE's fonts, colors and icons, like in the other KDE programs
++    KFenetre::addPlatformThemePath();
++    KIconTheme::initTheme();
++    // When KRunner runs already, that process shows the window. Windows allows it only with our consent.
++    AllowSetForegroundWindow(ASFW_ANY);
++#endif
+     auto format = QSurfaceFormat::defaultFormat();
+     format.setOption(QSurfaceFormat::ResetNotification);
+     QSurfaceFormat::setDefaultFormat(format);
+diff -ruN a/krunner/org.kde.krunner.desktop.cmake b/krunner/org.kde.krunner.desktop.cmake
+--- a/krunner/org.kde.krunner.desktop.cmake	2026-12-31 16:13:12.245938600 +0100
++++ b/krunner/org.kde.krunner.desktop.cmake	2026-12-31 16:13:39.891709900 +0100
+@@ -1,5 +1,5 @@
+ [Desktop Entry]
+-Exec=@CMAKE_INSTALL_PREFIX@/bin/krunner
++Exec=@KRUNNER_EXEC@
+ Name=KRunner
+ Name[ar]=مشغّل.ك
+ Name[ast]=KRunner
+diff -ruN a/krunner/view.cpp b/krunner/view.cpp
+--- a/krunner/view.cpp	2026-12-31 16:13:12.207759600 +0100
++++ b/krunner/view.cpp	2026-12-31 16:13:39.942253000 +0100
+@@ -26,7 +26,13 @@
+ 
+ #include <PlasmaQuick/PlasmaQuick>
+ 
++#ifdef Q_OS_WIN
++#include <QCursor>
++#include <QTimer>
++#include <qt_windows.h>
++#else
+ #include <LayerShellQt/Window>
++#endif
+ #include <algorithm>
+ #include <qnamespace.h>
+ 
+@@ -75,6 +81,9 @@
+ 
+     auto updateSize = [this]() {
+         resize(QSize(mainItem()->implicitWidth(), mainItem()->implicitHeight()).grownBy(padding()).boundedTo(screen()->availableSize().shrunkBy(margins())));
++#ifdef Q_OS_WIN
++        place(); // stay in the middle
++#endif
+     };
+ 
+     connect(item, &QQuickItem::implicitHeightChanged, this, updateSize);
+@@ -151,12 +160,57 @@
+ 
+ void View::showEvent(QShowEvent *event)
+ {
++#ifdef Q_OS_WIN
++    // No button on the taskbar. Windows looks at this when the window appears, which comes after this event.
++    const HWND hwnd = reinterpret_cast<HWND>(winId());
++    SetWindowLongPtrW(hwnd, GWL_EXSTYLE, (GetWindowLongPtrW(hwnd, GWL_EXSTYLE) | WS_EX_TOOLWINDOW) & ~WS_EX_APPWINDOW);
++    QTimer::singleShot(0, this, &View::takeKeyboard);
++#endif
+     QQuickWindow::showEvent(event);
+     requestActivate();
+ }
+ 
++#ifdef Q_OS_WIN
++void View::place()
++{
++    const QRect area = screen()->availableGeometry();
++    setPosition(area.x() + (area.width() - width()) / 2, area.y() + margins().top());
++}
++
++void View::takeKeyboard()
++{
++    if (!isVisible()) {
++        return;
++    }
++    const HWND hwnd = reinterpret_cast<HWND>(winId());
++    if (GetForegroundWindow() == hwnd || SetForegroundWindow(hwnd)) {
++        return;
++    }
++    // After a global shortcut, no program has the right to come to the front. The one that sent the last input has it.
++    // 0xE8 is an unassigned key.
++    INPUT input[2] = {};
++    input[0].type = INPUT_KEYBOARD;
++    input[0].ki.wVk = 0xE8;
++    input[1] = input[0];
++    input[1].ki.dwFlags = KEYEVENTF_KEYUP;
++    SendInput(2, input, sizeof(INPUT));
++    if (!SetForegroundWindow(hwnd)) {
++        qWarning() << "Windows did not give the keyboard to KRunner";
++    }
++}
++#endif
++
+ void View::positionOnScreen()
+ {
++#ifdef Q_OS_WIN
++    // There is no KWin to ask for the active screen: take the one with the pointer. The window does not move while it is open.
++    if (!isVisible()) {
++        if (QScreen *active = QGuiApplication::screenAt(QCursor::pos())) {
++            setScreen(active);
++        }
++    }
++    place();
++#else
+     const auto screens = QGuiApplication::screens();
+     if (m_floating) {
+         auto message = QDBusMessage::createMethodCall(u"org.kde.KWin"_s, u"/KWin"_s, u"org.kde.KWin"_s, u"activeOutputName"_s);
+@@ -183,6 +237,7 @@
+     } else {
+         layerWindow->setWantsToBeOnActiveScreen(true);
+     }
++#endif
+ }
+ 
+ void View::toggleDisplay()
+@@ -216,7 +271,13 @@
+     if (QGuiApplication::focusWindow()) {
+         m_requestedClipboardSelection = false;
+         mainItem()->setProperty("singleRunner", QString());
+-        mainItem()->setProperty("query", QGuiApplication::clipboard()->text(QClipboard::Selection));
++        mainItem()->setProperty("query", 
++#ifdef Q_OS_WIN // there is no separate clipboard for the selection
++                                QGuiApplication::clipboard()->text());
++#else
++                                QGuiApplication::clipboard()->text(QClipboard::Selection));
++#endif
++
+     } else {
+         m_requestedClipboardSelection = true;
+     }
+diff -ruN a/krunner/view.h b/krunner/view.h
+--- a/krunner/view.h	2026-12-31 16:13:12.226252300 +0100
++++ b/krunner/view.h	2026-12-31 16:13:39.931236900 +0100
+@@ -101,6 +101,10 @@
+     void slotFocusWindowChanged();
+ 
+ private:
++#ifdef Q_OS_WIN
++    void place();
++    void takeKeyboard();
++#endif
+     void writeHistory();
+     QPoint m_customPos;
+     QMargins margins();
+diff -ruN a/shell/desktopview.cpp b/shell/desktopview.cpp
+--- a/shell/desktopview.cpp	2026-12-31 16:13:12.118355100 +0100
++++ b/shell/desktopview.cpp	2026-12-31 16:13:39.958771100 +0100
+@@ -36,6 +36,11 @@
+ 
+ #include <LayerShellQt/Window>
+ 
++#ifdef Q_OS_WIN
++// from windows.h, whose macros are not wanted here
++extern "C" __declspec(dllimport) int __stdcall AllowSetForegroundWindow(unsigned long processId);
++#endif
++
+ using namespace Qt::StringLiterals;
+ 
+ DesktopView::DesktopView(Plasma::Corona *corona, QScreen *targetScreen)
+@@ -430,6 +435,9 @@
+                 },
+                 QVariantMap{},
+             });
++#ifdef Q_OS_WIN
++            AllowSetForegroundWindow(0xFFFFFFFF); // any process: we have the keyboard, KRunner shall get it
++#endif
+             QDBusConnection::sessionBus().asyncCall(message);
+         }
+         return true;

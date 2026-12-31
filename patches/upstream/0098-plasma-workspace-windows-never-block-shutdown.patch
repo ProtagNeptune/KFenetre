@@ -1,0 +1,128 @@
+Plasma Workspace 6.8.4: never prevent a shutdown on Windows.
+
+Before a shutdown, a restart or a sign-out, Windows asks every window. After a
+start at sign-in, plasmashell answered no: Windows said that plasmashell prevents
+the shutdown, and gave up after a minute. The desktop now answers yes for all its
+windows before any other code runs. It also writes to its log what Windows asked.
+
+diff -ruN a/shell/CMakeLists.txt b/shell/CMakeLists.txt
+--- a/shell/CMakeLists.txt	2026-12-31 16:12:46.959059800 +0100
++++ b/shell/CMakeLists.txt	2026-12-31 16:12:47.720607700 +0100
+@@ -147,6 +147,8 @@
+     target_link_libraries(plasmashell PRIVATE KF6::ColorScheme)
+     # the panel next to, opposite or instead of the Windows taskbar
+     target_sources(plasmashell PRIVATE windowspanelplace.cpp windowspanelplace.h)
++    # never in the way of a shutdown
++    target_sources(plasmashell PRIVATE windowssessionend.cpp windowssessionend.h)
+     # the keyboard for menus opened from the panel
+     target_sources(plasmashell PRIVATE windowsmenus.cpp windowsmenus.h)
+     # follows the Windows theme by writing KDE's settings like the Colors page does
+diff -ruN a/shell/main.cpp b/shell/main.cpp
+--- a/shell/main.cpp	2026-12-31 16:12:46.927813700 +0100
++++ b/shell/main.cpp	2026-12-31 16:12:47.719579600 +0100
+@@ -13,6 +13,7 @@
+ #ifdef Q_OS_WIN
+ #include "windowslook.h"
+ #include "windowsmenus.h"
++#include "windowssessionend.h"
+ #include "windowsthemefollower.h"
+ 
+ // from windows.h, whose macros are not wanted here
+@@ -149,6 +150,7 @@
+     SetProcessShutdownParameters(0x110, 0);
+     new WindowsLook(&app);
+     new WindowsMenus(&app);
++    WindowsSessionEnd::neverRefuse();
+ #endif
+ 
+     bool replace = false;
+diff -ruN a/shell/windowssessionend.cpp b/shell/windowssessionend.cpp
+--- a/shell/windowssessionend.cpp	1970-01-01 01:00:00.000000000 +0100
++++ b/shell/windowssessionend.cpp	2026-12-31 16:12:47.135695200 +0100
+@@ -0,0 +1,68 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#include "windowssessionend.h"
++
++#include "debug.h"
++
++#include <QAbstractNativeEventFilter>
++#include <QCoreApplication>
++
++#include <qt_windows.h>
++
++// Before a shutdown, Windows asks every top-level window with WM_QUERYENDSESSION. One "no" stops it, and Windows says that
++// plasmashell prevents the shutdown. The desktop has nothing to save that could be lost, so the answer is always "yes".
++// plasmashell is asked after the other programs, when the D-Bus service may have ended already. So the answer must not wait
++// for any other code.
++namespace
++{
++void logRequest(HWND hwnd, LPARAM reason)
++{
++    wchar_t name[128] = {};
++    GetClassNameW(hwnd, name, 128);
++    qCInfo(PLASMASHELL).nospace() << "Windows asks to end the session: " << QString::fromWCharArray(name) << ", reason 0x"
++                                  << Qt::hex << static_cast<quint32>(reason);
++}
++
++// Runs before the window procedure, whoever the window belongs to: Qt, a library or Windows itself.
++LRESULT CALLBACK beforeWindowProc(int code, WPARAM wParam, LPARAM lParam)
++{
++    if (code == HC_ACTION) {
++        const auto *message = reinterpret_cast<const CWPSTRUCT *>(lParam);
++        if (message->message == WM_QUERYENDSESSION) {
++            // Windows has its answer now. What the window procedure returns later no longer matters.
++            ReplyMessage(TRUE);
++            logRequest(message->hwnd, message->lParam);
++        } else if (message->message == WM_ENDSESSION) {
++            qCInfo(PLASMASHELL) << (message->wParam ? "The session ends" : "The end of the session was cancelled");
++        }
++    }
++    return CallNextHookEx(nullptr, code, wParam, lParam);
++}
++
++// Keeps the question away from Qt, which would block mouse and keyboard until the session ends or the shutdown is cancelled.
++class AnswerYes : public QAbstractNativeEventFilter
++{
++public:
++    bool nativeEventFilter(const QByteArray &, void *message, qintptr *result) override
++    {
++        if (static_cast<const MSG *>(message)->message != WM_QUERYENDSESSION) {
++            return false;
++        }
++        *result = TRUE;
++        return true;
++    }
++};
++}
++
++void WindowsSessionEnd::neverRefuse()
++{
++    static AnswerYes filter;
++    QCoreApplication::instance()->installNativeEventFilter(&filter);
++    if (!SetWindowsHookExW(WH_CALLWNDPROC, beforeWindowProc, nullptr, GetCurrentThreadId())) {
++        qCWarning(PLASMASHELL) << "Cannot watch for the end of the session, error" << GetLastError();
++    }
++}
+diff -ruN a/shell/windowssessionend.h b/shell/windowssessionend.h
+--- a/shell/windowssessionend.h	1970-01-01 01:00:00.000000000 +0100
++++ b/shell/windowssessionend.h	2026-12-31 16:13:40.309863600 +0100
+@@ -0,0 +1,14 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#pragma once
++
++/// Windows can always shut down, restart or sign out: plasmashell never says no. Call it once, in the main thread, after
++/// the application object was created.
++namespace WindowsSessionEnd
++{
++void neverRefuse();
++}

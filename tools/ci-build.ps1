@@ -96,7 +96,7 @@ EndStep
 # ---- 3. patched packages, in dependency order (kconfig/kglobalaccel first: nothing may pull them in unpatched) ------------------------------------------------------------------------
 $patch = "C:\Program Files\Git\usr\bin\patch.exe"
 $builds = @(
-    @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010", "0064", "0081") },
+    @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010", "0064", "0081", "0101") },
     @{ pkg = "kglobalaccel";            target = $FrameworksTarget; patches = @("0001") },
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
     @{ pkg = "kiconthemes";             target = $FrameworksTarget; patches = @("0076") },
@@ -111,7 +111,7 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008", "0045", "0087") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048", "0053", "0054", "0059", "0060", "0061", "0062", "0065", "0066", "0067", "0068", "0070", "0072", "0073", "0075", "0078", "0079", "0080", "0082", "0083", "0084", "0086", "0089", "0091", "0092", "0093", "0094", "0095", "0096"); coreHeaders = @("sessionconfig_win.h", "themepolicy.h", "accountsclient_win.h") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048", "0053", "0054", "0059", "0060", "0061", "0062", "0065", "0066", "0067", "0068", "0070", "0072", "0073", "0075", "0078", "0079", "0080", "0082", "0083", "0084", "0086", "0089", "0091", "0092", "0093", "0094", "0095", "0096", "0098", "0099", "0100"); platformTheme = $true; coreHeaders = @("sessionconfig_win.h", "themepolicy.h", "accountsclient_win.h") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042", "0055") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
@@ -209,6 +209,9 @@ foreach ($b in $later) {
         # System monitor widgets: the sensor libraries of libksysguard. Without them plasma-workspace leaves those widgets out.
         try { Build-Patched @{ pkg = "libksysguard"; target = $PlasmaTarget; patches = @("0044") } }
         catch { EndStep; Write-Host "::warning::libksysguard was not built, the system monitor widgets are left out: $_" }
+        # The list of results in KRunner, which plasma-workspace builds
+        try { Build-Patched @{ pkg = "milou"; target = $PlasmaTarget; patches = @() } }
+        catch { EndStep; Write-Host "::warning::Milou was not built, KRunner will not open: $_" }
     }
     if ($b.pkg -eq "plasma-desktop" -and $script:failed) { Write-Host "::warning::plasma-desktop needs plasma-workspace: skipped"; continue }
     if ($b.pkg -in "plasma-workspace", "plasma-desktop") { Build-OrNote $b } else { Build-Patched $b }

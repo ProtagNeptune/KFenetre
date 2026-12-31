@@ -28,7 +28,7 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 
 | Package | Patches |
 | --- | --- |
-| `kconfig` | 0010, 0064, 0081 |
+| `kconfig` | 0010, 0064, 0081, 0101 |
 | `kglobalaccel` | 0001 |
 | `kstatusnotifieritem` | 0012 |
 | `kiconthemes` | 0076 |
@@ -37,14 +37,15 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `libplasma` | 0002, 0009, 0020, 0028, 0057, 0063, 0074 |
 | `kwindowsystem` | 0019, 0056, 0069 |
 | `knotifications` | 0027, 0049 |
-| `kio` | 0041, 0088 |
+| `kio` | 0041, 0088, 0097 |
 | `krunner` | 0014 |
 | `plasma-activities-stats` | 0004 |
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
 | `kglobalacceld` | 0008, 0045, 0087 |
-| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046, 0047, 0048, 0053, 0054, 0059, 0060, 0061, 0062, 0065, 0066, 0067, 0068, 0070, 0072, 0073, 0075, 0078, 0079, 0080, 0082, 0083, 0084, 0086, 0089, 0091, 0092, 0093, 0094, 0095, 0096 |
+| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046, 0047, 0048, 0053, 0054, 0059, 0060, 0061, 0062, 0065, 0066, 0067, 0068, 0070, 0072, 0073, 0075, 0078, 0079, 0080, 0082, 0083, 0084, 0086, 0089, 0091, 0092, 0093, 0094, 0095, 0096, 0098, 0099, 0100 |
 | `libksysguard` | 0044 |
+| `milou` | none |
 | `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042, 0055 |
 | `dolphin` | 0040, 0050, 0090 |
 | `systemsettings` | 0021, 0052, 0071 |

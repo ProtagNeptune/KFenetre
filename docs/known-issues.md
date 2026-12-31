@@ -68,12 +68,12 @@ State as of 31 December 2026.
 - Folders opened from the desktop open in Explorer.
 
 **Keyboard shortcuts**
-- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not tested). Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not tested). Alt+F2 or typing on the desktop also opens KRunner (patch 0100, not tested). It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
 
 **Windows theme**
-- Plasma uses Breeze colors with the light or dark mode and the accent color of Windows. Background colors, sounds, fonts and pointers of a Windows theme are not taken over.
+- Only light or dark mode and the accent color are the same in Windows and in Plasma. The other colors, sounds, fonts and pointers are not. A choice made in System Settings changes Windows too (patch 0099, not tested). A high contrast theme of Windows is never changed.
 - High contrast: Breeze Light or Breeze Dark, whichever is closer, not the exact colors of the contrast theme.
 - Turning transparency effects on or off reaches Plasma after up to five seconds.
 - Turned off without an earlier choice of KDE colors, Plasma keeps the colors it has at that moment.

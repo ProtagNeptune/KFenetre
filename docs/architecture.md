@@ -38,7 +38,7 @@
 | patch 0026 | Clipboard history without Wayland. Works in the virtual machine |
 | patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
 | patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Work in the virtual machine |
-| patch 0062 | Follows the Windows theme, see below. Works in the virtual machine |
+| patches 0062 and 0099 | The same theme in Windows and Plasma, see below. Following Windows works in the virtual machine; writing to Windows is not tested |
 | patch 0086 | The edge of the first panel: opposite the Windows taskbar in Hybrid Mode, in its place in Hidden Mode. Not tested |
 | patch 0083 | At the start, the desktop of Explorer stays visible until the one of Plasma is loaded. Not tested |
 | patch 0082 | Without a window in front, and with Windows+D, the desktop of Plasma gets the keyboard, not the hidden desktop of Explorer. A click on the desktop also gives it the keyboard. Not tested |
@@ -69,9 +69,9 @@ Explorer stays the Windows shell in both modes. Registering Plasma as the shell 
 
 ## Windows theme
 
-The option is `FollowWindowsTheme` in `session.ini`. If it was never set, it is on, unless the user already chose KDE colors. `plasmashell` (patch 0062) listens to the theme messages of Windows and writes KDE's normal settings: Breeze Light or Breeze Dark, the accent color, and a dark or light Plasma style if the Windows taskbar differs from the apps. Icons and Plasma style change only while they are Breeze. The rules are in `src/core/themepolicy.h`.
+Light or dark mode and the accent color are the same in Windows and in Plasma, wherever the user changes them. The option is `FollowWindowsTheme` in `session.ini`. If it was never set, it is on, unless the user already chose KDE colors. `plasmashell` (patch 0062) listens to the theme messages of Windows and writes KDE's normal settings: Breeze Light or Breeze Dark, the accent color, and a dark or light Plasma style if the Windows taskbar differs from the apps. Icons and Plasma style change only while they are Breeze. The rules are in `src/core/themepolicy.h`.
 
-The user's own settings are kept in `%LOCALAPPDATA%\kfenetre\windows-theme.ini` and come back when the option is turned off. If they had no colors, Plasma stays as it looks. That file also says what was written last: if the color scheme, accent color or Global Theme is something else, the user chose it, and the option turns itself off.
+The user's own settings are kept in `%LOCALAPPDATA%\kfenetre\windows-theme.ini` and come back when the option is turned off. If they had no colors, Plasma stays as it looks. That file also says what was written last: if the color scheme, accent color or Global Theme is something else, the user chose it in System Settings, and Windows gets the same mode and accent color (patch 0099). If Windows differs from what the file says, the user changed it there. The last light and the last dark color scheme that the user chose are used again after a change in Windows. The accent color is set with a function of `uxtheme.dll` that Microsoft does not document, the one that the Settings of Windows use.
 
 ## Build
 

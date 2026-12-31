@@ -1,0 +1,99 @@
+KConfig 6.33.0: save the normal size of a snapped window on Windows.
+
+A window that was snapped to a half of the screen came back with that size at its
+old position, partly outside of the screen. Save the size and the position it had
+before, and keep a restored window inside the screen.
+
+diff -ruN a/src/gui/kwindowconfig.cpp b/src/gui/kwindowconfig.cpp
+--- a/src/gui/kwindowconfig.cpp	2026-12-31 16:16:12.634454600 +0100
++++ b/src/gui/kwindowconfig.cpp	2026-12-31 16:16:13.357246200 +0100
+@@ -12,6 +12,10 @@
+ #include <QScreen>
+ #include <QWindow>
+ 
++#ifdef Q_OS_WIN
++#include <qt_windows.h>
++#endif
++
+ static const char s_initialSizePropertyName[] = "_kconfig_initial_size";
+ static const char s_initialScreenSizePropertyName[] = "_kconfig_initial_screen_size";
+ 
+@@ -100,6 +104,41 @@
+     return QStringLiteral("%1").arg(allConnectedScreens());
+ }
+ 
++// The position and size to save, without the frame. A window that was snapped to a half or a quarter of the screen has a
++// normal size as well, and only that one makes sense the next time: Windows does not snap it again.
++static QRect geometryToSave(const QWindow *window)
++{
++    const QRect geometry(window->position(), window->size());
++#ifdef Q_OS_WIN
++    // Not in the headers of the Windows SDK, but documented
++    using IsWindowArranged = BOOL(WINAPI *)(HWND);
++    static const auto isWindowArranged = reinterpret_cast<IsWindowArranged>(GetProcAddress(GetModuleHandleW(L"user32.dll"), "IsWindowArranged"));
++    if (!isWindowArranged || !window->handle()) {
++        return geometry;
++    }
++    const HWND hwnd = reinterpret_cast<HWND>(window->winId());
++    WINDOWPLACEMENT placement{};
++    placement.length = sizeof(placement);
++    MONITORINFO monitor{};
++    monitor.cbSize = sizeof(monitor);
++    if (!isWindowArranged(hwnd) || !GetWindowPlacement(hwnd, &placement)
++        || !GetMonitorInfoW(MonitorFromRect(&placement.rcNormalPosition, MONITOR_DEFAULTTONEAREST), &monitor)) {
++        return geometry;
++    }
++    // Physical pixels. The origin is the corner of the work area, not the one of the screen.
++    const RECT &normal = placement.rcNormalPosition;
++    const QPoint corner(monitor.rcMonitor.left, monitor.rcMonitor.top); // Qt has the same corner, whatever the scale
++    const QPoint offset = QPoint(normal.left + monitor.rcWork.left, normal.top + monitor.rcWork.top) - corner * 2;
++    const qreal scale = window->devicePixelRatio();
++    const QRect frame(corner + (QPointF(offset) / scale).toPoint(), (QSizeF(normal.right - normal.left, normal.bottom - normal.top) / scale).toSize());
++    const QRect inner = frame.marginsRemoved(window->frameMargins());
++    if (inner.width() > 0 && inner.height() > 0) {
++        return inner;
++    }
++#endif
++    return geometry;
++}
++
+ void KWindowConfig::saveWindowSize(const QWindow *window, KConfigGroup &config, KConfigGroup::WriteConfigFlags options)
+ {
+     // QWindow::screen() shouldn't return null, but it sometimes does due to bugs.
+@@ -108,7 +147,7 @@
+     }
+     const QScreen *screen = window->screen();
+ 
+-    const QSize sizeToSave = window->size();
++    const QSize sizeToSave = geometryToSave(window).size();
+     const bool isMaximized = window->windowState() & Qt::WindowMaximized;
+ 
+     // Save size only if window is not maximized
+@@ -184,8 +223,9 @@
+         return;
+     }
+ 
+-    config.writeEntry(windowXPositionString(), window->x(), options);
+-    config.writeEntry(windowYPositionString(), window->y(), options);
++    const QPoint position = geometryToSave(window).topLeft();
++    config.writeEntry(windowXPositionString(), position.x(), options);
++    config.writeEntry(windowYPositionString(), position.y(), options);
+     config.writeEntry(windowScreenPositionString(), window->screen()->name(), options);
+ }
+ 
+@@ -238,6 +278,15 @@
+         return;
+     }
+ 
++#ifdef Q_OS_WIN
++    // No window manager moves a window back that is partly outside of the screen.
++    const QRect wanted(QPoint(xPos, yPos), window->size());
++    const QScreen *target = QGuiApplication::screenAt(wanted.center());
++    const QRect area = (target ? target : screen)->availableGeometry().marginsRemoved(QMargins(0, window->frameMargins().top(), 0, 0));
++    window->setX(qBound(area.left(), xPos, qMax(area.left(), area.left() + area.width() - wanted.width())));
++    window->setY(qBound(area.top(), yPos, qMax(area.top(), area.top() + area.height() - wanted.height())));
++#else
+     window->setX(xPos);
+     window->setY(yPos);
++#endif
+ }
