@@ -557,6 +557,461 @@ msgstr "Plasma tidak dapat dijalankan ulang."
 msgid "Open Containing Folder"
 msgstr "Buka Folder Konten"
 
+# source: AI 74a8a58f
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre dijalankan sebagai administrator, sehingga setiap program yang dibuka dari Plasma juga akan memiliki hak administrator.\n"
+"\n"
+"Sebagai gantinya, jalankan dari Menu Mulai."
+
+# source: AI baee329c
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows tidak memberi tahu apakah KFenetre memiliki hak administrator, sehingga KFenetre tidak dijalankan.\n"
+"\n"
+"Coba lagi dari Menu Mulai."
+
+# source: AI c15598f3
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre tidak dijalankan karena tiga upaya menjalankannya yang terakhir gagal.\n"
+"\n"
+"Untuk mencoba lagi, jalankan dari Menu Mulai. Jika berjalan selama dua menit, KFenetre akan dijalankan lagi saat masuk."
+
+# source: AI f3891afb
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd tidak ditemukan. Berikan --launcher <path>."
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 72c34909
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Semua"
+
+# source: KDE cc0fbf4b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Memori"
+
+# source: KDE 995b5671
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Memori Fisik"
+
+# source: KDE 340e0cf3
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Disk"
+
+# source: KDE c720defd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Semua Disk"
+
+# source: KDE 1452c336
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Peranti Jaringan"
+
+# source: KDE 3dda8329
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Semua Peranti Jaringan"
+
+# source: KDE 248c96a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Sistem Operasi"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE d63ab471
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Uptime"
+
+# source: KDE 15e72ee0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Total Penggunaan"
+
+# source: KDE 1c55cd43
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Penggunaan"
+
+# source: KDE 71f361d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Penggunaan Sistem"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE c341f255
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Penggunaan Pengguna"
+
+# source: KDE 541292c1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Pengguna"
+
+# source: KDE b159af3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Jumlah CPU"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE d297423f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Jumlah Core"
+
+# source: KDE 70ea1983
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Core"
+
+# source: KDE 99414b5e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Frekuensi CPU Rata-rata"
+
+# source: KDE 9685295c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Frekuensi Rata-rata"
+
+# source: KDE 26e2faf9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Maksimum Frekuensi CPU"
+
+# source: KDE eb52fb38
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Frekuensi Maksimum"
+
+# source: KDE fa039af0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Minimum Frekuensi CPU"
+
+# source: KDE b4c120e7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Frekuensi Minimum"
+
+# source: KDE 841880df
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Core %1"
+
+# source: KDE 04db3bfc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Frekuensi Saat Ini"
+
+# source: KDE ed206216
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Total Memori Fisik"
+
+# source: KDE c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Total"
+
+# source: KDE 4bf3abb0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Memori Fisik Digunakan"
+
+# source: KDE 43f3573f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Digunakan"
+
+# source: KDE fdc01290
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Memori Fisik Bebas"
+
+# source: KDE f48ffe9b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Bebas"
+
+# source: KDE e6287c75
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Persentase Memori Fisik Digunakan"
+
+# source: KDE 0cfbd913
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Persentase Memori Fisik Bebas"
+
+# source: KDE 44d659bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Memori Swap"
+
+# source: KDE 38e194aa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Total Memori Swap"
+
+# source: KDE c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Total"
+
+# source: KDE 3c08ec35
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Memori Swap Digunakan"
+
+# source: KDE 43f3573f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Digunakan"
+
+# source: KDE 8c92369d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Memori Swap Bebas"
+
+# source: KDE f48ffe9b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Bebas"
+
+# source: KDE 4ab7c171
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Persentase Memori Swap Digunakan"
+
+# source: KDE fd326bc0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Persentase Memori Swap Bebas"
+
+# source: KDE b6833315
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Total Ruang"
+
+# source: KDE c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Total"
+
+# source: KDE 8c42c321
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Ruang Digunakan"
+
+# source: KDE 43f3573f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Digunakan"
+
+# source: KDE bed93837
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Ruang Bebas"
+
+# source: KDE f48ffe9b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Bebas"
+
+# source: KDE e6d0cefb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Persentase Digunakan"
+
+# source: KDE 43f3573f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Digunakan"
+
+# source: KDE 3f95cbe5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Persentase Bebas"
+
+# source: KDE f48ffe9b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Bebas"
+
+# source: KDE 7f43affa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Laju Baca"
+
+# source: KDE f40797a6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Baca"
+
+# source: KDE 3dcccca8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Laju Tulis"
+
+# source: KDE 112ccd44
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Tulis"
+
+# source: KDE f69695e0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Nama"
+
+# source: KDE 3a0ace13
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Laju Unduh"
+
+# source: KDE e55f6aa7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Unduh"
+
+# source: KDE 71c1cc86
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Laju Unggah"
+
+# source: KDE 4f11fa00
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Unggah"
+
+# source: KDE 018bf3f5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Total Diunduh"
+
+# source: KDE 5822ac31
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Diunduh"
+
+# source: KDE 8a3852ee
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Total Diunggah"
+
+# source: KDE 93dc3214
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Diunggah"
+
 # source: AI 49297e54
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Pengaturan ini dikelola oleh Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Buka Pengaturan Windows"
+
+# source: AI 5f281219
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Jalankan ulang aplikasi KDE yang terbuka untuk menerapkan perubahan."
+
+# source: AI 299cbc89
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Gaya aplikasi:"
 
 # source: AI d0e177fe
 #: src/applets-backends/battery/metadata.json

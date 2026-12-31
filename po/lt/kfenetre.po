@@ -557,6 +557,461 @@ msgstr "Nepavyko iš naujo paleisti Plasma."
 msgid "Open Containing Folder"
 msgstr "Atverti aplanką, kuriame yra failas"
 
+# source: AI fb53e3f0
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre buvo paleista administratoriaus teisėmis, todėl kiekviena iš Plasma atverta programa taip pat turėtų administratoriaus teises.\n"
+"\n"
+"Vietoje to paleiskite ją iš meniu „Pradėti“."
+
+# source: AI 1512bcb5
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows nenurodė, ar KFenetre turi administratoriaus teises, todėl ji nebuvo paleista.\n"
+"\n"
+"Pabandykite dar kartą iš meniu „Pradėti“."
+
+# source: AI 94cd850b
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre nepaleista, nes paskutiniai trys jos paleidimai nepavyko.\n"
+"\n"
+"Norėdami pabandyti dar kartą, paleiskite ją iš meniu „Pradėti“. Jei ji veiks dvi minutes, prisijungiant vėl bus paleidžiama."
+
+# source: AI e03f26d2
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Failas launch-plasmashell.cmd nerastas. Perduokite --launcher <path>."
+
+# source: KDE 6bbda6ff
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Procesoriai"
+
+# source: KDE 89906de1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Visi"
+
+# source: KDE 80cbc660
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Atmintis"
+
+# source: KDE be79d06a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fizinė atmintis"
+
+# source: KDE ddfc3bdf
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Diskai"
+
+# source: KDE 6cb2e813
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Visi diskai"
+
+# source: KDE f3ebfb65
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Tinklo įrenginiai"
+
+# source: KDE 1c519686
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Visi tinklo įrenginiai"
+
+# source: KDE b3de742c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Operacinė sistema"
+
+# source: KDE f150afd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistema"
+
+# source: KDE 78570a52
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Darbingosios būsenos laikas"
+
+# source: KDE 592ffc6c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Bendras naudojimas"
+
+# source: KDE e369a8a9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Naudojimas"
+
+# source: KDE 266914d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Sistemos naudojimas"
+
+# source: KDE f150afd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistema"
+
+# source: KDE 64121761
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Naudotojo naudojimas"
+
+# source: KDE e5f61eae
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Naudotojas"
+
+# source: KDE 480ed5b4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Procesorių skaičius"
+
+# source: KDE 6bbda6ff
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Procesoriai"
+
+# source: KDE 2536ba72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Branduolių skaičius"
+
+# source: KDE e353c006
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Branduoliai"
+
+# source: KDE 7a155af9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Vidutinis procesorių dažnis"
+
+# source: KDE e31b7e38
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Vidutinis dažnis"
+
+# source: KDE 47b1f8b4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Didžiausias procesoriaus dažnis"
+
+# source: KDE 0c29da7e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Didžiausias dažnis"
+
+# source: KDE c88d6345
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Mažiausias procesoriaus dažnis"
+
+# source: KDE 50428032
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Mažiausias dažnis"
+
+# source: KDE 641cf1e8
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Branduolys %1"
+
+# source: KDE 78c7458f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Dabartinis dažnis"
+
+# source: KDE 9ea7c1a6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Bendra fizinė atmintis"
+
+# source: KDE f4cc8647
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Iš viso"
+
+# source: KDE 68e4b5f7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Naudojama fizinė atmintis"
+
+# source: KDE 87a61af7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Naudojama"
+
+# source: KDE c546b0f1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Laisva fizinė atmintis"
+
+# source: KDE 27eb85d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Laisva"
+
+# source: KDE a7b344d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Naudojamos fizinės atminties procentinė dalis"
+
+# source: KDE e314645c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Laisvos fizinės atminties procentinė dalis"
+
+# source: KDE 3c680d38
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Sukeitimų atmintis"
+
+# source: KDE 566cf5b1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Bendra sukeitimų atmintis"
+
+# source: KDE f4cc8647
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Iš viso"
+
+# source: KDE 9a8d08d4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Naudojama sukeitimų atmintis"
+
+# source: KDE 87a61af7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Naudojama"
+
+# source: KDE b23e29cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Laisva sukeitimų atmintis"
+
+# source: KDE 27eb85d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Laisva"
+
+# source: KDE 900a320d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Naudojamos sukeitimų atminties procentinė dalis"
+
+# source: KDE 2831d943
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Laisvos sukeitimų atminties procentinė dalis"
+
+# source: KDE 3f57a896
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Bendra vieta"
+
+# source: KDE f4cc8647
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Iš viso"
+
+# source: KDE d2489e35
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Naudojama vietos"
+
+# source: KDE 87a61af7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Naudojama"
+
+# source: KDE 4ec0d96b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Laisva vieta"
+
+# source: KDE 27eb85d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Laisva"
+
+# source: KDE 837020cc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Naudojama procentinė dalis"
+
+# source: KDE 87a61af7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Naudojama"
+
+# source: KDE 22c55a4c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Laisva procentinė dalis"
+
+# source: KDE 27eb85d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Laisva"
+
+# source: KDE 1522a0a1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Skaitymo sparta"
+
+# source: KDE 39d29c78
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Skaitymas"
+
+# source: KDE 35e39fe3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Rašymo sparta"
+
+# source: KDE 784ec160
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Rašymas"
+
+# source: KDE e88de129
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Pavadinimas"
+
+# source: KDE 7008e0de
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Atsiuntimo greitis"
+
+# source: KDE aac20f06
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Atsiuntimas"
+
+# source: KDE a0a1c684
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Išsiuntimo greitis"
+
+# source: KDE 3a28632d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Išsiuntimas"
+
+# source: KDE 8823397f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Iš viso atsiųsta"
+
+# source: KDE ed013227
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Atsiųsta"
+
+# source: KDE 2f7dae02
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Iš viso išsiųsta"
+
+# source: KDE 30d791c1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Išsiųsta"
+
 # source: AI 512ca884
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Šiuos parametrus tvarko Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Atverti Windows parametrus"
+
+# source: AI a302c62c
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Norėdami pritaikyti pakeitimus, iš naujo paleiskite atvertas KDE programas."
+
+# source: AI d6d925dc
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Programų stilius:"
 
 # source: AI a6c2d91d
 #: src/applets-backends/battery/metadata.json

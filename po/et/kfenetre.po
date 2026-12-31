@@ -557,6 +557,461 @@ msgstr "Plasma taaskäivitamine nurjus."
 msgid "Open Containing Folder"
 msgstr "Ava sisaldav kataloog"
 
+# source: AI 99db2a8b
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre käivitati administraatorina, mistõttu oleksid administraatori õigused ka igal Plasmast avatud programmil.\n"
+"\n"
+"Käivita see selle asemel menüüst Start."
+
+# source: AI aa85bfe1
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows ei andnud teada, kas KFenetre'l on administraatori õigused, mistõttu see ei käivitunud.\n"
+"\n"
+"Proovi uuesti menüüst Start."
+
+# source: AI e401e210
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre ei käivitunud, sest selle kolm viimast käivitamist nurjusid.\n"
+"\n"
+"Uuesti proovimiseks käivita see menüüst Start. Kui see töötab kaks minutit, käivitub see sisselogimisel jälle."
+
+# source: AI 83c17db7
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Faili launch-plasmashell.cmd ei leitud. Anna võti --launcher <path>."
+
+# source: KDE 6338a059
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Protsessorid"
+
+# source: KDE aa1ab744
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Kõik"
+
+# source: AI a4442bd8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Mälu"
+
+# source: AI 315a3f75
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Füüsiline mälu"
+
+# source: KDE 18a38e42
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Kettad"
+
+# source: KDE df77c981
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Kõik kettad"
+
+# source: KDE a01f1d13
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Võrguseadmed"
+
+# source: KDE e86ef8ca
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Kõik võrguseadmed"
+
+# source: KDE 577b7087
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Operatsioonisüsteem"
+
+# source: KDE bbea42bd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Süsteem"
+
+# source: AI e2b8b608
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Tööaeg"
+
+# source: KDE b65e7628
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Kasutus kokku"
+
+# source: KDE cab4887d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Kasutus"
+
+# source: KDE d7331a6c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Süsteemi kasutus"
+
+# source: KDE bbea42bd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Süsteem"
+
+# source: KDE 6947d9ac
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Kasutaja kasutus"
+
+# source: KDE 511d84eb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Kasutaja"
+
+# source: KDE a4c64680
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Protsessorite arv"
+
+# source: KDE 6338a059
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Protsessorid"
+
+# source: KDE e57caef4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Tuumade arv"
+
+# source: KDE a812e888
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Tuumad"
+
+# source: AI 71009a4e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Protsessori keskmine sagedus"
+
+# source: AI 3c3ccbf9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Keskmine sagedus"
+
+# source: AI bf5270ae
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Protsessori maksimaalne sagedus"
+
+# source: AI bb0d1e5c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Maks. sagedus"
+
+# source: AI cbdfa294
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Protsessori minimaalne sagedus"
+
+# source: AI 03fc2e02
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Min. sagedus"
+
+# source: AI 76ecdd49
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Tuum %1"
+
+# source: KDE 4bf4900d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Praegune sagedus"
+
+# source: AI 97d4a4fb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Füüsiline mälu kokku"
+
+# source: AI 48967f76
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Kokku"
+
+# source: AI 3876a2a4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Kasutatud füüsiline mälu"
+
+# source: AI 4dd0a319
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Kasutatud"
+
+# source: AI 2dbf1d2e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Vaba füüsiline mälu"
+
+# source: AI 71831c0e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Vaba"
+
+# source: AI 3ea50b57
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Kasutatud füüsilise mälu protsent"
+
+# source: AI 463153cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Vaba füüsilise mälu protsent"
+
+# source: AI 636d6bfd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Saalemälu"
+
+# source: AI 4ca2f955
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Saalemälu kokku"
+
+# source: AI 48967f76
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Kokku"
+
+# source: AI 64702486
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Kasutatud saalemälu"
+
+# source: AI 4dd0a319
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Kasutatud"
+
+# source: AI 7699d610
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Vaba saalemälu"
+
+# source: AI 71831c0e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Vaba"
+
+# source: AI 28e87945
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Kasutatud saalemälu protsent"
+
+# source: AI f8ab12ac
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Vaba saalemälu protsent"
+
+# source: KDE d263ac10
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Koguruum"
+
+# source: KDE 48967f76
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Kokku"
+
+# source: KDE 853b9368
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Kasutatud ruum"
+
+# source: KDE 4dd0a319
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Kasutatud"
+
+# source: KDE b63d7e16
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Vaba ruum"
+
+# source: KDE 71831c0e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Vaba"
+
+# source: KDE f065b24e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "% kasutatud"
+
+# source: KDE 4dd0a319
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Kasutatud"
+
+# source: KDE c6e38925
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "% vaba"
+
+# source: KDE 71831c0e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Vaba"
+
+# source: KDE 3c8ba1ef
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Lugemise kiirus"
+
+# source: KDE fdf41c28
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Lugemine"
+
+# source: KDE 94cb37f7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Kirjutamise kiirus"
+
+# source: KDE db0e5204
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Kirjutamine"
+
+# source: KDE 810ac77a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Nimi"
+
+# source: KDE c6c45573
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Allalaadimiskiirus"
+
+# source: KDE 14953412
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Allalaadimine"
+
+# source: KDE 083cbd3a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Üleslaadimiskiirus"
+
+# source: KDE 10a3b153
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Üleslaadimine"
+
+# source: KDE 042f70c7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Alla laaditud kokku"
+
+# source: KDE 25b6f67c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Alla laaditud"
+
+# source: KDE 69d5301a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Üles laaditud kokku"
+
+# source: KDE 141f739c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Üles laaditud"
+
 # source: AI 149f7514
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Neid sätteid haldab Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Ava Windowsi sätted"
+
+# source: AI e845605a
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Muudatuste rakendamiseks taaskäivita avatud KDE rakendused."
+
+# source: AI 721736ed
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Rakenduste stiil:"
 
 # source: AI bf631974
 #: src/applets-backends/battery/metadata.json

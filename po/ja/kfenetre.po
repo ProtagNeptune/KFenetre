@@ -557,6 +557,461 @@ msgstr "Plasma を再起動できませんでした。"
 msgid "Open Containing Folder"
 msgstr "保存フォルダを開く"
 
+# source: AI 9cd52a00
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre は管理者として起動されたため、Plasma から開くすべてのプログラムにも管理者権限が付与されてしまいます。\n"
+"\n"
+"代わりにスタートメニューから起動してください。"
+
+# source: AI b47b99e7
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"KFenetre に管理者権限があるかどうか Windows から確認できなかったため、起動しませんでした。\n"
+"\n"
+"スタートメニューからもう一度お試しください。"
+
+# source: AI 0197a3a8
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"直近の 3 回の起動に失敗したため、KFenetre は起動しませんでした。\n"
+"\n"
+"再試行するには、スタートメニューから起動してください。2 分間実行されると、サインイン時に再び起動するようになります。"
+
+# source: AI aecbf338
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd が見つかりません。--launcher <path> を指定してください。"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: AI b55eb06d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "すべて"
+
+# source: KDE 220d4ae4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "メモリ"
+
+# source: AI a0abec28
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "物理メモリ"
+
+# source: AI 07422916
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "ディスク"
+
+# source: AI 7bdc0277
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "すべてのディスク"
+
+# source: AI 20195977
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "ネットワークデバイス"
+
+# source: AI 78496207
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "すべてのネットワークデバイス"
+
+# source: AI a6b85e69
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "オペレーティングシステム"
+
+# source: AI 088462f6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "システム"
+
+# source: AI 8987ff63
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "稼働時間"
+
+# source: KDE 1fb1f81b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "合計使用率"
+
+# source: KDE 9746ae77
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "使用率"
+
+# source: AI 7265937e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "システム使用率"
+
+# source: AI 088462f6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "システム"
+
+# source: AI fa8587cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "ユーザー使用率"
+
+# source: AI 11f06de5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "ユーザー"
+
+# source: AI 8297d0fb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "CPU 数"
+
+# source: AI db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU"
+
+# source: AI 211b5a44
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "コア数"
+
+# source: AI 85e83bde
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "コア"
+
+# source: AI 7992136b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "平均 CPU 周波数"
+
+# source: AI 685f2a94
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "平均周波数"
+
+# source: AI cba83a8c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "最大 CPU 周波数"
+
+# source: AI 263fcb48
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "最大周波数"
+
+# source: AI 3ce173c1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "最小 CPU 周波数"
+
+# source: AI 9c4ae7a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "最小周波数"
+
+# source: KDE b95cb81b
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "コア %1"
+
+# source: AI f70a8031
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "現在の周波数"
+
+# source: KDE 4519dd1a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "物理メモリの合計"
+
+# source: KDE 01fc1c55
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "合計"
+
+# source: KDE 6aeb4ddb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "物理メモリ使用量"
+
+# source: KDE dc782514
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "使用済"
+
+# source: AI 6001315d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "空き物理メモリ"
+
+# source: AI 7ede79d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "空き"
+
+# source: AI df3aa0ca
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "使用済み物理メモリのパーセンテージ"
+
+# source: AI bb50ac9d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "空き物理メモリのパーセンテージ"
+
+# source: AI 7dade53e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "スワップメモリ"
+
+# source: KDE cbd04e08
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "スワップメモリの合計"
+
+# source: KDE 01fc1c55
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "合計"
+
+# source: KDE 3bb155c8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "スワップメモリ使用量"
+
+# source: KDE dc782514
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "使用済"
+
+# source: KDE 6891dea4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "空きスワップメモリ"
+
+# source: KDE 7ede79d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "空き"
+
+# source: KDE 38f557c3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "使用済みスワップメモリのパーセンテージ"
+
+# source: AI 11acf1c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "空きスワップメモリのパーセンテージ"
+
+# source: KDE 911a524a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "合計容量"
+
+# source: KDE 01fc1c55
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "合計"
+
+# source: KDE 5ac21195
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "使用した容量"
+
+# source: AI dc782514
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "使用済"
+
+# source: AI 5594bdf5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "空き容量"
+
+# source: AI 7ede79d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "空き"
+
+# source: AI 07398f3c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "使用済みパーセンテージ"
+
+# source: AI dc782514
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "使用済"
+
+# source: AI 83079d94
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "空きパーセンテージ"
+
+# source: AI 7ede79d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "空き"
+
+# source: AI 5f197ca7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "読み込み速度"
+
+# source: AI 4364a06a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "読み込み"
+
+# source: AI 2e07bea7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "書き込み速度"
+
+# source: AI feb0f266
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "書き込み"
+
+# source: KDE 7ec26292
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "名前"
+
+# source: KDE 204eba24
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "ダウンロード量"
+
+# source: KDE b85d7a94
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "ダウンロード"
+
+# source: KDE 831f3265
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "アップロード量"
+
+# source: KDE ad07dc06
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "アップロード"
+
+# source: AI e56cf074
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "合計ダウンロード量"
+
+# source: AI 64945efa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "ダウンロード済み"
+
+# source: AI 8ca551d1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "合計アップロード量"
+
+# source: AI c694dc7c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "アップロード済み"
+
 # source: AI 3aa692fc
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "これらの設定は Windows によって管理されています。"
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows の設定を開く"
+
+# source: AI 870a8a92
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "変更を適用するには、開いている KDE アプリケーションを再起動してください。"
+
+# source: AI ca5a2a34
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "アプリケーションスタイル:"
 
 # source: AI e9d5e6e2
 #: src/applets-backends/battery/metadata.json

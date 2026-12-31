@@ -557,6 +557,461 @@ msgstr "No s'ha pogut reiniciar el Plasma."
 msgid "Open Containing Folder"
 msgstr "Obre la carpeta contenidora"
 
+# source: AI 5dc05dc0
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"El KFenetre s'ha iniciat com a administrador, de manera que tots els programes oberts des del Plasma també tindrien drets d'administrador.\n"
+"\n"
+"En lloc d'això, inicieu-lo des del menú Inici."
+
+# source: AI 2eac2818
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"El Windows no ha indicat si el KFenetre té drets d'administrador, així que no s'ha iniciat.\n"
+"\n"
+"Torneu-ho a intentar des del menú Inici."
+
+# source: AI 97acbed0
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"El KFenetre no s'ha iniciat perquè els seus tres darrers inicis han fallat.\n"
+"\n"
+"Per a tornar-ho a intentar, inicieu-lo des del menú Inici. Si funciona durant dos minuts, es tornarà a iniciar en iniciar la sessió."
+
+# source: AI 610b7d1b
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "No s'ha trobat launch-plasmashell.cmd. Passeu --launcher <path>."
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 82eafb18
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Tots"
+
+# source: KDE 3b9de72a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Memòria"
+
+# source: KDE 7a20969c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Memòria física"
+
+# source: KDE 88a7c675
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Discs"
+
+# source: KDE 85915ccd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Tots els discs"
+
+# source: KDE 650b8d23
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Dispositius de xarxa"
+
+# source: KDE 99d12a0e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Tots els dispositius de xarxa"
+
+# source: KDE 19bf2408
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Sistema operatiu"
+
+# source: KDE f150afd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistema"
+
+# source: KDE aeeebfa5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "En funcionament"
+
+# source: KDE a99e257c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Ús total"
+
+# source: KDE 51cd05f5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Ús"
+
+# source: KDE 03134c50
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Ús del sistema"
+
+# source: KDE f150afd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistema"
+
+# source: KDE a7a278fa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Ús de l'usuari"
+
+# source: KDE b5028cab
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Usuari"
+
+# source: KDE 4c0287d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Nombre de CPU"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 0980947b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Nombre de nuclis"
+
+# source: KDE 20699aa1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Nuclis"
+
+# source: KDE e250e548
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Freqüència mitjana de la CPU"
+
+# source: KDE 9db7e902
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Freqüència mitjana"
+
+# source: KDE a94a3511
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Freqüència màxima de la CPU"
+
+# source: KDE bac92607
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Freqüència màx."
+
+# source: KDE 3cfcebbd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Freqüència mínima de la CPU"
+
+# source: KDE 38241c21
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Freqüència mín."
+
+# source: KDE 063f3457
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Nucli %1"
+
+# source: KDE 72a8ade5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Freqüència actual"
+
+# source: KDE 889835fd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Memòria física total"
+
+# source: KDE c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Total"
+
+# source: KDE 405acc46
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Memòria física usada"
+
+# source: KDE 31d691ce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Usada"
+
+# source: KDE 2500f1c0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Memòria física lliure"
+
+# source: KDE b6b31114
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Lliure"
+
+# source: KDE e2a346fd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Percentatge de memòria física usada"
+
+# source: KDE 88074998
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Percentatge de memòria física lliure"
+
+# source: KDE 404b2353
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Memòria d'intercanvi"
+
+# source: KDE ad91e554
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Memòria total d'intercanvi"
+
+# source: KDE c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Total"
+
+# source: KDE 3aab98fb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Memòria d'intercanvi usada"
+
+# source: KDE 31d691ce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Usada"
+
+# source: KDE 0a800d9d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Memòria d'intercanvi lliure"
+
+# source: KDE b6b31114
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Lliure"
+
+# source: KDE 07a29e77
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Percentatge de memòria d'intercanvi usada"
+
+# source: KDE 69399221
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Percentatge de memòria d'intercanvi lliure"
+
+# source: KDE 09c8530a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Espai total"
+
+# source: KDE c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Total"
+
+# source: KDE 605f4f79
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Espai usat"
+
+# source: KDE 40baf1ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Usat"
+
+# source: KDE 69f64ff9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Espai lliure"
+
+# source: KDE b6b31114
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Lliure"
+
+# source: KDE 376a6d2a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Percentatge usat"
+
+# source: KDE 40baf1ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Usat"
+
+# source: KDE aaa34c93
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Percentatge lliure"
+
+# source: KDE b6b31114
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Lliure"
+
+# source: KDE e0239d4b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Velocitat de lectura"
+
+# source: KDE e6d04dc0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Lectura"
+
+# source: KDE f46864cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Velocitat d'escriptura"
+
+# source: KDE a7847f8b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Escriptura"
+
+# source: KDE b2c12453
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Nom"
+
+# source: KDE d62a4d32
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Velocitat de baixada"
+
+# source: KDE a8df48f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Baixada"
+
+# source: KDE c854174e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Velocitat de pujada"
+
+# source: KDE 07890fd1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Pujada"
+
+# source: KDE f5877573
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Total de baixada"
+
+# source: KDE 36a40d7e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Baixat"
+
+# source: KDE 347a3940
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Total de pujada"
+
+# source: KDE 8d286c6a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Pujat"
+
 # source: AI 5d225fc0
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Aquesta configuració la gestiona el Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Obre la configuració del Windows"
+
+# source: AI 98113b72
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Reinicieu les aplicacions obertes del KDE per a aplicar els canvis."
+
+# source: AI fe2eeedd
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Estil de les aplicacions:"
 
 # source: AI 3745c000
 #: src/applets-backends/battery/metadata.json

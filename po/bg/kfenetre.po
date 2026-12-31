@@ -557,6 +557,461 @@ msgstr "Plasma не можа да се рестартира."
 msgid "Open Containing Folder"
 msgstr "Отваряне на съдържащата папка"
 
+# source: AI fad6f68d
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre беше стартиран като администратор, така че всяка програма, отворена от Plasma, също ще има администраторски права.\n"
+"\n"
+"Вместо това го стартирайте от менюто „Старт“."
+
+# source: AI 0fc571b4
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows не посочи дали KFenetre има администраторски права, затова не се стартира.\n"
+"\n"
+"Опитайте отново от менюто „Старт“."
+
+# source: AI 1c97ec6f
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre не се стартира, защото последните му три стартирания бяха неуспешни.\n"
+"\n"
+"За да опитате отново, стартирайте го от менюто „Старт“. Ако работи две минути, отново ще се стартира при влизане в системата."
+
+# source: AI 67bbd7d7
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd не е намерен. Подайте --launcher <path>."
+
+# source: KDE 20fa4469
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Процесори"
+
+# source: KDE 117d98cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Всички"
+
+# source: KDE bf8b67d6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Памет"
+
+# source: KDE baa6e4b8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Физическа памет"
+
+# source: KDE 84668152
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Дискове"
+
+# source: KDE 3bde2b51
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Всички дискове"
+
+# source: KDE 360c707e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Мрежови устройства"
+
+# source: KDE 294196e6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Всички мрежови устройства"
+
+# source: KDE 9971c81f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Операционна система"
+
+# source: KDE 6da215b1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Система"
+
+# source: KDE 0bc40346
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Време от начален старт"
+
+# source: KDE 6888c15c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Общо използване"
+
+# source: KDE 142ca198
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Използване"
+
+# source: KDE 3be0ee35
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Използване от системата"
+
+# source: KDE 6da215b1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Система"
+
+# source: KDE 026649ea
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Използване от потребител"
+
+# source: KDE de31fae2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Собственик"
+
+# source: KDE 99371743
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Брой процесори"
+
+# source: KDE 20fa4469
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Процесори"
+
+# source: KDE 6e0d111c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Брой ядра"
+
+# source: KDE 6987f240
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Ядра"
+
+# source: KDE 2c400029
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Средна честота на процесора"
+
+# source: KDE 48fd358b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Средна честота"
+
+# source: KDE 54d265c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Максимална честота на процесора"
+
+# source: KDE 0c3954f7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Максимална честота"
+
+# source: KDE e651d8e3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Минимална честота на процесора"
+
+# source: KDE 4ae660c1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Min. честота"
+
+# source: KDE 3f6d6a10
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Ядро %1"
+
+# source: KDE e8ce410e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Текуща честота"
+
+# source: KDE 1fe5354f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Обща физическа памет"
+
+# source: KDE 6b05d904
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Общо"
+
+# source: KDE a48a3180
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Използвана физическа памет"
+
+# source: KDE 2825afe3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Използвано"
+
+# source: KDE d29579cc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Свободна физическа памет"
+
+# source: KDE e12e9dbb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Свободно"
+
+# source: KDE aa416772
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Процент използвана физическа памет"
+
+# source: KDE c4cf3144
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Процент свободна физическа памет"
+
+# source: KDE 80417d13
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Swap памет"
+
+# source: KDE 4181b962
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Обща Swap памет"
+
+# source: KDE 6b05d904
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Общо"
+
+# source: KDE d609ca62
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Използвана Swap памет"
+
+# source: KDE 2825afe3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Използвано"
+
+# source: KDE e4077dc7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Свободна Swap памет"
+
+# source: KDE e12e9dbb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Свободно"
+
+# source: KDE 6adb53cc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Процент използвана Swap памет"
+
+# source: KDE e4a8a3eb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Процент свободна Swap памет"
+
+# source: KDE 15f3be35
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Общо пространство"
+
+# source: KDE 6b05d904
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Общо"
+
+# source: KDE e692b8cc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Използвано пространство"
+
+# source: KDE 2825afe3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Използвано"
+
+# source: KDE 54c2a4c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Свободно пространство"
+
+# source: KDE e12e9dbb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Свободно"
+
+# source: KDE 189f57ae
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Процент използвано"
+
+# source: KDE 2825afe3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Използвано"
+
+# source: KDE 60e6ffb7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Процент свободно"
+
+# source: KDE e12e9dbb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Свободно"
+
+# source: KDE c83a4b31
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Скорост на четене"
+
+# source: KDE ac36bc0c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Четене"
+
+# source: KDE 0ba61417
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Скорост на запис"
+
+# source: KDE da522acf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Запис"
+
+# source: KDE 7848bd19
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Име"
+
+# source: KDE 18aa0be6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Група] Скорост на изтегляне"
+
+# source: KDE 3219cd4d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Изтегляне"
+
+# source: KDE 0a155478
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Група] Скорост на качване"
+
+# source: KDE 8420c2ba
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Качване"
+
+# source: KDE 16fd9b5b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Общо изтеглени данни"
+
+# source: KDE 58db8b16
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Изтеглени"
+
+# source: KDE 203d7294
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Общо качени"
+
+# source: KDE 958b41ce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Качени"
+
 # source: AI 56570213
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Тези настройки се управляват от Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Отваряне на настройките на Windows"
+
+# source: AI 51851845
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Рестартирайте отворените приложения на KDE, за да приложите промените."
+
+# source: AI 72ad3a89
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Стил на приложенията:"
 
 # source: AI 667c2b32
 #: src/applets-backends/battery/metadata.json

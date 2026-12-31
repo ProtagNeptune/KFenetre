@@ -557,6 +557,461 @@ msgstr "Δεν ήταν δυνατή η επανεκκίνηση του Plasma."
 msgid "Open Containing Folder"
 msgstr "Άνοιγμα περιέχοντος φακέλου"
 
+# source: AI 7909d4d2
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"Το KFenetre ξεκίνησε ως διαχειριστής, επομένως κάθε πρόγραμμα που θα άνοιγε από το Plasma θα είχε επίσης δικαιώματα διαχειριστή.\n"
+"\n"
+"Αντ' αυτού, ξεκινήστε το από το μενού «Έναρξη»."
+
+# source: AI ba5577a1
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Τα Windows δεν ανέφεραν αν το KFenetre έχει δικαιώματα διαχειριστή, οπότε δεν ξεκίνησε.\n"
+"\n"
+"Δοκιμάστε ξανά από το μενού «Έναρξη»."
+
+# source: AI 9fa86672
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"Το KFenetre δεν ξεκίνησε, επειδή οι τρεις τελευταίες εκκινήσεις του απέτυχαν.\n"
+"\n"
+"Για να προσπαθήσετε ξανά, ξεκινήστε το από το μενού «Έναρξη». Αν εκτελεστεί για δύο λεπτά, θα ξεκινά ξανά κατά τη σύνδεση."
+
+# source: AI 4e066cd0
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Το αρχείο launch-plasmashell.cmd δε βρέθηκε. Περάστε --launcher <path>."
+
+# source: AI 27aea855
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Επεξεργαστές"
+
+# source: AI a22d5e9e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Όλα"
+
+# source: AI d68b3f81
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Μνήμη"
+
+# source: AI 2999d041
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Φυσική μνήμη"
+
+# source: AI 5a944d2f
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Δίσκοι"
+
+# source: AI 875a2242
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Όλοι οι δίσκοι"
+
+# source: AI 4d7d633d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Συσκευές δικτύου"
+
+# source: AI 5d86eafc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Όλες οι συσκευές δικτύου"
+
+# source: AI 2ba7b8f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Λειτουργικό σύστημα"
+
+# source: AI 0a045358
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Σύστημα"
+
+# source: AI a8545098
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Χρόνος λειτουργίας"
+
+# source: AI f80515cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Συνολική χρήση"
+
+# source: AI 94436807
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Χρήση"
+
+# source: AI 59a14363
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Χρήση συστήματος"
+
+# source: AI 0a045358
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Σύστημα"
+
+# source: AI 961b5f7b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Χρήση χρήστη"
+
+# source: AI 6ec575ac
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Χρήστης"
+
+# source: AI 19d2a46d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Αριθμός επεξεργαστών"
+
+# source: AI 27aea855
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Επεξεργαστές"
+
+# source: AI ab4b57fd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Αριθμός πυρήνων"
+
+# source: AI 41405ac1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Πυρήνες"
+
+# source: AI 7bd9df4c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Μέση συχνότητα επεξεργαστή"
+
+# source: AI a7cf06db
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Μέση συχνότητα"
+
+# source: AI 0eab9412
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Μέγιστη συχνότητα επεξεργαστή"
+
+# source: AI 81872625
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Μέγ. συχνότητα"
+
+# source: AI ec8f3193
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Ελάχιστη συχνότητα επεξεργαστή"
+
+# source: AI 6cf54c8f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Ελάχ. συχνότητα"
+
+# source: AI 1ccac687
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Πυρήνας %1"
+
+# source: AI b9efce41
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Τρέχουσα συχνότητα"
+
+# source: AI 09401e78
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Συνολική φυσική μνήμη"
+
+# source: AI 9a31723f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Συνολική"
+
+# source: AI bb0e0238
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Χρησιμοποιημένη φυσική μνήμη"
+
+# source: AI 466c23bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Χρησιμοποιημένη"
+
+# source: AI 88129591
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Ελεύθερη φυσική μνήμη"
+
+# source: AI ed4673da
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Ελεύθερη"
+
+# source: AI a4b8b8ae
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Ποσοστό χρησιμοποιημένης φυσικής μνήμης"
+
+# source: AI 34e0dda9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Ποσοστό ελεύθερης φυσικής μνήμης"
+
+# source: AI 7a790cd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Μνήμη εναλλαγής"
+
+# source: AI 09a9be9e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Συνολική μνήμη εναλλαγής"
+
+# source: AI 9a31723f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Συνολική"
+
+# source: AI 3881e7af
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Χρησιμοποιημένη μνήμη εναλλαγής"
+
+# source: AI 466c23bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Χρησιμοποιημένη"
+
+# source: AI b2c4e4ee
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Ελεύθερη μνήμη εναλλαγής"
+
+# source: AI ed4673da
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Ελεύθερη"
+
+# source: AI 75896384
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Ποσοστό χρησιμοποιημένης μνήμης εναλλαγής"
+
+# source: AI 7d5898cd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Ποσοστό ελεύθερης μνήμης εναλλαγής"
+
+# source: AI f9ae7f65
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Συνολικός χώρος"
+
+# source: AI 191c622f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Συνολικός"
+
+# source: AI 647babfa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Χρησιμοποιημένος χώρος"
+
+# source: AI a464295d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Χρησιμοποιημένος"
+
+# source: AI 76e63b5a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Ελεύθερος χώρος"
+
+# source: AI 8ccfbe79
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Ελεύθερος"
+
+# source: AI 68752be4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Ποσοστό χρησιμοποιημένου χώρου"
+
+# source: AI a464295d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Χρησιμοποιημένος"
+
+# source: AI 7fd3ce41
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Ποσοστό ελεύθερου χώρου"
+
+# source: AI 8ccfbe79
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Ελεύθερος"
+
+# source: AI 137540c9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Ρυθμός ανάγνωσης"
+
+# source: AI 73146a03
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Ανάγνωση"
+
+# source: AI b0223f81
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Ρυθμός εγγραφής"
+
+# source: AI 82d44163
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Εγγραφή"
+
+# source: AI 8f3d3f1d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Όνομα"
+
+# source: AI 4f0a06ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Ρυθμός λήψης"
+
+# source: AI cb7130ab
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Λήψη"
+
+# source: AI b9bc0c20
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Ρυθμός αποστολής"
+
+# source: AI 86c06d82
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Αποστολή"
+
+# source: AI 76e94741
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Σύνολο ληφθέντων"
+
+# source: AI d27fdb46
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Ληφθέντα"
+
+# source: AI 71fe0d60
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Σύνολο απεσταλμένων"
+
+# source: AI 70204b82
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Απεσταλμένα"
+
 # source: AI c1b0f547
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Η διαχείριση αυτών των ρυθμίσεων γίνετ�
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Άνοιγμα των ρυθμίσεων των Windows"
+
+# source: AI 4e32f265
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Επανεκκινήστε τις ανοιχτές εφαρμογές KDE για να εφαρμοστούν οι αλλαγές."
+
+# source: AI 3fd26e2d
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Στιλ εφαρμογών:"
 
 # source: AI 0b1f87c9
 #: src/applets-backends/battery/metadata.json

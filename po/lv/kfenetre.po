@@ -557,6 +557,461 @@ msgstr "Neizdevās pārstartēt „Plasma“."
 msgid "Open Containing Folder"
 msgstr "Atvērt saturošo mapi"
 
+# source: AI ce0eac53
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre tika palaista kā administratoram, tāpēc katrai no „Plasma“ atvērtajai programmai arī būtu administratora tiesības.\n"
+"\n"
+"Tā vietā palaidiet to no izvēlnes „Sākt“."
+
+# source: AI 26f479b4
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"„Windows“ nenorādīja, vai KFenetre ir administratora tiesības, tāpēc tā netika palaista.\n"
+"\n"
+"Mēģiniet vēlreiz no izvēlnes „Sākt“."
+
+# source: AI 1191dbed
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre netika palaista, jo pēdējās trīs palaišanas reizes neizdevās.\n"
+"\n"
+"Lai mēģinātu vēlreiz, palaidiet to no izvēlnes „Sākt“. Ja tā darbosies divas minūtes, tā atkal tiks palaista pierakstoties."
+
+# source: AI e4086e86
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Datne launch-plasmashell.cmd netika atrasta. Padodiet --launcher <path>."
+
+# source: AI b22f7982
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Procesori"
+
+# source: AI 89906de1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Visi"
+
+# source: AI 8a3c2c59
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Atmiņa"
+
+# source: AI b7bc10ca
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fiziskā atmiņa"
+
+# source: AI 2e6e3e8a
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Diski"
+
+# source: AI 5c7a24ab
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Visi diski"
+
+# source: AI ecdc68c4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Tīkla ierīces"
+
+# source: AI e66ce0d8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Visas tīkla ierīces"
+
+# source: AI 0294aad4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Operētājsistēma"
+
+# source: AI b0836fa2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistēma"
+
+# source: AI 7a189cdf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Darbības laiks"
+
+# source: AI 35e61a81
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Kopējais lietojums"
+
+# source: AI d6e29463
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Lietojums"
+
+# source: AI dcd2aa55
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Sistēmas lietojums"
+
+# source: AI b0836fa2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistēma"
+
+# source: AI b68efd63
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Lietotāja lietojums"
+
+# source: AI 8cf8d5ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Lietotājs"
+
+# source: AI f14ef8ce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Procesoru skaits"
+
+# source: AI b22f7982
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Procesori"
+
+# source: AI 5a579b66
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Kodolu skaits"
+
+# source: AI 481a82c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Kodoli"
+
+# source: AI 67a03c28
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Vidējā procesora frekvence"
+
+# source: AI 60539a55
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Vidējā frekvence"
+
+# source: AI 347745bd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Maksimālā procesora frekvence"
+
+# source: AI b88f10d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Maks. frekvence"
+
+# source: AI f4acd295
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Minimālā procesora frekvence"
+
+# source: AI 8f3f9a36
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Min. frekvence"
+
+# source: AI 1a88b380
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Kodols %1"
+
+# source: AI 3d6de35c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Pašreizējā frekvence"
+
+# source: AI 336a1b0c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Kopējā fiziskā atmiņa"
+
+# source: AI 89bb39af
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Kopējā"
+
+# source: AI e8c5387c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Izmantotā fiziskā atmiņa"
+
+# source: AI da98fb40
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Izmantotā"
+
+# source: AI 306e7178
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Brīvā fiziskā atmiņa"
+
+# source: AI 63e86108
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Brīvā"
+
+# source: AI f42390ff
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Izmantotās fiziskās atmiņas procenti"
+
+# source: AI 16c8513b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Brīvās fiziskās atmiņas procenti"
+
+# source: AI 442e4904
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Maiņatmiņa"
+
+# source: AI 55e8187e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Kopējā maiņatmiņa"
+
+# source: AI 89bb39af
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Kopējā"
+
+# source: AI c6dd079d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Izmantotā maiņatmiņa"
+
+# source: AI da98fb40
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Izmantotā"
+
+# source: AI be4461b8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Brīvā maiņatmiņa"
+
+# source: AI 63e86108
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Brīvā"
+
+# source: AI cdec62fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Izmantotās maiņatmiņas procenti"
+
+# source: AI 3228e056
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Brīvās maiņatmiņas procenti"
+
+# source: AI 718a7efa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Kopējā vieta"
+
+# source: AI 89bb39af
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Kopējā"
+
+# source: AI 964f7a4b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Izmantotā vieta"
+
+# source: AI da98fb40
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Izmantotā"
+
+# source: AI 86a5e12b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Brīvā vieta"
+
+# source: AI 63e86108
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Brīvā"
+
+# source: AI a52fd37b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Izmantotā daļa procentos"
+
+# source: AI da98fb40
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Izmantotā"
+
+# source: AI aa61c4d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Brīvā daļa procentos"
+
+# source: AI 63e86108
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Brīvā"
+
+# source: AI 53ddb255
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Lasīšanas ātrums"
+
+# source: AI d630902e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Lasīšana"
+
+# source: AI 6d9b9dc3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Rakstīšanas ātrums"
+
+# source: AI 57999bfc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Rakstīšana"
+
+# source: KDE b45ef19a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Nosaukums"
+
+# source: AI cfb7b363
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Lejupielādes ātrums"
+
+# source: AI 081cf1f2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Lejupielāde"
+
+# source: AI 8990877f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Augšupielādes ātrums"
+
+# source: AI 94821525
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Augšupielāde"
+
+# source: AI 8abe2266
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Kopā lejupielādēts"
+
+# source: AI f2f253d6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Lejupielādēts"
+
+# source: AI d4a083cf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Kopā augšupielādēts"
+
+# source: AI 906f983a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Augšupielādēts"
+
 # source: AI d0bf4363
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Šos iestatījumus pārvalda „Windows“."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Atvērt „Windows“ iestatījumus"
+
+# source: AI b3e92e7f
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Pārstartējiet atvērtās KDE programmas, lai lietotu izmaiņas."
+
+# source: AI 54b8bc73
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Programmu stils:"
 
 # source: AI 3d200fdc
 #: src/applets-backends/battery/metadata.json

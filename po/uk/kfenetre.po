@@ -557,6 +557,461 @@ msgstr "Не вдалося перезапустити Plasma."
 msgid "Open Containing Folder"
 msgstr "Відкрити теку, яка містить дані"
 
+# source: AI 2ceb0752
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre було запущено від імені адміністратора, тому кожна програма, відкрита з Plasma, також матиме права адміністратора.\n"
+"\n"
+"Натомість запустіть його з меню «Пуск»."
+
+# source: AI 5a8796db
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows не повідомила, чи має KFenetre права адміністратора, тому запуск не відбувся.\n"
+"\n"
+"Спробуйте ще раз з меню «Пуск»."
+
+# source: AI f476ebb0
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre не запустився, оскільки три останні запуски завершилися помилкою.\n"
+"\n"
+"Щоб спробувати ще раз, запустіть його з меню «Пуск». Якщо він працюватиме дві хвилини, запуск під час входу до системи відновиться."
+
+# source: AI 7be059bc
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Файл launch-plasmashell.cmd не знайдено. Передайте --launcher <path>."
+
+# source: KDE 20fa4469
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Процесори"
+
+# source: KDE d3c22b0e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Усі"
+
+# source: KDE 2f123012
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Пам'ять"
+
+# source: KDE 2dde9424
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Фізична пам'ять"
+
+# source: KDE e9cd5d2d
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Диски"
+
+# source: KDE 09175751
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Усі диски"
+
+# source: KDE 4a484cfb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Пристрої мережі"
+
+# source: KDE 2a04e10b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Усі пристрої мережі"
+
+# source: KDE 0df9d6fa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Операційна система"
+
+# source: KDE 6da215b1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Система"
+
+# source: KDE c37735cd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Тривалість роботи"
+
+# source: KDE 9e0414f3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Загальне використання"
+
+# source: KDE 8df85d03
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Використання"
+
+# source: KDE 5a5bf0df
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Використання системою"
+
+# source: KDE 6da215b1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Система"
+
+# source: KDE 401eaf54
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Використання користувачем"
+
+# source: KDE fec13d5f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Користувач"
+
+# source: KDE 7a8cd93c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Кількість процесорів"
+
+# source: KDE 20fa4469
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Процесори"
+
+# source: KDE 73ba7c3f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Кількість ядер"
+
+# source: KDE 6987f240
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Ядра"
+
+# source: KDE 2ea8bf44
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Середня частота процесорів"
+
+# source: KDE 271a76df
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Середня частота"
+
+# source: KDE 64788da2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Максимальна частота процесорів"
+
+# source: KDE 339e7ad5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Максимальна частота"
+
+# source: KDE 274be7c0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Мінімальна частота процесорів"
+
+# source: KDE b8f1c243
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Мінімальна частота"
+
+# source: KDE 3f6d6a10
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Ядро %1"
+
+# source: KDE f163b256
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Поточна частота"
+
+# source: KDE 7d7af7ff
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Загалом фізичної пам'яті"
+
+# source: KDE 3c7d6a12
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Загалом"
+
+# source: KDE 93773852
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Використано фізичної пам'яті"
+
+# source: KDE 0ba01b75
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Використано"
+
+# source: KDE c3b71648
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Вільна фізична пам'ять"
+
+# source: KDE 86710708
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Вільно"
+
+# source: KDE ac7ad963
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Частка використаної фізичної пам'яті"
+
+# source: KDE 95c58aac
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Частка вільної фізичної пам'яті"
+
+# source: KDE c5603ed5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Пам'ять свопінгу"
+
+# source: KDE 57af4d12
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Загалом резервної пам'яті"
+
+# source: KDE 3c7d6a12
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Загалом"
+
+# source: KDE 4edc0fe6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Використана резервна пам'ять"
+
+# source: KDE 0ba01b75
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Використано"
+
+# source: KDE c587145c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Вільна резервна пам'ять"
+
+# source: KDE 86710708
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Вільно"
+
+# source: KDE 77031aeb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Частка використаної резервної пам'яті"
+
+# source: KDE 1b5fd63d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Частка вільної резервної пам'яті"
+
+# source: KDE 9f2f2f95
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Усього місця"
+
+# source: KDE 3c7d6a12
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Загалом"
+
+# source: KDE 2b9759ac
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Використане місце"
+
+# source: KDE 0ba01b75
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Використано"
+
+# source: KDE 05791330
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Вільне місце"
+
+# source: KDE 86710708
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Вільно"
+
+# source: KDE 76edcfb0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Частка використання"
+
+# source: KDE 0ba01b75
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Використано"
+
+# source: KDE b698d1a6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Частка вільного"
+
+# source: KDE 86710708
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Вільно"
+
+# source: KDE 252282ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Швидкість читання"
+
+# source: KDE e25ebfb0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Читання"
+
+# source: KDE c4b2b808
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Швидкість запису"
+
+# source: KDE da522acf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Запис"
+
+# source: KDE 8d2855b1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Назва"
+
+# source: KDE 4153eae2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Швидкість отримання"
+
+# source: KDE 110fcdc7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Отримання"
+
+# source: KDE 47fa9c8f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Швидкість вивантаження"
+
+# source: KDE 21e763aa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Вивантаження"
+
+# source: KDE a506fb04
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Загалом отримано"
+
+# source: KDE 5ea9223e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Отримано"
+
+# source: KDE e53c29fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Загалом вивантажено"
+
+# source: KDE b3ec5435
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Вивантажено"
+
 # source: AI 85b90732
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Цими параметрами керує Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Відкрити параметри Windows"
+
+# source: AI 78b1352b
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Перезапустіть відкриті програми KDE, щоб застосувати зміни."
+
+# source: AI 5caf9a6c
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Стиль програм:"
 
 # source: AI 5634883b
 #: src/applets-backends/battery/metadata.json

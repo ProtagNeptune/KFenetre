@@ -557,6 +557,461 @@ msgstr "Plasma kunne ikke startes på nytt."
 msgid "Open Containing Folder"
 msgstr "Åpne overmappa"
 
+# source: AI 0556e302
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre ble startet som administrator, så hvert program som åpnes fra Plasma, ville også fått administratorrettigheter.\n"
+"\n"
+"Start det fra Start-menyen i stedet."
+
+# source: AI 3c3509ef
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows oppga ikke om KFenetre har administratorrettigheter, så det startet ikke.\n"
+"\n"
+"Prøv på nytt fra Start-menyen."
+
+# source: AI f75b8fbc
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre startet ikke fordi de tre siste oppstartene mislyktes.\n"
+"\n"
+"For å prøve på nytt, start det fra Start-menyen. Hvis det kjører i to minutter, starter det ved pålogging igjen."
+
+# source: AI dd09cb23
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Fant ikke launch-plasmashell.cmd. Send med --launcher <path>."
+
+# source: AI c7b21fb8
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Prosessorer"
+
+# source: AI 3801a35c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Alle"
+
+# source: AI 76b6e3b9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Minne"
+
+# source: AI 745e4839
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fysisk minne"
+
+# source: AI 40585f0b
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Disker"
+
+# source: AI e2939517
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Alle disker"
+
+# source: AI 3292021e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Nettverksenheter"
+
+# source: AI a5f613bd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Alle nettverksenheter"
+
+# source: AI fee18dfd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Operativsystem"
+
+# source: AI 6725e7bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "System"
+
+# source: AI fa065d50
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Oppetid"
+
+# source: AI d3a78c9e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Total bruk"
+
+# source: AI da645d25
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Bruk"
+
+# source: AI 4d356e55
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Systembruk"
+
+# source: AI 6725e7bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "System"
+
+# source: AI 199cffcd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Brukerbruk"
+
+# source: AI 0d95422c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Bruker"
+
+# source: AI f6e9cb54
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Antall prosessorer"
+
+# source: AI c7b21fb8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Prosessorer"
+
+# source: AI 06c16768
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Antall kjerner"
+
+# source: AI 0fc8c377
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Kjerner"
+
+# source: AI 70172b89
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Gjennomsnittlig CPU-frekvens"
+
+# source: AI 9a9242ff
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Gjennomsnittlig frekvens"
+
+# source: AI 5d09b672
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Maksimal CPU-frekvens"
+
+# source: AI aa0fc1c4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Maks. frekvens"
+
+# source: AI 619d7124
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Minimal CPU-frekvens"
+
+# source: AI 7bfd260e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Min. frekvens"
+
+# source: AI a91f6fd4
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Kjerne %1"
+
+# source: AI 6f3ccc13
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Gjeldende frekvens"
+
+# source: AI ba15928a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Totalt fysisk minne"
+
+# source: AI 1c0e4dcb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Totalt"
+
+# source: AI 9d4951de
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Brukt fysisk minne"
+
+# source: AI 81e52ed1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Brukt"
+
+# source: AI 26b21aa6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Ledig fysisk minne"
+
+# source: AI e5fe0066
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Ledig"
+
+# source: AI 332b6fea
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Prosent brukt fysisk minne"
+
+# source: AI ec9f6c21
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Prosent ledig fysisk minne"
+
+# source: AI 86e0c30b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Veksleminne"
+
+# source: AI 6a9b0db2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Totalt veksleminne"
+
+# source: AI 1c0e4dcb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Totalt"
+
+# source: AI 153933a9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Brukt veksleminne"
+
+# source: AI 81e52ed1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Brukt"
+
+# source: AI 29d2d06b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Ledig veksleminne"
+
+# source: AI e5fe0066
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Ledig"
+
+# source: AI afa180b3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Prosent brukt veksleminne"
+
+# source: AI 432696ce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Prosent ledig veksleminne"
+
+# source: AI b17841b7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Total plass"
+
+# source: AI c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Total"
+
+# source: AI 51bd578e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Brukt plass"
+
+# source: AI 81e52ed1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Brukt"
+
+# source: AI 84f321bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Ledig plass"
+
+# source: AI e5fe0066
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Ledig"
+
+# source: AI 063bfbfb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Prosent brukt"
+
+# source: AI 81e52ed1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Brukt"
+
+# source: AI 2ba7e740
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Prosent ledig"
+
+# source: AI e5fe0066
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Ledig"
+
+# source: AI 649c5f72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Lesehastighet"
+
+# source: AI d027a32b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Lesing"
+
+# source: AI a3fc0073
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Skrivehastighet"
+
+# source: AI ffd8c64c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Skriving"
+
+# source: AI b3b3b01a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Navn"
+
+# source: AI 846bd61d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Nedlastingshastighet"
+
+# source: AI 2f08a91b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Nedlasting"
+
+# source: AI 102004ef
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Opplastingshastighet"
+
+# source: AI 858a16dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Opplasting"
+
+# source: AI 08d326b8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Totalt lastet ned"
+
+# source: AI 35f406eb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Lastet ned"
+
+# source: AI a70a5616
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Totalt lastet opp"
+
+# source: AI bc9136d1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Lastet opp"
+
 # source: AI a768a351
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Disse innstillingene styres av Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Åpne Windows-innstillingene"
+
+# source: AI 71293ac9
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Start åpne KDE-programmer på nytt for å ta i bruk endringer."
+
+# source: AI 7a0e1345
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Programstil:"
 
 # source: AI 2879ef9a
 #: src/applets-backends/battery/metadata.json

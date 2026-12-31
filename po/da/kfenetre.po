@@ -557,6 +557,461 @@ msgstr "Plasma kunne ikke genstartes."
 msgid "Open Containing Folder"
 msgstr "Åbn indeholdende mappe"
 
+# source: AI 6639dec2
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre blev startet som administrator, så ethvert program, der åbnes fra Plasma, ville også få administratorrettigheder.\n"
+"\n"
+"Start det fra Start-menuen i stedet."
+
+# source: AI a919ba95
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows oplyste ikke, om KFenetre har administratorrettigheder, så det startede ikke.\n"
+"\n"
+"Prøv igen fra Start-menuen."
+
+# source: AI 086e14cd
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre startede ikke, fordi de seneste tre starter mislykkedes.\n"
+"\n"
+"Start det fra Start-menuen for at prøve igen. Hvis det kører i to minutter, starter det igen ved logon."
+
+# source: AI 441cc1a3
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd blev ikke fundet. Angiv --launcher <path>."
+
+# source: KDE 0c0499e0
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU'er"
+
+# source: KDE 3801a35c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Alle"
+
+# source: AI 4b5a1bf0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Hukommelse"
+
+# source: KDE c1dfbf45
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fysisk hukommelse"
+
+# source: KDE 3267c206
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Diske"
+
+# source: KDE 376bb680
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Alle diske"
+
+# source: AI ff5d1a3d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Netværksenheder"
+
+# source: AI a6838faa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Alle netværksenheder"
+
+# source: AI 7f0a0096
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Styresystem"
+
+# source: AI 6725e7bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "System"
+
+# source: AI fa065d50
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Oppetid"
+
+# source: KDE 604e825f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Totalt forbrug"
+
+# source: KDE d25113d4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Forbrug"
+
+# source: KDE 946e4dec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Systemforbrug"
+
+# source: KDE 6725e7bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "System"
+
+# source: KDE fdef308b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Brugerforbrug"
+
+# source: KDE a61a7b6d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Bruger"
+
+# source: KDE 41c2bfec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Antal CPU'er"
+
+# source: KDE 0c0499e0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU'er"
+
+# source: KDE 86e1658d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Antal kerner"
+
+# source: KDE 9ddd1ac3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Kerner"
+
+# source: KDE 06c7b8b8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Gennemsnitlig CPU-frekvens"
+
+# source: KDE 924929a6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Gennemsnitsfrekvens"
+
+# source: KDE 5d09b672
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Maksimal CPU-frekvens"
+
+# source: KDE aa0fc1c4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Maks. frekvens"
+
+# source: KDE f3700df1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Minimum CPU-frekvens"
+
+# source: KDE 7bfd260e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Min. frekvens"
+
+# source: KDE 4f1ac186
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Kerne %1"
+
+# source: KDE 2e0adc1b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Aktuel frekvens"
+
+# source: KDE 2e88e882
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Samlet fysisk hukommelse"
+
+# source: KDE ed3a6a71
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Samlet"
+
+# source: KDE 0715e635
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Brugt fysisk hukommelse"
+
+# source: KDE 674449de
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Brugt"
+
+# source: KDE d7f2e822
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Ledigt fysisk hukommelse"
+
+# source: KDE 65700fcc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Ledigt"
+
+# source: KDE ce788e69
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Procentdel af brugt fysisk hukommelse"
+
+# source: KDE 4d5079fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Procentdel ledigt fysisk hukommelse"
+
+# source: KDE 0bb36d17
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Swap-hukommelse"
+
+# source: AI 39001067
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Samlet swap-hukommelse"
+
+# source: AI ed3a6a71
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Samlet"
+
+# source: AI 9d36f53f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Brugt swap-hukommelse"
+
+# source: AI 674449de
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Brugt"
+
+# source: AI 458374f2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Ledig swap-hukommelse"
+
+# source: AI e5fe0066
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Ledig"
+
+# source: AI 03805005
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Procentdel brugt swap-hukommelse"
+
+# source: AI a1e4803e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Procentdel ledig swap-hukommelse"
+
+# source: KDE 1720e640
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Lagerplads i alt"
+
+# source: KDE 29bdccc8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "I alt"
+
+# source: KDE 17f78ecf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Brugt lagerplads"
+
+# source: KDE 674449de
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Brugt"
+
+# source: KDE 0beb8369
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Ledigt lagerplads"
+
+# source: KDE 65700fcc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Ledigt"
+
+# source: KDE 99812016
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Procentdel brugt"
+
+# source: KDE 674449de
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Brugt"
+
+# source: KDE 0d4868e2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Procentdel ledigt"
+
+# source: KDE 65700fcc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Ledigt"
+
+# source: KDE a50f0d1f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Læsehastighed"
+
+# source: KDE 6a8a330d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Læsning"
+
+# source: KDE be90f0c6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Skrivehastighed"
+
+# source: KDE 6ce49612
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Skrivning"
+
+# source: KDE b3b3b01a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Navn"
+
+# source: AI c9eeb6fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Downloadhastighed"
+
+# source: AI d6eafe82
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Download"
+
+# source: AI 100e3a4d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Uploadhastighed"
+
+# source: AI 865e89de
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Upload"
+
+# source: AI adcccb85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Downloadet i alt"
+
+# source: AI f94d04e3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Downloadet"
+
+# source: AI 90e2cce1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Uploadet i alt"
+
+# source: AI 1633eade
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Uploadet"
+
 # source: AI fa822742
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Disse indstillinger styres af Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Åbn Windows-indstillingerne"
+
+# source: AI 1eb3303b
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Genstart åbne KDE-programmer for at anvende ændringer."
+
+# source: AI 7a0e1345
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Programstil:"
 
 # source: AI 2879ef9a
 #: src/applets-backends/battery/metadata.json

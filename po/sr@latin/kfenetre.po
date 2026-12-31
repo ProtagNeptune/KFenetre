@@ -557,6 +557,461 @@ msgstr "Okruženje Plasma nije moglo da se ponovo pokrene."
 msgid "Open Containing Folder"
 msgstr "Otvori obuhvatajuću fasciklu"
 
+# source: AI a5f279ac
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre je pokrenut kao administrator, pa bi svaki program otvoren iz okruženja Plasma takođe imao administratorska prava.\n"
+"\n"
+"Umesto toga, pokrenite ga iz menija „Start“."
+
+# source: AI fedad3d2
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows nije naveo da li KFenetre ima administratorska prava, pa se nije pokrenuo.\n"
+"\n"
+"Pokušajte ponovo iz menija „Start“."
+
+# source: AI f5dc0255
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre se nije pokrenuo jer poslednja tri pokretanja nisu uspela.\n"
+"\n"
+"Da biste pokušali ponovo, pokrenite ga iz menija „Start“. Ako radi dva minuta, ponovo će se pokretati pri prijavljivanju."
+
+# source: AI ec3305ca
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd nije pronađen. Prosledite --launcher <path>."
+
+# source: KDE 39daef02
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU‑ovi"
+
+# source: KDE 3713d442
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Svi"
+
+# source: KDE 7ebc0187
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Memorija"
+
+# source: KDE 70218c7a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fizička memorija"
+
+# source: KDE 724f39ff
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Diskovi"
+
+# source: KDE e495df85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Svi diskovi"
+
+# source: KDE f743219d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Mrežni uređaji"
+
+# source: KDE a03380c4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Svi mrežni uređaji"
+
+# source: KDE d880bc57
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Operativni sistem"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE 4413d6ac
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Hod"
+
+# source: KDE 2e3892fe
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Ukupno opterećenje"
+
+# source: KDE 84fb435c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Opterećenje"
+
+# source: KDE 1346fb39
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Sistemsko opterećenje"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE c25d01a8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Korisničko opterećenje"
+
+# source: KDE 8f75c6ab
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Korisnik"
+
+# source: KDE 904c387d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Broj CPU‑ova"
+
+# source: KDE 39daef02
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU‑ovi"
+
+# source: KDE 6cdd386e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Broj jezgara"
+
+# source: KDE eec8f7c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Jezgra"
+
+# source: KDE e0c6dd85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Prosečan takt CPU‑a"
+
+# source: KDE e2fbe670
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Prosečan takt"
+
+# source: KDE e3288fdd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Najviši takt CPU‑a"
+
+# source: KDE da82e94a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Najviši takt"
+
+# source: KDE f1bdacf7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Najniži takt CPU‑a"
+
+# source: KDE bd5bab6d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Najniži takt"
+
+# source: KDE 2eb57f56
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Jezgro %1"
+
+# source: KDE aea90b87
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Trenutni takt"
+
+# source: KDE e51b545f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Ukupna fizička memorija"
+
+# source: KDE dd7c7f94
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Ukupno"
+
+# source: KDE f8d50e9c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Zauzeta fizička memorija"
+
+# source: KDE 2a52ebec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Zauzeto"
+
+# source: KDE 26073b51
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Slobodna fizička memorija"
+
+# source: KDE cafaee85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Slobodno"
+
+# source: KDE 6ef48f08
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Procenat zauzete fizičke memorije"
+
+# source: KDE d66db97c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Procenat slobodne fizičke memorije"
+
+# source: KDE 50ff51ef
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Razmenska memorija"
+
+# source: KDE 03aa041a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Ukupna razmenska memorija"
+
+# source: KDE dd7c7f94
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Ukupno"
+
+# source: KDE 0a71a908
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Zauzeta razmenska memorija"
+
+# source: KDE 2a52ebec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Zauzeto"
+
+# source: KDE 19ebae84
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Slobodna razmenska memorija"
+
+# source: KDE cafaee85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Slobodno"
+
+# source: KDE e719f602
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Procenat zauzete razmenske memorije"
+
+# source: KDE 1001f649
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Procenat slobodne razmenske memorije"
+
+# source: KDE 6d0db0c5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Ukupan prostor"
+
+# source: KDE dd7c7f94
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Ukupno"
+
+# source: KDE 4626c276
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Popunjen prostor"
+
+# source: KDE 0c6ed289
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Popunjeno"
+
+# source: KDE 0f40d2db
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Slobodan prostor"
+
+# source: KDE cafaee85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Slobodno"
+
+# source: KDE 5361c860
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Procenat popunjenosti"
+
+# source: KDE 0c6ed289
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Popunjeno"
+
+# source: KDE 545d2648
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Procenat slobodnog prostora"
+
+# source: KDE cafaee85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Slobodno"
+
+# source: KDE 262c44d4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Protok čitanja"
+
+# source: KDE d66ba77d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Čitanje"
+
+# source: KDE 46a9b228
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Protok pisanja"
+
+# source: KDE 4fc0631c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Pisanje"
+
+# source: KDE 67e93b85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Ime"
+
+# source: KDE 1b9aa07e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Protok preuzimanja"
+
+# source: KDE 4d3bd54e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Preuzimanje"
+
+# source: KDE 0b498cf2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Protok otpremanja"
+
+# source: KDE 4df8d6d3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Otpremanje"
+
+# source: KDE 319e80ce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Ukupno preuzeto"
+
+# source: KDE a876954d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Preuzeto"
+
+# source: KDE 736a62c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Ukupno otpremljeno"
+
+# source: KDE cf1a2be8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Otpremljeno"
+
 # source: AI 3f5b216a
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Ovim podešavanjima upravlja sistem Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Otvori podešavanja sistema Windows"
+
+# source: AI e0ecc755
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Ponovo pokrenite otvorene KDE programe da biste primenili izmene."
+
+# source: AI c6286fda
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Stil programa:"
 
 # source: AI 9ffbea3c
 #: src/applets-backends/battery/metadata.json

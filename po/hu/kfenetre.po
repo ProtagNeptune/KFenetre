@@ -557,6 +557,461 @@ msgstr "A Plasmát nem sikerült újraindítani."
 msgid "Open Containing Folder"
 msgstr "Tartalmazó mappa megnyitása"
 
+# source: AI d9603002
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"A KFenetre rendszergazdaként lett elindítva, így minden a Plasma környezetből megnyitott program is rendszergazdai jogosultságokkal rendelkezne.\n"
+"\n"
+"Ehelyett indítsa el a Start menüből."
+
+# source: AI f9d1a791
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"A Windows nem jelezte, hogy a KFenetre rendelkezik-e rendszergazdai jogosultságokkal, ezért nem indult el.\n"
+"\n"
+"Próbálja újra a Start menüből."
+
+# source: AI 4f1690fb
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"A KFenetre nem indult el, mert az utolsó három indítása sikertelen volt.\n"
+"\n"
+"Ha újra szeretné próbálni, indítsa el a Start menüből. Ha két percig fut, bejelentkezéskor ismét elindul."
+
+# source: AI 39cf7a73
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "A launch-plasmashell.cmd nem található. Adja át a --launcher <path> kapcsolót."
+
+# source: KDE e7f369c2
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU-k"
+
+# source: KDE a765af77
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Mind"
+
+# source: KDE fcd95b14
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Memória"
+
+# source: KDE 9638b314
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fizikai memória"
+
+# source: KDE 825ad26d
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Lemezek"
+
+# source: KDE fb9b05a0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Összes lemez"
+
+# source: KDE c7f42365
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Hálózati eszközök"
+
+# source: KDE c855fe5b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Összes hálózati eszköz"
+
+# source: KDE e1cbee44
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Operációs rendszer"
+
+# source: KDE a9774e7e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Rendszer"
+
+# source: KDE 3e902000
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Működési idő"
+
+# source: KDE 161b6393
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Teljes használat"
+
+# source: KDE d6db9c9e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Használat"
+
+# source: KDE 0af81d6f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Rendszerhasználat"
+
+# source: KDE a9774e7e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Rendszer"
+
+# source: KDE 8d7f8b77
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Felhasználói használat"
+
+# source: KDE 034fd953
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Felhasználó"
+
+# source: KDE 59aee7c0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "CPU-k száma"
+
+# source: KDE e7f369c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU-k"
+
+# source: KDE cac3e862
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Magszám"
+
+# source: KDE 680d6256
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Magok"
+
+# source: KDE 9c3b74f7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Átlagos CPU-frekvencia"
+
+# source: KDE 5d74f873
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Átlagos frekvencia"
+
+# source: KDE 2d928f17
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Maximális CPU-frekvencia"
+
+# source: KDE 8afbfa64
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Max. frekvencia"
+
+# source: KDE 4f422468
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Minimális CPU-frekvencia"
+
+# source: KDE 04a7a09e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Min. frekvencia"
+
+# source: KDE a1c04253
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "%1. mag"
+
+# source: KDE 04e8c2d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Jelenlegi frekvencia"
+
+# source: KDE 855c985b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Teljes fizikai memória"
+
+# source: KDE 93df94d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Teljes"
+
+# source: KDE e9a3db12
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Foglalt fizikai memória"
+
+# source: KDE 6f9fac3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Foglalt"
+
+# source: KDE 0a00a8c5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Szabad fizikai memória"
+
+# source: KDE 50df1ec4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Szabad"
+
+# source: KDE 9fcfc76b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Foglalt fizikai memória százalékos aránya"
+
+# source: KDE d3cb8add
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Szabad fizikai memória százalékos aránya"
+
+# source: KDE 7ddc9870
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Lapozási memória"
+
+# source: KDE 0fcc022f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Teljes lapozási memória"
+
+# source: KDE 93df94d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Teljes"
+
+# source: KDE 29a8d9c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Foglalt lapozási memória"
+
+# source: KDE 6f9fac3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Foglalt"
+
+# source: KDE 5f6c3a0b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Szabad lapozási memória"
+
+# source: KDE 50df1ec4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Szabad"
+
+# source: KDE 1bb35ff6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Foglalt lapozási memória százalékos aránya"
+
+# source: KDE b843f9d8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Szabad lapozási memória százalékos aránya"
+
+# source: KDE 3edcdae4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Összes hely"
+
+# source: KDE 6cde9ba2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Összes"
+
+# source: KDE 4a8a74ef
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Foglalt hely"
+
+# source: KDE 6f9fac3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Foglalt"
+
+# source: KDE 0c92dcb2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Szabad hely"
+
+# source: KDE 50df1ec4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Szabad"
+
+# source: KDE c001d899
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Felhasznált százalék"
+
+# source: KDE 6f9fac3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Foglalt"
+
+# source: KDE 9caa834e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Szabad százalék"
+
+# source: KDE 50df1ec4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Szabad"
+
+# source: KDE 8a2c4053
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Olvasási sebesség"
+
+# source: KDE 78119e35
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Olvasás"
+
+# source: KDE 0f8cec58
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Írási sebesség"
+
+# source: KDE d34c02ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Írás"
+
+# source: KDE 467b5745
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Név"
+
+# source: KDE 377a0a88
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Letöltési sebesség"
+
+# source: KDE bfca58f1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Letöltés"
+
+# source: KDE b49c47f3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Feltöltési sebesség"
+
+# source: KDE cec8eea8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Feltöltés"
+
+# source: KDE 344818c8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Összesen letöltött"
+
+# source: KDE bde05954
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Letöltve"
+
+# source: KDE b59d5ff1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Összesel feltöltött"
+
+# source: KDE b4b49f71
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Feltöltve"
+
 # source: AI b738fcd3
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Ezeket a beállításokat a Windows kezeli."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "A Windows Gépház megnyitása"
+
+# source: AI 55ae2613
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "A módosítások alkalmazásához indítsa újra a megnyitott KDE-alkalmazásokat."
+
+# source: AI 4b8a96ff
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Alkalmazásstílus:"
 
 # source: AI c8d4644b
 #: src/applets-backends/battery/metadata.json

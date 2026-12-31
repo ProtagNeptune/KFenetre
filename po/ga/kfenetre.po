@@ -557,6 +557,461 @@ msgstr "Níorbh fhéidir Plasma a atosú."
 msgid "Open Containing Folder"
 msgstr "Oscail an Fillteán ina bhfuil"
 
+# source: AI 8e57d317
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"Tosaíodh KFenetre mar riarthóir, agus mar sin bheadh cearta riarthóra ag gach clár a osclaítear ó Plasma freisin.\n"
+"\n"
+"Tosaigh é ón roghchlár Tosaigh ina ionad sin."
+
+# source: AI 5323f35f
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Níor inis Windows an bhfuil cearta riarthóra ag KFenetre, mar sin níor thosaigh sé.\n"
+"\n"
+"Bain triail as arís ón roghchlár Tosaigh."
+
+# source: AI edb5c4f8
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"Níor thosaigh KFenetre, toisc gur theip ar na trí thosú dheireanacha aige.\n"
+"\n"
+"Chun triail a bhaint as arís, tosaigh é ón roghchlár Tosaigh. Má ritheann sé ar feadh dhá nóiméad, tosóidh sé ag logáil isteach arís."
+
+# source: AI e1b968a2
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Níor aimsíodh launch-plasmashell.cmd. Seol isteach --launcher <path>."
+
+# source: AI e454d142
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "LAPanna"
+
+# source: AI ef4ed227
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Uile"
+
+# source: AI 72d371f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Cuimhne"
+
+# source: AI 5d938fe9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Cuimhne Fhisiceach"
+
+# source: AI 1b74cccf
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Dioscaí"
+
+# source: AI df897560
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Gach Diosca"
+
+# source: AI 185305e9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Gléasanna Líonra"
+
+# source: AI 6cf90f01
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Gach Gléas Líonra"
+
+# source: AI d6addcae
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Córas Oibriúcháin"
+
+# source: AI 7efcee1e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Córas"
+
+# source: AI a62e660e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Am Fónaimh"
+
+# source: AI 59819108
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Úsáid Iomlán"
+
+# source: AI 2f9269e7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Úsáid"
+
+# source: AI b2e409f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Úsáid an Chórais"
+
+# source: AI 7efcee1e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Córas"
+
+# source: AI f73f2bd1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Úsáid an Úsáideora"
+
+# source: AI 1652cabe
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Úsáideoir"
+
+# source: AI 91febf79
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Líon na LAPanna"
+
+# source: AI e454d142
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "LAPanna"
+
+# source: AI 8e2b9015
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Líon na gCroíleacán"
+
+# source: AI 577121b8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Croíleacáin"
+
+# source: AI 8ddfc14b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Meánmhinicíocht LAP"
+
+# source: AI d494d522
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Meánmhinicíocht"
+
+# source: AI d4aebf02
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Minicíocht Uasta LAP"
+
+# source: AI 903b0b6c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Uasmhinicíocht"
+
+# source: AI 2d357ce9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Minicíocht Íosta LAP"
+
+# source: AI 63bc72ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Íosmhinicíocht"
+
+# source: AI 811f09f1
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Croíleacán %1"
+
+# source: AI 6c18fefb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Minicíocht Reatha"
+
+# source: AI f82fdb35
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Cuimhne Fhisiceach Iomlán"
+
+# source: AI cf2d5295
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Iomlán"
+
+# source: AI d87de1cc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Cuimhne Fhisiceach Úsáidte"
+
+# source: AI 530ee1cd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Úsáidte"
+
+# source: AI ef2e0337
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Cuimhne Fhisiceach Shaor"
+
+# source: AI 157c2023
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Saor"
+
+# source: AI 756835fa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Céatadán den Chuimhne Fhisiceach Úsáidte"
+
+# source: AI 3226612d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Céatadán den Chuimhne Fhisiceach Shaor"
+
+# source: AI b19c7126
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Cuimhne Bhabhtála"
+
+# source: AI ee0b6c3e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Cuimhne Bhabhtála Iomlán"
+
+# source: AI cf2d5295
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Iomlán"
+
+# source: AI c726e763
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Cuimhne Bhabhtála Úsáidte"
+
+# source: AI 530ee1cd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Úsáidte"
+
+# source: AI 1b5bbb2c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Cuimhne Bhabhtála Shaor"
+
+# source: AI 157c2023
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Saor"
+
+# source: AI c45c8be9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Céatadán den Chuimhne Bhabhtála Úsáidte"
+
+# source: AI 61299f67
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Céatadán den Chuimhne Bhabhtála Shaor"
+
+# source: AI 0ad5b6b9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Spás Iomlán"
+
+# source: AI cf2d5295
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Iomlán"
+
+# source: AI 00e07079
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Spás Úsáidte"
+
+# source: AI 530ee1cd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Úsáidte"
+
+# source: AI 9906b059
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Spás Saor"
+
+# source: AI 157c2023
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Saor"
+
+# source: AI 100a1152
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Céatadán Úsáidte"
+
+# source: AI 530ee1cd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Úsáidte"
+
+# source: AI 82eb0db9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Céatadán Saor"
+
+# source: AI 157c2023
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Saor"
+
+# source: AI e278ebcb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Ráta Léite"
+
+# source: AI 7f95851e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Léamh"
+
+# source: AI 010157dc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Ráta Scríofa"
+
+# source: AI 605d3300
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Scríobh"
+
+# source: AI f78fb047
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Ainm"
+
+# source: AI d075c7b8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Ráta Íoslódála"
+
+# source: AI 66b709e0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Íoslódáil"
+
+# source: AI 4dba0d78
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Ráta Uaslódála"
+
+# source: AI 6285e0e2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Uaslódáil"
+
+# source: AI b619f506
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Iomlán Íoslódáilte"
+
+# source: AI 2ca2c441
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Íoslódáilte"
+
+# source: AI d74e233a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Iomlán Uaslódáilte"
+
+# source: AI 8c098fe4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Uaslódáilte"
+
 # source: AI ab1ede99
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Bainistíonn Windows na socruithe seo."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Oscail Socruithe Windows"
+
+# source: AI 8c94d703
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Atosaigh feidhmchláir KDE atá oscailte chun athruithe a chur i bhfeidhm."
+
+# source: AI 8638b437
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Stíl na bhfeidhmchlár:"
 
 # source: AI 52061faf
 #: src/applets-backends/battery/metadata.json

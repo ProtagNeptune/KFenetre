@@ -557,6 +557,461 @@ msgstr "Không thể khởi động lại Plasma."
 msgid "Open Containing Folder"
 msgstr "Mở thư mục chứa"
 
+# source: AI 7bfaa509
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre đã được khởi động với tư cách quản trị viên, nên mọi chương trình mở từ Plasma cũng sẽ có quyền quản trị viên.\n"
+"\n"
+"Thay vào đó, hãy khởi động từ Menu Bắt đầu."
+
+# source: AI 1aca16e9
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows không cho biết KFenetre có quyền quản trị viên hay không, nên KFenetre đã không khởi động.\n"
+"\n"
+"Hãy thử lại từ Menu Bắt đầu."
+
+# source: AI 88557a9b
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre đã không khởi động vì ba lần khởi động gần nhất đều thất bại.\n"
+"\n"
+"Để thử lại, hãy khởi động từ Menu Bắt đầu. Nếu chạy được trong hai phút, KFenetre sẽ lại tự khởi động khi đăng nhập."
+
+# source: AI 5bae2e25
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Không tìm thấy launch-plasmashell.cmd. Hãy truyền --launcher <path>."
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 49c73a31
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Tất cả"
+
+# source: KDE e3d4d2b2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+# source: KDE 011e022e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Bộ nhớ vật lí"
+
+# source: KDE 592bb98a
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Đĩa"
+
+# source: KDE 314aebe7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Tất cả các đĩa"
+
+# source: KDE 78f36c05
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Thiết bị mạng"
+
+# source: KDE 216c0ca5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Tất cả thiết bị mạng"
+
+# source: KDE ae2aad28
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Hệ điều hành"
+
+# source: KDE 66cb299c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Hệ thống"
+
+# source: KDE 4149d46f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Thời gian vận hành"
+
+# source: KDE d13bc8be
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Lượng dùng tổng"
+
+# source: KDE 356038f7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Lượng dùng"
+
+# source: KDE abd50d55
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Lượng dùng hệ thống"
+
+# source: KDE 66cb299c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Hệ thống"
+
+# source: KDE 21e825c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Lượng dùng người dùng"
+
+# source: KDE 9e9519eb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Người dùng"
+
+# source: KDE 626e7339
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Số CPU"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 38ba1747
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Số lõi"
+
+# source: KDE 5396e619
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Lõi"
+
+# source: KDE 3918b8b9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Tần số CPU trung bình"
+
+# source: KDE bfae89a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Tần số trung bình"
+
+# source: KDE 8f66c7a8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Tần số CPU tối đa"
+
+# source: KDE d693d90b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Tần số tối đa"
+
+# source: KDE e810285b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Tần số CPU tối thiểu"
+
+# source: KDE 13af51f9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Tần số tối thiểu"
+
+# source: KDE 5e2c6609
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Lõi %1"
+
+# source: KDE 08dac019
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Tần số hiện tại"
+
+# source: KDE 0604d492
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Tổng bộ nhớ vật lí"
+
+# source: KDE 13fdbadf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Tổng"
+
+# source: KDE aa238880
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Bộ nhớ vật lí đã dùng"
+
+# source: KDE 9db1bfce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Đã dùng"
+
+# source: KDE 4f6b28f1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Bộ nhớ vật lí trống"
+
+# source: KDE b99ed3dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Trống"
+
+# source: KDE c727314c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Phần trăm bộ nhớ vật lí đã dùng"
+
+# source: KDE 84bc9b66
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Phần trăm bộ nhớ vật lí trống"
+
+# source: KDE 98a15e74
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Bộ nhớ hoán đổi"
+
+# source: KDE a3735412
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Tổng bộ nhớ hoán đổi"
+
+# source: KDE 13fdbadf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Tổng"
+
+# source: KDE c166d0d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Bộ nhớ hoán đổi đã dùng"
+
+# source: KDE 9db1bfce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Đã dùng"
+
+# source: KDE 697db0fd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Bộ nhớ hoán đổi trống"
+
+# source: KDE b99ed3dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Trống"
+
+# source: KDE 27ad1800
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Phần trăm bộ nhớ hoán đổi đã dùng"
+
+# source: KDE a5f36880
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Phần trăm bộ nhớ hoán đổi trống"
+
+# source: KDE 4466555f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Tổng không gian"
+
+# source: KDE 13fdbadf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Tổng"
+
+# source: KDE 9a8b1ae3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Không gian đã dùng"
+
+# source: KDE 9db1bfce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Đã dùng"
+
+# source: KDE 1a5d1765
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Không gian trống"
+
+# source: KDE b99ed3dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Trống"
+
+# source: KDE 9e67c419
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Phần trăm đã dùng"
+
+# source: KDE 9db1bfce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Đã dùng"
+
+# source: KDE d28d7241
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Phần trăm trống"
+
+# source: KDE b99ed3dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Trống"
+
+# source: KDE 3657e59d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Tốc độ đọc"
+
+# source: KDE 5709880c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Đọc"
+
+# source: KDE f36cddd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Tốc độ ghi"
+
+# source: KDE 6301513c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Ghi"
+
+# source: KDE c8b17259
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Tên"
+
+# source: KDE 52528e82
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Tốc độ tải về"
+
+# source: KDE 9b5bdb44
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Tải về"
+
+# source: KDE 3458a073
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Tốc độ tải lên"
+
+# source: KDE f6315f12
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Tải lên"
+
+# source: KDE 850564fe
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Tổng đã tải về"
+
+# source: KDE 3d1801e4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Đã tải về"
+
+# source: KDE 46e4b53f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Tổng đã tải lên"
+
+# source: KDE 8cccffc5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Đã tải lên"
+
 # source: AI 741bd2c2
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Các cài đặt này do Windows quản lý."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Mở phần Cài đặt của Windows"
+
+# source: AI 68204563
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Hãy khởi động lại các ứng dụng KDE đang mở để áp dụng thay đổi."
+
+# source: AI cf819c02
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Kiểu cách ứng dụng:"
 
 # source: AI 81469021
 #: src/applets-backends/battery/metadata.json

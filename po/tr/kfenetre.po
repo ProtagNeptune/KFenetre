@@ -557,6 +557,461 @@ msgstr "Plasma yeniden başlatılamadı."
 msgid "Open Containing Folder"
 msgstr "Dosyayı İçeren Klasörü Aç"
 
+# source: AI c0a28b39
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre yönetici olarak başlatıldı, bu nedenle Plasma'dan açılan her program da yönetici haklarına sahip olur.\n"
+"\n"
+"Bunun yerine Başlat Menüsü'nden başlatın."
+
+# source: AI a2d05aea
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows, KFenetre'nin yönetici haklarına sahip olup olmadığını bildirmediği için başlatılmadı.\n"
+"\n"
+"Başlat Menüsü'nden yeniden deneyin."
+
+# source: AI 7cb035b8
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"Son üç başlatma başarısız olduğu için KFenetre başlatılmadı.\n"
+"\n"
+"Yeniden denemek için Başlat Menüsü'nden başlatın. İki dakika boyunca çalışırsa oturum açıldığında yeniden başlatılır."
+
+# source: AI 6fadb730
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd bulunamadı. --launcher <path> seçeneğini verin."
+
+# source: KDE 5f3e480f
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU’lar"
+
+# source: KDE f43a65ad
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Tümü"
+
+# source: KDE efbf14ba
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Bellek"
+
+# source: KDE 5b329817
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fiziksel Bellek"
+
+# source: KDE 9ddefd74
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Diskler"
+
+# source: KDE 17cd4f8a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Tüm Diskler"
+
+# source: KDE 1889ed17
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Ağ Aygıtları"
+
+# source: KDE 8234b3ed
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Tüm Ağ Aygıtları"
+
+# source: KDE 9e4a0568
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "İşletim Sistemi"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE 3ab687a1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Açık Kalma Süresi"
+
+# source: KDE 944ffcd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Toplam Kullanım"
+
+# source: KDE 606aaa0b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Kullanım"
+
+# source: KDE d23c2bda
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Sistem Kullanımı"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE 46df8c33
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Kullanıcı Kullanımı"
+
+# source: KDE 00ed91c9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Kullanıcı"
+
+# source: KDE 7b869176
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "CPU Sayısı"
+
+# source: KDE 5f3e480f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU’lar"
+
+# source: KDE 644a7fb2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Çekirdek Sayısı"
+
+# source: KDE 30b84459
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Çekirdekler"
+
+# source: KDE 8fb60338
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Ortalama CPU Frekansı"
+
+# source: KDE 5b60df3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Ortalama Frekans"
+
+# source: KDE 39666a45
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "En Büyük CPU Frekansı"
+
+# source: KDE f8a7b0a3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "En Büyük Frekans"
+
+# source: KDE be60cc1c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "En Küçük CPU Frekansı"
+
+# source: KDE 19254ae4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "En Küçük Frekans"
+
+# source: KDE dbbf3af0
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "%1. Çekirdek"
+
+# source: KDE 294c3996
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Geçerli Frekans"
+
+# source: KDE 4c09bc48
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Toplam Fiziksel Bellek"
+
+# source: KDE 86e8f7f9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Toplam"
+
+# source: KDE 32aa024f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Kullanılan Fiziksel Bellek"
+
+# source: KDE ed920f5c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Kullanılan"
+
+# source: KDE 0eba1860
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Boş Fiziksel Bellek"
+
+# source: KDE d8e1ce80
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Boş"
+
+# source: KDE b519f165
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Kullanılan Fiziksel Bellek Yüzdesi"
+
+# source: KDE 43d04eca
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Boş Fiziksel Bellek Yüzdesi"
+
+# source: KDE 7195af6d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Takas Belleği"
+
+# source: KDE 113a9f7a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Toplam Takas Belleği"
+
+# source: KDE 86e8f7f9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Toplam"
+
+# source: KDE 0fc66058
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Kullanılan Takas Belleği"
+
+# source: KDE ed920f5c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Kullanılan"
+
+# source: KDE 13b7f40d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Boş Takas Belleği"
+
+# source: KDE d8e1ce80
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Boş"
+
+# source: KDE 1dcc85be
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Kullanılan Takas Belleği Yüzdesi"
+
+# source: KDE 86ea34db
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Boş Takas Belleği Yüzdesi"
+
+# source: KDE 04728e13
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Toplam Alan"
+
+# source: KDE 86e8f7f9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Toplam"
+
+# source: KDE 8b4250dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Kullanılan Alan"
+
+# source: KDE ed920f5c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Kullanılan"
+
+# source: KDE be0b34a8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Boş Alan"
+
+# source: KDE d8e1ce80
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Boş"
+
+# source: KDE e07b48f1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Kullanılan Yüzde"
+
+# source: KDE ed920f5c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Kullanılan"
+
+# source: KDE 8cff8e3f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Boş Yüzde"
+
+# source: KDE d8e1ce80
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Boş"
+
+# source: KDE bdde8334
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Okuma Hızı"
+
+# source: KDE 4afe6f98
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Okuma"
+
+# source: KDE 07f5aab7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Yazma Hızı"
+
+# source: KDE 7764ccad
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Yazma"
+
+# source: KDE 1d97c9fe
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Ad"
+
+# source: KDE 43043f1e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "İndirme Hızı"
+
+# source: KDE 20c0568e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "İndirme"
+
+# source: KDE fa143f16
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Karşıya Yükleme Hızı"
+
+# source: KDE 7143f262
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Karşıya Yükleme"
+
+# source: KDE 1528515f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Toplam İndirilen"
+
+# source: KDE cdccc6d9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "İndirilen"
+
+# source: KDE 5713363b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Toplam Karşıya Yüklenen"
+
+# source: KDE 80d1e112
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Karşıya Yüklenen"
+
 # source: AI dcc084f9
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Bu ayarlar Windows tarafından yönetilir."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows Ayarlarını Aç"
+
+# source: AI 69ca1935
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Değişiklikleri uygulamak için açık KDE uygulamalarını yeniden başlatın."
+
+# source: AI a27687f8
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Uygulama biçemi:"
 
 # source: AI ed28b24f
 #: src/applets-backends/battery/metadata.json

@@ -557,6 +557,461 @@ msgstr "Plasma를 다시 시작할 수 없습니다."
 msgid "Open Containing Folder"
 msgstr "포함하는 폴더 열기"
 
+# source: AI d99c3efc
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre가 관리자 권한으로 시작되었으므로 Plasma에서 여는 모든 프로그램도 관리자 권한을 갖게 됩니다.\n"
+"\n"
+"대신 시작 메뉴에서 시작하십시오."
+
+# source: AI 010e9889
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows에서 KFenetre에 관리자 권한이 있는지 알려 주지 않아 시작되지 않았습니다.\n"
+"\n"
+"시작 메뉴에서 다시 시도하십시오."
+
+# source: AI 0beb8c61
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"최근 세 번의 시작이 실패하여 KFenetre가 시작되지 않았습니다.\n"
+"\n"
+"다시 시도하려면 시작 메뉴에서 시작하십시오. 2분 동안 실행되면 로그인할 때 다시 시작됩니다."
+
+# source: AI efddfab7
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd를 찾을 수 없습니다. --launcher <path> 옵션을 전달하십시오."
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 2576dfb0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "모두"
+
+# source: KDE bc08b4c8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "메모리"
+
+# source: KDE d6b048b2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "물리적 메모리"
+
+# source: KDE 50c6fb76
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "디스크"
+
+# source: KDE 09a0dd9c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "모든 디스크"
+
+# source: KDE 98d50993
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "네트워크 장치"
+
+# source: KDE fecc9be3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "모든 네트워크 장치"
+
+# source: KDE 297bf58a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "운영 체제"
+
+# source: KDE 3e1b8796
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "시스템"
+
+# source: KDE a4dec16c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "켜진 시간"
+
+# source: KDE 89817ab9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "총 사용량"
+
+# source: KDE eeb3eeed
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "사용량"
+
+# source: KDE 77768fb7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "시스템 사용량"
+
+# source: KDE 3e1b8796
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "시스템"
+
+# source: KDE 6a78a859
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "사용자 사용량"
+
+# source: KDE 1ac6e422
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "사용자"
+
+# source: KDE 3e7579da
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "CPU 개수"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 59ffd77e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "코어 개수"
+
+# source: KDE 1c8fd4ae
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "코어"
+
+# source: KDE 7d3a933f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "평균 CPU 주파수"
+
+# source: KDE b82e7fc3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "평균 주파수"
+
+# source: KDE b1f2d8a7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "최대 CPU 주파수"
+
+# source: KDE 9da55add
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "최대 주파수"
+
+# source: KDE d905b2c2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "최소 CPU 주파수"
+
+# source: KDE 1fd45214
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "최소 주파수"
+
+# source: KDE 4afcee76
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "코어 %1"
+
+# source: KDE ad50d393
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "현재 주파수"
+
+# source: KDE 99e6a59e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "총 물리적 메모리"
+
+# source: KDE 149df7a8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "합계"
+
+# source: KDE 16cc74bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "사용한 물리적 메모리"
+
+# source: KDE d5739d72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "사용함"
+
+# source: KDE db854e24
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "남은 물리적 메모리"
+
+# source: KDE c937742e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "남음"
+
+# source: KDE c11cd78d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "사용한 물리적 메모리 백분율"
+
+# source: KDE dff45d4a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "남은 물리적 메모리 백분율"
+
+# source: KDE 8dadd60e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "스왑 메모리"
+
+# source: KDE 7d8c99a1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "총 스왑 메모리"
+
+# source: KDE 149df7a8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "합계"
+
+# source: KDE bc4f57f3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "사용한 스왑 메모리"
+
+# source: KDE d5739d72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "사용함"
+
+# source: KDE 3afb6831
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "남은 스왑 메모리"
+
+# source: KDE c937742e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "남음"
+
+# source: KDE 2861308c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "사용한 스왑 메모리 백분율"
+
+# source: KDE c366a19d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "남은 스왑 메모리 백분율"
+
+# source: KDE ca128c84
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "총 공간"
+
+# source: KDE 149df7a8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "합계"
+
+# source: KDE 25ca654a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "사용한 공간"
+
+# source: KDE d5739d72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "사용함"
+
+# source: KDE aa63ad12
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "남은 공간"
+
+# source: KDE c937742e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "남음"
+
+# source: KDE be72cdbc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "사용량 백분율"
+
+# source: KDE d5739d72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "사용함"
+
+# source: KDE a9c4fccc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "남은 공간 백분율"
+
+# source: KDE c937742e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "남음"
+
+# source: KDE 171fcea1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "읽기 전송률"
+
+# source: KDE 107b4aea
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "읽기"
+
+# source: KDE 6496f472
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "쓰기 전송률"
+
+# source: KDE 4c230680
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "쓰기"
+
+# source: KDE 253d1510
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "이름"
+
+# source: KDE eefe35fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "다운로드 속도"
+
+# source: KDE 0a4ca9bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "다운로드"
+
+# source: KDE 7504efc2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "업로드 속도"
+
+# source: KDE 0a1ac7ee
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "업로드"
+
+# source: KDE 3008025c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "총 다운로드"
+
+# source: KDE 39a92fa1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "다운로드됨"
+
+# source: KDE f8aecca8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "총 업로드"
+
+# source: KDE 95b8884c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "업로드됨"
+
 # source: AI 2668bc81
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "이 설정은 Windows에서 관리합니다."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows 설정 열기"
+
+# source: AI 25a5042e
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "변경 사항을 적용하려면 열려 있는 KDE 앱을 다시 시작하십시오."
+
+# source: AI 82560f1b
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "앱 스타일:"
 
 # source: AI bba82bc0
 #: src/applets-backends/battery/metadata.json

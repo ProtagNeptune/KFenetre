@@ -557,6 +557,461 @@ msgstr "Ezin izan da Plasma berrabiarazi."
 msgid "Open Containing Folder"
 msgstr "Hau barnean duen karpeta ireki"
 
+# source: AI 7fe2c70a
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre administratzaile gisa abiarazi da, eta, beraz, Plasmatik irekitako programa guztiek ere administratzaile-eskubideak izango lituzkete.\n"
+"\n"
+"Horren ordez, abiarazi Hasi menutik."
+
+# source: AI baa8693d
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windowsek ez du adierazi KFenetre aplikazioak administratzaile-eskubideak dituen ala ez; beraz, ez da abiarazi.\n"
+"\n"
+"Saiatu berriro Hasi menutik."
+
+# source: AI 36005ef4
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre ez da abiarazi, azken hiru abiarazteek huts egin dutelako.\n"
+"\n"
+"Berriro saiatzeko, abiarazi Hasi menutik. Bi minutuz exekutatzen bada, saioa hastean abiaraziko da berriro."
+
+# source: AI cd77f2fb
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Ez da launch-plasmashell.cmd aurkitu. Pasatu --launcher <path>."
+
+# source: KDE f11a2a46
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "PUZak"
+
+# source: KDE 871e5a4c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Guztiak"
+
+# source: KDE 03163333
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Memoria"
+
+# source: KDE 026078e8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Memoria fisikoa"
+
+# source: KDE e98b38be
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Diskoak"
+
+# source: KDE 55abf0e9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Disko guztiak"
+
+# source: KDE e0ba8e1f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Sareko gailuak"
+
+# source: KDE 594dadee
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Sareko gailu guztiak"
+
+# source: KDE 7aac5fc7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Sistema eragilea"
+
+# source: KDE f150afd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistema"
+
+# source: KDE 2721d3d8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Jardun-denbora"
+
+# source: KDE 8bc81472
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Erabilitako guztizkoa"
+
+# source: KDE 4b736006
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Erabilera"
+
+# source: KDE cebf09b9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Sistemaren erabilera"
+
+# source: KDE f150afd3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistema"
+
+# source: KDE 805b39f6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Erabiltzailearen erabilera"
+
+# source: KDE 1c8d8705
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Erabiltzailea"
+
+# source: KDE 9693d19f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "PUZ kopurua"
+
+# source: KDE f11a2a46
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "PUZak"
+
+# source: KDE f9e6a775
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Nukleo kopurua"
+
+# source: KDE 932727fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Nukleoak"
+
+# source: KDE 201b73cc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "PUZaren batezbestekoko maiztasuna"
+
+# source: KDE be24a081
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Batezbesteko maiztasuna"
+
+# source: KDE e1bde1fe
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "PUZaren gehienezko maiztasuna"
+
+# source: KDE 2294a9cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Gehienezko maiztasuna"
+
+# source: KDE 87c0e274
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "PUZaren gutxieneko maiztasuna"
+
+# source: KDE 56065bb0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Gutxieneko maiztasuna"
+
+# source: KDE 756fdb8f
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "%1 nukleoa"
+
+# source: KDE 96e53180
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Uneko maiztasuna"
+
+# source: KDE 12b05ce0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Memoria fisiko osoa"
+
+# source: KDE 75871be8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Guztira"
+
+# source: KDE d1e8bdd6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Erabilitako memoria fisikoa"
+
+# source: KDE f10ec6b0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Erabilita"
+
+# source: KDE f3be425f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Memoria fisiko hutsik"
+
+# source: KDE 51a54a98
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Hutsik"
+
+# source: KDE 725bf199
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Erabilitako memoria fisikoaren ehunekoa"
+
+# source: KDE 400af3ee
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Memoria fisiko hutsaren ehunekoa"
+
+# source: KDE 85db1cff
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Trukatze-memoria"
+
+# source: KDE e3a74367
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Trukatze-memoria osoa"
+
+# source: KDE 75871be8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Guztira"
+
+# source: KDE 099a5310
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Erabilitako trukatze-memoria"
+
+# source: KDE f10ec6b0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Erabilita"
+
+# source: KDE c0d8c74d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Trukatze-memoria hutsik"
+
+# source: KDE 51a54a98
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Hutsik"
+
+# source: KDE 8a91d928
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Erabilitako trukatze-memoriaren ehunekoa"
+
+# source: KDE b20e3e91
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Trukatze-memoria hutsaren ehunekoa"
+
+# source: KDE 066ebc1f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Espazioa guztira"
+
+# source: KDE 75871be8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Guztira"
+
+# source: KDE 6174d378
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Erabilitako espazioa"
+
+# source: KDE f10ec6b0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Erabilita"
+
+# source: KDE 19c3b3f4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Espazio hutsa"
+
+# source: KDE 51a54a98
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Hutsik"
+
+# source: KDE 38b9ea48
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Erabilitako ehunekoa"
+
+# source: KDE f10ec6b0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Erabilita"
+
+# source: KDE 810480ee
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Hutsik dagoen ehunekoa"
+
+# source: KDE 51a54a98
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Hutsik"
+
+# source: KDE 378e3d56
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Irakurtze-emaria"
+
+# source: KDE 02fb1f4d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Irakurtzea"
+
+# source: KDE 9b2971bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Idazte-emaria"
+
+# source: KDE d7aecc87
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Idaztea"
+
+# source: KDE 90caf274
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Izena"
+
+# source: KDE e54a03db
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Zama-jaiste emaria"
+
+# source: KDE 1205f028
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Zama-jaistea"
+
+# source: KDE 84b48938
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Zama-igotze emaria"
+
+# source: KDE cd4f445c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Zama-igotzea"
+
+# source: KDE 1450ed1a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Zama-jaitsitako guztizkoa"
+
+# source: KDE 336d9921
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Zama-jaitsita"
+
+# source: KDE a0505724
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Zama-igotako guztizkoa"
+
+# source: KDE b08f691b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Zama-igota"
+
 # source: AI 3d80ab68
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Ezarpen hauek Windowsek kudeatzen ditu."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Ireki Windowsen ezarpenak"
+
+# source: AI 2f727280
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Berrabiarazi irekita dauden KDE aplikazioak aldaketak aplikatzeko."
+
+# source: AI 276517e6
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Aplikazioen estiloa:"
 
 # source: AI 274744be
 #: src/applets-backends/battery/metadata.json

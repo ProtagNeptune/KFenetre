@@ -557,6 +557,461 @@ msgstr "Не ўдалося перазапусціць Plasma."
 msgid "Open Containing Folder"
 msgstr "Адкрыць каталог змесціва"
 
+# source: AI db55f098
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre быў запушчаны ад імя адміністратара, таму кожная праграма, адкрытая з Plasma, таксама атрымала б правы адміністратара.\n"
+"\n"
+"Замест гэтага запусціце яго з меню «Пуск»."
+
+# source: AI 88732efb
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows не паведаміла, ці мае KFenetre правы адміністратара, таму запуск не адбыўся.\n"
+"\n"
+"Паспрабуйце яшчэ раз з меню «Пуск»."
+
+# source: AI e01f49bb
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre не запусціўся, бо апошнія тры запускі былі няўдалымі.\n"
+"\n"
+"Каб паспрабаваць яшчэ раз, запусціце яго з меню «Пуск». Калі ён прапрацуе дзве хвіліны, запуск пры ўваходзе ў сістэму адновіцца."
+
+# source: AI d413beaa
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Файл launch-plasmashell.cmd не знойдзены. Перадайце --launcher <path>."
+
+# source: AI 6f165d40
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Працэсары"
+
+# source: AI 1671986c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Усе"
+
+# source: AI 2ad69a99
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Памяць"
+
+# source: AI 86475365
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Фізічная памяць"
+
+# source: AI 8eee8bc5
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Дыскі"
+
+# source: AI 32a7848e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Усе дыскі"
+
+# source: AI efc17395
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Сеткавыя прылады"
+
+# source: AI 1d2871ed
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Усе сеткавыя прылады"
+
+# source: AI 1bde8ad5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Аперацыйная сістэма"
+
+# source: AI e0479daf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Сістэма"
+
+# source: AI 03fc5641
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Час працы"
+
+# source: AI 27fc3211
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Агульнае выкарыстанне"
+
+# source: AI 6509222c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Выкарыстанне"
+
+# source: AI 9b0e99dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Сістэмнае выкарыстанне"
+
+# source: AI e0479daf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Сістэма"
+
+# source: AI 9fcb650d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Выкарыстанне карыстальнікам"
+
+# source: AI 1851f580
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Карыстальнік"
+
+# source: AI c0219c92
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Колькасць працэсараў"
+
+# source: AI 6f165d40
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Працэсары"
+
+# source: AI 4ee639d5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Колькасць ядраў"
+
+# source: AI 62ce92cd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Ядры"
+
+# source: AI ccebedf0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Сярэдняя частата працэсара"
+
+# source: AI 9ee3d6b5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Сярэдняя частата"
+
+# source: AI d7ba79c6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Максімальная частата працэсара"
+
+# source: AI 9a6c1eb8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Макс. частата"
+
+# source: AI e6f82bda
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Мінімальная частата працэсара"
+
+# source: AI 28657713
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Мін. частата"
+
+# source: AI 3f6d6a10
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Ядро %1"
+
+# source: AI 2358777a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Бягучая частата"
+
+# source: AI 2f27be57
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Агульная фізічная памяць"
+
+# source: AI ca9cf2f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Агульная"
+
+# source: AI a75c9b79
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Выкарыстаная фізічная памяць"
+
+# source: AI 40bcc412
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Выкарыстаная"
+
+# source: AI 1cc52fa6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Вольная фізічная памяць"
+
+# source: AI a34c9c15
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Вольная"
+
+# source: AI 925e4fa2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Адсотак выкарыстанай фізічнай памяці"
+
+# source: AI f587cb72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Адсотак вольнай фізічнай памяці"
+
+# source: AI 205ded35
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Памяць падмены"
+
+# source: AI 3ec91f8d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Агульная памяць падмены"
+
+# source: AI ca9cf2f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Агульная"
+
+# source: AI df3cd332
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Выкарыстаная памяць падмены"
+
+# source: AI 40bcc412
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Выкарыстаная"
+
+# source: AI 7a52286d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Вольная памяць падмены"
+
+# source: AI a34c9c15
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Вольная"
+
+# source: AI f4ed3d36
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Адсотак выкарыстанай памяці падмены"
+
+# source: AI a8a4374d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Адсотак вольнай памяці падмены"
+
+# source: AI 9bd8608c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Агульная прастора"
+
+# source: AI ca9cf2f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Агульная"
+
+# source: AI 02dad6c0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Выкарыстаная прастора"
+
+# source: AI 40bcc412
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Выкарыстаная"
+
+# source: AI ffeb598e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Вольная прастора"
+
+# source: AI a34c9c15
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Вольная"
+
+# source: AI 120499e8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Адсотак выкарыстанай прасторы"
+
+# source: AI 40bcc412
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Выкарыстаная"
+
+# source: AI f9614a5e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Адсотак вольнай прасторы"
+
+# source: AI a34c9c15
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Вольная"
+
+# source: AI 76384633
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Хуткасць чытання"
+
+# source: AI 2c911377
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Чытанне"
+
+# source: AI 8157aa99
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Хуткасць запісу"
+
+# source: AI 037a89fd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Запіс"
+
+# source: AI 8d2855b1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Назва"
+
+# source: AI b8a2fb33
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Хуткасць спампоўвання"
+
+# source: AI 61ac9fe1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Спампоўванне"
+
+# source: AI 15a460b7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Хуткасць запампоўвання"
+
+# source: AI 9fc6d11e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Запампоўванне"
+
+# source: AI f685fe45
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Усяго спампавана"
+
+# source: AI 06635e58
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Спампавана"
+
+# source: AI 4e3bd2d1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Усяго запампавана"
+
+# source: AI 1fbad394
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Запампавана"
+
 # source: AI 28b3120d
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Гэтымі наладамі кіруе Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Адкрыць налады Windows"
+
+# source: AI 5aa305d1
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Перазапусціце адкрытыя праграмы KDE, каб ужыць змены."
+
+# source: AI 53e9f167
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Стыль праграм:"
 
 # source: AI 85d40b5b
 #: src/applets-backends/battery/metadata.json

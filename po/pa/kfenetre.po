@@ -557,6 +557,461 @@ msgstr "Plasma ਨੂੰ ਮੁੜ-ਚਾਲੂ ਨਹੀਂ ਕੀਤਾ ਜਾ
 msgid "Open Containing Folder"
 msgstr "ਰੱਖਣ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ"
 
+# source: AI 5e6dbc56
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre ਨੂੰ ਪ੍ਰਸ਼ਾਸਕ ਵਜੋਂ ਸ਼ੁਰੂ ਕੀਤਾ ਗਿਆ ਸੀ, ਇਸ ਲਈ Plasma ਤੋਂ ਖੋਲ੍ਹੇ ਗਏ ਹਰ ਪ੍ਰੋਗਰਾਮ ਕੋਲ ਵੀ ਪ੍ਰਸ਼ਾਸਕ ਅਧਿਕਾਰ ਹੋਣਗੇ।\n"
+"\n"
+"ਇਸ ਦੀ ਬਜਾਏ ਇਸ ਨੂੰ ਸ਼ੁਰੂ ਮੀਨੂ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ।"
+
+# source: AI 293b093f
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows ਨੇ ਇਹ ਨਹੀਂ ਦੱਸਿਆ ਕਿ KFenetre ਕੋਲ ਪ੍ਰਸ਼ਾਸਕ ਅਧਿਕਾਰ ਹਨ ਜਾਂ ਨਹੀਂ, ਇਸ ਲਈ ਇਹ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ।\n"
+"\n"
+"ਸ਼ੁਰੂ ਮੀਨੂ ਤੋਂ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+# source: AI c1c4c201
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ, ਕਿਉਂਕਿ ਇਸ ਦੀਆਂ ਪਿਛਲੀਆਂ ਤਿੰਨ ਸ਼ੁਰੂਆਤਾਂ ਅਸਫ਼ਲ ਰਹੀਆਂ।\n"
+"\n"
+"ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ, ਇਸ ਨੂੰ ਸ਼ੁਰੂ ਮੀਨੂ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ। ਜੇ ਇਹ ਦੋ ਮਿੰਟ ਤੱਕ ਚੱਲਦਾ ਹੈ, ਤਾਂ ਇਹ ਸਾਈਨ ਇਨ ਕਰਨ ਉੱਤੇ ਮੁੜ ਸ਼ੁਰੂ ਹੋਣ ਲੱਗੇਗਾ।"
+
+# source: AI 439bbde0
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd ਨਹੀਂ ਲੱਭਿਆ। --launcher <path> ਪਾਸ ਕਰੋ।"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 86063f4d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "ਸਭ"
+
+# source: KDE cac0f055
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "ਮੈਮੋਰੀ"
+
+# source: KDE d2d2460d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "ਫਿਜ਼ੀਕਲ ਮੈਮੋਰੀ"
+
+# source: KDE 9a9c73ec
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "ਡਿਸਕਾਂ"
+
+# source: KDE 19f769c8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "ਸਾਰੀਆਂ ਡਿਸਕਾਂ"
+
+# source: KDE 249af45b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "ਨੈੱਟਵਰਕ ਡਿਵਾਈਸ"
+
+# source: KDE a1d849af
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "ਸਾਰੇ ਨੈੱਟਵਰਕ ਡਿਵਾਈਸਾਂ"
+
+# source: KDE d3295290
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ"
+
+# source: KDE d47aa34f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "ਸਿਸਟਮ"
+
+# source: KDE 88973b30
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "ਅੱਪ-ਟਾਈਪ"
+
+# source: KDE ac5b0c6a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "ਕੁੱਲ ਵਰਤੋਂ"
+
+# source: KDE b16f217a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "ਵਰਤੋਂ"
+
+# source: KDE 1c6a44f6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "ਸਿਸਟਮ ਦੀ ਵਰਤੋਂ"
+
+# source: KDE d47aa34f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "ਸਿਸਟਮ"
+
+# source: KDE a0704b24
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "ਵਰਤੋਂਕਾਰ ਲਈ ਵਰਤੋਂ"
+
+# source: KDE fda29c1d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "ਵਰਤੋਂਕਾਰ"
+
+# source: KDE 79e81559
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "CPU ਦੀ ਗਿਣਤੀ"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 1f4a3352
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "ਕੋਰਾਂ ਦੀ ਗਿਣਤੀ"
+
+# source: KDE a2c51f5a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "ਕੋਰਾਂ"
+
+# source: KDE 5d2f497b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "ਔਸਤ CPU ਫਰੀਕਿਊਂਸੀ"
+
+# source: KDE 894759c9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "ਔਸਤ ਫਰੀਕਿਊਂਸੀ"
+
+# source: KDE df6c1bcd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ CPU ਫਰੀਕਿਊਂਸੀ"
+
+# source: KDE 26eb1f2f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਫਰੀਕਿਊਂਸੀ"
+
+# source: KDE f3f68728
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "ਘੱਟੋ-ਘੱਟ CPU ਫਰੀਕਿਊਂਸੀ"
+
+# source: KDE b2514146
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "ਘੱਟੋ-ਘੱਟ ਫਰੀਕਿਊਂਸੀ"
+
+# source: KDE c40ed99f
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "ਕੋਰ %1"
+
+# source: KDE c7577442
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "ਮੌਜੂਦਾ ਫਰੀਕਿਊਂਸੀ"
+
+# source: KDE b45e8b03
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "ਕੁੱਲ ਫਿਜ਼ੀਕਲ ਮੈਮੋਰੀ"
+
+# source: KDE 38b5bda7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "ਕੁੱਲ"
+
+# source: KDE e8dd5923
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "ਵਰਤੀ ਫਿਜ਼ੀਕਲ ਮੈਮੋਰੀ"
+
+# source: KDE c8a22ee7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "ਵਰਤੀ"
+
+# source: KDE b45e8b03
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "ਕੁੱਲ ਫਿਜ਼ੀਕਲ ਮੈਮੋਰੀ"
+
+# source: KDE 38b5bda7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "ਕੁੱਲ"
+
+# source: KDE 2ea52a49
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "ਵਰਤੀ ਫਿਜ਼ੀਕਲ ਮੈਮੋਰੀ ਫੀਸਦੀ"
+
+# source: KDE 58837cb7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "ਖਾਲੀ ਫਿਜ਼ੀਕਲ ਮੈਮੋਰੀ ਫੀਸਦੀ"
+
+# source: KDE 1284e166
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "ਸਵੈਪ ਮੈਮੋਰੀ"
+
+# source: KDE 8e9609e1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "ਕੁੱਲ ਸਵੈਪ ਮੈਮੋਰੀ"
+
+# source: KDE 38b5bda7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "ਕੁੱਲ"
+
+# source: KDE 7dda8fbe
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "ਵਰਤੀ ਸਵੈਪ ਮੈਮੋਰੀ"
+
+# source: KDE c8a22ee7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "ਵਰਤੀ"
+
+# source: KDE 32e92163
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "ਖਾਲੀ ਸਵੈਪ ਮੈਮੋਰੀ"
+
+# source: KDE 01ac97be
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "ਖਾਲੀ"
+
+# source: KDE c46dd16c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "ਵਰਤੀ ਸਵੈਪ ਮੈਮੋਰੀ ਫੀਸਦੀ"
+
+# source: KDE e21bf6d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "ਖਾਲੀ ਸਵੈਪ ਮੈਮੋਰੀ ਫੀਸਦੀ"
+
+# source: KDE c8b08c21
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "ਕੁੱਲ ਥਾਂ"
+
+# source: KDE 38b5bda7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "ਕੁੱਲ"
+
+# source: KDE eb488a5e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "ਵਰਤੀ ਗਈ ਥਾਂ"
+
+# source: KDE c8a22ee7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "ਵਰਤੀ"
+
+# source: KDE 9b9513d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "ਖਾਲੀ ਥਾਂ"
+
+# source: KDE 01ac97be
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "ਖਾਲੀ"
+
+# source: KDE 668a2e70
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "ਵਰਤਣ ਦੀ ਫੀਸਦੀ"
+
+# source: KDE c8a22ee7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "ਵਰਤੀ"
+
+# source: KDE 32d504b6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "ਖਾਲੀ ਫੀਸਦੀ"
+
+# source: KDE 01ac97be
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "ਖਾਲੀ"
+
+# source: KDE 3e0e4bc4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "ਪੜ੍ਹਨ ਦੀ ਦਰ"
+
+# source: KDE ed31d3ce
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "ਪੜ੍ਹਨ"
+
+# source: KDE 96592448
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "ਲਿਖਣ ਦੀ ਦਰ"
+
+# source: KDE 5e3f765c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "ਲਿਖਣ"
+
+# source: KDE 4a51af3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "ਨਾਂ"
+
+# source: KDE 7655fcf8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "ਡਾਊਨਲੋਡ ਦੀ ਦਰ"
+
+# source: KDE e22d7680
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "ਡਾਊਨਲੋਡ"
+
+# source: KDE 87ee08e5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "ਅੱਪਲੋਡ ਦੀ ਦਰ"
+
+# source: KDE e22bd69f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "ਅੱਪਲੋਡ"
+
+# source: KDE 442a39a1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "ਕੁੱਲ ਕੀਤੇ ਡਾਊਨਲੋਡ"
+
+# source: KDE 3cc41b6c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "ਡਾਊਨਲੋਡ ਕੀਤੇ"
+
+# source: KDE 74db41a8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "ਕੁੱਲ ਅੱਪਲੋਡ"
+
+# source: KDE efae2148
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "ਅੱਪਲੋਡ ਕੀਤੇ"
+
 # source: AI 6e90b461
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "ਇਹ ਸੈਟਿੰਗਾਂ Windows ਵੱਲੋਂ ਪ੍ਰਬੰ�
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ"
+
+# source: AI 826928d1
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰਨ ਲਈ ਖੁੱਲ੍ਹੀਆਂ KDE ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰੋ।"
+
+# source: AI f803074e
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "ਐਪਲੀਕੇਸ਼ਨ ਸਟਾਈਲ:"
 
 # source: AI 80c08214
 #: src/applets-backends/battery/metadata.json

@@ -557,6 +557,461 @@ msgstr "Plasma nu a putut fi repornită."
 msgid "Open Containing Folder"
 msgstr "Deschide dosarul conținător"
 
+# source: AI ae2243f6
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre a fost pornit ca administrator, astfel încât fiecare program deschis din Plasma ar avea și el drepturi de administrator.\n"
+"\n"
+"Porniți-l în schimb din meniul Start."
+
+# source: AI ab8e508f
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows nu a indicat dacă KFenetre are drepturi de administrator, așa că nu a pornit.\n"
+"\n"
+"Încercați din nou din meniul Start."
+
+# source: AI f9590e66
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre nu a pornit, deoarece ultimele trei porniri au eșuat.\n"
+"\n"
+"Pentru a încerca din nou, porniți-l din meniul Start. Dacă rulează timp de două minute, va porni din nou la conectare."
+
+# source: AI c0254a9e
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd nu a fost găsit. Transmiteți --launcher <path>."
+
+# source: KDE a13e632d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Procesoare"
+
+# source: KDE 6c9541d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Toate"
+
+# source: KDE 64e1fdd0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Memorie"
+
+# source: KDE bae5a1aa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Memorie fizică"
+
+# source: KDE 920bdfd7
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Discuri"
+
+# source: KDE 644c89d8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Toate discurile"
+
+# source: KDE e88942fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Dispozitive de rețea"
+
+# source: KDE dd3eef4f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Toate dispozitivele de rețea"
+
+# source: KDE 78e98cb6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Sistem de operare"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE f65b2f41
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Durată pornire"
+
+# source: KDE ae433f62
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Total folosit"
+
+# source: KDE 5424e49a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Utilizare"
+
+# source: KDE 8f7b4f63
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Utilizare sistem"
+
+# source: KDE 1c466db7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Sistem"
+
+# source: KDE 27affc4a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Utilizare utilizator"
+
+# source: KDE 5c145b47
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Utilizator"
+
+# source: KDE b9006482
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Numărul de procesoare"
+
+# source: KDE a13e632d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Procesoare"
+
+# source: KDE 363da10e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Număr de nuclee"
+
+# source: KDE 16755424
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Nuclee"
+
+# source: KDE 8f871399
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Frecvența medie a procesorului"
+
+# source: KDE 300fba72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Frecvența medie"
+
+# source: KDE 69c13928
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Frecvența maximă a procesorului"
+
+# source: KDE 30c6b6fc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Frecvență max."
+
+# source: KDE ec706e5f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Frecvența minimă a procesorului"
+
+# source: KDE 7b812f16
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Frecvență min."
+
+# source: KDE 90c48adc
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Nucleu %1"
+
+# source: KDE 33ad85b2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Frecvență actuală"
+
+# source: KDE 184071bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Memorie fizică totală"
+
+# source: KDE b65606ef
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Totală"
+
+# source: KDE 1ad56169
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Memorie fizică folosită"
+
+# source: KDE a256fd92
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Folosită"
+
+# source: KDE 2aaf4164
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Memorie fizică liberă"
+
+# source: KDE 6d8f5af5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Liberă"
+
+# source: KDE b3c145e7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Procentaj memorie fizică folosită"
+
+# source: KDE 5b589137
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Procentaj memorie fizică liberă"
+
+# source: KDE e6ddb303
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Memorie swap"
+
+# source: KDE b6ec506a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Memorie swap totală"
+
+# source: KDE b65606ef
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Totală"
+
+# source: KDE 23674772
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Memorie swap folosită"
+
+# source: KDE a256fd92
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Folosită"
+
+# source: KDE a5ceb7be
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Memorie swap liberă"
+
+# source: KDE 6d8f5af5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Liberă"
+
+# source: KDE 41bd32c0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Procentaj memorie cache folosită"
+
+# source: KDE 780d48c4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Procentaj memorie swap liberă"
+
+# source: KDE b4ba4e74
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Spațiu total"
+
+# source: KDE c9b3c382
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Total"
+
+# source: KDE 66f155aa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Spațiu folosit"
+
+# source: KDE 80fe3985
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Folosit"
+
+# source: KDE 91df0989
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Spațiu liber"
+
+# source: KDE fd93b282
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Liber"
+
+# source: KDE a082aac0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Procentaj folosit"
+
+# source: KDE 80fe3985
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Folosit"
+
+# source: KDE 32261fd7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Procentaj liber"
+
+# source: KDE fd93b282
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Liber"
+
+# source: KDE 8b32d65b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Rată de citire"
+
+# source: KDE d86b285b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Citire"
+
+# source: KDE ea050a84
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Rată de scriere"
+
+# source: KDE 2aa0bd5f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Scriere"
+
+# source: KDE 8879dac8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Denumire"
+
+# source: KDE 0dc97c52
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Rată descărcare"
+
+# source: KDE 7109a2a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Descărcare"
+
+# source: KDE 7f44db9a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Rată încărcare"
+
+# source: KDE 4af79188
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Încărcare"
+
+# source: KDE ff019a58
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Total descărcat"
+
+# source: KDE 31e99662
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Descărcat"
+
+# source: KDE f5fc7b4a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Total încărcat"
+
+# source: KDE 31d1c845
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Încărcat"
+
 # source: AI f85d1cc4
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Aceste setări sunt gestionate de Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Deschide setările Windows"
+
+# source: AI a1d019e1
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Reporniți aplicațiile KDE deschise pentru a aplica modificările."
+
+# source: AI 25d64b03
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Stilul aplicațiilor:"
 
 # source: AI e147ebf0
 #: src/applets-backends/battery/metadata.json

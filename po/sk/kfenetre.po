@@ -557,6 +557,461 @@ msgstr "Prostredie Plasma sa nepodarilo reštartovať."
 msgid "Open Containing Folder"
 msgstr "Otvoriť priečinok s obsahom"
 
+# source: AI 144405ef
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre bolo spustené ako správca, takže každý program otvorený z prostredia Plasma by mal tiež oprávnenia správcu.\n"
+"\n"
+"Namiesto toho ho spustite z ponuky Štart."
+
+# source: AI 432b3f29
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Systém Windows neuviedol, či má KFenetre oprávnenia správcu, preto sa nespustilo.\n"
+"\n"
+"Skúste to znova z ponuky Štart."
+
+# source: AI f200c1b9
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre sa nespustilo, pretože jeho posledné tri spustenia zlyhali.\n"
+"\n"
+"Ak to chcete skúsiť znova, spustite ho z ponuky Štart. Ak pobeží dve minúty, pri prihlásení sa znova spustí."
+
+# source: AI 1ecd4bed
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "Súbor launch-plasmashell.cmd sa nenašiel. Odovzdajte --launcher <path>."
+
+# source: KDE e0f3c76d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Procesory"
+
+# source: KDE 7d0e4a27
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Všetky"
+
+# source: KDE 01a10e6a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Pamäť"
+
+# source: KDE deabda80
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Fyzická pamäť"
+
+# source: KDE 11398544
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Disky"
+
+# source: KDE e422fc4f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Všetky disky"
+
+# source: KDE 4d9c2e04
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Sieťové zariadenia"
+
+# source: KDE 1dd86872
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Všetky sieťové zariadenia"
+
+# source: KDE b02e09fa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Operačný systém"
+
+# source: KDE 6173b80e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Systém"
+
+# source: KDE 1093ec7e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Doba prevádzky"
+
+# source: KDE ad04f9e3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Celkové využitie"
+
+# source: KDE ce66c8e3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Využitie"
+
+# source: KDE ec8bd237
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Systémové využitie"
+
+# source: KDE 6173b80e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Systém"
+
+# source: KDE d998fdec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Využitie používateľom"
+
+# source: KDE 2a439f49
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Užívateľ"
+
+# source: KDE df4845d8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Počet procesorov"
+
+# source: KDE e0f3c76d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Procesory"
+
+# source: KDE b06f8e99
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Počet jadier"
+
+# source: KDE 54295cff
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Jadrá"
+
+# source: KDE c1182446
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Frekvencia pamäte"
+
+# source: KDE c1182446
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Frekvencia pamäte"
+
+# source: KDE c1182446
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Frekvencia pamäte"
+
+# source: KDE 60290445
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Frekvencia"
+
+# source: KDE c1182446
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Frekvencia pamäte"
+
+# source: KDE 60290445
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Frekvencia"
+
+# source: KDE 6d0ab93e
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Jadro č. %1"
+
+# source: KDE 2d05b7d4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Aktuálna frekvencia"
+
+# source: KDE bc2b8a18
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Celková fyzická pamäť"
+
+# source: KDE 271434e6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Celkovo"
+
+# source: KDE efc05e9e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Využitá fyzická pamäť"
+
+# source: KDE f9c187f3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Využité"
+
+# source: KDE bbd6721b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Voľná fyzická pamäť"
+
+# source: KDE e8cf5f1e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Voľné"
+
+# source: KDE 67a4df69
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Percento využitej fyzickej pamäte"
+
+# source: KDE 267ff5bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Percento voľnej fyzickej pamäte"
+
+# source: KDE 0a3db428
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Odkladacia pamäť"
+
+# source: KDE 07802bb9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Celková odkladacia pamäť"
+
+# source: KDE 271434e6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Celkovo"
+
+# source: KDE 6bd18290
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Využitá odkladacia pamäť"
+
+# source: KDE f9c187f3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Využité"
+
+# source: KDE 33724cc8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Voľná odkladacia pamäť"
+
+# source: KDE e8cf5f1e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Voľné"
+
+# source: KDE ad772e6c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Percento použitej odkladacej pamäte"
+
+# source: KDE 593ecfe1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Percento voľnej odkladacej pamäte"
+
+# source: KDE d7151181
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Celkové miesto"
+
+# source: KDE 271434e6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Celkovo"
+
+# source: KDE 342915a0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Využité miesto"
+
+# source: KDE f9c187f3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Využité"
+
+# source: KDE eb347ae7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Voľné miesto"
+
+# source: KDE e8cf5f1e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Voľné"
+
+# source: KDE a85ed23e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Percento využitého"
+
+# source: KDE f9c187f3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Využité"
+
+# source: KDE e3792ac7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Percento voľného"
+
+# source: KDE e8cf5f1e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Voľné"
+
+# source: KDE f77173b4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Rýchlosť čítania"
+
+# source: KDE 9880768e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Čítanie"
+
+# source: KDE 44f1f458
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Rýchlosť zápisu"
+
+# source: KDE 96c265f1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Zápis"
+
+# source: KDE f7f0ac88
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Názov"
+
+# source: KDE 6e8654e5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Rýchlosť sťahovania"
+
+# source: KDE 2153fcdb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Sťahovanie"
+
+# source: KDE 9d66a174
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Rýchlosť odosielania"
+
+# source: KDE d813dcb1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Odosielanie"
+
+# source: KDE 35e3a217
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Celkovo stiahnuté"
+
+# source: KDE 51962372
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Stiahnuté"
+
+# source: KDE 9cc02999
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Celkovo odoslané"
+
+# source: KDE 2e1a92b7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Odoslané"
+
 # source: AI 228608b0
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Tieto nastavenia spravuje systém Windows."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Otvoriť nastavenia Windowsu"
+
+# source: AI e054ecd1
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Ak chcete použiť zmeny, reštartujte otvorené aplikácie KDE."
+
+# source: AI b6114e96
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Štýl aplikácií:"
 
 # source: AI a0aeb4e1
 #: src/applets-backends/battery/metadata.json

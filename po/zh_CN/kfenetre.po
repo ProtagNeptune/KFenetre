@@ -557,6 +557,461 @@ msgstr "无法重新启动 Plasma。"
 msgid "Open Containing Folder"
 msgstr "打开所在文件夹"
 
+# source: AI 70fbd6b4
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre 是以管理员身份启动的，因此从 Plasma 打开的每个程序也将拥有管理员权限。\n"
+"\n"
+"请改为从“开始”菜单启动它。"
+
+# source: AI 61a09261
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows 未说明 KFenetre 是否具有管理员权限，因此未启动。\n"
+"\n"
+"请从“开始”菜单重试。"
+
+# source: AI 361c70bb
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre 未启动，因为最近三次启动均失败。\n"
+"\n"
+"要重试，请从“开始”菜单启动它。如果它运行满两分钟，将在登录时再次自动启动。"
+
+# source: AI e622a58e
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "未找到 launch-plasmashell.cmd。请传入 --launcher <path>。"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 5c55a679
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "全部"
+
+# source: KDE 7d8f8c37
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "内存"
+
+# source: KDE ddc00e66
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "物理内存"
+
+# source: KDE de7b72a3
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "磁盘"
+
+# source: KDE 373579fa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "所有磁盘"
+
+# source: KDE 3e973a71
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "网络设备"
+
+# source: KDE c07cd81b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "所有网络设备"
+
+# source: KDE 36048003
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "操作系统"
+
+# source: KDE 5b50d7c4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "系统"
+
+# source: KDE 2a703dd5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "开机时间"
+
+# source: KDE 1b1af4a9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "总使用率"
+
+# source: KDE 9746ae77
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "使用率"
+
+# source: KDE 5cf1e0a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "系统使用率"
+
+# source: KDE 5b50d7c4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "系统"
+
+# source: KDE 8bbfdf3e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "用户使用率"
+
+# source: KDE 0d0e1a86
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "用户"
+
+# source: KDE a9a675cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "CPU 数量"
+
+# source: KDE a9a675cb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU 数量"
+
+# source: KDE 8417fed7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "核心数量"
+
+# source: KDE a8a88ddb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "核心"
+
+# source: KDE 37f01bba
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "平均 CPU 频率"
+
+# source: KDE 11df3fd0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "平均频率"
+
+# source: KDE 7f1e896a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "最高 CPU 频率"
+
+# source: KDE ad0a6d4d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "最高频率"
+
+# source: KDE 4a9d392d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "最低 CPU 频率"
+
+# source: KDE aa367e95
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "最低频率"
+
+# source: KDE 6557d676
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "核心 %1"
+
+# source: KDE c5c4193e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "当前频率"
+
+# source: KDE 3d2f502a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "总物理内存"
+
+# source: KDE e8dc871a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "总计"
+
+# source: KDE ab03c231
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "已用物理内存"
+
+# source: KDE 937683da
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "已用"
+
+# source: KDE f8eff2a4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "空闲物理内存"
+
+# source: KDE dae661d1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "空闲"
+
+# source: KDE a480cd42
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "已用物理内存百分比"
+
+# source: KDE 01eda661
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "空闲物理内存百分比"
+
+# source: KDE 25a6633c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "交换内存"
+
+# source: KDE a6a42c37
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "总交换内存"
+
+# source: KDE e8dc871a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "总计"
+
+# source: KDE 12bb102c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "已用交换内存"
+
+# source: KDE 937683da
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "已用"
+
+# source: KDE 6a214290
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "空闲交换内存"
+
+# source: KDE dae661d1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "空闲"
+
+# source: KDE a669156f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "已用交换内存百分比"
+
+# source: KDE f642b1b5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "空闲交换内存百分比"
+
+# source: KDE 9942e023
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "总空间"
+
+# source: KDE e8dc871a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "总计"
+
+# source: KDE 666f1c71
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "已用空间"
+
+# source: KDE 937683da
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "已用"
+
+# source: KDE 8e0aeec5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "剩余空间"
+
+# source: KDE d6822b04
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "剩余"
+
+# source: KDE c2ee3815
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "已用百分比"
+
+# source: KDE 937683da
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "已用"
+
+# source: KDE 5c485e1b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "剩余百分比"
+
+# source: KDE dae661d1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "空闲"
+
+# source: KDE 31e24102
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "读取速率"
+
+# source: KDE 534cb3fa
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "读取"
+
+# source: KDE bdf977be
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "写入速率"
+
+# source: KDE 5c783c46
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "写入"
+
+# source: KDE d44e9b3d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "名称"
+
+# source: KDE 46536bbd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "下载速率"
+
+# source: KDE 4673a230
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "下载"
+
+# source: KDE 7e46763a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "上传速率"
+
+# source: KDE 9e07e3c0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "上传"
+
+# source: KDE 7f9fe334
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "总下载量"
+
+# source: KDE e2f12da7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "已下载"
+
+# source: KDE 8ce74bd4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "总上传量"
+
+# source: KDE f2f02049
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "已上传"
+
 # source: AI c771248e
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "这些设置由 Windows 管理。"
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "打开 Windows 设置"
+
+# source: AI 3941376c
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "请重新启动已打开的 KDE 应用程序以应用更改。"
+
+# source: AI b8067f4e
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "应用程序风格："
 
 # source: AI ce81e52a
 #: src/applets-backends/battery/metadata.json

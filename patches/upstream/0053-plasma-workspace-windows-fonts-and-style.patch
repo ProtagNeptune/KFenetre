@@ -1,0 +1,1120 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: Fonts page and full Application Style page on Windows
+
+Complete the Windows Application Style page (kcms/style/windows) and add the
+Windows Fonts page (kcms/fonts/windows) now that KFenetre's Qt platform theme
+(src/platformtheme) reads those kdeglobals entries for Dolphin and System
+Settings.
+
+Application Style (kcms/style/windows, plugin kcm_style):
+- Adds the widget style selector populated strictly from QStyleFactory::keys()
+  of the running installation, with readable names (from installed kstyle
+  .themerc files and Qt's Windows style keys) and default "Breeze" matching
+  src/platformtheme.
+- Adds "Show icons: On buttons" (ShowIconsOnPushButtons) and "In menus"
+  (ShowIconsInMenuItems), keeping the main and secondary toolbar label choices.
+- Defines TRANSLATION_DOMAIN="kcm_style" so KDE's catalog is used.
+
+Fonts (kcms/fonts/windows, plugin kcm_fonts):
+- Reuses KDE's kcm_fonts metadata, translation catalog and QML structure for
+  the six fonts (General, Fixed width, Small, Toolbar, Menu, Window title) and
+  "Adjust All Fonts..." via KFontChooserDialog.
+- Leaves out anti-aliasing, hinting, sub-pixel rendering and DPI (owned by
+  Windows).
+- Computes defaults from Win32 NONCLIENTMETRICS at 96 DPI, matching Qt's
+  QWindowsTheme / src/platformtheme when kdeglobals has no overrides, so
+  "Defaults" removes overrides from kdeglobals instead of writing Linux fonts.
+
+Both pages show an information banner reminding the user to restart open KDE
+applications to apply changes.
+
+Credits:
+- Application Style settings, QML and .themerc lookup adapted from KDE's
+  kcms/style by Kai Uwe Broulik and Cyril Rossi (GPL-2.0-or-later).
+- Fonts KCM, FontWidget.qml and main.qml adapted from KDE's kcms/fonts by Mark
+  Donohoe, Lars Knoll, Rik Hemsley, Geert Jansen, Antonis Tsiapaliokas, Marco
+  Martin and Benjamin Port (LGPL-2.0-or-later / LGPL-2.0-only).
+diff --git a/kcms/CMakeLists.txt b/kcms/CMakeLists.txt
+index 1c31e9b..a165cf0 100644
+--- a/kcms/CMakeLists.txt
++++ b/kcms/CMakeLists.txt
+@@ -1,13 +1,14 @@
+ if(WIN32)
+     # KFenetre: the System Settings pages that make sense next to the Windows shell.
+-    # Left out: fonts (no KDE platform theme) and kfontinst (fontconfig, X11).
+-    # style, notifications and region_language have parts or versions for Windows.
++    # Left out: kfontinst (fontconfig, X11).
++    # style, fonts, notifications and region_language have parts or versions for Windows.
+     # windowslink has the pages that open Windows Settings: night light, system
+     # sounds, users, default applications, autostart and pointers.
+     add_subdirectory(desktoptheme)
+     add_subdirectory(notifications)
+     add_subdirectory(windowslink)
+     add_subdirectory(style/windows)
++    add_subdirectory(fonts/windows)
+     add_subdirectory(colors)
+     add_subdirectory(icons)
+     add_subdirectory(lookandfeel)
+diff --git a/kcms/fonts/windows/CMakeLists.txt b/kcms/fonts/windows/CMakeLists.txt
+new file mode 100644
+index 0000000..e987ede
+--- /dev/null
++++ b/kcms/fonts/windows/CMakeLists.txt
+@@ -0,0 +1,36 @@
++# SPDX-FileCopyrightText: 2026 KFenetre contributors
++# SPDX-License-Identifier: BSD-2-Clause
++
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_fonts\")
++
++kcmutils_add_qml_kcm(kcm_fonts DISABLE_DESKTOP_FILE_GENERATION
++    SOURCES
++        kcmfonts_win.cpp
++        windowsfontdefaults.cpp
++        windowsfontdefaults.h
++)
++kconfig_add_kcfg_files(kcm_fonts fontssettings_win.kcfgc GENERATE_MOC)
++target_include_directories(kcm_fonts PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
++target_link_libraries(kcm_fonts PRIVATE
++    Qt::Core
++    Qt::Gui
++    Qt::Qml
++    Qt::Widgets
++    KF6::ConfigCore
++    KF6::ConfigGui
++    KF6::CoreAddons
++    KF6::I18n
++    KF6::KCMUtils
++    KF6::KCMUtilsQuick
++    KF6::WidgetsAddons
++    user32
++)
++
++# Generate the desktop file from the shared, translated metadata.
++set(kcm_json "${CMAKE_CURRENT_SOURCE_DIR}/../kcm_fonts.json")
++set(kcm_desktop "${CMAKE_CURRENT_BINARY_DIR}/kcm_fonts.desktop")
++add_custom_target(kcm_fonts-kcm-desktop-gen
++    COMMAND KF6::kcmdesktopfilegenerator "${kcm_json}" "${kcm_desktop}"
++    DEPENDS "${kcm_json}")
++add_dependencies(kcm_fonts kcm_fonts-kcm-desktop-gen)
++install(FILES "${kcm_desktop}" DESTINATION ${KDE_INSTALL_APPDIR})
+diff --git a/kcms/fonts/windows/fontssettings_win.kcfg b/kcms/fonts/windows/fontssettings_win.kcfg
+new file mode 100644
+index 0000000..90f4288
+--- /dev/null
++++ b/kcms/fonts/windows/fontssettings_win.kcfg
+@@ -0,0 +1,33 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--
++    SPDX-FileCopyrightText: 2019 Benjamin Port <benjamin.port@enioka.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: LGPL-2.0-or-later
++-->
++<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
++      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 https://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
++  <kcfgfile name="kdeglobals" />
++  <group name="General">
++    <entry name="font" type="Font">
++      <default code="true">KFenetreFonts::generalFont()</default>
++    </entry>
++    <entry name="fixed" type="Font">
++      <default code="true">KFenetreFonts::fixedFont()</default>
++    </entry>
++    <entry name="smallestReadableFont" type="Font">
++      <default code="true">KFenetreFonts::smallFont()</default>
++    </entry>
++    <entry name="toolBarFont" type="Font">
++      <default code="true">KFenetreFonts::toolBarFont()</default>
++    </entry>
++    <entry name="menuFont" type="Font">
++      <default code="true">KFenetreFonts::menuFont()</default>
++    </entry>
++  </group>
++  <group name="WM">
++    <entry name="activeFont" type="Font">
++      <default code="true">KFenetreFonts::windowTitleFont()</default>
++    </entry>
++  </group>
++</kcfg>
+diff --git a/kcms/fonts/windows/fontssettings_win.kcfgc b/kcms/fonts/windows/fontssettings_win.kcfgc
+new file mode 100644
+index 0000000..9debbc4
+--- /dev/null
++++ b/kcms/fonts/windows/fontssettings_win.kcfgc
+@@ -0,0 +1,7 @@
++File=fontssettings_win.kcfg
++ClassName=WindowsFontsSettings
++SourceIncludeFiles=windowsfontdefaults.h
++Mutators=true
++DefaultValueGetters=true
++GenerateProperties=true
++ParentInConstructor=true
+diff --git a/kcms/fonts/windows/kcmfonts_win.cpp b/kcms/fonts/windows/kcmfonts_win.cpp
+new file mode 100644
+index 0000000..7559362
+--- /dev/null
++++ b/kcms/fonts/windows/kcmfonts_win.cpp
+@@ -0,0 +1,157 @@
++/*
++    SPDX-FileCopyrightText: 1997 Mark Donohoe
++    SPDX-FileCopyrightText: 1999 Lars Knoll
++    SPDX-FileCopyrightText: 2000 Rik Hemsley
++    SPDX-FileCopyrightText: 2015 Antonis Tsiapaliokas <antonis.tsiapaliokas@kde.org>
++    SPDX-FileCopyrightText: 2017 Marco Martin <mart@kde.org>
++    SPDX-FileCopyrightText: 2019 Benjamin Port <benjamin.port@enioka.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    Ported to kcontrol2:
++    SPDX-FileCopyrightText: Geert Jansen
++
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#include "fontssettings_win.h"
++
++#include <KFontChooserDialog>
++#include <KPluginFactory>
++#include <KQuickManagedConfigModule>
++
++#include <QApplication>
++#include <QDialog>
++#include <QFont>
++#include <QFontInfo>
++#include <QString>
++#include <QtQml/qqml.h>
++
++class WindowsFonts : public KQuickManagedConfigModule
++{
++    Q_OBJECT
++    Q_PROPERTY(WindowsFontsSettings *fontsSettings READ fontsSettings CONSTANT)
++
++public:
++    WindowsFonts(QObject *parent, const KPluginMetaData &metaData)
++        : KQuickManagedConfigModule(parent, metaData)
++        , m_fontsSettings(new WindowsFontsSettings(this))
++    {
++        qmlRegisterAnonymousType<WindowsFontsSettings>("FontsSettings", 1);
++        setButtons(Apply | Default);
++    }
++
++    WindowsFontsSettings *fontsSettings() const
++    {
++        return m_fontsSettings;
++    }
++
++public Q_SLOTS:
++    void load() override
++    {
++        KQuickManagedConfigModule::load();
++        // Match upstream KFonts: font substitution on load should not mark the page dirty.
++        setNeedsSave(false);
++        Q_EMIT fontsHaveChanged();
++    }
++
++    void defaults() override
++    {
++        KQuickManagedConfigModule::defaults();
++        Q_EMIT fontsHaveChanged();
++    }
++
++    Q_INVOKABLE void adjustFont(const QFont &font, const QString &category)
++    {
++        QFont selFont = font;
++        const int ret = KFontChooserDialog::getFont(selFont, KFontChooser::NoDisplayFlags, QApplication::activeWindow());
++
++        if (ret == QDialog::Accepted) {
++            if (selFont.pointSize() < 4) {
++                Q_EMIT fontTooSmall();
++                selFont.setPointSize(4);
++            }
++
++            if (category == QLatin1String("font")) {
++                m_fontsSettings->setFont(selFont);
++            } else if (category == QLatin1String("menuFont")) {
++                m_fontsSettings->setMenuFont(selFont);
++            } else if (category == QLatin1String("toolBarFont")) {
++                m_fontsSettings->setToolBarFont(selFont);
++            } else if (category == QLatin1String("activeFont")) {
++                m_fontsSettings->setActiveFont(selFont);
++            } else if (category == QLatin1String("smallestReadableFont")) {
++                m_fontsSettings->setSmallestReadableFont(selFont);
++            } else if (category == QLatin1String("fixed")) {
++                m_fontsSettings->setFixed(selFont);
++            }
++            Q_EMIT fontsHaveChanged();
++        }
++    }
++
++    Q_INVOKABLE void adjustAllFonts()
++    {
++        QFont font = m_fontsSettings->font();
++        KFontChooser::FontDiffFlags fontDiffFlags;
++        const int ret = KFontChooserDialog::getFontDiff(font, fontDiffFlags, KFontChooser::NoDisplayFlags, QApplication::activeWindow());
++
++        if (ret == QDialog::Accepted && fontDiffFlags) {
++            if ((fontDiffFlags & KFontChooser::FontDiffSize) && font.pointSize() < 4) {
++                Q_EMIT fontTooSmall();
++                font.setPointSize(4);
++            }
++
++            m_fontsSettings->setFont(applyFontDiff(m_fontsSettings->font(), font, fontDiffFlags));
++            m_fontsSettings->setMenuFont(applyFontDiff(m_fontsSettings->menuFont(), font, fontDiffFlags));
++            m_fontsSettings->setToolBarFont(applyFontDiff(m_fontsSettings->toolBarFont(), font, fontDiffFlags));
++            m_fontsSettings->setActiveFont(applyFontDiff(m_fontsSettings->activeFont(), font, fontDiffFlags));
++
++            QFont smallestFont = font;
++            // Make the small font 2 points smaller than the general font, but only
++            // if the general font is 9pt or higher or else the small font would be
++            // borderline unreadable. Assume that if the user is making the font
++            // tiny, they want a tiny font everywhere.
++            const int generalFontPointSize = font.pointSize();
++            if (generalFontPointSize >= 9) {
++                smallestFont.setPointSize(generalFontPointSize - 2);
++            }
++            m_fontsSettings->setSmallestReadableFont(applyFontDiff(m_fontsSettings->smallestReadableFont(), smallestFont, fontDiffFlags));
++
++            const QFont adjustedFont = applyFontDiff(m_fontsSettings->fixed(), font, fontDiffFlags);
++            if (QFontInfo(adjustedFont).fixedPitch()) {
++                m_fontsSettings->setFixed(adjustedFont);
++            }
++            Q_EMIT fontsHaveChanged();
++        }
++    }
++
++Q_SIGNALS:
++    void fontsHaveChanged();
++    void fontTooSmall();
++
++private:
++    static QFont applyFontDiff(const QFont &fnt, const QFont &newFont, KFontChooser::FontDiffFlags fontDiffFlags)
++    {
++        QFont font(fnt);
++
++        if (fontDiffFlags & KFontChooser::FontDiffSize) {
++            font.setPointSizeF(newFont.pointSizeF());
++        }
++        if (fontDiffFlags & KFontChooser::FontDiffFamily) {
++            font.setFamily(newFont.family());
++        }
++        if (fontDiffFlags & KFontChooser::FontDiffStyle) {
++            font.setWeight(newFont.weight());
++            font.setStyle(newFont.style());
++            font.setUnderline(newFont.underline());
++            font.setStyleName(newFont.styleName());
++        }
++
++        return font;
++    }
++
++    WindowsFontsSettings *const m_fontsSettings;
++};
++
++K_PLUGIN_CLASS_WITH_JSON(WindowsFonts, "../kcm_fonts.json")
++
++#include "kcmfonts_win.moc"
+diff --git a/kcms/fonts/windows/ui/FontWidget.qml b/kcms/fonts/windows/ui/FontWidget.qml
+new file mode 100644
+index 0000000..b661e3f
+--- /dev/null
++++ b/kcms/fonts/windows/ui/FontWidget.qml
+@@ -0,0 +1,51 @@
++/*
++    SPDX-FileCopyrightText: 2015 Antonis Tsiapaliokas <antonis.tsiapaliokas@kde.org>
++    SPDX-FileCopyrightText: 2017 Marco Martin <mart@kde.org>
++
++    SPDX-License-Identifier: LGPL-2.0-only
++*/
++
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Controls as QtControls
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils
++
++FocusScope {
++    id: root
++    property string label
++    property alias tooltipText: tooltip.text
++    property string category
++    property font font
++    Kirigami.FormData.label: root.label
++    activeFocusOnTab: true
++
++    implicitWidth: layout.implicitWidth
++    implicitHeight: layout.implicitHeight
++
++    RowLayout {
++        id: layout
++
++        QtControls.TextField {
++            readOnly: true
++            Kirigami.Theme.inherit: true
++            text: i18nc("%1 is the name of a font type, %2 is the size in points (pt). Ex: Noto Sans 10pt", "%1 %2pt", root.font.family, root.font.pointSize)
++            font: root.font
++        }
++
++        QtControls.Button {
++            icon.name: "document-edit"
++            Layout.fillHeight: true
++            display: QtControls.AbstractButton.IconOnly
++            text: root.tooltipText
++            Kirigami.MnemonicData.enabled: false
++            focus: true
++            onClicked: {
++                kcm.adjustFont(root.font, root.category)
++            }
++            QtControls.ToolTip {
++                id: tooltip
++            }
++        }
++    }
++}
+diff --git a/kcms/fonts/windows/ui/main.qml b/kcms/fonts/windows/ui/main.qml
+new file mode 100644
+index 0000000..bbcdb6e
+--- /dev/null
++++ b/kcms/fonts/windows/ui/main.qml
+@@ -0,0 +1,207 @@
++/*
++    SPDX-FileCopyrightText: 2015 Antonis Tsiapaliokas <antonis.tsiapaliokas@kde.org>
++    SPDX-FileCopyrightText: 2017 Marco Martin <mart@kde.org>
++    SPDX-FileCopyrightText: 2019 Benjamin Port <benjamin.port@enioka.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.0-only
++*/
++
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Controls as QtControls
++import org.kde.kirigami as Kirigami
++import org.kde.kcmutils as KCM
++
++KCM.SimpleKCM {
++    id: root
++
++    readonly property bool usingHugeFont: generalFontWidget.font.pointSize > 14
++        || fixedWidthFontWidget.font.pointSize > 14
++        || smallFontWidget.font.pointSize > 14
++        || toolbarFontWidget.font.pointSize > 14
++        || menuFontWidget.font.pointSize > 14
++
++    readonly property bool usingInadvisablySmallFont: generalFontWidget.font.pointSize < 7
++        || fixedWidthFontWidget.font.pointSize < 7
++        // Deliberately not checking for Small font here since it's designed to be smaller
++        || toolbarFontWidget.font.pointSize < 7
++        || menuFontWidget.font.pointSize < 7
++
++    readonly property bool usingDisplayFont: [
++        generalFontWidget.font.family,
++        fixedWidthFontWidget.font.family,
++        smallFontWidget.font.family,
++        toolbarFontWidget.font.family,
++        menuFontWidget.font.family
++    ].some(a => a.includes("Display") || a.includes(i18nc("Sub-string in a font name; 'Display' as in display font — a type of font inappropriate for computer screens", "Display")))
++
++    headerPaddingEnabled: false // Let the InlineMessages touch the edges
++    header: ColumnLayout {
++        spacing: 0
++
++        Kirigami.InlineMessage {
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Information
++            visible: true
++            text: i18nd("kfenetre", "Restart open KDE applications to apply changes.")
++        }
++
++        Kirigami.InlineMessage {
++            id: hugeFontsMessage
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Warning
++            showCloseButton: true
++            text: i18n("Very large fonts may produce odd-looking results. Instead of using a very large font size, consider adjusting the global screen scale.")
++
++            Connections {
++                target: kcm
++                function onFontsHaveChanged() {
++                    hugeFontsMessage.visible = root.usingHugeFont;
++                }
++            }
++        }
++
++        Kirigami.InlineMessage {
++            id: displayFontsMessage
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Warning
++            showCloseButton: true
++            text: xi18nc("@info", "“Display” fonts are <link url='https://wikipedia.org/wiki/Display_typeface'>not intended for use on computer displays</link>, and may produce odd results. Consider using a different font.")
++
++            onLinkActivated: (url) => Qt.openUrlExternally(url)
++
++            Connections {
++                target: kcm
++                function onFontsHaveChanged() {
++                    displayFontsMessage.visible = root.usingDisplayFont;
++                }
++            }
++        }
++
++        Kirigami.InlineMessage {
++            id: fontTooSmallMessage
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Warning
++            showCloseButton: true
++            text: i18nc("@info:usagetip", "Plasma is not designed to be usable with fonts smaller than 4pt. Size has been reset to 4pt.")
++
++            Connections {
++                target: kcm
++                function onFontTooSmall() {
++                    fontTooSmallMessage.visible = true
++                }
++            }
++        }
++
++        Kirigami.InlineMessage {
++            id: fontInadvisablySmall
++            Layout.fillWidth: true
++            position: Kirigami.InlineMessage.Position.Header
++            type: Kirigami.MessageType.Warning
++            showCloseButton: true
++            text: i18nc("@info:usagetip", "Very small fonts may produce odd-looking results. Instead of using a very small font size, consider adjusting the global screen scale.")
++
++            Connections {
++                target: kcm
++                function onFontsHaveChanged() {
++                    fontInadvisablySmall.visible = !fontTooSmallMessage.visible && root.usingInadvisablySmallFont;
++                }
++            }
++        }
++    }
++
++    Kirigami.FormLayout {
++        id: formLayout
++
++        QtControls.Button {
++            id: adjustAllFontsButton
++            icon.name: "font-select-symbolic"
++            text: i18n("&Adjust All Fonts…")
++
++            onClicked: kcm.adjustAllFonts();
++            enabled: !kcm.fontsSettings.isImmutable("font")
++                    || !kcm.fontsSettings.isImmutable("fixed")
++                    || !kcm.fontsSettings.isImmutable("smallestReadableFont")
++                    || !kcm.fontsSettings.isImmutable("toolBarFont")
++                    || !kcm.fontsSettings.isImmutable("menuFont")
++                    || !kcm.fontsSettings.isImmutable("activeFont")
++        }
++
++        FontWidget {
++            id: generalFontWidget
++            label: i18n("General:")
++            tooltipText: i18n("Select general font")
++            category: "font"
++            font: kcm.fontsSettings.font
++
++            KCM.SettingStateBinding {
++                configObject: kcm.fontsSettings
++                settingName: "font"
++            }
++        }
++        FontWidget {
++            id: fixedWidthFontWidget
++            label: i18n("Fixed width:")
++            tooltipText: i18n("Select fixed width font")
++            category: "fixed"
++            font: kcm.fontsSettings.fixed
++
++            KCM.SettingStateBinding {
++                configObject: kcm.fontsSettings
++                settingName: "fixed"
++            }
++        }
++        FontWidget {
++            id: smallFontWidget
++            label: i18n("Small:")
++            tooltipText: i18n("Select small font")
++            category: "smallestReadableFont"
++            font: kcm.fontsSettings.smallestReadableFont
++
++            KCM.SettingStateBinding {
++                configObject: kcm.fontsSettings
++                settingName: "smallestReadableFont"
++            }
++        }
++        FontWidget {
++            id: toolbarFontWidget
++            label: i18n("Toolbar:")
++            tooltipText: i18n("Select toolbar font")
++            category: "toolBarFont"
++            font: kcm.fontsSettings.toolBarFont
++
++            KCM.SettingStateBinding {
++                configObject: kcm.fontsSettings
++                settingName: "toolBarFont"
++            }
++        }
++        FontWidget {
++            id: menuFontWidget
++            label: i18n("Menu:")
++            tooltipText: i18n("Select menu font")
++            category: "menuFont"
++            font: kcm.fontsSettings.menuFont
++
++            KCM.SettingStateBinding {
++                configObject: kcm.fontsSettings
++                settingName: "menuFont"
++            }
++        }
++        FontWidget {
++            label: i18n("Window title:")
++            tooltipText: i18n("Select window title font")
++            category: "activeFont"
++            font: kcm.fontsSettings.activeFont
++
++            KCM.SettingStateBinding {
++                configObject: kcm.fontsSettings
++                settingName: "activeFont"
++            }
++        }
++    }
++}
+diff --git a/kcms/fonts/windows/windowsfontdefaults.cpp b/kcms/fonts/windows/windowsfontdefaults.cpp
+new file mode 100644
+index 0000000..544a9ef
+--- /dev/null
++++ b/kcms/fonts/windows/windowsfontdefaults.cpp
+@@ -0,0 +1,108 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#include "windowsfontdefaults.h"
++
++#include <QString>
++#include <QtGlobal>
++
++#include <qt_windows.h>
++
++using namespace Qt::StringLiterals;
++
++namespace KFenetreFonts
++{
++namespace
++{
++// Mirrors Qt's QWindowsTheme::refreshFonts() / QWindowsFontDatabaseBase::LOGFONT_to_QFont()
++// from Win32 NONCLIENTMETRICS so we obtain the native Windows defaults even when
++// KFenetre's platform theme has already loaded custom fonts from kdeglobals.
++QFont fromLogFont(const LOGFONTW &lf, const QFont &fallback)
++{
++    const QString family = QString::fromWCharArray(lf.lfFaceName).trimmed();
++    if (family.isEmpty()) {
++        return fallback;
++    }
++
++    QFont font(family);
++    font.setItalic(lf.lfItalic != 0);
++    if (lf.lfWeight != FW_DONTCARE) {
++        font.setWeight(static_cast<QFont::Weight>(lf.lfWeight));
++    }
++    const qreal height = qAbs(lf.lfHeight);
++    if (height > 0.0) {
++        font.setPointSizeF(height * 72.0 / 96.0);
++    } else {
++        font.setPointSize(fallback.pointSize() > 0 ? fallback.pointSize() : 9);
++    }
++    font.setUnderline(lf.lfUnderline != 0);
++    font.setOverline(false);
++    font.setStrikeOut(lf.lfStrikeOut != 0);
++    return font;
++}
++
++bool readNonClientMetrics(NONCLIENTMETRICSW &ncm)
++{
++    ncm = {};
++    ncm.cbSize = sizeof(ncm);
++#if defined(WINVER) && WINVER >= 0x0605
++    if (SystemParametersInfoForDpi(SPI_GETNONCLIENTMETRICS, ncm.cbSize, &ncm, 0, 96)) {
++        return true;
++    }
++#endif
++    return SystemParametersInfoW(SPI_GETNONCLIENTMETRICS, ncm.cbSize, &ncm, 0) != FALSE;
++}
++
++QFont fallbackGeneral()
++{
++    return QFont(u"Segoe UI"_s, 9);
++}
++} // namespace
++
++QFont generalFont()
++{
++    NONCLIENTMETRICSW ncm;
++    if (readNonClientMetrics(ncm)) {
++        return fromLogFont(ncm.lfMessageFont, fallbackGeneral());
++    }
++    return fallbackGeneral();
++}
++
++QFont fixedFont()
++{
++    const int pointSize = generalFont().pointSize();
++    return QFont(u"Courier New"_s, pointSize > 0 ? pointSize : 9);
++}
++
++QFont smallFont()
++{
++    return generalFont();
++}
++
++QFont toolBarFont()
++{
++    return generalFont();
++}
++
++QFont menuFont()
++{
++    const QFont fallback = generalFont();
++    NONCLIENTMETRICSW ncm;
++    if (readNonClientMetrics(ncm)) {
++        return fromLogFont(ncm.lfMenuFont, fallback);
++    }
++    return fallback;
++}
++
++QFont windowTitleFont()
++{
++    const QFont fallback = generalFont();
++    NONCLIENTMETRICSW ncm;
++    if (readNonClientMetrics(ncm)) {
++        return fromLogFont(ncm.lfCaptionFont, fallback);
++    }
++    return fallback;
++}
++} // namespace KFenetreFonts
+diff --git a/kcms/fonts/windows/windowsfontdefaults.h b/kcms/fonts/windows/windowsfontdefaults.h
+new file mode 100644
+index 0000000..b69d9d6
+--- /dev/null
++++ b/kcms/fonts/windows/windowsfontdefaults.h
+@@ -0,0 +1,18 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QFont>
++
++namespace KFenetreFonts
++{
++QFont generalFont();
++QFont fixedFont();
++QFont smallFont();
++QFont toolBarFont();
++QFont menuFont();
++QFont windowTitleFont();
++} // namespace KFenetreFonts
+diff --git a/kcms/style/windows/CMakeLists.txt b/kcms/style/windows/CMakeLists.txt
+index e68322b..fc0a00a 100644
+--- a/kcms/style/windows/CMakeLists.txt
++++ b/kcms/style/windows/CMakeLists.txt
+@@ -1,13 +1,18 @@
+ # SPDX-FileCopyrightText: 2026 KFenetre contributors
+ # SPDX-License-Identifier: BSD-2-Clause
+ 
++add_definitions(-DTRANSLATION_DOMAIN=\"kcm_style\")
++
+ kcmutils_add_qml_kcm(kcm_style DISABLE_DESKTOP_FILE_GENERATION SOURCES kcmstyle_win.cpp)
+-kconfig_add_kcfg_files(kcm_style toolbarsettings_win.kcfgc GENERATE_MOC)
++kconfig_add_kcfg_files(kcm_style stylesettings_win.kcfgc GENERATE_MOC)
+ target_link_libraries(kcm_style PRIVATE
++    Qt::Core
+     Qt::Qml
++    Qt::Widgets
+     KF6::ConfigCore
+     KF6::ConfigGui
+     KF6::CoreAddons
++    KF6::I18n
+     KF6::KCMUtils
+     KF6::KCMUtilsQuick
+ )
+diff --git a/kcms/style/windows/kcmstyle_win.cpp b/kcms/style/windows/kcmstyle_win.cpp
+index efc4c53..0243986 100644
+--- a/kcms/style/windows/kcmstyle_win.cpp
++++ b/kcms/style/windows/kcmstyle_win.cpp
+@@ -1,35 +1,183 @@
+ /*
++    SPDX-FileCopyrightText: 2019 Kai Uwe Broulik <kde@broulik.de>
+     SPDX-FileCopyrightText: 2026 KFenetre contributors
+     SPDX-License-Identifier: GPL-2.0-or-later
+ */
+ 
+-#include "toolbarsettings_win.h"
++#include "stylesettings_win.h"
+ 
++#include <KConfig>
++#include <KConfigGroup>
+ #include <KPluginFactory>
+ #include <KQuickManagedConfigModule>
++
++#include <QCollator>
++#include <QDir>
++#include <QHash>
++#include <QList>
++#include <QStandardPaths>
++#include <QStringList>
++#include <QStyleFactory>
+ #include <QtQml/qqml.h>
+ 
++#include <algorithm>
++#include <utility>
++
++using namespace Qt::StringLiterals;
++
++namespace
++{
++struct StyleEntry {
++    QString key;
++    QString display;
++};
++
++QString readableQtStyleName(const QString &rawKey, const QString &lower)
++{
++    if (lower == u"windows11"_s) {
++        return u"Windows 11"_s;
++    }
++    if (lower == u"windowsvista"_s) {
++        return u"Windows Vista"_s;
++    }
++    if (lower == u"windows"_s) {
++        return u"Windows"_s;
++    }
++    if (lower == u"fusion"_s) {
++        return u"Fusion"_s;
++    }
++    if (lower == u"breeze"_s) {
++        return u"Breeze"_s;
++    }
++    return rawKey;
++}
++} // namespace
++
+ class WindowsApplicationStyle : public KQuickManagedConfigModule
+ {
+     Q_OBJECT
+-    Q_PROPERTY(WindowsToolbarSettings *toolbarSettings READ toolbarSettings CONSTANT)
++    Q_PROPERTY(WindowsStyleSettings *styleSettings READ styleSettings CONSTANT)
++    Q_PROPERTY(QStringList styleDisplayNames READ styleDisplayNames CONSTANT)
+ 
+ public:
+     WindowsApplicationStyle(QObject *parent, const KPluginMetaData &data)
+         : KQuickManagedConfigModule(parent, data)
+-        , m_toolbarSettings(new WindowsToolbarSettings(this))
++        , m_styleSettings(new WindowsStyleSettings(this))
+     {
+         setButtons(Apply | Default);
+-        qmlRegisterAnonymousType<WindowsToolbarSettings>("org.kde.private.kcms.style", 1);
++        qmlRegisterAnonymousType<WindowsStyleSettings>("org.kde.private.kcms.style", 1);
++        loadAvailableStyles();
+     }
+ 
+-    WindowsToolbarSettings *toolbarSettings() const
++    WindowsStyleSettings *styleSettings() const
+     {
+-        return m_toolbarSettings;
++        return m_styleSettings;
++    }
++
++    QStringList styleDisplayNames() const
++    {
++        return m_styleDisplayNames;
++    }
++
++    Q_INVOKABLE int indexOfWidgetStyle(const QString &style) const
++    {
++        const QString wanted = style.trimmed();
++        for (int i = 0; i < m_styleKeys.size(); ++i) {
++            if (m_styleKeys.at(i).compare(wanted, Qt::CaseInsensitive) == 0) {
++                return i;
++            }
++        }
++        return -1;
++    }
++
++    Q_INVOKABLE QString widgetStyleAt(int index) const
++    {
++        return index >= 0 && index < m_styleKeys.size() ? m_styleKeys.at(index) : QString();
+     }
+ 
+ private:
+-    WindowsToolbarSettings *const m_toolbarSettings;
++    void loadAvailableStyles()
++    {
++        // Only list styles actually available in QStyleFactory::keys() of this installation.
++        QHash<QString, StyleEntry> stylesByLower;
++        const QStringList factoryKeys = QStyleFactory::keys();
++        for (const QString &rawKey : factoryKeys) {
++            const QString key = rawKey.trimmed();
++            const QString lower = key.toLower();
++            if (lower.isEmpty() || stylesByLower.contains(lower)) {
++                continue;
++            }
++            StyleEntry entry;
++            entry.key = (lower == u"breeze"_s) ? u"Breeze"_s : key;
++            entry.display = readableQtStyleName(key, lower);
++            stylesByLower.insert(lower, entry);
++        }
++
++        // Enrich display names from installed kstyle .themerc files (adapted from kcms/style/stylesmodel.cpp).
++        QStringList themeFiles;
++        const QStringList themeDirs =
++            QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, u"kstyle/themes"_s, QStandardPaths::LocateDirectory);
++        for (const QString &dir : themeDirs) {
++            const QStringList fileNames = QDir(dir).entryList(QStringList{u"*.themerc"_s});
++            for (const QString &file : fileNames) {
++                const QString suffixed = u"kstyle/themes/"_s + file;
++                if (!themeFiles.contains(suffixed)) {
++                    themeFiles.append(suffixed);
++                }
++            }
++        }
++
++        for (const QString &relativeFile : std::as_const(themeFiles)) {
++            const QString file = QStandardPaths::locate(QStandardPaths::GenericDataLocation, relativeFile);
++            if (file.isEmpty()) {
++                continue;
++            }
++            KConfig config(file, KConfig::SimpleConfig);
++            if (!config.hasGroup(u"KDE"_s) || !config.hasGroup(u"Misc"_s)) {
++                continue;
++            }
++
++            const QString styleName = config.group(u"KDE"_s).readEntry("WidgetStyle", QString()).trimmed();
++            if (styleName.isEmpty()) {
++                continue;
++            }
++
++            auto it = stylesByLower.find(styleName.toLower());
++            if (it == stylesByLower.end()) {
++                continue;
++            }
++
++            if (config.group(u"Desktop Entry"_s).readEntry("Hidden", false)) {
++                stylesByLower.erase(it);
++                continue;
++            }
++
++            const QString name = config.group(u"Misc"_s).readEntry("Name", QString()).trimmed();
++            if (!name.isEmpty()) {
++                it->display = name;
++            }
++        }
++
++        QList<StyleEntry> entries = stylesByLower.values();
++        QCollator collator;
++        collator.setCaseSensitivity(Qt::CaseInsensitive);
++        std::sort(entries.begin(), entries.end(), [&collator](const StyleEntry &a, const StyleEntry &b) {
++            return collator.compare(a.display, b.display) < 0;
++        });
++
++        m_styleKeys.clear();
++        m_styleDisplayNames.clear();
++        m_styleKeys.reserve(entries.size());
++        m_styleDisplayNames.reserve(entries.size());
++        for (const StyleEntry &entry : std::as_const(entries)) {
++            m_styleKeys.append(entry.key);
++            m_styleDisplayNames.append(entry.display);
++        }
++    }
++
++    WindowsStyleSettings *const m_styleSettings;
++    QStringList m_styleKeys;
++    QStringList m_styleDisplayNames;
+ };
+ 
+ K_PLUGIN_CLASS_WITH_JSON(WindowsApplicationStyle, "../kcm_style.json")
+diff --git a/kcms/style/windows/stylesettings_win.kcfg b/kcms/style/windows/stylesettings_win.kcfg
+new file mode 100644
+index 0000000..4c6b4a8
+--- /dev/null
++++ b/kcms/style/windows/stylesettings_win.kcfg
+@@ -0,0 +1,30 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--
++    SPDX-FileCopyrightText: 2019 Cyril Rossi <cyril.rossi@enioka.com>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++    SPDX-License-Identifier: GPL-2.0-or-later
++-->
++<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
++      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 https://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
++  <kcfgfile name="kdeglobals" />
++  <group name="KDE">
++    <entry name="widgetStyle" type="String">
++      <default>Breeze</default>
++    </entry>
++    <entry name="iconsOnButtons" key="ShowIconsOnPushButtons" type="Bool">
++      <default>true</default>
++    </entry>
++    <entry name="iconsInMenus" key="ShowIconsInMenuItems" type="Bool">
++      <default>true</default>
++    </entry>
++  </group>
++  <group name="Toolbar style">
++    <entry name="toolButtonStyle" key="ToolButtonStyle" type="String">
++      <default>TextBesideIcon</default>
++    </entry>
++    <entry name="toolButtonStyleOtherToolbars" key="ToolButtonStyleOtherToolbars" type="String">
++      <default>TextBesideIcon</default>
++    </entry>
++  </group>
++</kcfg>
+diff --git a/kcms/style/windows/stylesettings_win.kcfgc b/kcms/style/windows/stylesettings_win.kcfgc
+new file mode 100644
+index 0000000..a3ec1b9
+--- /dev/null
++++ b/kcms/style/windows/stylesettings_win.kcfgc
+@@ -0,0 +1,6 @@
++File=stylesettings_win.kcfg
++ClassName=WindowsStyleSettings
++Mutators=true
++DefaultValueGetters=true
++GenerateProperties=true
++ParentInConstructor=true
+diff --git a/kcms/style/windows/toolbarsettings_win.kcfg b/kcms/style/windows/toolbarsettings_win.kcfg
+deleted file mode 100644
+index f8b0d42..0000000
+--- a/kcms/style/windows/toolbarsettings_win.kcfg
++++ /dev/null
+@@ -1,18 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<!--
+-    SPDX-FileCopyrightText: 2026 KFenetre contributors
+-    SPDX-License-Identifier: GPL-2.0-or-later
+--->
+-<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+-      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 https://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+-  <kcfgfile name="kdeglobals" />
+-  <group name="Toolbar style">
+-    <entry name="toolButtonStyle" key="ToolButtonStyle" type="String">
+-      <default>TextBesideIcon</default>
+-    </entry>
+-    <entry name="toolButtonStyleOtherToolbars" key="ToolButtonStyleOtherToolbars" type="String">
+-      <default>TextBesideIcon</default>
+-    </entry>
+-  </group>
+-</kcfg>
+diff --git a/kcms/style/windows/toolbarsettings_win.kcfgc b/kcms/style/windows/toolbarsettings_win.kcfgc
+deleted file mode 100644
+index 4b8d6eb..0000000
+--- a/kcms/style/windows/toolbarsettings_win.kcfgc
++++ /dev/null
+@@ -1,6 +0,0 @@
+-File=toolbarsettings_win.kcfg
+-ClassName=WindowsToolbarSettings
+-Mutators=true
+-DefaultValueGetters=true
+-GenerateProperties=true
+-ParentInConstructor=true
+diff --git a/kcms/style/windows/ui/main.qml b/kcms/style/windows/ui/main.qml
+index d22b116..4be144f 100644
+--- a/kcms/style/windows/ui/main.qml
++++ b/kcms/style/windows/ui/main.qml
+@@ -1,4 +1,5 @@
+ /*
++    SPDX-FileCopyrightText: 2018 Kai Uwe Broulik <kde@privat.broulik.de>
+     SPDX-FileCopyrightText: 2026 KFenetre contributors
+     SPDX-License-Identifier: GPL-2.0-or-later
+ */
+@@ -30,22 +31,65 @@ KCM.SimpleKCM {
+         return Math.max(0, index);
+     }
+ 
++    headerPaddingEnabled: false
+     header: Kirigami.InlineMessage {
++        position: Kirigami.InlineMessage.Position.Header
++        type: Kirigami.MessageType.Information
+         visible: true
+-        text: i18nd("kfenetre", "Restart open KDE applications to apply toolbar changes.")
++        text: i18nd("kfenetre", "Restart open KDE applications to apply changes.")
+     }
+ 
+     Kirigami.FormLayout {
++        QQC2.ComboBox {
++            Kirigami.FormData.label: i18nd("kfenetre", "Application style:")
++            model: kcm.styleDisplayNames
++            currentIndex: kcm.indexOfWidgetStyle(kcm.styleSettings.widgetStyle)
++            onActivated: index => {
++                const key = kcm.widgetStyleAt(index);
++                if (key.length > 0) {
++                    kcm.styleSettings.widgetStyle = key;
++                }
++            }
++
++            KCM.SettingStateBinding {
++                configObject: kcm.styleSettings
++                settingName: "widgetStyle"
++            }
++        }
++
++        QQC2.CheckBox {
++            Kirigami.FormData.label: i18n("Show icons:")
++            text: i18n("On buttons")
++            checked: kcm.styleSettings.iconsOnButtons
++            onToggled: kcm.styleSettings.iconsOnButtons = checked
++
++            KCM.SettingStateBinding {
++                configObject: kcm.styleSettings
++                settingName: "iconsOnButtons"
++            }
++        }
++
++        QQC2.CheckBox {
++            text: i18n("In menus")
++            checked: kcm.styleSettings.iconsInMenus
++            onToggled: kcm.styleSettings.iconsInMenus = checked
++
++            KCM.SettingStateBinding {
++                configObject: kcm.styleSettings
++                settingName: "iconsInMenus"
++            }
++        }
++
+         QQC2.ComboBox {
+             Kirigami.FormData.label: i18n("Main toolbar label:")
+             model: root.labelStyles
+             textRole: "text"
+             valueRole: "value"
+-            currentIndex: root.indexForStyle(kcm.toolbarSettings.toolButtonStyle)
+-            onActivated: index => kcm.toolbarSettings.toolButtonStyle = valueAt(index)
++            currentIndex: root.indexForStyle(kcm.styleSettings.toolButtonStyle)
++            onActivated: index => kcm.styleSettings.toolButtonStyle = valueAt(index)
+ 
+             KCM.SettingStateBinding {
+-                configObject: kcm.toolbarSettings
++                configObject: kcm.styleSettings
+                 settingName: "toolButtonStyle"
+             }
+         }
+@@ -55,11 +99,11 @@ KCM.SimpleKCM {
+             model: root.labelStyles
+             textRole: "text"
+             valueRole: "value"
+-            currentIndex: root.indexForStyle(kcm.toolbarSettings.toolButtonStyleOtherToolbars)
+-            onActivated: index => kcm.toolbarSettings.toolButtonStyleOtherToolbars = valueAt(index)
++            currentIndex: root.indexForStyle(kcm.styleSettings.toolButtonStyleOtherToolbars)
++            onActivated: index => kcm.styleSettings.toolButtonStyleOtherToolbars = valueAt(index)
+ 
+             KCM.SettingStateBinding {
+-                configObject: kcm.toolbarSettings
++                configObject: kcm.styleSettings
+                 settingName: "toolButtonStyleOtherToolbars"
+             }
+         }

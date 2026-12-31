@@ -557,6 +557,461 @@ msgstr "Ekki tókst að endurræsa Plasma."
 msgid "Open Containing Folder"
 msgstr "Opna möppu sem skráin er í"
 
+# source: AI f78e3aab
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre var ræst sem stjórnandi, svo öll forrit sem opnuð væru úr Plasma hefðu einnig stjórnandaréttindi.\n"
+"\n"
+"Ræstu það frekar úr Start-valmyndinni."
+
+# source: AI 0f45028d
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows gaf ekki upp hvort KFenetre hefði stjórnandaréttindi og því ræstist það ekki.\n"
+"\n"
+"Reyndu aftur úr Start-valmyndinni."
+
+# source: AI 983d48cd
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre ræstist ekki þar sem síðustu þrjár ræsingar þess mistókust.\n"
+"\n"
+"Til að reyna aftur skaltu ræsa það úr Start-valmyndinni. Ef það keyrir í tvær mínútur ræsist það aftur við innskráningu."
+
+# source: AI 0132607a
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd fannst ekki. Gefðu upp --launcher <path>."
+
+# source: KDE 79285d85
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "Örgjörvar"
+
+# source: KDE 1384911d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "Allt"
+
+# source: KDE 50006466
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "Minni"
+
+# source: KDE 5dcaa8d4
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "Vinnsluminni"
+
+# source: KDE 98e76d24
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "Diskar"
+
+# source: KDE 3ef8a011
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "Allir diskar"
+
+# source: KDE 7c6d2532
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "Netbúnaður"
+
+# source: KDE 559b6241
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "Allur netbúnaður"
+
+# source: KDE 313c065f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "Stýrikerfi"
+
+# source: KDE 8db11693
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "Kerfi"
+
+# source: KDE 5afa71ee
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "Uppitími"
+
+# source: KDE c23c9a5c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "Heildarnotkun"
+
+# source: KDE 1afac266
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "Notkun"
+
+# source: KDE 4c965cdb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "Kerfisnotkun"
+
+# source: KDE 8db11693
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "Kerfi"
+
+# source: KDE 10ba12b6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "Notkun notanda"
+
+# source: KDE e4ac62b2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "Notandi"
+
+# source: KDE 4779c2d3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "Fjöldi örgjörva"
+
+# source: KDE 79285d85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "Örgjörvar"
+
+# source: KDE a5bf7886
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "Fjöldi kjarna"
+
+# source: KDE 36b4cf8a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "Kjarnar"
+
+# source: KDE 2131e257
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "Meðaltíðni örgjörva"
+
+# source: KDE 76aaeca5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "Meðaltíðni"
+
+# source: KDE 090ac696
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "Hámarkshitastig örgjörva"
+
+# source: KDE 13724071
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "Hám. tíðni"
+
+# source: KDE ef8f1ea1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "Lágmarkstíðni örgjörva"
+
+# source: KDE 10c0b1ec
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "Lágm. tíðni"
+
+# source: KDE eb9db138
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "Kjarni %1"
+
+# source: KDE 58b83d7f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "Núverandi tíðni"
+
+# source: KDE 2fd44001
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "Vinnsluminni alls"
+
+# source: KDE f096b6a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "Alls"
+
+# source: KDE 428f6a63
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "Notað vinnsluminni"
+
+# source: KDE 631f3c08
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Notað"
+
+# source: KDE 41cff519
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "Laust vinnsluminni"
+
+# source: KDE 9a11e0d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "Laust"
+
+# source: KDE a8991d2a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "Prósenta af notuðu vinnsluminni"
+
+# source: KDE a57c00a3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "Prósenta af lausu vinnsluminni"
+
+# source: KDE 2b129814
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "Diskminni"
+
+# source: KDE b9559350
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "Diskminni alls"
+
+# source: KDE f096b6a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "Alls"
+
+# source: KDE ea4e2b04
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "Notað diskminni"
+
+# source: KDE 631f3c08
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Notað"
+
+# source: KDE ee40aef9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "Laust diskminni"
+
+# source: KDE 9a11e0d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "Laust"
+
+# source: KDE 8e189559
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "Prósenta notaðs diskminnis"
+
+# source: KDE c28d2d5e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "Prósenta af lausu diskminni"
+
+# source: KDE ee9200bb
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "Heildarpláss"
+
+# source: KDE f096b6a2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "Alls"
+
+# source: KDE d1c3ee42
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "Notað pláss"
+
+# source: KDE 631f3c08
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Notað"
+
+# source: KDE 3024e2dd
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "Laust pláss"
+
+# source: KDE 9a11e0d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "Laust"
+
+# source: KDE da8c8242
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "Hlutfall notað"
+
+# source: KDE 631f3c08
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Notað"
+
+# source: KDE fb0cc3a1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "Hlutfall laust"
+
+# source: KDE 9a11e0d2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "Laust"
+
+# source: KDE c6a72002
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "Lestíðni"
+
+# source: KDE fd0d265e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "Lestur"
+
+# source: KDE 189f6c10
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "Skriftíðni"
+
+# source: KDE fab5e3f0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "Skrift"
+
+# source: KDE 40b0e92d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "Heiti"
+
+# source: KDE facf21e2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "Niðurhalstíðni"
+
+# source: KDE 46fa24e8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "Niðurhal"
+
+# source: KDE c16bc82b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "Sent"
+
+# source: KDE 92b42826
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "Upphleðsla"
+
+# source: KDE 4abf6501
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "Sótt alls"
+
+# source: KDE cfcf7b70
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "Sótt"
+
+# source: KDE 47067dbf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "Hlaðið upp alls"
+
+# source: KDE c501d49b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "Hlaðið upp"
+
 # source: AI 57be805e
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "Windows stjórnar þessum stillingum."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Opna stillingar Windows"
+
+# source: AI 64bc4c66
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "Endurræstu opin KDE-forrit til að virkja breytingar."
+
+# source: AI 3dec17ec
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "Forritastíll:"
 
 # source: AI 1f0a5ec0
 #: src/applets-backends/battery/metadata.json

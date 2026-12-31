@@ -40,9 +40,9 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `plasma5support` | 0005 |
 | `kactivitymanagerd` | 0006 |
 | `kglobalacceld` | 0008, 0045 |
-| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046, 0047, 0048 |
+| `plasma-workspace` | 0003, 0011, 0013, 0015, 0016, 0018, 0023, 0024, 0025, 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046, 0047, 0048, 0053, 0054 |
 | `libksysguard` | 0044 |
-| `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042 |
+| `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042, 0055 |
 | `dolphin` | 0040, 0050 |
 | `systemsettings` | 0021, 0052 |
 | `breeze` | 0051 |

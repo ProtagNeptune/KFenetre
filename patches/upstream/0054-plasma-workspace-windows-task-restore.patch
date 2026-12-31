@@ -1,0 +1,203 @@
+plasma-workspace: restore minimized Windows tasks without waiting on the app
+
+Read the foreground task and iconic state when the applet queries IsActive.
+Map unlisted foreground popups to their nearest task owner. Queue restores
+through ShowWindowAsync before asking Windows to activate the target, and
+use that same path when an explicit minimize toggle would restore a task.
+
+Add opt-in diagnostics for the request, foreground fallbacks and restore
+state. Use with the matching plasma-desktop single-activation patch.
+
+diff --git a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
+index 2f7108e..618c26c 100644
+--- a/libtaskmanager/windows/windowstasksmodel.cpp
++++ b/libtaskmanager/windows/windowstasksmodel.cpp
+@@ -16,6 +16,7 @@
+ #include <QHash>
+ #include <QIcon>
+ #include <QImage>
++#include <QLoggingCategory>
+ #include <QPixmap>
+ #include <QScreen>
+ #include <QTimer>
+@@ -46,6 +47,8 @@
+ 
+ namespace
+ {
++Q_LOGGING_CATEGORY(WINDOWS_TASK_ACTIVATION, "org.kde.plasma.libtaskmanager.windows.activation", QtWarningMsg)
++
+ // HSHELL_* values (not all are in the public SDK headers)
+ constexpr WPARAM kWindowCreated = 1;
+ constexpr WPARAM kWindowDestroyed = 2;
+@@ -394,12 +397,14 @@ void bringToForeground(HWND hwnd)
+         return;
+     }
+     const HWND foreground = GetForegroundWindow();
+-    // Share the input queue of the foreground window meanwhile, so that we count as the foreground process. Not with
+-    // a hung window: our own input would wait for it.
++    qCDebug(WINDOWS_TASK_ACTIVATION) << "Direct foreground request refused for" << hwnd << "foreground" << foreground;
++    // Sharing input with the foreground window may let us activate the target. Avoid the synchronous
++    // BringWindowToTop call when either the foreground window or the target is hung.
+     const DWORD ownThread = GetCurrentThreadId();
+     const DWORD otherThread = foreground ? GetWindowThreadProcessId(foreground, nullptr) : 0;
+     bool ok = false;
+-    if (otherThread && otherThread != ownThread && !IsHungAppWindow(foreground) && AttachThreadInput(ownThread, otherThread, TRUE)) {
++    if (otherThread && otherThread != ownThread && !IsHungAppWindow(foreground) && !IsHungAppWindow(hwnd)
++        && AttachThreadInput(ownThread, otherThread, TRUE)) {
+         BringWindowToTop(hwnd);
+         ok = SetForegroundWindow(hwnd);
+         AttachThreadInput(ownThread, otherThread, FALSE);
+@@ -414,6 +419,7 @@ void bringToForeground(HWND hwnd)
+         SendInput(2, input, sizeof(INPUT));
+         ok = SetForegroundWindow(hwnd);
+     }
++    qCDebug(WINDOWS_TASK_ACTIVATION) << "Fallback foreground request for" << hwnd << "accepted" << ok << "foreground" << GetForegroundWindow();
+     if (!ok) {
+         qCWarning(TASKMANAGER_DEBUG) << "Windows refused to activate window" << hwnd << "- the foreground window is" << GetForegroundWindow();
+     }
+@@ -470,6 +476,17 @@ public:
+         return it == windows.cend() ? -1 : int(it - windows.cbegin());
+     }
+ 
++    HWND taskForWindow(HWND hwnd) const
++    {
++        // An unlisted popup can be the foreground window of a listed task.
++        for (; hwnd; hwnd = GetWindow(hwnd, GW_OWNER)) {
++            if (rowOf(hwnd) >= 0) {
++                return hwnd;
++            }
++        }
++        return nullptr;
++    }
++
+     void add(HWND hwnd)
+     {
+         if (rowOf(hwnd) >= 0 || !isTaskbarWindow(hwnd)) {
+@@ -539,7 +556,7 @@ public:
+         if (old && old != hwnd) {
+             changed(old, {AbstractTasksModel::IsActive});
+         }
+-        QList<int> roles{AbstractTasksModel::IsActive, AbstractTasksModel::LastActivated};
++        QList<int> roles{AbstractTasksModel::IsActive, AbstractTasksModel::IsMinimized, AbstractTasksModel::LastActivated};
+         if (flashing.removeAll(hwnd)) {
+             roles.append(AbstractTasksModel::IsDemandingAttention);
+         }
+@@ -566,16 +583,22 @@ public:
+             remove(hwnd);
+             break;
+         case kWindowActivated:
+-        case kRudeAppActivated:
++        case kRudeAppActivated: {
+             // The activated window may only now become eligible (e.g. late title).
+             add(hwnd);
+-            setActive(hwnd);
++            const HWND task = taskForWindow(hwnd);
++            if (task) {
++                setActive(task);
++            } else {
++                clearActive();
++            }
+             break;
++        }
+         case kRedraw:
+             if (rowOf(hwnd) < 0) {
+                 add(hwnd);
+             }
+-            changed(hwnd, {Qt::DisplayRole, AbstractTasksModel::IsMinimized, AbstractTasksModel::IsMaximized});
++            changed(hwnd, {Qt::DisplayRole, AbstractTasksModel::IsActive, AbstractTasksModel::IsMinimized, AbstractTasksModel::IsMaximized});
+             break;
+         case kFlash:
+             add(hwnd);
+@@ -651,7 +674,7 @@ public:
+         });
+ 
+         // EnumWindows is top-to-bottom z-order; keep it for StackingOrder
+-        active = GetForegroundWindow();
++        active = taskForWindow(GetForegroundWindow());
+ 
+         // Shell hook activation events can be missed, for example
+         // for windows that activate before the hook sees them, so also poll the foreground.
+@@ -666,14 +689,11 @@ public:
+                 clearActive();
+                 return;
+             }
+-            HWND root = GetAncestor(fg, GA_ROOTOWNER);
+-            if (root) {
+-                fg = root;
+-            }
+-            if (fg != active && rowOf(fg) >= 0) {
+-                setActive(fg);
+-            } else if (active && IsIconic(active)) {
++            fg = taskForWindow(fg);
++            if (!fg || IsIconic(fg)) {
+                 clearActive();
++            } else if (fg != active) {
++                setActive(fg);
+             }
+         });
+         poll->start();
+@@ -826,7 +846,7 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
+     case CanLaunchNewInstance:
+         return !d->identity(hwnd).frame || d->identity(hwnd).service;
+     case IsActive:
+-        return hwnd == d->active && !IsIconic(hwnd);
++        return !IsIconic(hwnd) && hwnd == d->taskForWindow(GetForegroundWindow());
+     case IsMaximized:
+         return bool(IsZoomed(hwnd));
+     case IsMinimized:
+@@ -866,12 +886,29 @@ QVariant WindowsTasksModel::data(const QModelIndex &index, int role) const
+ 
+ void WindowsTasksModel::requestActivate(const QModelIndex &index)
+ {
+-    if (const HWND hwnd = d->hwndAt(index)) {
+-        if (IsIconic(hwnd)) {
+-            ShowWindow(hwnd, SW_RESTORE);
++    const HWND hwnd = d->hwndAt(index);
++    if (!IsWindow(hwnd)) {
++        qCDebug(WINDOWS_TASK_ACTIVATION) << "Activate request has no live window" << hwnd;
++        return;
++    }
++
++    const bool iconic = IsIconic(hwnd);
++    qCDebug(WINDOWS_TASK_ACTIVATION) << "Activate" << hwnd << "iconic" << iconic << "cached active" << d->active << "foreground" << GetForegroundWindow()
++                                    << "owner" << GetWindow(hwnd, GW_OWNER) << "cloaked" << isCloaked(hwnd) << "hung" << bool(IsHungAppWindow(hwnd));
++    if (iconic) {
++        // Queue the restore so the panel does not wait for the application's message loop.
++        const bool queued = ShowWindowAsync(hwnd, SW_RESTORE);
++        qCDebug(WINDOWS_TASK_ACTIVATION) << "Restore queued for" << hwnd << queued;
++        if (WINDOWS_TASK_ACTIVATION().isDebugEnabled()) {
++            QTimer::singleShot(500, this, [hwnd]() {
++                qCDebug(WINDOWS_TASK_ACTIVATION) << "Restore sample for" << hwnd << "exists" << bool(IsWindow(hwnd)) << "iconic" << bool(IsIconic(hwnd))
++                                                << "foreground" << GetForegroundWindow() << "cloaked" << isCloaked(hwnd)
++                                                << "hung" << bool(IsHungAppWindow(hwnd));
++            });
+         }
+-        bringToForeground(hwnd);
+     }
++    // Ask while this process still has the foreground rights from the click.
++    bringToForeground(hwnd);
+ }
+ 
+ void WindowsTasksModel::requestClose(const QModelIndex &index)
+@@ -883,8 +920,19 @@ void WindowsTasksModel::requestClose(const QModelIndex &index)
+ 
+ void WindowsTasksModel::requestToggleMinimized(const QModelIndex &index)
+ {
+-    if (const HWND hwnd = d->hwndAt(index)) {
+-        ShowWindow(hwnd, IsIconic(hwnd) ? SW_RESTORE : SW_MINIMIZE);
++    const HWND hwnd = d->hwndAt(index);
++    if (!IsWindow(hwnd)) {
++        qCDebug(WINDOWS_TASK_ACTIVATION) << "Toggle minimise request has no live window" << hwnd;
++        return;
++    }
++
++    const bool iconic = IsIconic(hwnd);
++    qCDebug(WINDOWS_TASK_ACTIVATION) << "Toggle minimise" << hwnd << "iconic" << iconic << "cached active" << d->active << "foreground"
++                                    << GetForegroundWindow();
++    if (iconic) {
++        requestActivate(index);
++    } else {
++        ShowWindow(hwnd, SW_MINIMIZE);
+     }
+ }
+ 

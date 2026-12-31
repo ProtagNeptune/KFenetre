@@ -15,11 +15,11 @@ State as of 31 December 2026.
 | A tray popup opened at the top left, partly off screen | changed (tray host); not tested |
 | The recovery hotkey also closed apps started from Plasma | changed; not tested. **Save your work before using it** |
 | Some launcher text in English on French Windows | partly addressed; not tested |
-| Clicking the panel button of a minimized window sometimes did nothing | cause not found |
+| Clicking the panel button of a minimized window sometimes did nothing | two likely causes changed (patches 0054, 0055); not tested |
 
 ## Missing
 
-- Settings pages for fonts and the widget style. Night light, sounds, users, default applications, autostart and pointers have a page that opens the Windows settings. The notifications page has no sounds.
+- The pages for fonts and the widget style (patch 0053) are not tested. They work for Dolphin and System Settings after a restart of the program. Night light, sounds, users, default applications, autostart and pointers have a page that opens the Windows settings. The notifications page has no sounds.
 - Window shadows from Plasma, sliding popup animations.
 - Previews of minimized windows.
 - Sounds of notifications: changed (patch 0049), not tested. The volume widget makes no sound. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
@@ -29,7 +29,9 @@ State as of 31 December 2026.
 **Start at sign-in**
 
 - The Windows taskbar may show for a moment after signing in.
-- The message after three failed starts is in English.
+- KFenetre does not start with administrator rights (Run as administrator): every program opened from Plasma would have them too. If User Account Control is off, Windows gives every program those rights and KFenetre starts anyway.
+- The shortcut helper and the two tray helpers are started again if they fail, up to three times until Plasma starts again.
+- Hidden Mode frees the space of the Windows taskbar with its auto-hide setting. Windows offers auto-hide only for a taskbar at the bottom, so an empty strip may stay if yours is at the top or at a side.
 
 **Languages**
 
@@ -37,7 +39,7 @@ State as of 31 December 2026.
 - Our own texts are complete in 54 languages. Most of what KDE had not translated was translated by AI and needs readers. Upper Sorbian, Interlingue, Sanskrit and Uyghur need them most.
 - Region & Language: Qt on Windows takes one format for numbers, dates and currency together. If only the formats were changed, some GTK programs started from Plasma may show English.
 - Uyghur stays left to right, because Qt has no Uyghur texts.
-- `kfenetre-ctl`, `kfenetre-session` and the sensor names of the system monitor are in English.
+- The command-line help and the log lines of `kfenetre-session`, and everything that `kfenetre-ctl` prints, are in English on purpose. The message boxes of `kfenetre-session` and the sensor names of the system monitor use the language of Plasma.
 
 **Widgets**
 - Restart and Shut down are refused while another person is signed in, so that their programs are not closed by force. Pending Windows updates are not installed by these entries.

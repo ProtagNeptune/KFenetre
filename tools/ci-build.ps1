@@ -108,8 +108,8 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008", "0045") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048") },
-    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042") }
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048", "0053", "0054") },
+    @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042", "0055") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
 # can be compiled and list all errors, so that they can be fixed together.
@@ -285,6 +285,9 @@ if ($LASTEXITCODE) { throw "build of kfenetre-session / kfenetre-ctl failed" }
 ctest --test-dir "$repo\build\repo" --output-on-failure
 if ($LASTEXITCODE) { throw "unit tests failed" }
 Copy-Item "$repo\build\repo\src\session\kfenetre-session.exe", "$repo\build\repo\src\tools\kfenetre-ctl\kfenetre-ctl.exe", "$repo\build\repo\src\apps\kfenetre-appsync.exe" "$CraftRoot\bin\" -Force
+# The texts of the message boxes of kfenetre-session in all languages (the program has no KI18n). bin\data is packaged whole
+New-Item -ItemType Directory -Force "$CraftRoot\bin\data\kfenetre" | Out-Null
+Copy-Item "$repo\po\session-messages.txt" "$CraftRoot\bin\data\kfenetre\" -Force
 EndStep
 
 # ---- 5b. notification sounds -----------------------------------------------------------------------------------------

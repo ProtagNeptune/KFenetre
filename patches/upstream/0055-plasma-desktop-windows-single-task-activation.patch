@@ -1,0 +1,20 @@
+plasma-desktop: send one action when a Windows task is clicked
+
+The Windows task model reports the current foreground and minimised state.
+One activation request restores the window and asks for the foreground.
+Use with the matching plasma-workspace task restore patch.
+
+diff --git a/applets/taskmanager/qml/code/TaskTools.js b/applets/taskmanager/qml/code/TaskTools.js
+index 8f8adad..d831387 100644
+--- a/applets/taskmanager/qml/code/TaskTools.js
++++ b/applets/taskmanager/qml/code/TaskTools.js
+@@ -207,7 +207,8 @@ function activateTask(index, model, modifiers, task, plasmoid, tasks, windowView
+             }
+         }
+     } else {
+-        if (model.IsMinimized) {
++        // The Windows activation request already restores an iconic window.
++        if (Qt.platform.os !== "windows" && model.IsMinimized) {
+             tasks.tasksModel.requestToggleMinimized(index);
+             tasks.tasksModel.requestActivate(index);
+         } else if (model.IsActive && plasmoid.configuration.minimizeActiveTaskOnClick) {

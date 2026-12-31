@@ -557,6 +557,461 @@ msgstr "Plasma-ს გადატვირთვა ვერ მოხერ�
 msgid "Open Containing Folder"
 msgstr "შემცველი საქაღალდის გახსნა"
 
+# source: AI 0609fa6d
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre ადმინისტრატორის სახელით გაეშვა, ამიტომ Plasma-დან გახსნილ ყველა პროგრამასაც ადმინისტრატორის უფლებები ექნებოდა.\n"
+"\n"
+"ამის ნაცვლად გაუშვით ის მენიუდან „დაწყება“."
+
+# source: AI 3e47a183
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"Windows-მა არ აცნობა, აქვს თუ არა KFenetre-ს ადმინისტრატორის უფლებები, ამიტომ ის არ გაეშვა.\n"
+"\n"
+"სცადეთ ხელახლა მენიუდან „დაწყება“."
+
+# source: AI 3ef1b11e
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"KFenetre არ გაეშვა, რადგან მისი ბოლო სამი გაშვება წარუმატებელი აღმოჩნდა.\n"
+"\n"
+"ხელახლა საცდელად გაუშვით ის მენიუდან „დაწყება“. თუ ის ორი წუთის განმავლობაში იმუშავებს, სისტემაში შესვლისას კვლავ გაეშვება."
+
+# source: AI 07e65fd4
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd ვერ მოიძებნა. გადაეცით --launcher <path>."
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "CPU"
+
+# source: AI 838548bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "ყველა"
+
+# source: KDE dcb6fc89
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "მეხსიერება"
+
+# source: KDE 26590ea6
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "ფიზიკური მეხსიერება"
+
+# source: KDE 78ceaaf0
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "დისკები"
+
+# source: KDE 2cd54ec5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "ყველა დისკი"
+
+# source: KDE e707ff83
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "ქსელის მოწყობილობები"
+
+# source: KDE 0d6c844c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "ყველა ქსელური მოწყობილობა"
+
+# source: KDE 7f8cbcba
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "ოპერაციული სისტემა"
+
+# source: KDE b514de8d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "სისტემა"
+
+# source: KDE 051ce0dc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "ჩართულია"
+
+# source: KDE cbfb0091
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "სულ გამოყენება"
+
+# source: KDE 23ca1883
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "გამოყენება"
+
+# source: KDE 0bd1be71
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "სისტემური გამოყენება"
+
+# source: KDE b514de8d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "სისტემა"
+
+# source: KDE bda6254c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "მომხმარებლის გამოყენება"
+
+# source: KDE b512d97e
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "User"
+
+# source: KDE cc909c1f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "CPU-ების რიცხვი"
+
+# source: KDE db9a4c7d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "CPU"
+
+# source: KDE 3628dd23
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "ბირთვების რაოდენობა"
+
+# source: KDE b7842073
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "ბირთვები"
+
+# source: KDE 8bbbf762
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "CPU-ის საშუალო სიხშირე"
+
+# source: KDE e06c3fe9
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "საშუალო სიხშირე"
+
+# source: KDE 90ea6a84
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "CPU -ის მაქსიმალური სიხშირე"
+
+# source: KDE bb47b144
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "მაქსიმალური სიხშირე"
+
+# source: KDE 7e6bef94
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "CPU-ის მინიმალური სიხშირე"
+
+# source: KDE c25cdfcf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "მინიმალური სიხშირე"
+
+# source: KDE 3fa8a49f
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "ბირთვი %1"
+
+# source: KDE 09dde033
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "მიმდინარე სიხშირე"
+
+# source: KDE 83e98bbc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "ჯამური ფიზიკური მეხსიერება"
+
+# source: KDE 57232823
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "ჯამში"
+
+# source: KDE 227f583d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "გამოყენებული ფიზიკური მეხსიერება"
+
+# source: KDE d4b32b85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "Გამოყენებული"
+
+# source: KDE 0870e223
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "თავისუფალი ფიზიკური მეხსიერება"
+
+# source: KDE c65183a0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "თავისუფალი"
+
+# source: KDE efbbf4a0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "გამოყენებული ფიზიკური მეხსიერება, პროცენტებში"
+
+# source: KDE 0a7e0d46
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "თავისუფალი ფიზიკური მეხსიერება, პროცენტებში"
+
+# source: KDE 45f91b3c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "სვოპის მეხსიერება"
+
+# source: KDE a6d4bc8c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "სვოპის ჯამური მეხსიერება"
+
+# source: KDE 57232823
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "ჯამში"
+
+# source: KDE 7e4bcfa2
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "გამოყენებული სვოპის მეხსიერება"
+
+# source: KDE d4b32b85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "Გამოყენებული"
+
+# source: KDE 4f95dbe3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "თავისუფალი სვოპის მეხსიერება"
+
+# source: KDE c65183a0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "თავისუფალი"
+
+# source: KDE 33ad3027
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "გამოყენებული სვოპის მეხსიერება, პროცენტებში"
+
+# source: KDE 866a7967
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "თავისუფალი სვოპის მეხსიერება, პროცენტებში"
+
+# source: KDE 2747444b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "ჯამური სივრცე"
+
+# source: KDE 57232823
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "ჯამში"
+
+# source: KDE b5ef5c9f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "გამოყენებული ადგილი დისკზე"
+
+# source: KDE d4b32b85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "Გამოყენებული"
+
+# source: KDE 84ba9136
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "თავისუფალი ადგილი"
+
+# source: KDE c65183a0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "თავისუფალი"
+
+# source: KDE 67b673d7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "გამოყენება პროცენტებში"
+
+# source: KDE d4b32b85
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "Გამოყენებული"
+
+# source: KDE 884e3746
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "თავისუფალი, პროცენტებში"
+
+# source: KDE c65183a0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "თავისუფალი"
+
+# source: KDE e066926d
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "კითხვის სიჩქარე"
+
+# source: KDE c98692ff
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "წაკითხვა"
+
+# source: KDE bb785f70
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "ჩაწერის სიჩქარე"
+
+# source: KDE 6b10de19
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "ჩასწორება"
+
+# source: KDE ed4a9d1a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "სახელი"
+
+# source: KDE e41fb6d1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "გადმოწერის სიჩქარე"
+
+# source: KDE a1520d79
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "ჩამოტვირთვა"
+
+# source: KDE 2ab30c3b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "ატვირთვის სიჩქარე"
+
+# source: KDE cbb56fe5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "ატვირთვა"
+
+# source: KDE 4a815a72
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "სულ გადმოწერილი"
+
+# source: KDE 688effb1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "გადმოწერილია"
+
+# source: KDE 48205171
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "სულ ატვირთული"
+
+# source: KDE a286c0c7
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "ატვირთულია"
+
 # source: AI 7fe8c9d1
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "ამ პარამეტრებს Windows მართავს."
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows-ის პარამეტრების გახსნა"
+
+# source: AI 26b9fb28
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "ცვლილებების ასამოქმედებლად ხელახლა გაუშვით გახსნილი KDE პროგრამები."
+
+# source: AI 144cd17e
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "აპლიკაციების სტილი:"
 
 # source: AI f6b1fe2a
 #: src/applets-backends/battery/metadata.json

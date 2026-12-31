@@ -557,6 +557,461 @@ msgstr "Plasma-வை மறுதொடக்கம் செய்ய மு�
 msgid "Open Containing Folder"
 msgstr "கொண்டுள்ள அடைவைத் திற"
 
+# source: AI 72bd1a67
+#: src/session/main_win.cpp
+msgctxt "session/started-as-administrator: Error box when KFenetre was started with administrator rights (Run as administrator)."
+msgid ""
+"KFenetre was started as administrator, so every program opened from Plasma would have administrator rights too.\n"
+"\n"
+"Start it from the Start Menu instead."
+msgstr ""
+"KFenetre நிர்வாகியாகத் தொடங்கப்பட்டது, எனவே Plasma-விலிருந்து திறக்கப்படும் ஒவ்வொரு நிரலுக்கும் நிர்வாகி உரிமைகள் இருக்கும்.\n"
+"\n"
+"அதற்குப் பதிலாக தொடக்க மெனுவிலிருந்து அதைத் தொடங்குங்கள்."
+
+# source: AI 5ddcf328
+#: src/session/main_win.cpp
+msgctxt "session/rights-unknown: Error box when Windows does not tell whether KFenetre has administrator rights."
+msgid ""
+"Windows did not say whether KFenetre has administrator rights, so it did not start.\n"
+"\n"
+"Try again from the Start Menu."
+msgstr ""
+"KFenetre-க்கு நிர்வாகி உரிமைகள் உள்ளனவா என்பதை Windows தெரிவிக்கவில்லை, எனவே அது தொடங்கவில்லை.\n"
+"\n"
+"தொடக்க மெனுவிலிருந்து மீண்டும் முயற்சிக்கவும்."
+
+# source: AI 4d5c71ef
+#: src/session/main_win.cpp
+msgctxt "session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. The Start Menu entry is called KFenetre (Start Plasma)."
+msgid ""
+"KFenetre did not start, because its last three starts failed.\n"
+"\n"
+"To try again, start it from the Start Menu. If it runs for two minutes, it starts at sign-in again."
+msgstr ""
+"கடைசி மூன்று தொடக்கங்களும் தோல்வியடைந்ததால் KFenetre தொடங்கவில்லை.\n"
+"\n"
+"மீண்டும் முயற்சிக்க, தொடக்க மெனுவிலிருந்து அதைத் தொடங்குங்கள். இது இரண்டு நிமிடங்கள் இயங்கினால், உள்நுழையும்போது மீண்டும் தொடங்கும்."
+
+# source: AI a952e821
+#: src/session/main_win.cpp
+msgctxt "session/launcher-missing: Error box of the session program when its start script is missing. Keep the file name launch-plasmashell.cmd, the option --launcher and <path> as they are."
+msgid "launch-plasmashell.cmd not found. Pass --launcher <path>."
+msgstr "launch-plasmashell.cmd காணப்படவில்லை. --launcher <path> விருப்பத்தை வழங்கவும்."
+
+# source: AI 4062f961
+#: src/sysstats/sysstats.cpp
+msgid "CPUs"
+msgstr "கணிப்பிகள்"
+
+# source: KDE 43a3fb03
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All"
+msgstr "அனைத்தும்"
+
+# source: AI 191242b3
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Memory"
+msgstr "நினைவகம்"
+
+# source: AI 60b2a91b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Physical Memory"
+msgstr "பௌதிக நினைவகம்"
+
+# source: AI 1c66062e
+#: src/sysstats/sysstats.cpp
+msgid "Disks"
+msgstr "வட்டுகள்"
+
+# source: AI 4b13d47c
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Disks"
+msgstr "அனைத்து வட்டுகளும்"
+
+# source: AI 015e1f1f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Network Devices"
+msgstr "பிணைய சாதனங்கள்"
+
+# source: AI ca252715
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "All Network Devices"
+msgstr "அனைத்து பிணைய சாதனங்களும்"
+
+# source: AI cf49c141
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Operating System"
+msgstr "இயக்க முறைமை"
+
+# source: AI b379e43a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System"
+msgstr "இயங்குதளம்"
+
+# source: AI dfa70eb1
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Uptime"
+msgstr "இயக்க நேரம்"
+
+# source: KDE 2eb43d4b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Usage"
+msgstr "மொத்த பயன்பாட்டு"
+
+# source: KDE 8cfb27ba
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Usage'"
+msgid "Usage"
+msgstr "பயன்பாட்டு"
+
+# source: KDE d661fb61
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "System Usage"
+msgstr "இயங்குதள பயன்பாட்டு"
+
+# source: KDE b379e43a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'System Usage'"
+msgid "System"
+msgstr "இயங்குதளம்"
+
+# source: KDE cfed5196
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "User Usage"
+msgstr "பயனர் பயன்பாட்டு"
+
+# source: KDE 0f97ed1a
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'User Usage'"
+msgid "User"
+msgstr "பயனர்"
+
+# source: AI 9d8b3046
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of CPUs"
+msgstr "கணிப்பிகளின் எண்ணிக்கை"
+
+# source: AI 4062f961
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of CPUs'"
+msgid "CPUs"
+msgstr "கணிப்பிகள்"
+
+# source: AI addfbe07
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Number of Cores"
+msgstr "கருக்களின் எண்ணிக்கை"
+
+# source: AI 251486ef
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short fort 'Number of Cores'"
+msgid "Cores"
+msgstr "கருக்கள்"
+
+# source: KDE b0f2e818
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Average CPU Frequency"
+msgstr "சராசரி கணிப்பி அதிர்வெண்"
+
+# source: KDE bd77e13b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Average CPU Frequency'"
+msgid "Average Frequency"
+msgstr "சராசரி அதிர்வெண்"
+
+# source: KDE 2e859993
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Maximum CPU Frequency"
+msgstr "அதிகபட்ச கணிப்பி அதிர்வெண்"
+
+# source: KDE 9b36b400
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Maximum CPU Frequency'"
+msgid "Max Frequency"
+msgstr "அதிக. அதிர்வெண்"
+
+# source: KDE 74203175
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Minimum CPU Frequency"
+msgstr "குறைந்தபட்ச கணிப்பி அதிர்வெண்"
+
+# source: KDE b5c89570
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Minimum CPU Frequency'"
+msgid "Min Frequency"
+msgstr "குறை. அதிர்வெண்"
+
+# source: AI 8642c604
+#: src/sysstats/sysstats.cpp
+#, kde-format
+msgctxt "@title"
+msgid "Core %1"
+msgstr "கரு %1"
+
+# source: KDE 920f31fe
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Current Frequency"
+msgstr "தற்போதைய அதிர்வெண்"
+
+# source: AI ff453ed8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Physical Memory"
+msgstr "மொத்த பௌதிக நினைவகம்"
+
+# source: AI 89152d1b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Physical Memory'"
+msgid "Total"
+msgstr "மொத்தம்"
+
+# source: AI 4fc04b04
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory"
+msgstr "பயன்படுத்தப்பட்ட பௌதிக நினைவகம்"
+
+# source: AI cbd11d3f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Physical Memory'"
+msgid "Used"
+msgstr "பயன்படுத்தப்பட்டது"
+
+# source: AI dd96d191
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory"
+msgstr "காலியான பௌதிக நினைவகம்"
+
+# source: AI 823ca423
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Physical Memory'"
+msgid "Free"
+msgstr "காலி"
+
+# source: AI dc326d5f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Physical Memory Percentage"
+msgstr "பயன்படுத்தப்பட்ட பௌதிக நினைவக சதவீதம்"
+
+# source: AI f9f74871
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Physical Memory Percentage"
+msgstr "காலியான பௌதிக நினைவக சதவீதம்"
+
+# source: AI 06b0cd70
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Swap Memory"
+msgstr "மாற்று நினைவகம்"
+
+# source: AI ef9f0983
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Swap Memory"
+msgstr "மொத்த மாற்று நினைவகம்"
+
+# source: AI 89152d1b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Total Swap Memory'"
+msgid "Total"
+msgstr "மொத்தம்"
+
+# source: AI cf7daab5
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory"
+msgstr "பயன்படுத்தப்பட்ட மாற்று நினைவகம்"
+
+# source: AI cbd11d3f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Used Swap Memory'"
+msgid "Used"
+msgstr "பயன்படுத்தப்பட்டது"
+
+# source: AI 6b73dbc0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory"
+msgstr "காலியான மாற்று நினைவகம்"
+
+# source: AI 823ca423
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for 'Free Swap Memory'"
+msgid "Free"
+msgstr "காலி"
+
+# source: AI d2569a50
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Swap Memory Percentage"
+msgstr "பயன்படுத்தப்பட்ட மாற்று நினைவக சதவீதம்"
+
+# source: AI 7b311357
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Swap Memory Percentage"
+msgstr "காலியான மாற்று நினைவக சதவீதம்"
+
+# source: AI 0ee493c8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Space"
+msgstr "மொத்த இடம்"
+
+# source: AI 89152d1b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Total Space'"
+msgid "Total"
+msgstr "மொத்தம்"
+
+# source: AI f9a54b76
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Used Space"
+msgstr "பயன்படுத்தப்பட்ட இடம்"
+
+# source: AI cbd11d3f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Used Space'"
+msgid "Used"
+msgstr "பயன்படுத்தப்பட்டது"
+
+# source: AI 34cc80bf
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Free Space"
+msgstr "காலியான இடம்"
+
+# source: AI 823ca423
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Free Space'"
+msgid "Free"
+msgstr "காலி"
+
+# source: AI a8ea23bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Used"
+msgstr "பயன்படுத்தப்பட்ட சதவீதம்"
+
+# source: AI cbd11d3f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Used"
+msgid "Used"
+msgstr "பயன்படுத்தப்பட்டது"
+
+# source: AI 6f65399b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Percentage Free"
+msgstr "காலியான சதவீதம்"
+
+# source: AI 823ca423
+#: src/sysstats/sysstats.cpp
+msgctxt "@title, Short for `Percentage Free"
+msgid "Free"
+msgstr "காலி"
+
+# source: AI ca405081
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Read Rate"
+msgstr "படிப்பு வேகம்"
+
+# source: AI 4d069f19
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Read Rate'"
+msgid "Read"
+msgstr "படிப்பு"
+
+# source: AI 91ff2911
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Write Rate"
+msgstr "எழுது வேகம்"
+
+# source: AI cc944848
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for 'Write Rate'"
+msgid "Write"
+msgstr "எழுதுதல்"
+
+# source: KDE b557bec0
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Name"
+msgstr "பெயர்"
+
+# source: AI 6ad4f416
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Download Rate"
+msgstr "பதிவிறக்க வேகம்"
+
+# source: AI b7b0380f
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Download Rate"
+msgid "Download"
+msgstr "பதிவிறக்கம்"
+
+# source: AI e7f2bbc8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Upload Rate"
+msgstr "பதிவேற்ற வேகம்"
+
+# source: AI 7069afe8
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Upload Rate"
+msgid "Upload"
+msgstr "பதிவேற்றம்"
+
+# source: AI 2cbd392b
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Downloaded"
+msgstr "மொத்த பதிவிறக்கம்"
+
+# source: AI 450c93bc
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Downloaded"
+msgid "Downloaded"
+msgstr "பதிவிறக்கப்பட்டது"
+
+# source: AI 85399333
+#: src/sysstats/sysstats.cpp
+msgctxt "@title"
+msgid "Total Uploaded"
+msgstr "மொத்த பதிவேற்றம்"
+
+# source: AI d3b51e64
+#: src/sysstats/sysstats.cpp
+msgctxt "@title Short for Total Uploaded"
+msgid "Uploaded"
+msgstr "பதிவேற்றப்பட்டது"
+
 # source: AI 35c7fe3e
 #: src/toastmirror/toastmirror.cpp
 msgctxt "toast"
@@ -643,6 +1098,16 @@ msgstr "இந்த அமைப்புகளை Windows நிர்வக�
 #: patches/upstream/0048-plasma-workspace-windows-settings-pages.patch
 msgid "Open Windows Settings"
 msgstr "Windows அமைப்புகளைத் திற"
+
+# source: AI 3b78f9b9
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Restart open KDE applications to apply changes."
+msgstr "மாற்றங்களைப் பயன்படுத்த, திறந்துள்ள KDE செயலிகளை மறுதொடக்கம் செய்யுங்கள்."
+
+# source: AI 89868245
+#: patches/upstream/0053-plasma-workspace-windows-fonts-and-style.patch
+msgid "Application style:"
+msgstr "செயலி நடை:"
 
 # source: AI f03d5602
 #: src/applets-backends/battery/metadata.json
