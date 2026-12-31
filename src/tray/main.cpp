@@ -22,15 +22,20 @@
 #include <QDBusContext>
 #include <QDBusMessage>
 #include <QDBusServiceWatcher>
+#include <QDateTime>
+#include <QFileInfo>
 #include <QIcon>
 #include <QImage>
 #include <QList>
 #include <QMenu>
 #include <QPixmap>
 #include <QPointer>
+#include <QStandardPaths>
 #include <QStringList>
 #include <QTimer>
 
+#include <KConfig>
+#include <KConfigGroup>
 #include <KStatusNotifierItem>
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -176,6 +181,103 @@ bool isNullGuid(const GUID &guid)
 {
     static const GUID null{};
     return IsEqualGUID(guid, null);
+}
+
+/// Volume, network and power icons of Windows itself. Plasma has its own widgets for them.
+bool isWindowsStatusIcon(const GUID &guid)
+{
+    static const GUID volume{0x7820ae73, 0x23e3, 0x4229, {0x82, 0xc1, 0xe4, 0x1c, 0xb6, 0x7d, 0x5b, 0x9c}};
+    GUID other = guid;
+    other.Data1 = volume.Data1;
+    return IsEqualGUID(other, volume) && guid.Data1 >= 0x7820ae73 && guid.Data1 <= 0x7820ae75;
+}
+
+/// Tells whether Plasma's panel is dark: from the colors of the Plasma style, else from the color scheme.
+class PanelColor
+{
+public:
+    bool isDark() const
+    {
+        return m_dark;
+    }
+
+    /// Reads the settings again if they were changed. True if the answer is another one than before.
+    bool refresh()
+    {
+        const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+        const QString style = folder + QStringLiteral("/plasmarc");
+        const QString colors = folder + QStringLiteral("/kdeglobals");
+        const QDateTime styleTime = QFileInfo(style).lastModified();
+        const QDateTime colorsTime = QFileInfo(colors).lastModified();
+        if (m_known && styleTime == m_styleTime && colorsTime == m_colorsTime) {
+            return false;
+        }
+        m_known = true;
+        m_styleTime = styleTime;
+        m_colorsTime = colorsTime;
+
+        const QString name = KConfig(style, KConfig::SimpleConfig).group(QStringLiteral("Theme")).readEntry("name", QString());
+        QString source;
+        if (!name.isEmpty() && name != QLatin1String("default")) {
+            source = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("plasma/desktoptheme/%1/colors").arg(name));
+        }
+        const KConfig scheme(source.isEmpty() ? colors : source, KConfig::SimpleConfig);
+        const QStringList rgb = scheme.group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal", QStringList());
+        const bool dark = rgb.size() >= 3 && qGray(rgb.at(0).toInt(), rgb.at(1).toInt(), rgb.at(2).toInt()) < 128;
+        const bool changed = dark != m_dark;
+        m_dark = dark;
+        return changed;
+    }
+
+private:
+    bool m_known = false;
+    bool m_dark = false;
+    QDateTime m_styleTime;
+    QDateTime m_colorsTime;
+};
+
+PanelColor &panelColor()
+{
+    static PanelColor color;
+    return color;
+}
+
+/// Many tray icons are plain white or plain black drawings, made for a dark or a light taskbar. Draws them in the
+/// color that can be seen on the panel. Icons with colors stay as they are.
+QImage readableOnPanel(const QImage &icon, bool darkPanel)
+{
+    QImage image = icon.convertToFormat(QImage::Format_ARGB32);
+    int lightest = -1;
+    int darkest = 256;
+    for (int y = 0; y < image.height(); ++y) {
+        const QRgb *line = reinterpret_cast<const QRgb *>(image.constScanLine(y));
+        for (int x = 0; x < image.width(); ++x) {
+            const QRgb pixel = line[x];
+            if (qAlpha(pixel) < 96) {
+                continue; // the edges are not exact
+            }
+            const int high = qMax(qRed(pixel), qMax(qGreen(pixel), qBlue(pixel)));
+            const int low = qMin(qRed(pixel), qMin(qGreen(pixel), qBlue(pixel)));
+            if (high - low > 24) {
+                return icon;
+            }
+            lightest = qMax(lightest, high);
+            darkest = qMin(darkest, low);
+        }
+    }
+    const bool white = lightest >= 0 && darkest >= 200;
+    const bool black = lightest >= 0 && lightest <= 70;
+    if ((!white || darkPanel) && (!black || !darkPanel)) {
+        return icon;
+    }
+    const QRgb color = darkPanel ? qRgb(252, 252, 252) : qRgb(35, 38, 41); // the text colors of Breeze
+    for (int y = 0; y < image.height(); ++y) {
+        QRgb *line = reinterpret_cast<QRgb *>(image.scanLine(y));
+        for (int x = 0; x < image.width(); ++x) {
+            line[x] = (color & 0x00ffffff) | (QRgb(qAlpha(line[x])) << 24);
+        }
+    }
+    return image;
 }
 
 /// Strip of the primary monitor that the panel reserves (what is left outside the work area), in physical pixels.
@@ -380,7 +482,8 @@ public:
         if (nid.uFlags & 0x2) { // NIF_ICON
             const QImage img = imageFromHicon(reinterpret_cast<HICON>(static_cast<LONG_PTR>(static_cast<INT32>(nid.hIcon))));
             if (!img.isNull()) {
-                m_item->setIconByPixmap(QIcon(QPixmap::fromImage(img)));
+                m_image = img;
+                showImage();
             }
         }
         if (nid.uFlags & 0x4) { // NIF_TIP
@@ -394,6 +497,14 @@ public:
             }
         } else if (add) {
             m_item->setStatus(KStatusNotifierItem::Active);
+        }
+    }
+
+    /// Shows the icon again, for a panel of another color.
+    void showImage()
+    {
+        if (!m_image.isNull()) {
+            m_item->setIconByPixmap(QIcon(QPixmap::fromImage(readableOnPanel(m_image, panelColor().isDark()))));
         }
     }
 
@@ -463,6 +574,7 @@ private:
     UINT m_callback = 0;
     UINT m_version = 0;
     QString m_tip;
+    QImage m_image;
     KStatusNotifierItem *m_item = nullptr;
     QPointer<QMenu> m_menu;
 };
@@ -497,6 +609,7 @@ public:
         }
         m_notifyHwnd = CreateWindowExW(0, L"TrayNotifyWnd", nullptr, WS_CHILD, 0, 0, 0, 0, m_hwnd, nullptr, wc.hInstance, nullptr);
         followPanel();
+        panelColor().refresh();
         SetWindowPos(m_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 
         // Keep above Explorer's taskbar in the z-order. Only when it is needed: raising our window makes the panel
@@ -514,6 +627,11 @@ public:
         connect(timer, &QTimer::timeout, this, [this]() {
             followPanel();
             cleanDead();
+            if (panelColor().refresh()) {
+                for (TrayItem *item : std::as_const(m_items)) {
+                    item->showImage();
+                }
+            }
         });
         timer->start();
         // Re-announce ourselves so apps re-add icons.
@@ -645,6 +763,9 @@ private:
         GetWindowThreadProcessId(hwnd, &ownerPid);
         if (ownerPid == GetCurrentProcessId()) {
             return; // never mirror our own icons (would recurse)
+        }
+        if (isWindowsStatusIcon(guid)) {
+            return;
         }
         TrayItem *item = find(hwnd, nid.uID, guid);
         switch (message) {
