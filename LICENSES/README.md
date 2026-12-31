@@ -5,7 +5,6 @@ The license of a file is the one named in its `SPDX-License-Identifier` line. Th
 | Identifier | Used by |
 | --- | --- |
 | `GPL-2.0-or-later` | Most helper programs and tests, the wallpaper type, parts of the tray widgets |
-| `GPL-2.0-only` | `src/applets-backends/brightness/brightnessworker.cpp` |
 | `GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL` | Volume widget QML |
 | `LGPL-2.0-or-later` | Global shortcut helper, some widget QML, code added by patches |
 | `LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL` | Tray and media bridges, task model, code added by patches |
@@ -22,4 +21,4 @@ The repository is not yet fully [REUSE](https://reuse.software/) compliant: some
 
 ## Reusing code
 
-Keep the original SPDX and copyright lines, and add the source to [CREDITS.md](../CREDITS.md). Do not copy code from Ditto or Cairo (both GPL-3.0): KFenetre contains GPL-2.0-only code. ManagedShell is a design reference only; its license has not been checked.
+Keep the original SPDX and copyright lines, and add the source to [CREDITS.md](../CREDITS.md). Do not copy code from Ditto or Cairo (both GPL-3.0): KFenetre is GPL-2.0-or-later, and parts come from projects that only say GPL-2.0. ManagedShell is a design reference only; its license has not been checked.

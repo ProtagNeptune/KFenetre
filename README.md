@@ -81,4 +81,4 @@ KFenetre was started by [Inokinoki](https://github.com/Inokinoki/KFenetre). This
 
 ## License
 
-Each file names its license in an SPDX line. KFenetre's own programs are mostly GPL-2.0-or-later. One file is GPL-2.0-only. See [LICENSES/](LICENSES/README.md). The other software in a built package is listed in [docs/third-party.md](docs/third-party.md).
+Each file names its license in an SPDX line. KFenetre's own programs are mostly GPL-2.0-or-later. See [LICENSES/](LICENSES/README.md). The other software in a built package is listed in [docs/third-party.md](docs/third-party.md).

@@ -122,7 +122,6 @@ GPL-2.0-only code cannot be combined with code that is only under GPL-3.0, LGPL-
 
 **GPL-2.0-only parts found:**
 
-- `src/applets-backends/brightness/brightnessworker.cpp`, part of the brightness widget, which `plasmashell` loads. It comes from Plasma-in-Win11.
 - Code adapted from plasma-windows and Plasma-in-Win11. `CREDITS.md` gives both projects as GPL-2.0. Where a file has no license line of its own, it is not clear whether "or later" is allowed.
 - Nine GPL-2.0-only files in the plasma-workspace tarball (cursor theme and application style pages). These pages are not built on Windows today.
 - Not checked: the source of the other components.
@@ -140,7 +139,7 @@ So the two kinds can meet in `plasmashell`.
 
 ## Open questions
 
-- Can the authors of the GPL-2.0-only code allow "or later"? Otherwise: move the brightness code to a separate process, or rewrite it.
+- Do the authors of plasma-windows and Plasma-in-Win11 allow "or later" for the files without a license line?
 - Does Qt's "GPL-2.0" option cover every Qt module and bundled part that is loaded?
 - Which Microsoft runtime redistribution terms apply to files copied by the CI build?
 - Are there patent concerns for the video codecs? The licenses above do not settle this.

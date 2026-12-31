@@ -1,375 +1,705 @@
 /*
-    SPDX-FileCopyrightText: 2026 xXKuroiKenshiXx
     SPDX-FileCopyrightText: 2026 KFenetre contributors
-    SPDX-License-Identifier: GPL-2.0-only
-
-    The WMI and DDC/CI calls are adapted from src/qml-compat/native/backend.cpp of the Plasma-in-Win11 project by
-    xXKuroiKenshiXx.
+    SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "brightnessworker.h"
 
+#include <QElapsedTimer>
 #include <QHash>
-#include <QStringList>
+#include <QMetaObject>
+#include <QThread>
 #include <QTimer>
+
+#include <algorithm>
+#include <cwchar>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
 
 #include <windows.h>
 
 #include <objbase.h>
 #include <oleauto.h>
 #include <wbemidl.h>
-
-#include <physicalmonitorenumerationapi.h>
-#include <highlevelmonitorconfigurationapi.h>
 #include <wrl/client.h>
 
-#include <utility>
-#include <vector>
+#include <physicalmonitorenumerationapi.h>
+
+#include <highlevelmonitorconfigurationapi.h>
 
 using Microsoft::WRL::ComPtr;
 
 namespace
 {
-const QString kInternalId = QStringLiteral("internal");
 
-// A BSTR that frees itself.
-class Bstr
+// Milliseconds
+constexpr int flushDelay = 50;
+constexpr int settleDelay = 300;
+constexpr int failedWriteDelay = 500;
+constexpr int ddcRetryDelay = 100;
+constexpr long wmiTimeout = 5000;
+
+constexpr QLatin1StringView panelPrefix("wmi:");
+constexpr QLatin1StringView monitorPrefix("ddc:");
+
+template<size_t size>
+QString fromBuffer(const WCHAR (&buffer)[size])
+{
+    return QString::fromWCharArray(buffer, qsizetype(wcsnlen(buffer, size)));
+}
+
+// WMI, for the built-in screen
+
+struct BstrDeleter {
+    void operator()(OLECHAR *text) const
+    {
+        SysFreeString(text);
+    }
+};
+using Bstr = std::unique_ptr<OLECHAR, BstrDeleter>;
+
+Bstr makeBstr(const wchar_t *text)
+{
+    return Bstr(SysAllocString(text));
+}
+
+class Variant
 {
 public:
-    explicit Bstr(const wchar_t *text)
-        : m_text(SysAllocString(text))
+    Variant()
     {
+        VariantInit(&m_value);
     }
-    ~Bstr()
+
+    ~Variant()
     {
-        SysFreeString(m_text);
+        VariantClear(&m_value);
     }
-    Bstr(const Bstr &) = delete;
-    Bstr &operator=(const Bstr &) = delete;
-    operator BSTR() const
+
+    Variant(const Variant &) = delete;
+    Variant &operator=(const Variant &) = delete;
+
+    VARIANT *get()
     {
-        return m_text;
+        return &m_value;
+    }
+
+    // The value, or VT_EMPTY if the object has no such property.
+    void read(IWbemClassObject *object, const wchar_t *property)
+    {
+        VariantClear(&m_value);
+        if (FAILED(object->Get(property, 0, &m_value, nullptr, nullptr))) {
+            VariantClear(&m_value);
+        }
+    }
+
+    BSTR bstr() const
+    {
+        return m_value.vt == VT_BSTR ? m_value.bstrVal : nullptr;
+    }
+
+    QString toString() const
+    {
+        const BSTR text = bstr();
+        return text ? QString::fromWCharArray(text, qsizetype(SysStringLen(text))) : QString();
+    }
+
+    std::optional<int> toInt() const
+    {
+        switch (m_value.vt) {
+        case VT_UI1:
+            return int(m_value.bVal);
+        case VT_I4:
+            return int(m_value.lVal);
+        default:
+            return std::nullopt;
+        }
+    }
+
+    bool toBool() const
+    {
+        return m_value.vt == VT_BOOL && m_value.boolVal != VARIANT_FALSE;
     }
 
 private:
-    BSTR m_text;
+    VARIANT m_value;
 };
 
-ComPtr<IWbemServices> openWmi()
+// WMI has to act as the user. The process-wide COM security belongs to plasmashell, so it is set for each proxy.
+HRESULT allowImpersonation(IUnknown *proxy)
+{
+    return CoSetProxyBlanket(proxy,
+                             RPC_C_AUTHN_WINNT,
+                             RPC_C_AUTHZ_NONE,
+                             nullptr,
+                             RPC_C_AUTHN_LEVEL_CALL,
+                             RPC_C_IMP_LEVEL_IMPERSONATE,
+                             nullptr,
+                             EOAC_NONE);
+}
+
+HRESULT connectToWmi(ComPtr<IWbemServices> &services)
 {
     ComPtr<IWbemLocator> locator;
-    ComPtr<IWbemServices> services;
-    if (FAILED(CoCreateInstance(CLSID_WbemLocator, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&locator)))) {
-        return services;
-    }
-    const Bstr path(L"ROOT\\WMI");
-    if (FAILED(locator->ConnectServer(path, nullptr, nullptr, nullptr, 0, nullptr, nullptr, &services)) || !services) {
-        services.Reset();
-        return services;
-    }
-    CoSetProxyBlanket(services.Get(),
-                      RPC_C_AUTHN_WINNT,
-                      RPC_C_AUTHZ_NONE,
-                      nullptr,
-                      RPC_C_AUTHN_LEVEL_CALL,
-                      RPC_C_IMP_LEVEL_IMPERSONATE,
-                      nullptr,
-                      EOAC_NONE);
-    return services;
-}
-
-// The first object of a WMI class, or null (a PC without a built-in screen has none).
-ComPtr<IWbemClassObject> firstObject(IWbemServices *wmi, const wchar_t *queryText)
-{
-    ComPtr<IWbemClassObject> object;
-    ComPtr<IEnumWbemClassObject> rows;
-    const Bstr language(L"WQL");
-    const Bstr query(queryText);
-    if (FAILED(wmi->ExecQuery(language, query, WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr, &rows)) || !rows) {
-        return object;
-    }
-    ULONG count = 0;
-    if (rows->Next(3000, 1, &object, &count) != S_OK || count != 1) {
-        object.Reset();
-    }
-    return object;
-}
-
-// The brightness of the built-in screen in percent, -1 without one.
-int readInternal(IWbemServices *wmi)
-{
-    const ComPtr<IWbemClassObject> object = firstObject(wmi, L"SELECT * FROM WmiMonitorBrightness WHERE Active = TRUE");
-    if (!object) {
-        return -1;
-    }
-    int percent = -1;
-    VARIANT value;
-    VariantInit(&value);
-    if (SUCCEEDED(object->Get(L"CurrentBrightness", 0, &value, nullptr, nullptr)) && value.vt == VT_UI1) {
-        percent = qMin(100, int(value.bVal));
-    }
-    VariantClear(&value);
-    return percent;
-}
-
-void writeInternal(IWbemServices *wmi, int percent)
-{
-    const ComPtr<IWbemClassObject> object = firstObject(wmi, L"SELECT * FROM WmiMonitorBrightnessMethods WHERE Active = TRUE");
-    if (!object) {
-        return;
-    }
-    VARIANT path;
-    VariantInit(&path);
-    if (SUCCEEDED(object->Get(L"__PATH", 0, &path, nullptr, nullptr)) && path.vt == VT_BSTR) {
-        const Bstr className(L"WmiMonitorBrightnessMethods");
-        const Bstr method(L"WmiSetBrightness");
-        ComPtr<IWbemClassObject> definition;
-        ComPtr<IWbemClassObject> signature;
-        ComPtr<IWbemClassObject> arguments;
-        if (SUCCEEDED(wmi->GetObject(className, 0, nullptr, &definition, nullptr)) && definition
-            && SUCCEEDED(definition->GetMethod(method, 0, &signature, nullptr)) && signature
-            && SUCCEEDED(signature->SpawnInstance(0, &arguments)) && arguments) {
-            VARIANT timeout;
-            VariantInit(&timeout);
-            timeout.vt = VT_I4;
-            timeout.lVal = 0;
-            VARIANT level;
-            VariantInit(&level);
-            level.vt = VT_UI1;
-            level.bVal = BYTE(percent);
-            arguments->Put(L"Timeout", 0, &timeout, 0);
-            arguments->Put(L"Brightness", 0, &level, 0);
-            wmi->ExecMethod(path.bstrVal, method, 0, nullptr, arguments.Get(), nullptr, nullptr);
-        }
-    }
-    VariantClear(&path);
-}
-
-// What Windows knows about the screens behind one desktop area ("\\.\DISPLAY1"); several when they are duplicated.
-struct ScreenInfo {
-    QStringList names;
-    bool internal = false;
-};
-
-QHash<QString, ScreenInfo> readScreenInfo()
-{
-    QHash<QString, ScreenInfo> result;
-    UINT32 pathCount = 0;
-    UINT32 modeCount = 0;
-    if (GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) != ERROR_SUCCESS || pathCount == 0) {
+    HRESULT result = CoCreateInstance(CLSID_WbemLocator, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(locator.GetAddressOf()));
+    if (FAILED(result)) {
         return result;
     }
-    std::vector<DISPLAYCONFIG_PATH_INFO> paths(pathCount);
-    std::vector<DISPLAYCONFIG_MODE_INFO> modes(modeCount);
-    if (QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths.data(), &modeCount, modes.data(), nullptr) != ERROR_SUCCESS) {
+    const Bstr path = makeBstr(L"ROOT\\WMI");
+    ComPtr<IWbemServices> connection;
+    result = locator->ConnectServer(path.get(),
+                                    nullptr,
+                                    nullptr,
+                                    nullptr,
+                                    WBEM_FLAG_CONNECT_USE_MAX_WAIT,
+                                    nullptr,
+                                    nullptr,
+                                    connection.GetAddressOf());
+    if (FAILED(result)) {
         return result;
     }
-    for (UINT32 i = 0; i < pathCount; ++i) {
-        DISPLAYCONFIG_SOURCE_DEVICE_NAME source{};
-        source.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME;
-        source.header.size = sizeof(source);
-        source.header.adapterId = paths[i].sourceInfo.adapterId;
-        source.header.id = paths[i].sourceInfo.id;
-        DISPLAYCONFIG_TARGET_DEVICE_NAME target{};
-        target.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME;
-        target.header.size = sizeof(target);
-        target.header.adapterId = paths[i].targetInfo.adapterId;
-        target.header.id = paths[i].targetInfo.id;
-        if (DisplayConfigGetDeviceInfo(&source.header) != ERROR_SUCCESS || DisplayConfigGetDeviceInfo(&target.header) != ERROR_SUCCESS) {
-            continue;
-        }
-        ScreenInfo &info = result[QString::fromWCharArray(source.viewGdiDeviceName)];
-        switch (target.outputTechnology) {
-        case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INTERNAL:
-        case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_LVDS:
-        case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EMBEDDED:
-        case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_UDI_EMBEDDED:
-            info.internal = true;
-            break;
-        default:
-            info.names.append(QString::fromWCharArray(target.monitorFriendlyDeviceName));
-            break;
-        }
+    result = allowImpersonation(connection.Get());
+    if (SUCCEEDED(result)) {
+        services = connection;
     }
     return result;
 }
 
-BOOL CALLBACK collectMonitor(HMONITOR monitor, HDC, LPRECT, LPARAM data)
+// Calls visit(instance) for the instances of a class until it returns false.
+template<typename Visitor>
+HRESULT forEachInstance(IWbemServices *services, const std::wstring &className, Visitor visit)
 {
-    reinterpret_cast<std::vector<HMONITOR> *>(data)->push_back(monitor);
+    const std::wstring text = L"SELECT * FROM " + className;
+    const Bstr language = makeBstr(L"WQL");
+    const Bstr query = makeBstr(text.c_str());
+    ComPtr<IEnumWbemClassObject> instances;
+    HRESULT result = services->ExecQuery(language.get(),
+                                         query.get(),
+                                         WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY | WBEM_FLAG_ENSURE_LOCATABLE,
+                                         nullptr,
+                                         instances.GetAddressOf());
+    if (FAILED(result)) {
+        return result;
+    }
+    // If this fails, so does Next().
+    allowImpersonation(instances.Get());
+
+    while (true) {
+        ComPtr<IWbemClassObject> instance;
+        ULONG count = 0;
+        result = instances->Next(wmiTimeout, 1, instance.GetAddressOf(), &count);
+        if (FAILED(result)) {
+            return result;
+        }
+        if (result == WBEM_S_TIMEDOUT) {
+            return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+        }
+        if (count == 0 || !visit(instance.Get())) {
+            return S_OK;
+        }
+    }
+}
+
+// instancePath is the __PATH of a WmiMonitorBrightnessMethods instance.
+HRESULT callSetBrightness(IWbemServices *services, BSTR instancePath, int percent)
+{
+    if (!instancePath) {
+        return WBEM_E_INVALID_OBJECT_PATH;
+    }
+    const Bstr className = makeBstr(L"WmiMonitorBrightnessMethods");
+    const Bstr methodName = makeBstr(L"WmiSetBrightness");
+
+    // Only the class knows the parameters, its instances do not.
+    ComPtr<IWbemClassObject> methodsClass;
+    HRESULT result = services->GetObject(className.get(), 0, nullptr, methodsClass.GetAddressOf(), nullptr);
+    if (FAILED(result)) {
+        return result;
+    }
+    ComPtr<IWbemClassObject> signature;
+    result = methodsClass->GetMethod(methodName.get(), 0, signature.GetAddressOf(), nullptr);
+    if (FAILED(result)) {
+        return result;
+    }
+    if (!signature) {
+        return WBEM_E_INVALID_METHOD;
+    }
+    ComPtr<IWbemClassObject> parameters;
+    result = signature->SpawnInstance(0, parameters.GetAddressOf());
+    if (FAILED(result)) {
+        return result;
+    }
+
+    // WMI takes a uint32 as VT_I4 and a uint8 as VT_UI1; other types give a type mismatch.
+    Variant timeout;
+    timeout.get()->vt = VT_I4;
+    timeout.get()->lVal = 1; // seconds
+    result = parameters->Put(L"Timeout", 0, timeout.get(), 0);
+    if (FAILED(result)) {
+        return result;
+    }
+    Variant brightness;
+    brightness.get()->vt = VT_UI1;
+    brightness.get()->bVal = BYTE(percent);
+    result = parameters->Put(L"Brightness", 0, brightness.get(), 0);
+    if (FAILED(result)) {
+        return result;
+    }
+
+    ComPtr<IWbemClassObject> output;
+    result = services->ExecMethod(instancePath, methodName.get(), 0, nullptr, parameters.Get(), output.GetAddressOf(), nullptr);
+    if (FAILED(result)) {
+        return result;
+    }
+    if (output) {
+        Variant returnValue;
+        returnValue.read(output.Get(), L"ReturnValue");
+        if (returnValue.toInt().value_or(0) != 0) {
+            return WBEM_E_FAILED;
+        }
+    }
+    return S_OK;
+}
+
+// DDC/CI, for external screens
+
+struct Target {
+    QString path;
+    QString name;
+    bool builtIn = false;
+};
+
+bool isBuiltIn(DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY technology)
+{
+    switch (technology) {
+    case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INTERNAL:
+    case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EMBEDDED:
+    case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_UDI_EMBEDDED:
+    case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_LVDS:
+        return true;
+    default:
+        return false;
+    }
+}
+
+// The connected screens by GDI device name (\\.\DISPLAY1). Mirrored screens share one.
+QHash<QString, QList<Target>> readTargets()
+{
+    std::vector<DISPLAYCONFIG_PATH_INFO> paths;
+    std::vector<DISPLAYCONFIG_MODE_INFO> modes;
+    LONG result = ERROR_INSUFFICIENT_BUFFER;
+    // The number of paths can grow between the two calls.
+    for (int attempt = 0; attempt < 3 && result == ERROR_INSUFFICIENT_BUFFER; ++attempt) {
+        UINT32 pathCount = 0;
+        UINT32 modeCount = 0;
+        if (GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) != ERROR_SUCCESS) {
+            return {};
+        }
+        paths.resize(pathCount);
+        modes.resize(modeCount);
+        result = QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths.data(), &modeCount, modes.data(), nullptr);
+        if (result == ERROR_SUCCESS) {
+            paths.resize(pathCount);
+        }
+    }
+    if (result != ERROR_SUCCESS) {
+        return {};
+    }
+
+    QHash<QString, QList<Target>> targets;
+    for (const DISPLAYCONFIG_PATH_INFO &path : paths) {
+        DISPLAYCONFIG_SOURCE_DEVICE_NAME source = {};
+        source.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME;
+        source.header.size = sizeof(source);
+        source.header.adapterId = path.sourceInfo.adapterId;
+        source.header.id = path.sourceInfo.id;
+        if (DisplayConfigGetDeviceInfo(&source.header) != ERROR_SUCCESS) {
+            continue;
+        }
+        DISPLAYCONFIG_TARGET_DEVICE_NAME target = {};
+        target.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME;
+        target.header.size = sizeof(target);
+        target.header.adapterId = path.targetInfo.adapterId;
+        target.header.id = path.targetInfo.id;
+        if (DisplayConfigGetDeviceInfo(&target.header) != ERROR_SUCCESS) {
+            continue;
+        }
+        targets[fromBuffer(source.viewGdiDeviceName)].append(Target{
+            fromBuffer(target.monitorDevicePath),
+            fromBuffer(target.monitorFriendlyDeviceName).trimmed(),
+            isBuiltIn(target.outputTechnology),
+        });
+    }
+    return targets;
+}
+
+BOOL CALLBACK appendMonitor(HMONITOR monitor, HDC, LPRECT, LPARAM list)
+{
+    reinterpret_cast<std::vector<HMONITOR> *>(list)->push_back(monitor);
     return TRUE;
 }
 
-struct ExternalMonitor {
-    HANDLE handle = nullptr;
-    DWORD minimum = 0;
-    DWORD maximum = 100;
+// A display change makes these handles invalid, so they only live for one round of reads or writes.
+class PhysicalMonitors
+{
+public:
+    explicit PhysicalMonitors(HMONITOR monitor)
+    {
+        DWORD count = 0;
+        if (!GetNumberOfPhysicalMonitorsFromHMONITOR(monitor, &count) || count == 0) {
+            return;
+        }
+        m_monitors.resize(count);
+        if (!GetPhysicalMonitorsFromHMONITOR(monitor, count, m_monitors.data())) {
+            m_monitors.clear();
+        }
+    }
+
+    ~PhysicalMonitors()
+    {
+        if (!m_monitors.empty()) {
+            DestroyPhysicalMonitors(DWORD(m_monitors.size()), m_monitors.data());
+        }
+    }
+
+    PhysicalMonitors(const PhysicalMonitors &) = delete;
+    PhysicalMonitors &operator=(const PhysicalMonitors &) = delete;
+
+    qsizetype size() const
+    {
+        return qsizetype(m_monitors.size());
+    }
+
+    HANDLE handle(qsizetype index) const
+    {
+        return m_monitors[size_t(index)].hPhysicalMonitor;
+    }
+
+    QString description(qsizetype index) const
+    {
+        return fromBuffer(m_monitors[size_t(index)].szPhysicalMonitorDescription).trimmed();
+    }
+
+private:
+    std::vector<PHYSICAL_MONITOR> m_monitors;
 };
+
+// Calls visit(id, name, handle) for every monitor that may support DDC/CI. The handle is only valid during the call.
+template<typename Visitor>
+void forEachMonitor(bool skipBuiltIn, Visitor visit)
+{
+    const QHash<QString, QList<Target>> targets = readTargets();
+    std::vector<HMONITOR> monitors;
+    EnumDisplayMonitors(nullptr, nullptr, appendMonitor, reinterpret_cast<LPARAM>(&monitors));
+
+    for (HMONITOR monitor : monitors) {
+        MONITORINFOEXW info = {};
+        info.cbSize = sizeof(info);
+        if (!GetMonitorInfoW(monitor, &info)) {
+            continue;
+        }
+        const QString gdiName = fromBuffer(info.szDevice);
+        const QList<Target> all = targets.value(gdiName);
+        QList<Target> wanted;
+        for (const Target &target : all) {
+            if (!skipBuiltIn || !target.builtIn) {
+                wanted.append(target);
+            }
+        }
+        if (wanted.isEmpty() && !all.isEmpty()) {
+            continue;
+        }
+
+        const PhysicalMonitors physical(monitor);
+        for (qsizetype i = 0; i < physical.size(); ++i) {
+            Target target;
+            if (wanted.size() == 1) {
+                // If the built-in screen is mirrored here too, it does not answer DDC/CI.
+                target = wanted.first();
+            } else if (physical.size() == all.size()) {
+                target = all.at(i);
+                if (skipBuiltIn && target.builtIn) {
+                    continue;
+                }
+            } else if (physical.size() == wanted.size()) {
+                target = wanted.at(i);
+            }
+            const QString device = target.path.isEmpty() ? gdiName : target.path;
+            const QString id = monitorPrefix + device + u'#' + QString::number(i);
+            const QString name = target.name.isEmpty() ? physical.description(i) : target.name;
+            visit(id, name, physical.handle(i));
+        }
+    }
 }
+
+// Monitors choose their own scale; it is often, but not always, 0 to 100.
+struct Range {
+    DWORD minimum = 0;
+    DWORD maximum = 0;
+
+    int toPercent(DWORD value) const
+    {
+        const quint64 span = maximum - minimum;
+        const quint64 offset = std::clamp<DWORD>(value, minimum, maximum) - minimum;
+        return int((offset * 100 + span / 2) / span);
+    }
+
+    DWORD fromPercent(int percent) const
+    {
+        const quint64 span = maximum - minimum;
+        return minimum + DWORD((span * quint64(percent) + 50) / 100);
+    }
+};
+
+struct Reading {
+    Range range;
+    DWORD value = 0;
+};
+
+std::optional<Reading> readMonitor(HANDLE handle)
+{
+    for (int attempt = 0; attempt < 2; ++attempt) {
+        if (attempt > 0) {
+            QThread::msleep(ddcRetryDelay);
+        }
+        Reading reading;
+        if (GetMonitorBrightness(handle, &reading.range.minimum, &reading.value, &reading.range.maximum)
+            && reading.range.maximum > reading.range.minimum) {
+            return reading;
+        }
+    }
+    return std::nullopt;
+}
+
+bool writeMonitor(HANDLE handle, DWORD value)
+{
+    if (SetMonitorBrightness(handle, value)) {
+        return true;
+    }
+    QThread::msleep(ddcRetryDelay);
+    return SetMonitorBrightness(handle, value);
+}
+
+} // namespace
 
 struct BrightnessWorker::Private {
-    bool comReady = false;
-    QTimer *refreshTimer = nullptr;
-    QTimer *flushTimer = nullptr;
-    ComPtr<IWbemServices> wmi;
-    QHash<QString, ExternalMonitor> monitors;
-    QHash<QString, int> pending;
+    explicit Private(BrightnessWorker *worker)
+        : refreshTimer(worker)
+        , flushTimer(worker)
+    {
+        refreshTimer.setSingleShot(true);
+        flushTimer.setSingleShot(true);
+    }
 
-    void closeMonitors();
-    void readExternal(QList<BrightnessEntry> &displays);
+    template<typename Operation>
+    HRESULT withWmi(Operation operation);
+    QList<BrightnessEntry> readPanels();
+    bool writePanel(const QString &instanceName, int percent);
+    void publish(BrightnessWorker *worker, QList<BrightnessEntry> displays);
+
+    // Children of the worker, so that they move to its thread with it
+    QTimer refreshTimer;
+    QTimer flushTimer;
+
+    bool comInitialized = false;
+    ComPtr<IWbemServices> services;
+    bool hasPanel = false;
+    QHash<QString, Range> ranges;
+
+    QHash<QString, int> pending;
+    QElapsedTimer lastWrite;
+    // What the UI shows: the last list sent, with the changes it has asked for since. Unset before the first one.
+    std::optional<QList<BrightnessEntry>> shown;
 };
 
-void BrightnessWorker::Private::closeMonitors()
+// Runs operation(services). The connection breaks when the WMI service restarts, so a failure is tried again on a new
+// one.
+template<typename Operation>
+HRESULT BrightnessWorker::Private::withWmi(Operation operation)
 {
-    for (const ExternalMonitor &monitor : std::as_const(monitors)) {
-        DestroyPhysicalMonitor(monitor.handle);
+    HRESULT result = E_FAIL;
+    for (int attempt = 0; attempt < 2; ++attempt) {
+        if (!services) {
+            result = connectToWmi(services);
+            if (FAILED(result)) {
+                return result;
+            }
+        }
+        result = operation(services.Get());
+        // "Not supported" is the normal answer on a PC without a built-in screen.
+        if (SUCCEEDED(result) || result == WBEM_E_NOT_SUPPORTED) {
+            return result;
+        }
+        services.Reset();
     }
-    monitors.clear();
+    return result;
 }
 
-void BrightnessWorker::Private::readExternal(QList<BrightnessEntry> &displays)
+QList<BrightnessEntry> BrightnessWorker::Private::readPanels()
 {
-    closeMonitors();
-    const QHash<QString, ScreenInfo> screens = readScreenInfo();
-    std::vector<HMONITOR> areas;
-    EnumDisplayMonitors(nullptr, nullptr, collectMonitor, reinterpret_cast<LPARAM>(&areas));
-    for (const HMONITOR area : areas) {
-        MONITORINFOEXW areaInfo{};
-        areaInfo.cbSize = sizeof(areaInfo);
-        if (!GetMonitorInfoW(area, &areaInfo)) {
-            continue;
-        }
-        const QString device = QString::fromWCharArray(areaInfo.szDevice);
-        const ScreenInfo screen = screens.value(device);
-        if (screen.internal && screen.names.isEmpty()) {
-            continue; // laptop panels have no DDC/CI, and asking takes long
-        }
-        DWORD count = 0;
-        if (!GetNumberOfPhysicalMonitorsFromHMONITOR(area, &count) || count == 0) {
-            continue;
-        }
-        std::vector<PHYSICAL_MONITOR> physical(count);
-        if (!GetPhysicalMonitorsFromHMONITOR(area, count, physical.data())) {
-            continue;
-        }
-        for (DWORD i = 0; i < count; ++i) {
-            const HANDLE handle = physical[i].hPhysicalMonitor;
-            DWORD minimum = 0;
-            DWORD current = 0;
-            DWORD maximum = 0;
-            bool answered = GetMonitorBrightness(handle, &minimum, &current, &maximum) != FALSE;
-            if (!answered) {
-                // DDC/CI messages do get lost now and then.
-                Sleep(60);
-                answered = GetMonitorBrightness(handle, &minimum, &current, &maximum) != FALSE;
+    QList<BrightnessEntry> panels;
+    withWmi([&panels](IWbemServices *wmi) {
+        panels.clear();
+        return forEachInstance(wmi, L"WmiMonitorBrightness", [&panels](IWbemClassObject *instance) {
+            Variant active;
+            active.read(instance, L"Active");
+            Variant instanceName;
+            instanceName.read(instance, L"InstanceName");
+            Variant brightness;
+            brightness.read(instance, L"CurrentBrightness");
+            const QString panel = instanceName.toString();
+            const std::optional<int> percent = brightness.toInt();
+            if (active.toBool() && !panel.isEmpty() && percent) {
+                const QString id = panelPrefix + panel;
+                panels.append(BrightnessEntry{id, QString(), std::clamp<int>(*percent, 0, 100), true});
             }
-            if (!answered || maximum <= minimum) {
-                DestroyPhysicalMonitor(handle);
-                continue;
+            return true;
+        });
+    });
+    return panels;
+}
+
+bool BrightnessWorker::Private::writePanel(const QString &instanceName, int percent)
+{
+    const HRESULT result = withWmi([&instanceName, percent](IWbemServices *wmi) -> HRESULT {
+        HRESULT written = WBEM_E_NOT_FOUND;
+        const HRESULT listed = forEachInstance(wmi, L"WmiMonitorBrightnessMethods", [&](IWbemClassObject *instance) {
+            Variant name;
+            name.read(instance, L"InstanceName");
+            if (name.toString().compare(instanceName, Qt::CaseInsensitive) != 0) {
+                return true;
             }
-            BrightnessEntry entry;
-            entry.id = device + QLatin1Char('#') + QString::number(i);
-            // With duplicated screens, nothing tells which name belongs to which handle.
-            if (count == 1 && screen.names.size() == 1) {
-                entry.name = screen.names.first();
-            }
-            if (entry.name.isEmpty()) {
-                entry.name = QString::fromWCharArray(physical[i].szPhysicalMonitorDescription);
-            }
-            entry.percent = qBound(0, qRound(double(current - minimum) * 100.0 / double(maximum - minimum)), 100);
-            monitors.insert(entry.id, ExternalMonitor{handle, minimum, maximum});
-            displays.append(entry);
-        }
+            Variant path;
+            path.read(instance, L"__PATH");
+            written = callSetBrightness(wmi, path.bstr(), percent);
+            return false;
+        });
+        return FAILED(listed) ? listed : written;
+    });
+    return SUCCEEDED(result);
+}
+
+void BrightnessWorker::Private::publish(BrightnessWorker *worker, QList<BrightnessEntry> displays)
+{
+    // The values just read are older than the ones still waiting to be written.
+    for (BrightnessEntry &display : displays) {
+        display.percent = pending.value(display.id, display.percent);
     }
+    if (shown && *shown == displays) {
+        return;
+    }
+    shown = displays;
+    Q_EMIT worker->displaysChanged(displays);
 }
 
 BrightnessWorker::BrightnessWorker()
-    : d(std::make_unique<Private>())
+    : d(std::make_unique<Private>(this))
 {
+    connect(&d->refreshTimer, &QTimer::timeout, this, &BrightnessWorker::refresh);
+    connect(&d->flushTimer, &QTimer::timeout, this, &BrightnessWorker::flush);
 }
 
 BrightnessWorker::~BrightnessWorker()
 {
-    d->closeMonitors();
-    d->wmi.Reset();
-    if (d->comReady) {
+    // All COM objects have to be gone before COM is.
+    d->services.Reset();
+    if (d->comInitialized) {
         CoUninitialize();
     }
 }
 
 void BrightnessWorker::start()
 {
-    d->comReady = SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED));
-    d->refreshTimer = new QTimer(this);
-    d->refreshTimer->setSingleShot(true);
-    connect(d->refreshTimer, &QTimer::timeout, this, &BrightnessWorker::refresh);
-    d->flushTimer = new QTimer(this);
-    d->flushTimer->setSingleShot(true);
-    d->flushTimer->setInterval(50);
-    connect(d->flushTimer, &QTimer::timeout, this, &BrightnessWorker::flush);
-    // Not during the start of Plasma
-    scheduleRefresh(3000);
+    d->comInitialized = SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED));
+    refresh();
 }
 
 void BrightnessWorker::scheduleRefresh(int milliseconds)
 {
-    d->refreshTimer->start(milliseconds);
-}
-
-void BrightnessWorker::refresh()
-{
-    if (!d->pending.isEmpty()) {
-        scheduleRefresh(500); // first set what the user asked for
-        return;
-    }
-    QList<BrightnessEntry> displays;
-    if (!d->wmi) {
-        d->wmi = openWmi();
-    }
-    if (d->wmi) {
-        const int percent = readInternal(d->wmi.Get());
-        if (percent >= 0) {
-            BrightnessEntry entry;
-            entry.id = kInternalId;
-            entry.percent = percent;
-            entry.internal = true;
-            displays.append(entry);
-        } else {
-            d->wmi.Reset(); // no built-in screen, or the service was restarted: connect again next time
-        }
-    }
-    d->readExternal(displays);
-    Q_EMIT displaysChanged(displays);
+    d->refreshTimer.start(std::max<int>(milliseconds, 0));
 }
 
 void BrightnessWorker::setPercent(const QString &id, int percent)
 {
-    // A slider sends far more values than a monitor can take: only the latest one per screen counts.
-    d->pending.insert(id, qBound(0, percent, 100));
-    if (!d->flushTimer->isActive()) {
-        d->flushTimer->start();
+    const int wanted = std::clamp<int>(percent, 0, 100);
+    d->pending.insert(id, wanted);
+    if (d->shown) {
+        for (BrightnessEntry &display : *d->shown) {
+            if (display.id == id) {
+                display.percent = wanted;
+            }
+        }
     }
+    // Not restarted, so that the screen follows while the slider moves.
+    if (!d->flushTimer.isActive()) {
+        d->flushTimer.start(flushDelay);
+    }
+}
+
+void BrightnessWorker::refresh()
+{
+    // Writes go first, and a monitor can report its old value for a moment after one.
+    if (!d->pending.isEmpty() || (d->lastWrite.isValid() && d->lastWrite.elapsed() < settleDelay)) {
+        scheduleRefresh(settleDelay);
+        return;
+    }
+
+    QList<BrightnessEntry> displays = d->readPanels();
+    d->hasPanel = !displays.isEmpty();
+    d->ranges.clear();
+    forEachMonitor(d->hasPanel, [this, &displays](const QString &id, const QString &name, HANDLE handle) {
+        if (const std::optional<Reading> reading = readMonitor(handle)) {
+            d->ranges.insert(id, reading->range);
+            displays.append(BrightnessEntry{id, name, reading->range.toPercent(reading->value), false});
+        }
+    });
+
+    // Reading can take seconds. Queued, this runs after any setPercent() that arrived in the meantime.
+    QMetaObject::invokeMethod(
+        this,
+        [this, displays] {
+            d->publish(this, displays);
+        },
+        Qt::QueuedConnection);
 }
 
 void BrightnessWorker::flush()
 {
-    const QHash<QString, int> wanted = d->pending;
-    d->pending.clear();
-    for (auto it = wanted.cbegin(); it != wanted.cend(); ++it) {
-        if (it.key() == kInternalId) {
-            if (d->wmi) {
-                writeInternal(d->wmi.Get(), it.value());
+    QHash<QString, int> monitors;
+    bool failed = false;
+    const QHash<QString, int> pending = std::exchange(d->pending, QHash<QString, int>());
+    for (auto it = pending.cbegin(); it != pending.cend(); ++it) {
+        if (!it.key().startsWith(panelPrefix)) {
+            monitors.insert(it.key(), it.value());
+        } else if (!d->writePanel(it.key().sliced(panelPrefix.size()), it.value())) {
+            failed = true;
+        }
+    }
+
+    if (!monitors.isEmpty()) {
+        forEachMonitor(d->hasPanel, [this, &monitors](const QString &id, const QString &, HANDLE handle) {
+            if (!monitors.contains(id)) {
+                return;
             }
-            continue;
-        }
-        const auto monitor = d->monitors.constFind(it.key());
-        if (monitor == d->monitors.constEnd()) {
-            continue;
-        }
-        const DWORD range = monitor->maximum - monitor->minimum;
-        const DWORD value = monitor->minimum + DWORD(qRound(double(range) * it.value() / 100.0));
-        if (!SetMonitorBrightness(monitor->handle, value)) {
-            scheduleRefresh(1000); // the handle may be out of date, for example after standby
-        }
+            if (!d->ranges.contains(id)) {
+                const std::optional<Reading> reading = readMonitor(handle);
+                if (!reading) {
+                    return;
+                }
+                d->ranges.insert(id, reading->range);
+            }
+            if (writeMonitor(handle, d->ranges.value(id).fromPercent(monitors.value(id)))) {
+                monitors.remove(id);
+            }
+        });
+        // What is left could not be written, or is no longer connected.
+        failed = failed || !monitors.isEmpty();
+    }
+
+    d->lastWrite.start();
+    // A refresh that is already planned also shows the true value.
+    if (failed && !d->refreshTimer.isActive()) {
+        scheduleRefresh(failedWriteDelay);
     }
 }
 

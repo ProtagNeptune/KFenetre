@@ -34,7 +34,6 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | --- | --- | --- | --- |
 | `patches/upstream/0017` | Default launchers and favorites without Linux-only programs | `patches/plasma-desktop` 0003 | xXKuroiKenshiXx |
 | `src/mprisbridge` | Windows media sessions as MPRIS players | `src/trayhost/mprisbridge` | xXKuroiKenshiXx |
-| `src/applets-backends/brightness` | Brightness through WMI and DDC/CI | `src/qml-compat/native/backend.cpp` | xXKuroiKenshiXx |
 
 ## KWin (GPL-2.0-or-later)
 
