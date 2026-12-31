@@ -3,6 +3,8 @@
 
 // What Windows shows for the program (0x409 1200: English, Unicode)
 1 VERSIONINFO
+FILEVERSION @KFENETRE_VERSION_NUMBERS@
+PRODUCTVERSION @KFENETRE_VERSION_NUMBERS@
 FILEOS 0x40004L
 FILETYPE 0x1L
 BEGIN
@@ -11,8 +13,10 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "@KFENETRE_PROGRAM_NAME@"
+            VALUE "FileVersion", "@KFENETRE_VERSION@"
             VALUE "OriginalFilename", "@KFENETRE_PROGRAM_FILE@"
             VALUE "ProductName", "KFenetre"
+            VALUE "ProductVersion", "@KFENETRE_VERSION@"
         END
     END
     BLOCK "VarFileInfo"
