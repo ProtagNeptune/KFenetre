@@ -24,6 +24,7 @@
 #include <QTimer>
 
 #include <array>
+#include <cstdio>
 #include <future>
 #include <map>
 #include <memory>
@@ -391,6 +392,17 @@ void repairOldDefaults()
     state.writeEntry("OldDefaultsRepaired", true);
     own.sync();
 }
+
+/// Ends the program right after main, once all objects in main are gone. Otherwise Windows ends the D-Bus thread of Qt first,
+/// then a static object of a KDE library waits for that thread forever, and the dead program keeps its place on the bus.
+struct EndAfterMain {
+    int code = 0;
+    ~EndAfterMain()
+    {
+        std::fflush(nullptr);
+        TerminateProcess(GetCurrentProcess(), UINT(code));
+    }
+};
 }
 
 int main(int argc, char **argv)
@@ -398,8 +410,10 @@ int main(int argc, char **argv)
     if (!kfenetre::claimSessionInstance(kfenetre::kGlobalAccelInstance)) {
         return 1;
     }
+    EndAfterMain end; // before all other objects, so that it goes last
     QApplication app(argc, argv);
     app.setQuitOnLastWindowClosed(false);
+    app.setQuitLockEnabled(false); // or the end of the first job, such as starting KRunner, would end this program
     app.setApplicationName(QStringLiteral("kglobalaccel"));
 
     repairOldDefaults();
@@ -410,7 +424,8 @@ int main(int argc, char **argv)
     });
     if (!daemon.init()) {
         qCritical() << "kfenetre-globalaccel: could not register org.kde.kglobalaccel (is another instance running?)";
-        return 1;
+        end.code = 1;
+        return end.code;
     }
     g_daemon = &daemon;
 
@@ -457,10 +472,10 @@ int main(int argc, char **argv)
         qInfo() << "kfenetre-globalaccel: plasmashell left the bus: its shortcuts are off, Win opens Start";
     });
 
-    const int rc = app.exec();
+    end.code = app.exec();
 
     PostThreadMessageW(hookThreadId, WM_QUIT, 0, 0);
     hook.join();
     g_daemon = nullptr;
-    return rc;
+    return end.code;
 }

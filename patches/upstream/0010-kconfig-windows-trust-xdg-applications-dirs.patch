@@ -1,18 +1,21 @@
 --- a/src/core/kdesktopfile.cpp	2026-12-13 14:42:28.342564900 +0100
 +++ b/src/core/kdesktopfile.cpp	2026-12-13 14:42:28.416564900 +0100
-@@ -126,6 +126,19 @@
+@@ -126,6 +126,22 @@
          return true;
      }
  
 +#ifdef Q_OS_WIN
 +    // On Windows ApplicationsLocation is the Start Menu, and there is no "owned by root" notion:
 +    // also trust the XDG-style applications dirs below the generic data locations (e.g. the
-+    // KDE install prefix), where KService looks for .desktop files.
-+    const QStringList xdgAppsDirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("applications"), QStandardPaths::LocateDirectory);
-+    for (const QString &dir : xdgAppsDirs) {
-+        const QString canonical = QFileInfo(dir).canonicalFilePath();
-+        if (!canonical.isEmpty() && realPath.startsWith(canonical + QLatin1Char('/'), sensitivity)) {
-+            return true;
++    // KDE install prefix), where KService looks for .desktop files, and the kglobalaccel dirs
++    // next to them, whose programs are started by a global shortcut.
++    for (const QString &name : {QStringLiteral("applications"), QStringLiteral("kglobalaccel")}) {
++        const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, name, QStandardPaths::LocateDirectory);
++        for (const QString &dir : dirs) {
++            const QString canonical = QFileInfo(dir).canonicalFilePath();
++            if (!canonical.isEmpty() && realPath.startsWith(canonical + QLatin1Char('/'), sensitivity)) {
++                return true;
++            }
 +        }
 +    }
 +#endif

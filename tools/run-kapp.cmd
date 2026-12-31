@@ -9,6 +9,8 @@ set "QT_PLUGIN_PATH=%CRAFTROOT%\plugins"
 set "QML_IMPORT_PATH=%CRAFTROOT%\qml"
 set "QML2_IMPORT_PATH=%CRAFTROOT%\qml"
 set "XDG_DATA_DIRS=%CRAFTROOT%\bin\data;%CRAFTROOT%\share"
+rem Some KDE entries and shortcuts are only for a KDE desktop, others only for other desktops
+set "XDG_CURRENT_DESKTOP=KDE"
 rem Language: Plasma follows the languages and the regional format of Windows, unless plasma-localerc has a choice made in Plasma.
 call "%~dp0language.cmd"
 set QSG_RHI_PREFER_SOFTWARE_RENDERER=1
