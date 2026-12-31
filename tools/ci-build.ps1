@@ -100,7 +100,7 @@ $builds = @(
     @{ pkg = "kglobalaccel";            target = $FrameworksTarget; patches = @("0001") },
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028", "0057") },
-    @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019") },
+    @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019", "0056") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027", "0049") },
     @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },

@@ -14,6 +14,7 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | `patches/upstream/0018` | Plasma Style list, Colors, Icons and Global Theme pages | `patches/plasma-workspace` 0019, 0033, 0034 | MKKrisz |
 | `patches/upstream/0019` | Blur behind windows | `patches/kwindowsystem` 0001, 0005 | ChPu437, MKKrisz |
 | `patches/upstream/0020`, `0022` | Live window previews | `patches/libplasma` 0004 to 0006 | ChPu437, NekyuuYa, MKKrisz |
+| `patches/upstream/0056` | Sliding popups | `patches/kwindowsystem` 0004 | MKKrisz |
 | `patches/upstream/0057` | Idea of the picture cache for minimized windows (rewritten) | `patches/libplasma` 0005 | ChPu437 |
 | `patches/upstream/0023`, `src/taskmanager` | Store app names and icons, window activation | `patches/plasma-workspace` 0018, 0026, 0027, 0029 and `patches/kwindowsystem` 0003 | MKKrisz |
 | `patches/upstream/0024` | Choice of widgets, notifications without Wayland | `patches/plasma-workspace` 0002, 0003 | ChPu437 |
@@ -33,6 +34,12 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | `patches/upstream/0017` | Default launchers and favorites without Linux-only programs | `patches/plasma-desktop` 0003 | xXKuroiKenshiXx |
 | `src/mprisbridge` | Windows media sessions as MPRIS players | `src/trayhost/mprisbridge` | xXKuroiKenshiXx |
 | `src/applets-backends/brightness` | Brightness through WMI and DDC/CI | `src/qml-compat/native/backend.cpp` | xXKuroiKenshiXx |
+
+## KWin (GPL-2.0-or-later)
+
+| Here | What | From | Authors |
+| --- | --- | --- | --- |
+| `patches/upstream/0056` | Layout of the shadow tiles | [KWin](https://invent.kde.org/plasma/kwin) `src/scene/shadowitem.cpp` | Vlad Zahorodnii |
 
 ## KDE translations
 

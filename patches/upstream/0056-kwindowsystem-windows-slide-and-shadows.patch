@@ -1,0 +1,1578 @@
+From: KFenetre
+Subject: [PATCH] kwindowsystem 6.33.0: sliding popups and window shadows on Windows
+
+Applies after 0019, whose Windows platform plugin only had the blur behind
+windows. KWindowEffects::slideWindow did nothing there, and KWindowShadow had
+no implementation ("Couldn't create KWindowShadow").
+
+Sliding popups (popupslider.cpp), like KWin's effect: 200 ms, over at most
+eight text lines, fading along the way.
+
+* Shown: the native window is moved in steps and cut off at its resting place,
+  so that it never covers the panel. Qt is not told about the steps. Plasma
+  changes the borders of a dialog, and moves the popups of a popup, whenever a
+  window moves. The blur's backdrop follows each step.
+* Hidden: Qt hides the native window at once, so a picture of it slides back.
+  Shown again meanwhile, the popup goes on from where the picture is.
+* The offset is limited so that most of the popup stays on its screen. The next
+  one may have another scale factor.
+* Not animated: Plasma's panels and desktops (PlasmaQuick::ContainmentView),
+  and windows without an edge, such as most tooltips.
+* Off, and isEffectAvailable(Slide) false, while "Animation effects" is off in
+  Windows or [KDE] AnimationDurationFactor in kdeglobals is 0. That factor also
+  scales the duration. KWINDOWSYSTEM_NO_SLIDE=1 switches the slide off.
+
+Shadows (windowshadow.cpp): the theme's tiles, laid out as KWin does, in one
+layered window right below the real one. It ignores the mouse, is never
+activated and not listed, and is cut out where Explorer's taskbars are.
+
+* Only for windows without blur: DWM gives the blur's backdrop a shadow.
+* Hidden while the popup slides.
+* Only for Qt Quick windows, which all of Plasma's are. For others create()
+  still fails, as before. KWINDOWSYSTEM_NO_SHADOW=1 switches the shadows off.
+
+The sliding popups are adapted from MKKrisz/plasma-windows
+(patches/kwindowsystem 0004, by Magyari Krisztian / MKKrisz), where they were
+tested on Windows. The layout of the shadow tiles is adapted from
+KWin's ShadowItem::buildQuads by Vlad Zahorodnii (GPL-2.0-or-later), so
+windowshadow.cpp has that license, and with it the Windows platform plugin. The adapted version has not been compiled or run yet.
+
+diff --git a/src/platforms/windows/CMakeLists.txt b/src/platforms/windows/CMakeLists.txt
+index 5d22049..e56bfb0 100644
+--- a/src/platforms/windows/CMakeLists.txt
++++ b/src/platforms/windows/CMakeLists.txt
+@@ -1,5 +1,5 @@
+-# Windows platform plugin: window effects (blur behind) only.
+-# Activation, "show desktop" and shadows stay with the built-in fallbacks.
++# Windows platform plugin: window effects (blur behind, sliding popups) and shadows.
++# Activation and "show desktop" stay with the built-in fallbacks.
+ add_library(KF6WindowSystemWindowsPlugin MODULE)
+ 
+ target_sources(KF6WindowSystemWindowsPlugin PRIVATE
+@@ -9,6 +9,10 @@ target_sources(KF6WindowSystemWindowsPlugin PRIVATE
+     windoweffects.h
+     blurbackdrop.cpp
+     blurbackdrop.h
++    popupslider.cpp
++    popupslider.h
++    windowshadow.cpp
++    windowshadow.h
+ )
+ 
+ target_link_libraries(KF6WindowSystemWindowsPlugin
+diff --git a/src/platforms/windows/blurbackdrop.cpp b/src/platforms/windows/blurbackdrop.cpp
+index b29b471..2e4aeb3 100644
+--- a/src/platforms/windows/blurbackdrop.cpp
++++ b/src/platforms/windows/blurbackdrop.cpp
+@@ -313,17 +313,22 @@ HWND BlurBackdrop::windowAbove(const RECT &target) const
+         }
+         wchar_t className[64] = {};
+         GetClassNameW(hwnd, className, 64);
+-        // Other backdrops don't count.
+-        if (lstrcmpW(className, backdropClassName) != 0) {
++        // Other backdrops don't count, nor do shadows.
++        if (lstrcmpW(className, backdropClassName) != 0 && lstrcmpW(className, L"KWindowSystemShadow") != 0) {
+             return m_hwnd;
+         }
+     }
+     return hwnd ? below : m_hwnd;
+ }
+ 
++void BlurBackdrop::setPaused(bool paused)
++{
++    m_paused = paused;
++}
++
+ void BlurBackdrop::sync()
+ {
+-    if (m_syncing) {
++    if (m_syncing || m_paused) {
+         return;
+     }
+     if (!m_hwnd || !IsWindowVisible(m_hwnd) || IsIconic(m_hwnd) || m_window->opacity() <= 0.0 || !available()) {
+diff --git a/src/platforms/windows/blurbackdrop.h b/src/platforms/windows/blurbackdrop.h
+index 5fb19db..09771a5 100644
+--- a/src/platforms/windows/blurbackdrop.h
++++ b/src/platforms/windows/blurbackdrop.h
+@@ -35,6 +35,8 @@ public:
+ 
+     // Follows position, size, stacking, visibility and clipping of the window.
+     void sync();
++    // Not while paused.
++    void setPaused(bool paused);
+ 
+ private:
+     explicit BlurBackdrop(QWindow *window);
+@@ -51,6 +53,7 @@ private:
+     HWND m_hwnd = nullptr;
+     HWND m_backdrop = nullptr;
+     bool m_syncing = false;
++    bool m_paused = false;
+ };
+ 
+ #endif
+diff --git a/src/platforms/windows/plugin.cpp b/src/platforms/windows/plugin.cpp
+index 1df9691..156d8d5 100644
+--- a/src/platforms/windows/plugin.cpp
++++ b/src/platforms/windows/plugin.cpp
+@@ -6,6 +6,7 @@
+ */
+ #include "plugin.h"
+ #include "windoweffects.h"
++#include "windowshadow.h"
+ 
+ WindowsPlugin::WindowsPlugin(QObject *parent)
+     : KWindowSystemPluginInterface(parent)
+@@ -21,4 +22,14 @@ KWindowEffectsPrivate *WindowsPlugin::createEffects()
+     return new WindowEffects();
+ }
+ 
++KWindowShadowPrivate *WindowsPlugin::createWindowShadow()
++{
++    return new WindowShadow();
++}
++
++KWindowShadowTilePrivate *WindowsPlugin::createWindowShadowTile()
++{
++    return new WindowShadowTile();
++}
++
+ #include "moc_plugin.cpp"
+diff --git a/src/platforms/windows/plugin.h b/src/platforms/windows/plugin.h
+index 0c3458d..c011e82 100644
+--- a/src/platforms/windows/plugin.h
++++ b/src/platforms/windows/plugin.h
+@@ -18,9 +18,11 @@ public:
+     explicit WindowsPlugin(QObject *parent = nullptr);
+     ~WindowsPlugin() override;
+ 
+-    // Only the effects. The other factories keep the base class' nullptr, so
+-    // KWindowSystem and KWindowShadow use their built-in fallbacks.
++    // Effects and shadows. createWindowSystem() keeps the base class' nullptr,
++    // so KWindowSystem uses its built-in fallback.
+     KWindowEffectsPrivate *createEffects() override;
++    KWindowShadowPrivate *createWindowShadow() override;
++    KWindowShadowTilePrivate *createWindowShadowTile() override;
+ };
+ 
+ #endif
+diff --git a/src/platforms/windows/popupslider.cpp b/src/platforms/windows/popupslider.cpp
+new file mode 100644
+index 0000000..3e30666
+--- /dev/null
++++ b/src/platforms/windows/popupslider.cpp
+@@ -0,0 +1,714 @@
++/*
++    SPDX-FileCopyrightText: 2026 Plasma Windows contributors
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++
++    Based on the sliding popups by Magyari Krisztian (MKKrisz) in
++    https://github.com/MKKrisz/plasma-windows
++*/
++#include "popupslider.h"
++#include "blurbackdrop.h"
++#include "windowshadow.h"
++
++#include <QFile>
++#include <QFontMetrics>
++#include <QGuiApplication>
++#include <QPointer>
++#include <QRegion>
++#include <QStandardPaths>
++#include <QTransform>
++#include <QWindow>
++
++#include <atomic>
++#include <chrono>
++#include <cmath>
++#include <utility>
++
++#include <commctrl.h>
++#include <dwmapi.h>
++
++namespace
++{
++constexpr int slideDurationMs = 200;
++constexpr int maximumDurationMs = 2000;
++constexpr int stepIntervalMs = 8;
++constexpr UINT messageDpiChanged = 0x02E0; // WM_DPICHANGED, for older _WIN32_WINNT
++
++// Offset of a popup that is `distance` away from its resting place.
++QPoint slideOffset(KWindowEffects::SlideFromLocation location, int distance)
++{
++    switch (location) {
++    case KWindowEffects::TopEdge:
++        return QPoint(0, -distance);
++    case KWindowEffects::BottomEdge:
++        return QPoint(0, distance);
++    case KWindowEffects::LeftEdge:
++        return QPoint(-distance, 0);
++    case KWindowEffects::RightEdge:
++        return QPoint(distance, 0);
++    case KWindowEffects::NoEdge:
++        break;
++    }
++    return QPoint();
++}
++
++// The part of a window with this offset that is within its resting place, in
++// coordinates of the window.
++QRect restingPart(const QSize &size, const QPoint &offset)
++{
++    return QRect(qMax(0, -offset.x()), qMax(0, -offset.y()), size.width() - qAbs(offset.x()), size.height() - qAbs(offset.y()));
++}
++
++QSize sizeOf(const RECT &rect)
++{
++    return QSize(rect.right - rect.left, rect.bottom - rect.top);
++}
++
++void setWindowRegion(HWND hwnd, const QRegion &region)
++{
++    // No region at all would mean the whole window.
++    HRGN handle = region.isEmpty() ? nullptr : region.toHRGN();
++    if (!handle) {
++        handle = CreateRectRgn(0, 0, 0, 0);
++    }
++    // Takes ownership of the region on success.
++    if (!SetWindowRgn(hwnd, handle, TRUE)) {
++        DeleteObject(handle);
++    }
++}
++
++// The animation speed of System Settings: [KDE] AnimationDurationFactor in
++// kdeglobals, 0 for no animations. This library must not depend on KConfig.
++double animationFactor()
++{
++    const QStringList files = QStandardPaths::locateAll(QStandardPaths::GenericConfigLocation, QStringLiteral("kdeglobals"));
++    for (const QString &fileName : files) {
++        QFile file(fileName);
++        if (!file.open(QIODevice::ReadOnly)) {
++            continue;
++        }
++        bool inGroup = false;
++        while (!file.atEnd()) {
++            const QByteArray line = file.readLine().trimmed();
++            if (line.startsWith('[')) {
++                inGroup = line == "[KDE]" || line == "[KDE][$i]";
++                continue;
++            }
++            const qsizetype separator = line.indexOf('=');
++            if (!inGroup || separator < 0) {
++                continue;
++            }
++            const QByteArray key = line.left(separator).trimmed();
++            if (key == "AnimationDurationFactor" || key == "AnimationDurationFactor[$i]") {
++                bool ok = false;
++                const double factor = line.mid(separator + 1).trimmed().toDouble(&ok);
++                if (ok && factor >= 0.0) {
++                    return factor;
++                }
++            }
++        }
++    }
++    return 1.0;
++}
++}
++
++// Picture of a popup that is being hidden, animated after the popup is gone.
++struct PopupGhost {
++    PopupGhost() = default;
++    Q_DISABLE_COPY_MOVE(PopupGhost)
++    ~PopupGhost()
++    {
++        if (bitmap) {
++            DeleteObject(bitmap);
++        }
++        if (shown) {
++            CloseHandle(shown);
++        }
++    }
++
++    // From 0 to 1. OutCubic run backwards, as KWin does: starts slowly.
++    double gone() const
++    {
++        const double elapsed = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
++        const double progress = qBound(0.0, elapsed / duration, 1.0);
++        return progress * progress * progress;
++    }
++    int currentDistance() const
++    {
++        return initialDistance + int((distance - initialDistance) * gone());
++    }
++
++    HBITMAP bitmap = nullptr;
++    HANDLE shown = nullptr;
++    HWND insertAfter = nullptr;
++    RECT rest{};
++    KWindowEffects::SlideFromLocation location = KWindowEffects::NoEdge;
++    int initialDistance = 0;
++    int distance = 0;
++    int duration = slideDurationMs;
++    std::chrono::steady_clock::time_point start;
++    std::atomic<bool> cancelled = false;
++};
++
++namespace
++{
++// Runs in a thread of its own: the GUI thread may be busy drawing the next
++// popup at that very moment. Win32 only, no QObjects.
++void runGhost(const PopupGhost &ghost)
++{
++    static const wchar_t className[] = L"KWindowSystemPopupGhost";
++    static const ATOM atom = [] {
++        WNDCLASSW wc{};
++        wc.lpfnWndProc = DefWindowProcW;
++        wc.hInstance = GetModuleHandleW(nullptr);
++        wc.lpszClassName = className;
++        return RegisterClassW(&wc);
++    }();
++    if (!atom) {
++        return;
++    }
++    const QSize extent = sizeOf(ghost.rest);
++    QPoint offset = slideOffset(ghost.location, ghost.initialDistance);
++    POINT position{ghost.rest.left + offset.x(), ghost.rest.top + offset.y()};
++    SIZE size{extent.width(), extent.height()};
++    const DWORD topmost = DWORD(GetWindowLongPtrW(ghost.insertAfter, GWL_EXSTYLE)) & WS_EX_TOPMOST;
++    HWND hwnd = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | topmost,
++                                className,
++                                L"",
++                                WS_POPUP,
++                                position.x,
++                                position.y,
++                                size.cx,
++                                size.cy,
++                                nullptr,
++                                nullptr,
++                                GetModuleHandleW(nullptr),
++                                nullptr);
++    if (!hwnd) {
++        return;
++    }
++
++    BLENDFUNCTION blend{AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
++    HDC dc = CreateCompatibleDC(nullptr);
++    HGDIOBJ oldBitmap = SelectObject(dc, ghost.bitmap);
++    POINT source{0, 0};
++    const BOOL updated = UpdateLayeredWindow(hwnd, nullptr, &position, &size, dc, &source, 0, &blend, ULW_ALPHA);
++    SelectObject(dc, oldBitmap);
++    DeleteDC(dc);
++    if (!updated) {
++        DestroyWindow(hwnd);
++        return;
++    }
++    SetWindowPos(hwnd, ghost.insertAfter, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
++    DwmFlush();
++    SetEvent(ghost.shown);
++
++    while (!ghost.cancelled) {
++        MSG message;
++        while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
++            DispatchMessageW(&message);
++        }
++        const double gone = ghost.gone();
++        if (gone >= 1.0) {
++            break;
++        }
++        offset = slideOffset(ghost.location, ghost.currentDistance());
++        position = {ghost.rest.left + offset.x(), ghost.rest.top + offset.y()};
++        blend.SourceConstantAlpha = BYTE(255 * (1.0 - gone));
++        // Smaller first, so that nothing gets over the panel.
++        setWindowRegion(hwnd, restingPart(extent, offset));
++        UpdateLayeredWindow(hwnd, nullptr, &position, nullptr, nullptr, nullptr, 0, &blend, ULW_ALPHA);
++        if (FAILED(DwmFlush())) {
++            Sleep(10);
++        }
++    }
++    DestroyWindow(hwnd);
++}
++
++DWORD WINAPI ghostThread(void *data)
++{
++    const std::unique_ptr<std::shared_ptr<PopupGhost>> ghost(static_cast<std::shared_ptr<PopupGhost> *>(data));
++    runGhost(**ghost);
++    // Also if it failed: somebody is waiting.
++    SetEvent((*ghost)->shown);
++    return 0;
++}
++}
++
++PopupSlider::PopupSlider(QWindow *window)
++    : QObject(window)
++    , m_window(window)
++{
++    // Not a QPropertyAnimation: those can be driven by the rendering of the
++    // window, and a popup must not depend on that to become visible.
++    m_timer.setTimerType(Qt::PreciseTimer);
++    m_timer.setInterval(stepIntervalMs);
++    connect(&m_timer, &QTimer::timeout, this, [this] {
++        step();
++    });
++    // Emitted before the native window is shown or hidden.
++    connect(window, &QWindow::visibleChanged, this, [this](bool visible) {
++        if (visible) {
++            prepare();
++        } else {
++            hidden();
++        }
++    });
++}
++
++PopupSlider::~PopupSlider()
++{
++    // The window may be half destroyed already: leave it alone.
++    detach();
++}
++
++int PopupSlider::animationDuration()
++{
++    static const bool switchedOff = qEnvironmentVariableIntValue("KWINDOWSYSTEM_NO_SLIDE") != 0;
++    if (switchedOff) {
++        return 0;
++    }
++    // Settings > Accessibility > Visual effects > Animation effects
++    BOOL enabled = TRUE;
++    if (SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0) && !enabled) {
++        return 0;
++    }
++    return int(qMin(slideDurationMs * animationFactor(), double(maximumDurationMs)));
++}
++
++PopupSlider *PopupSlider::find(QWindow *window)
++{
++    const auto children = window->children();
++    for (QObject *child : children) {
++        if (auto *slider = dynamic_cast<PopupSlider *>(child)) {
++            return slider;
++        }
++    }
++    return nullptr;
++}
++
++bool PopupSlider::isSliding(QWindow *window)
++{
++    const PopupSlider *slider = find(window);
++    return slider && slider->m_active;
++}
++
++void PopupSlider::setLocation(QWindow *window, KWindowEffects::SlideFromLocation location)
++{
++    PopupSlider *slider = find(window);
++    if (!slider) {
++        if (location == KWindowEffects::NoEdge) {
++            return;
++        }
++        slider = new PopupSlider(window);
++    }
++    slider->slide(location);
++}
++
++// Called at any time: before the window is shown, while it is being shown (but
++// before its native window is), and again each time it is placed.
++void PopupSlider::slide(KWindowEffects::SlideFromLocation location)
++{
++    if (location != m_location) {
++        m_location = location;
++        if (m_timer.isActive()) {
++            if (location == KWindowEffects::NoEdge) {
++                settle();
++            } else {
++                m_distance = slideDistance();
++                m_dirty = true;
++            }
++        }
++    }
++    if (location == KWindowEffects::NoEdge || m_shown || !m_window->isVisible()) {
++        return;
++    }
++    if (m_window->handle() && IsWindowVisible(reinterpret_cast<HWND>(m_window->winId()))) {
++        // On screen already, without having been animated.
++        m_shown = true;
++        return;
++    }
++    prepare();
++}
++
++void PopupSlider::prepare()
++{
++    if (m_location == KWindowEffects::NoEdge) {
++        settle();
++        return;
++    }
++    m_shown = true;
++    m_duration = animationDuration();
++    if (m_duration <= 0) {
++        settle();
++        return;
++    }
++    if (m_active) {
++        // Shown again while it was still sliding.
++        restorePlace();
++    } else {
++        m_active = true;
++        m_opacity = m_window->opacity();
++    }
++    // Not seen until it is known where the popup is going to be.
++    m_window->setOpacity(0.0);
++    m_pending = true;
++    QTimer::singleShot(0, this, [this] {
++        if (std::exchange(m_pending, false)) {
++            start();
++        }
++    });
++}
++
++void PopupSlider::start()
++{
++    if (m_location == KWindowEffects::NoEdge || !m_window->isVisible() || !m_window->handle()) {
++        settle();
++        return;
++    }
++    const auto hwnd = reinterpret_cast<HWND>(m_window->winId());
++    if (!IsWindowVisible(hwnd) || IsIconic(hwnd) || !GetWindowRect(hwnd, &m_rest)) {
++        settle();
++        return;
++    }
++    m_distance = slideDistance();
++    if (m_distance <= 0 || !SetWindowSubclass(hwnd, windowProc, reinterpret_cast<UINT_PTR>(this), reinterpret_cast<DWORD_PTR>(this))) {
++        settle();
++        return;
++    }
++    m_hwnd = hwnd;
++    m_current = 0;
++    m_dirty = true;
++
++    // Still sliding back in: go on from there.
++    m_skipped = 0.0;
++    const std::shared_ptr<PopupGhost> ghost = std::exchange(m_ghost, nullptr);
++    const bool resume = ghost && ghost->location == m_location && EqualRect(&ghost->rest, &m_rest) && ghost->gone() < 1.0;
++    if (resume) {
++        m_skipped = 1.0 - std::cbrt(qBound(0.0, double(ghost->currentDistance()) / m_distance, 1.0));
++    }
++    m_clock.start();
++    m_timer.start();
++    step();
++    if (resume) {
++        ghost->cancelled = true;
++    }
++}
++
++void PopupSlider::step()
++{
++    const double progress = m_skipped + double(m_clock.elapsed()) / m_duration;
++    if (progress >= 1.0) {
++        settle();
++        return;
++    }
++    // OutCubic
++    const double remaining = std::pow(1.0 - progress, 3);
++    if (m_window->opacity() <= 0.0) {
++        // The blur only starts now.
++        m_dirty = true;
++    }
++    m_window->setOpacity(m_opacity * (1.0 - remaining));
++    place(qRound(m_distance * remaining));
++}
++
++// Moves the native window away from its resting place. Qt is not told.
++void PopupSlider::place(int distance)
++{
++    if (!m_hwnd || (distance == m_current && !m_dirty)) {
++        return;
++    }
++    m_current = distance;
++    m_dirty = false;
++
++    const QSize size = sizeOf(m_rest);
++    const QPoint offset = slideOffset(m_location, distance);
++    const qreal ratio = m_window->devicePixelRatio();
++    const QRegion mask = m_window->mask();
++    QRegion region = mask.isEmpty() ? QRegion(QRect(QPoint(0, 0), size)) : QTransform::fromScale(ratio, ratio).map(mask);
++    region &= restingPart(size, offset);
++
++    BlurBackdrop *backdrop = BlurBackdrop::find(m_window);
++    if (backdrop) {
++        // Once is enough, when both are done.
++        backdrop->setPaused(true);
++    }
++    m_placing = true;
++    // In this order, nothing gets over the panel in between.
++    SetWindowPos(m_hwnd,
++                 nullptr,
++                 m_rest.left + offset.x(),
++                 m_rest.top + offset.y(),
++                 0,
++                 0,
++                 SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_NOSENDCHANGING);
++    setWindowRegion(m_hwnd, region);
++    m_placing = false;
++    if (backdrop) {
++        backdrop->setPaused(false);
++        backdrop->sync();
++    }
++}
++
++// Ends the animation, wherever it is: the popup is in place and visible.
++void PopupSlider::settle()
++{
++    m_timer.stop();
++    m_pending = false;
++    if (!m_active) {
++        return;
++    }
++    restorePlace();
++    m_active = false;
++    m_window->setOpacity(m_opacity);
++    if (BlurBackdrop *backdrop = BlurBackdrop::find(m_window)) {
++        backdrop->sync();
++    }
++    ShadowWindow::update(m_window);
++}
++
++void PopupSlider::restorePlace()
++{
++    m_timer.stop();
++    if (!m_hwnd) {
++        return;
++    }
++    const HWND hwnd = m_hwnd;
++    const RECT rest = m_rest;
++    detach();
++    // Qt sees these, and finds the window where it thinks it is.
++    SetWindowPos(hwnd, nullptr, rest.left, rest.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE);
++    if (m_window->handle()) {
++        m_window->setMask(m_window->mask());
++    }
++}
++
++void PopupSlider::hidden()
++{
++    m_shown = false;
++    const bool neverSeen = std::exchange(m_pending, false);
++    m_timer.stop();
++    if (!neverSeen && m_location != KWindowEffects::NoEdge) {
++        const int duration = animationDuration();
++        if (duration > 0) {
++            showGhost(duration);
++        }
++    }
++    if (m_active) {
++        // Not right now: the native window is still visible and would flash.
++        QTimer::singleShot(0, this, [this] {
++            if (!m_shown) {
++                settle();
++            }
++        });
++    }
++}
++
++void PopupSlider::showGhost(int duration)
++{
++    if (!m_window->handle() || m_window->opacity() <= 0.0) {
++        return;
++    }
++    const auto hwnd = reinterpret_cast<HWND>(m_window->winId());
++    RECT rect;
++    if (!IsWindowVisible(hwnd) || IsIconic(hwnd) || !GetWindowRect(hwnd, &rect) || IsRectEmpty(&rect)) {
++        return;
++    }
++    const bool displaced = m_hwnd == hwnd;
++    if (!displaced) {
++        m_rest = rect;
++        m_current = 0;
++    }
++    auto ghost = std::make_shared<PopupGhost>();
++    ghost->rest = m_rest;
++    ghost->location = m_location;
++    ghost->initialDistance = m_current;
++    ghost->distance = qMax(m_current, slideDistance());
++    ghost->duration = duration;
++    if (ghost->distance <= 0) {
++        return;
++    }
++
++    const QSize size = sizeOf(rect);
++    BITMAPINFO info{};
++    info.bmiHeader.biSize = sizeof(info.bmiHeader);
++    info.bmiHeader.biWidth = size.width();
++    info.bmiHeader.biHeight = -size.height();
++    info.bmiHeader.biPlanes = 1;
++    info.bmiHeader.biBitCount = 32;
++    info.bmiHeader.biCompression = BI_RGB;
++    void *bits = nullptr;
++    HDC screen = GetDC(nullptr);
++    HDC memory = CreateCompatibleDC(screen);
++    ghost->bitmap = CreateDIBSection(screen, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
++    bool copied = false;
++    if (memory && ghost->bitmap && bits) {
++        HGDIOBJ old = SelectObject(memory, ghost->bitmap);
++        // From the screen, i.e. as composed with the blur behind it. No
++        // CAPTUREBLT: not needed with DWM, and it makes the cursor flicker.
++        copied = BitBlt(memory, 0, 0, size.width(), size.height(), screen, rect.left, rect.top, SRCCOPY);
++        SelectObject(memory, old);
++        GdiFlush();
++    }
++    if (memory) {
++        DeleteDC(memory);
++    }
++    ReleaseDC(nullptr, screen);
++    ghost->shown = CreateEventW(nullptr, TRUE, FALSE, nullptr);
++    if (!copied || !ghost->shown) {
++        return;
++    }
++
++    // Opaque inside of the window's region (rounded corners, the part that is
++    // cut off now), transparent outside.
++    const QRect whole(QPoint(0, 0), size);
++    QRegion visible(whole);
++    HRGN regionHandle = CreateRectRgn(0, 0, 0, 0);
++    if (regionHandle) {
++        if (GetWindowRgn(hwnd, regionHandle) != ERROR) {
++            visible &= QRegion::fromHRGN(regionHandle);
++        }
++        DeleteObject(regionHandle);
++    }
++    auto *pixels = static_cast<quint32 *>(bits);
++    const auto forEachRow = [&](const QRegion &region, auto &&function) {
++        for (const QRect &part : region) {
++            for (int y = part.y(); y < part.y() + part.height(); ++y) {
++                quint32 *row = pixels + qsizetype(y) * size.width() + part.x();
++                function(row, row + part.width());
++            }
++        }
++    };
++    forEachRow(visible, [](quint32 *begin, quint32 *end) {
++        for (; begin != end; ++begin) {
++            *begin |= 0xFF000000u;
++        }
++    });
++    forEachRow(QRegion(whole) - visible, [](quint32 *begin, quint32 *end) {
++        for (; begin != end; ++begin) {
++            *begin = 0;
++        }
++    });
++
++    // Slides away behind the panel, if there is one.
++    const auto isTopmost = [](HWND window) {
++        return (GetWindowLongPtrW(window, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
++    };
++    const HWND owner = GetWindow(hwnd, GW_OWNER);
++    ghost->insertAfter = owner && IsWindowVisible(owner) && isTopmost(owner) == isTopmost(hwnd) ? owner : hwnd;
++    ghost->start = std::chrono::steady_clock::now();
++
++    auto *data = new std::shared_ptr<PopupGhost>(ghost);
++    HANDLE thread = CreateThread(nullptr, 0, ghostThread, data, 0, nullptr);
++    if (!thread) {
++        delete data;
++        return;
++    }
++    CloseHandle(thread);
++    // Hide the popup only once its picture is there, or it would blink.
++    WaitForSingleObject(ghost->shown, 50);
++    m_ghost = ghost;
++    // Its picture is large.
++    QTimer::singleShot(duration, this, [this, ghost] {
++        if (m_ghost == ghost) {
++            m_ghost.reset();
++        }
++    });
++}
++
++// KWin: eight text lines, or the size of the popup if that is less.
++int PopupSlider::slideDistance() const
++{
++    const bool vertical = m_location == KWindowEffects::TopEdge || m_location == KWindowEffects::BottomEdge;
++    const QSize size = sizeOf(m_rest);
++    const int length = vertical ? size.height() : size.width();
++    const int lines = qRound(QFontMetrics(QGuiApplication::font()).height() * 8 * m_window->devicePixelRatio());
++
++    MONITORINFO monitor{};
++    monitor.cbSize = sizeof(monitor);
++    if (!GetMonitorInfoW(MonitorFromRect(&m_rest, MONITOR_DEFAULTTONEAREST), &monitor)) {
++        return 0;
++    }
++    int gap = 0;
++    switch (m_location) {
++    case KWindowEffects::TopEdge:
++        gap = m_rest.top - monitor.rcMonitor.top;
++        break;
++    case KWindowEffects::BottomEdge:
++        gap = monitor.rcMonitor.bottom - m_rest.bottom;
++        break;
++    case KWindowEffects::LeftEdge:
++        gap = m_rest.left - monitor.rcMonitor.left;
++        break;
++    case KWindowEffects::RightEdge:
++        gap = monitor.rcMonitor.right - m_rest.right;
++        break;
++    case KWindowEffects::NoEdge:
++        return 0;
++    }
++    // A window belongs to the screen most of it is on. If the next one has
++    // another scale factor, the popup would be resized for it.
++    return qMin(qMin(length, lines), qMax(0, gap) + length / 3);
++}
++
++void PopupSlider::detach()
++{
++    if (m_hwnd) {
++        RemoveWindowSubclass(m_hwnd, windowProc, reinterpret_cast<UINT_PTR>(this));
++        m_hwnd = nullptr;
++    }
++    m_current = 0;
++}
++
++LRESULT CALLBACK PopupSlider::windowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR id, DWORD_PTR data)
++{
++    auto *self = reinterpret_cast<PopupSlider *>(data);
++    switch (message) {
++    case WM_NCDESTROY:
++        RemoveWindowSubclass(hwnd, windowProc, id);
++        self->m_hwnd = nullptr;
++        self->m_current = 0;
++        // Nothing left to move, but a new native window must not be invisible.
++        self->settle();
++        break;
++    case messageDpiChanged:
++    case WM_DISPLAYCHANGE:
++        self->settle();
++        break;
++    case WM_WINDOWPOSCHANGED: {
++        if (self->m_placing) {
++            // DefWindowProc would turn it into WM_MOVE, which Qt handles.
++            return 0;
++        }
++        const UINT flags = reinterpret_cast<const WINDOWPOS *>(lParam)->flags;
++        // The handling may delete the window, and this object with it.
++        const QPointer<PopupSlider> guard(self);
++        const LRESULT result = DefSubclassProc(hwnd, message, wParam, lParam);
++        if (!guard || self->m_hwnd != hwnd) {
++            return result;
++        }
++        // The window mask may have been set, which has replaced ours.
++        self->m_dirty = true;
++        RECT rect;
++        if ((flags & (SWP_NOMOVE | SWP_NOSIZE)) != (SWP_NOMOVE | SWP_NOSIZE) && GetWindowRect(hwnd, &rect)) {
++            // Moved or resized by somebody else: a new resting place.
++            const QSize size = sizeOf(rect);
++            if (!(flags & SWP_NOMOVE)) {
++                self->m_rest.left = rect.left;
++                self->m_rest.top = rect.top;
++            }
++            self->m_rest.right = self->m_rest.left + size.width();
++            self->m_rest.bottom = self->m_rest.top + size.height();
++            if (self->m_timer.isActive()) {
++                self->m_distance = self->slideDistance();
++                self->place(qMin(self->m_current, self->m_distance));
++            }
++        }
++        return result;
++    }
++    default:
++        break;
++    }
++    return DefSubclassProc(hwnd, message, wParam, lParam);
++}
+diff --git a/src/platforms/windows/popupslider.h b/src/platforms/windows/popupslider.h
+new file mode 100644
+index 0000000..4e9d997
+--- /dev/null
++++ b/src/platforms/windows/popupslider.h
+@@ -0,0 +1,86 @@
++/*
++    SPDX-FileCopyrightText: 2026 Plasma Windows contributors
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++#ifndef KWINDOWSYSTEM_WINDOWS_POPUPSLIDER_H
++#define KWINDOWSYSTEM_WINDOWS_POPUPSLIDER_H
++
++#include <QElapsedTimer>
++#include <QObject>
++#include <QPoint>
++#include <QTimer>
++
++#include "kwindoweffects.h"
++
++#include <memory>
++
++#include <windows.h>
++
++class QWindow;
++struct PopupGhost;
++
++/*
++ * KWin's "sliding popups" effect: a popup slides out of the edge it belongs to
++ * when shown, and back into it when hidden.
++ *
++ * The native window is moved without telling Qt, for which the popup is at its
++ * resting place all the time: Plasma rearranges a popup's borders and the
++ * popups of a popup whenever it moves. What would lie beyond the resting
++ * place (over the panel) is cut off.
++ *
++ * Qt hides the native window at once, so a picture of it slides back.
++ */
++class PopupSlider : public QObject
++{
++public:
++    // Duration in milliseconds, 0 if the user has switched animations off.
++    static int animationDuration();
++
++    static PopupSlider *find(QWindow *window);
++    // Whether the window is being animated right now.
++    static bool isSliding(QWindow *window);
++    static void setLocation(QWindow *window, KWindowEffects::SlideFromLocation location);
++    ~PopupSlider() override;
++
++private:
++    explicit PopupSlider(QWindow *window);
++    void slide(KWindowEffects::SlideFromLocation location);
++    void prepare();
++    void start();
++    void step();
++    void place(int distance);
++    void settle();
++    void restorePlace();
++    void hidden();
++    void showGhost(int duration);
++    int slideDistance() const;
++    void detach();
++    static LRESULT CALLBACK windowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR id, DWORD_PTR data);
++
++    QWindow *const m_window;
++    KWindowEffects::SlideFromLocation m_location = KWindowEffects::NoEdge;
++    QTimer m_timer;
++    QElapsedTimer m_clock;
++    int m_duration = 0;
++    // Part of the animation that is skipped, from 0 to 1.
++    double m_skipped = 0.0;
++    std::shared_ptr<PopupGhost> m_ghost;
++
++    // Subclassed native window, while it may be away from its resting place.
++    HWND m_hwnd = nullptr;
++    // Resting place, in physical pixels like all native coordinates.
++    RECT m_rest{};
++    int m_distance = 0; // at the start of the animation
++    int m_current = 0; // now
++
++    qreal m_opacity = 1.0; // to go back to
++    bool m_shown = false; // shown, and thus animated already
++    bool m_pending = false; // about to start
++    bool m_active = false; // opacity (and maybe position) are ours
++    bool m_dirty = false; // needs to be placed again
++    bool m_placing = false;
++};
++
++#endif
+diff --git a/src/platforms/windows/windoweffects.cpp b/src/platforms/windows/windoweffects.cpp
+index 6bfe1ed..5900bf5 100644
+--- a/src/platforms/windows/windoweffects.cpp
++++ b/src/platforms/windows/windoweffects.cpp
+@@ -6,6 +6,8 @@
+ */
+ #include "windoweffects.h"
+ #include "blurbackdrop.h"
++#include "popupslider.h"
++#include "windowshadow.h"
+ 
+ #include <QWindow>
+ 
+@@ -19,17 +21,31 @@ WindowEffects::~WindowEffects()
+ 
+ bool WindowEffects::isEffectAvailable(KWindowEffects::Effect effect)
+ {
+-    // Windows has no contrast API. Blur needs Windows 11 22H2 with transparency
+-    // effects switched on; callers use an opaque look when this says no.
+-    return effect == KWindowEffects::BlurBehind && BlurBackdrop::available();
++    switch (effect) {
++    case KWindowEffects::Slide:
++        return PopupSlider::animationDuration() > 0;
++    case KWindowEffects::BlurBehind:
++        // Needs Windows 11 22H2 with transparency effects switched on; callers
++        // use an opaque look when this says no.
++        return BlurBackdrop::available();
++    case KWindowEffects::BackgroundContrast:
++        // Windows has no API for it.
++        break;
++    }
++    return false;
+ }
+ 
+ void WindowEffects::slideWindow(QWindow *window, KWindowEffects::SlideFromLocation location, int offset)
+ {
+-    // Not animated: the shell places its popups itself.
+-    Q_UNUSED(window)
+-    Q_UNUSED(location)
++    // Distance from the edge of the screen. Popups are cut off where they end.
+     Q_UNUSED(offset)
++    // Plasma's panels ask for it each time they are placed, also in each frame
++    // of their own animations. They reserve space where their window is, which
++    // must not move.
++    if (!window || window->inherits("PlasmaQuick::ContainmentView")) {
++        return;
++    }
++    PopupSlider::setLocation(window, location);
+ }
+ 
+ void WindowEffects::enableBlurBehind(QWindow *window, bool enable, const QRegion &region)
+@@ -42,6 +58,8 @@ void WindowEffects::enableBlurBehind(QWindow *window, bool enable, const QRegion
+     } else {
+         delete BlurBackdrop::find(window);
+     }
++    // Only windows without blur get one from us.
++    ShadowWindow::update(window);
+ }
+ 
+ void WindowEffects::enableBackgroundContrast(QWindow *window, bool enable, qreal contrast, qreal intensity, qreal saturation, const QRegion &region)
+diff --git a/src/platforms/windows/windowshadow.cpp b/src/platforms/windows/windowshadow.cpp
+new file mode 100644
+index 0000000..6508da2
+--- /dev/null
++++ b/src/platforms/windows/windowshadow.cpp
+@@ -0,0 +1,440 @@
++/*
++    SPDX-FileCopyrightText: 2021 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++
++    The layout of the tiles is adapted from KWin (src/scene/shadowitem.cpp).
++*/
++#include "windowshadow.h"
++#include "blurbackdrop.h"
++#include "popupslider.h"
++
++#include <QPainter>
++#include <QTimer>
++#include <QWindow>
++
++#include <algorithm>
++
++#include <commctrl.h>
++
++namespace
++{
++const wchar_t shadowClassName[] = L"KWindowSystemShadow";
++constexpr int maximumExtent = 16384;
++
++// Edges in pixels; right and bottom are exclusive.
++struct Box {
++    int left = 0;
++    int top = 0;
++    int right = 0;
++    int bottom = 0;
++
++    bool isValid() const
++    {
++        return right > left && bottom > top;
++    }
++    QRect rect() const
++    {
++        return QRect(left, top, right - left, bottom - top);
++    }
++};
++
++// Tiles of a window that is too small for them meet in the middle.
++void separateHorizontally(Box &left, Box &right)
++{
++    if (left.right > right.left) {
++        left.right = right.left = (left.right + right.left) / 2;
++    }
++}
++
++void separateVertically(Box &top, Box &bottom)
++{
++    if (top.bottom > bottom.top) {
++        top.bottom = bottom.top = (top.bottom + bottom.top) / 2;
++    }
++}
++}
++
++ShadowWindow::ShadowWindow(QWindow *window)
++    : QObject(window)
++    , m_window(window)
++{
++    // The native window may only be created, or be created anew, when shown.
++    connect(window, &QWindow::visibleChanged, this, [this](bool visible) {
++        if (visible) {
++            QTimer::singleShot(0, this, [this] {
++                attach();
++            });
++        }
++    });
++}
++
++ShadowWindow::~ShadowWindow()
++{
++    detach();
++    if (m_shadow) {
++        DestroyWindow(m_shadow);
++    }
++}
++
++ShadowWindow *ShadowWindow::find(QWindow *window)
++{
++    const auto children = window->children();
++    for (QObject *child : children) {
++        if (auto *shadow = dynamic_cast<ShadowWindow *>(child)) {
++            return shadow;
++        }
++    }
++    return nullptr;
++}
++
++ShadowWindow *ShadowWindow::enable(QWindow *window, const Tiles &tiles, const QMargins &padding)
++{
++    ShadowWindow *shadow = find(window);
++    if (!shadow) {
++        shadow = new ShadowWindow(window);
++    }
++    shadow->m_released = false;
++    const bool same = shadow->m_padding == padding && std::equal(tiles.begin(), tiles.end(), shadow->m_tiles.begin(), [](const QImage &a, const QImage &b) {
++                          return a.cacheKey() == b.cacheKey();
++                      });
++    if (!same) {
++        shadow->m_tiles = tiles;
++        shadow->m_padding = padding;
++        shadow->m_drawnSize = QSize();
++    }
++    shadow->attach();
++    return shadow;
++}
++
++void ShadowWindow::update(QWindow *window)
++{
++    if (ShadowWindow *shadow = find(window)) {
++        shadow->sync();
++    }
++}
++
++void ShadowWindow::release()
++{
++    // A changed shadow is destroyed and created again, for a floating panel in
++    // each frame of its animation. Keep the native window for that.
++    m_released = true;
++    QTimer::singleShot(0, this, [this] {
++        if (m_released) {
++            deleteLater();
++        }
++    });
++}
++
++void ShadowWindow::attach()
++{
++    if (!m_window->handle()) {
++        return;
++    }
++    const auto hwnd = reinterpret_cast<HWND>(m_window->winId());
++    if (hwnd != m_hwnd) {
++        detach();
++        if (SetWindowSubclass(hwnd, windowProc, reinterpret_cast<UINT_PTR>(this), reinterpret_cast<DWORD_PTR>(this))) {
++            m_hwnd = hwnd;
++        }
++    }
++    sync();
++}
++
++void ShadowWindow::detach()
++{
++    if (m_hwnd) {
++        RemoveWindowSubclass(m_hwnd, windowProc, reinterpret_cast<UINT_PTR>(this));
++        m_hwnd = nullptr;
++    }
++}
++
++LRESULT CALLBACK ShadowWindow::windowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR id, DWORD_PTR data)
++{
++    auto *self = reinterpret_cast<ShadowWindow *>(data);
++    if (message == WM_NCDESTROY) {
++        RemoveWindowSubclass(hwnd, windowProc, id);
++        self->m_hwnd = nullptr;
++        self->hide();
++        return DefSubclassProc(hwnd, message, wParam, lParam);
++    }
++    if (message != WM_WINDOWPOSCHANGED) {
++        return DefSubclassProc(hwnd, message, wParam, lParam);
++    }
++    // The handling may delete the window, and this object with it.
++    const QPointer<ShadowWindow> guard(self);
++    const LRESULT result = DefSubclassProc(hwnd, message, wParam, lParam);
++    if (guard) {
++        guard->sync();
++    }
++    return result;
++}
++
++void ShadowWindow::hide()
++{
++    if (m_shadow && IsWindowVisible(m_shadow)) {
++        ShowWindow(m_shadow, SW_HIDE);
++    }
++}
++
++bool ShadowWindow::createShadow()
++{
++    static const ATOM atom = [] {
++        WNDCLASSW wc{};
++        wc.lpfnWndProc = DefWindowProcW;
++        wc.hInstance = GetModuleHandleW(nullptr);
++        wc.lpszClassName = shadowClassName;
++        return RegisterClassW(&wc);
++    }();
++    if (!atom) {
++        return false;
++    }
++    m_shadow = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
++                               shadowClassName,
++                               L"",
++                               WS_POPUP,
++                               0,
++                               0,
++                               1,
++                               1,
++                               nullptr,
++                               nullptr,
++                               GetModuleHandleW(nullptr),
++                               nullptr);
++    return m_shadow != nullptr;
++}
++
++// Lays the tiles out as KWin does (ShadowItem::buildQuads).
++bool ShadowWindow::render(const QSize &windowSize, qreal ratio)
++{
++    const auto pixels = [ratio](qreal length) {
++        return qRound(length * ratio);
++    };
++    const Box outer{0,
++                    0,
++                    windowSize.width() + pixels(m_padding.left()) + pixels(m_padding.right()),
++                    windowSize.height() + pixels(m_padding.top()) + pixels(m_padding.bottom())};
++    if (!outer.isValid() || outer.right > maximumExtent || outer.bottom > maximumExtent) {
++        return false;
++    }
++
++    std::array<QSize, TileCount> sizes;
++    for (int i = 0; i < TileCount; ++i) {
++        const QSizeF size = m_tiles[i].deviceIndependentSize();
++        sizes[i] = m_tiles[i].isNull() ? QSize(0, 0) : QSize(pixels(size.width()), pixels(size.height()));
++    }
++    const int marginLeft = (std::max)({sizes[TopLeft].width(), sizes[Left].width(), sizes[BottomLeft].width()});
++    const int marginTop = (std::max)({sizes[TopLeft].height(), sizes[Top].height(), sizes[TopRight].height()});
++    const int marginRight = (std::max)({sizes[TopRight].width(), sizes[Right].width(), sizes[BottomRight].width()});
++    const int marginBottom = (std::max)({sizes[BottomLeft].height(), sizes[Bottom].height(), sizes[BottomRight].height()});
++
++    // Corners. A missing one is an empty box where the edges next to it end.
++    const Box inner{marginLeft, marginTop, outer.right - marginRight, outer.bottom - marginBottom};
++    Box topLeft{inner.left, inner.top, inner.left, inner.top};
++    if (!sizes[TopLeft].isEmpty()) {
++        topLeft = {0, 0, sizes[TopLeft].width(), sizes[TopLeft].height()};
++    }
++    Box topRight{inner.right, inner.top, inner.right, inner.top};
++    if (!sizes[TopRight].isEmpty()) {
++        topRight = {outer.right - sizes[TopRight].width(), 0, outer.right, sizes[TopRight].height()};
++    }
++    Box bottomRight{inner.right, inner.bottom, inner.right, inner.bottom};
++    if (!sizes[BottomRight].isEmpty()) {
++        bottomRight = {outer.right - sizes[BottomRight].width(), outer.bottom - sizes[BottomRight].height(), outer.right, outer.bottom};
++    }
++    Box bottomLeft{inner.left, inner.bottom, inner.left, inner.bottom};
++    if (!sizes[BottomLeft].isEmpty()) {
++        bottomLeft = {0, outer.bottom - sizes[BottomLeft].height(), sizes[BottomLeft].width(), outer.bottom};
++    }
++    const Box wholeTopLeft = topLeft;
++    const Box wholeTopRight = topRight;
++    const Box wholeBottomRight = bottomRight;
++    const Box wholeBottomLeft = bottomLeft;
++    separateHorizontally(topLeft, topRight);
++    separateHorizontally(bottomLeft, bottomRight);
++    separateVertically(topLeft, bottomLeft);
++    separateVertically(topRight, bottomRight);
++
++    // Edges, stretched between the corners.
++    const Box wholeTop{topLeft.right, 0, topRight.left, sizes[Top].height()};
++    const Box wholeRight{outer.right - sizes[Right].width(), topRight.bottom, outer.right, bottomRight.top};
++    const Box wholeBottom{bottomLeft.right, outer.bottom - sizes[Bottom].height(), bottomRight.left, outer.bottom};
++    const Box wholeLeft{0, topLeft.bottom, sizes[Left].width(), bottomLeft.top};
++    Box top = wholeTop;
++    Box right = wholeRight;
++    Box bottom = wholeBottom;
++    Box left = wholeLeft;
++    separateHorizontally(left, right);
++    separateVertically(top, bottom);
++
++    BITMAPINFO info{};
++    info.bmiHeader.biSize = sizeof(info.bmiHeader);
++    info.bmiHeader.biWidth = outer.right;
++    info.bmiHeader.biHeight = -outer.bottom;
++    info.bmiHeader.biPlanes = 1;
++    info.bmiHeader.biBitCount = 32;
++    info.bmiHeader.biCompression = BI_RGB;
++    void *bits = nullptr;
++    HBITMAP bitmap = CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
++    if (!bitmap || !bits) {
++        return false;
++    }
++    {
++        QImage image(static_cast<uchar *>(bits), outer.right, outer.bottom, qsizetype(outer.right) * 4, QImage::Format_ARGB32_Premultiplied);
++        image.fill(Qt::transparent);
++        QPainter painter(&image);
++        painter.setRenderHint(QPainter::SmoothPixmapTransform);
++        const auto draw = [&](Tile tile, const Box &whole, const Box &visible) {
++            if (m_tiles[tile].isNull() || !whole.isValid() || !visible.isValid()) {
++                return;
++            }
++            painter.setClipRect(visible.rect());
++            painter.drawImage(whole.rect(), m_tiles[tile]);
++        };
++        draw(TopLeft, wholeTopLeft, topLeft);
++        draw(TopRight, wholeTopRight, topRight);
++        draw(BottomRight, wholeBottomRight, bottomRight);
++        draw(BottomLeft, wholeBottomLeft, bottomLeft);
++        draw(Top, wholeTop, top);
++        draw(Right, wholeRight, right);
++        draw(Bottom, wholeBottom, bottom);
++        draw(Left, wholeLeft, left);
++    }
++
++    HDC dc = CreateCompatibleDC(nullptr);
++    HGDIOBJ oldBitmap = SelectObject(dc, bitmap);
++    SIZE size{outer.right, outer.bottom};
++    POINT source{0, 0};
++    BLENDFUNCTION blend{AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
++    const BOOL updated = UpdateLayeredWindow(m_shadow, nullptr, nullptr, &size, dc, &source, 0, &blend, ULW_ALPHA);
++    SelectObject(dc, oldBitmap);
++    DeleteDC(dc);
++    DeleteObject(bitmap);
++    if (!updated) {
++        return false;
++    }
++    m_drawnSize = windowSize;
++    m_drawnRatio = ratio;
++    return true;
++}
++
++// Explorer's taskbars are below the panel, and so the shadow would fall on them.
++void ShadowWindow::keepOffTaskbar(const RECT &target)
++{
++    HRGN region = nullptr;
++    for (const wchar_t *className : {L"Shell_TrayWnd", L"Shell_SecondaryTrayWnd"}) {
++        HWND taskbar = nullptr;
++        while ((taskbar = FindWindowExW(nullptr, taskbar, className, nullptr))) {
++            RECT rect;
++            RECT common;
++            if (!IsWindowVisible(taskbar) || !GetWindowRect(taskbar, &rect) || !IntersectRect(&common, &rect, &target)) {
++                continue;
++            }
++            OffsetRect(&common, -target.left, -target.top);
++            if (!region) {
++                region = CreateRectRgn(0, 0, target.right - target.left, target.bottom - target.top);
++            }
++            HRGN part = CreateRectRgnIndirect(&common);
++            CombineRgn(region, region, part, RGN_DIFF);
++            DeleteObject(part);
++        }
++    }
++    if (!region && !m_clipped) {
++        return;
++    }
++    m_clipped = region != nullptr;
++    // Takes ownership of the region on success.
++    if (!SetWindowRgn(m_shadow, region, TRUE) && region) {
++        DeleteObject(region);
++    }
++}
++
++void ShadowWindow::sync()
++{
++    if (m_syncing) {
++        return;
++    }
++    const bool empty = std::all_of(m_tiles.begin(), m_tiles.end(), [](const QImage &tile) {
++        return tile.isNull();
++    });
++    RECT window;
++    if (empty || m_released || !m_hwnd || !IsWindowVisible(m_hwnd) || IsIconic(m_hwnd) || m_window->opacity() <= 0.0 //
++        || PopupSlider::isSliding(m_window) // its place is not where it seems to be
++        || (BlurBackdrop::find(m_window) && BlurBackdrop::available()) // has a shadow
++        || !GetWindowRect(m_hwnd, &window) || IsRectEmpty(&window)) {
++        hide();
++        return;
++    }
++    if (!m_shadow && !createShadow()) {
++        return;
++    }
++
++    m_syncing = true;
++    const QSize size(window.right - window.left, window.bottom - window.top);
++    const qreal ratio = m_window->devicePixelRatio();
++    if ((size != m_drawnSize || ratio != m_drawnRatio) && !render(size, ratio)) {
++        m_drawnSize = QSize();
++        hide();
++        m_syncing = false;
++        return;
++    }
++    const RECT target{window.left - qRound(m_padding.left() * ratio),
++                      window.top - qRound(m_padding.top() * ratio),
++                      window.right + qRound(m_padding.right() * ratio),
++                      window.bottom + qRound(m_padding.bottom() * ratio)};
++    keepOffTaskbar(target);
++
++    const auto isTopmost = [](HWND hwnd) {
++        return (GetWindowLongPtrW(hwnd, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
++    };
++    const bool topmost = isTopmost(m_hwnd);
++    if (topmost != isTopmost(m_shadow)) {
++        SetWindowPos(m_shadow, topmost ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
++    }
++    SetWindowPos(m_shadow, m_hwnd, target.left, target.top, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_SHOWWINDOW);
++    m_syncing = false;
++}
++
++bool WindowShadowTile::create()
++{
++    // Only the image is needed.
++    return true;
++}
++
++void WindowShadowTile::destroy()
++{
++}
++
++bool WindowShadow::create()
++{
++    static const bool switchedOff = qEnvironmentVariableIntValue("KWINDOWSYSTEM_NO_SHADOW") != 0;
++    // Plasma's windows. Menus and tooltips of widget styles get no shadow, as
++    // before: Windows may draw one for those.
++    if (switchedOff || !window->inherits("QQuickWindow")) {
++        return false;
++    }
++    const auto image = [](const KWindowShadowTile::Ptr &tile) {
++        return tile ? tile->image() : QImage();
++    };
++    ShadowWindow::Tiles tiles;
++    tiles[ShadowWindow::TopLeft] = image(topLeftTile);
++    tiles[ShadowWindow::Top] = image(topTile);
++    tiles[ShadowWindow::TopRight] = image(topRightTile);
++    tiles[ShadowWindow::Right] = image(rightTile);
++    tiles[ShadowWindow::BottomRight] = image(bottomRightTile);
++    tiles[ShadowWindow::Bottom] = image(bottomTile);
++    tiles[ShadowWindow::BottomLeft] = image(bottomLeftTile);
++    tiles[ShadowWindow::Left] = image(leftTile);
++    m_shadow = ShadowWindow::enable(window, tiles, padding);
++    return true;
++}
++
++void WindowShadow::destroy()
++{
++    // Gone already if the window is.
++    if (m_shadow) {
++        m_shadow->release();
++        m_shadow = nullptr;
++    }
++}
+diff --git a/src/platforms/windows/windowshadow.h b/src/platforms/windows/windowshadow.h
+new file mode 100644
+index 0000000..d363a25
+--- /dev/null
++++ b/src/platforms/windows/windowshadow.h
+@@ -0,0 +1,96 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++#ifndef KWINDOWSYSTEM_WINDOWS_WINDOWSHADOW_H
++#define KWINDOWSYSTEM_WINDOWS_WINDOWSHADOW_H
++
++#include "kwindowshadow_p.h"
++
++#include <QImage>
++#include <QMargins>
++#include <QObject>
++#include <QPointer>
++
++#include <array>
++
++#include <windows.h>
++
++class QWindow;
++
++/*
++ * Draws the shadow of a window in a second window, right below the real one.
++ *
++ * Only while the window is not blurred: DWM gives the blur's backdrop a shadow
++ * of its own. The shadow window ignores the mouse, is never activated and is
++ * not listed anywhere.
++ */
++class ShadowWindow : public QObject
++{
++public:
++    enum Tile {
++        TopLeft,
++        Top,
++        TopRight,
++        Right,
++        BottomRight,
++        Bottom,
++        BottomLeft,
++        Left,
++        TileCount,
++    };
++    using Tiles = std::array<QImage, TileCount>;
++
++    // Creates the shadow, or changes the existing one.
++    static ShadowWindow *enable(QWindow *window, const Tiles &tiles, const QMargins &padding);
++    // Brings the shadow in line with the window, if it has one.
++    static void update(QWindow *window);
++    ~ShadowWindow() override;
++
++    // Removes the shadow, unless it is enabled again right away.
++    void release();
++
++private:
++    explicit ShadowWindow(QWindow *window);
++    static ShadowWindow *find(QWindow *window);
++    void attach();
++    void detach();
++    void sync();
++    void hide();
++    bool createShadow();
++    bool render(const QSize &windowSize, qreal ratio);
++    void keepOffTaskbar(const RECT &target);
++    static LRESULT CALLBACK windowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR id, DWORD_PTR data);
++
++    QWindow *const m_window;
++    Tiles m_tiles;
++    QMargins m_padding;
++    HWND m_hwnd = nullptr;
++    HWND m_shadow = nullptr;
++    // What has been drawn. An empty size: nothing, or no longer valid.
++    QSize m_drawnSize;
++    qreal m_drawnRatio = 0.0;
++    bool m_clipped = false;
++    bool m_syncing = false;
++    bool m_released = false;
++};
++
++class WindowShadowTile final : public KWindowShadowTilePrivate
++{
++public:
++    bool create() override;
++    void destroy() override;
++};
++
++class WindowShadow final : public KWindowShadowPrivate
++{
++public:
++    bool create() override;
++    void destroy() override;
++
++private:
++    QPointer<ShadowWindow> m_shadow;
++};
++
++#endif

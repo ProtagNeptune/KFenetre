@@ -32,6 +32,7 @@
 | `src/wallpaper` | Wallpaper type `org.kfenetre.windowswallpaper`: shows the wallpaper set in Windows and follows changes. Default for new desktops. Not tested |
 | `src/applets-backends` | Tray widgets for volume, battery, network, Bluetooth, brightness. One plugin each; slow Windows calls run on worker threads. Not tested |
 | patch 0019 | KWindowSystem plugin for Windows: blur behind windows. Not tested |
+| patch 0056 | Sliding popups, and shadows for windows without blur. Not tested |
 | patch 0020 | Live window previews through DWM, opaque fallback without blur. Not tested |
 | patch 0057 | A small picture of the last windows used, kept in memory only, shown while they are minimized. Not tested |
 | patch 0026 | Clipboard history without Wayland. Not tested |
