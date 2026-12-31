@@ -558,7 +558,7 @@ msgstr "Prikazuje ozadje, izbrano v nastavitvah sistema Windows"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (Zaženi Plasma)"
+msgstr "KFenetre (Zaženi Plasmo)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

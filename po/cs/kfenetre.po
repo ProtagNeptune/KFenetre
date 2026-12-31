@@ -445,7 +445,7 @@ msgstr "Nastavení nelze uložit."
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "Režim se změní po dalším spuštění prostředí Plasma. Restartovat Plasma nyní?"
+msgstr "Režim se změní po dalším spuštění prostředí Plasma. Restartovat prostředí Plasma nyní?"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -558,7 +558,7 @@ msgstr "Zobrazuje tapetu vybranou v nastavení Windows"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (Spustit Plasma)"
+msgstr "KFenetre (Spustit prostředí Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

@@ -410,7 +410,7 @@ msgstr "&Cumraigh Gléasanna Fuaime…"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Hidden Mode (replaces the Windows taskbar)"
-msgstr "Mód Folaithe (in ionad thascbharra Windows)"
+msgstr "Mód Folaithe (in ionad tascbharra Windows)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

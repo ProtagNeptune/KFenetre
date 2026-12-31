@@ -435,7 +435,7 @@ msgstr "KFenetre (Beállítások)"
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
-msgstr "A Windows maga is megjeleníti őket. Ezt a Windows beállításaiban kapcsolhatja ki."
+msgstr "A Windows ezeket maga is megjeleníti. Ezt a Windows Gépházban kapcsolhatja ki."
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"

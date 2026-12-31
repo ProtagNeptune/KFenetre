@@ -425,7 +425,7 @@ msgstr "ابدأ KFenetre عند تسجيل دخولي"
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
-msgstr "أظهر إخطارات Windows في بلازما"
+msgstr "أظهر إشعارات Windows في Plasma"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -445,7 +445,7 @@ msgstr "تعذّر حفظ الإعدادات."
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "يتغير الوضع عند بدء بلازما مجددًا. أتريد إعادة تشغيل بلازما الآن؟"
+msgstr "يتغير الوضع عند بدء Plasma مجددًا. أتريد إعادة تشغيل Plasma الآن؟"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -558,7 +558,7 @@ msgstr "يعرض الخلفية المختارة في إعدادات Windows"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (ابدأ بلازما)"
+msgstr "KFenetre (ابدأ Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

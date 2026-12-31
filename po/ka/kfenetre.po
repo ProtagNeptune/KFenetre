@@ -420,7 +420,7 @@ msgstr "ჰიბრიდული რეჟიმი (Windows-ის ამო
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
-msgstr "KFenetre-ის გაშვება სისტემაში შესვლისას"
+msgstr "KFenetre-ს გაშვება სისტემაში შესვლისას"
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"
@@ -445,7 +445,7 @@ msgstr "პარამეტრების შენახვა ვერ მ
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "რეჟიმი შეიცვლება Plasma-ის ხელახლა გაშვებისას. გადავტვირთო Plasma ახლა?"
+msgstr "რეჟიმი შეიცვლება Plasma-ს ხელახლა გაშვებისას. გადავტვირთო Plasma ახლა?"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -558,7 +558,7 @@ msgstr "აჩვენებს Windows-ის პარამეტრებ�
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (Plasma-ის გაშვება)"
+msgstr "KFenetre (Plasma-ს გაშვება)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

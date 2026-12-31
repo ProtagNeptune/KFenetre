@@ -425,7 +425,7 @@ msgstr "நான் உள்நுழையும்போது KFenetre-ஐ�
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
-msgstr "Windows அறிவிப்புகளை பிளாஸ்மாவில் காட்டு"
+msgstr "Windows அறிவிப்புகளை Plasma-வில் காட்டு"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -445,7 +445,7 @@ msgstr "அமைப்புகளைச் சேமிக்க முடி�
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "பிளாஸ்மா மீண்டும் தொடங்கும்போது பயன்முறை மாறும். பிளாஸ்மாவை இப்போது மறுதொடக்கவா?"
+msgstr "Plasma மீண்டும் தொடங்கும்போது பயன்முறை மாறும். Plasma-வை இப்போது மறுதொடக்கம் செய்யவா?"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -558,7 +558,7 @@ msgstr "Windows அமைப்புகளில் தேர்ந்தெட
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (பிளாஸ்மாவைத் தொடங்கு)"
+msgstr "KFenetre (Plasma-வைத் தொடங்கு)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

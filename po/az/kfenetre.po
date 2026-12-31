@@ -435,12 +435,12 @@ msgstr "KFenetre (Seçimlər)"
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
-msgstr "Windows da onları göstərir. Bunu Windows ayarlarında söndürə bilərsiniz."
+msgstr "Windows da onları göstərir. Bunu Windows parametrlərində söndürə bilərsiniz."
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The settings could not be saved."
-msgstr "Ayarları saxlamaq mümkün olmadı."
+msgstr "Parametrləri saxlamaq mümkün olmadı."
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"
@@ -558,7 +558,7 @@ msgstr "Windows parametrlərində seçilmiş divar kağızını göstərir"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (Plasma-nı başlat)"
+msgstr "KFenetre (Plasma-nı başladın)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

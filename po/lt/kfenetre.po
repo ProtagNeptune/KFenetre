@@ -435,7 +435,7 @@ msgstr "KFenetre (Parinktys)"
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
-msgstr "Windows juos rodo ir pati. Tai galite išjungti Windows nustatymuose."
+msgstr "Windows juos rodo ir pati. Tai galite išjungti Windows parametruose."
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"

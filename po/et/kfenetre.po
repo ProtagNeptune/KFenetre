@@ -558,7 +558,7 @@ msgstr "Windowsi sätetes valitud taustapildi näitamine"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (Plasma käivitamine)"
+msgstr "KFenetre (Käivita Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

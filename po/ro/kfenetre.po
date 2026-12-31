@@ -445,7 +445,7 @@ msgstr "Configurările nu au putut fi salvate."
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "Modul se schimbă la următoarea pornire Plasma. Reporniți Plasma acum?"
+msgstr "Modul se schimbă când Plasma pornește din nou. Reporniți Plasma acum?"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"

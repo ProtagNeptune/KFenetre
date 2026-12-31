@@ -420,12 +420,12 @@ msgstr "מצב היברידי (לצד שורת המשימות של Windows)"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "Start KFenetre when I sign in"
-msgstr "הפעלת KFenetre בעת הכניסה שלי"
+msgstr "הפעלת KFenetre בעת הכניסה למערכת"
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
-msgstr "הצגת התראות של Windows בפלזמה"
+msgstr "הצגת התראות של Windows ב־Plasma"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -445,7 +445,7 @@ msgstr "לא ניתן לשמור את ההגדרות."
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "המצב ישתנה כאשר פלזמה תופעל שוב. להפעיל את פלזמה מחדש כעת?"
+msgstr "המצב ישתנה כאשר Plasma תופעל שוב. להפעיל את Plasma מחדש כעת?"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -558,7 +558,7 @@ msgstr "הצגת תמונת הרקע שנבחרה בהגדרות של Windows"
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (הפעלת פלזמה)"
+msgstr "KFenetre (הפעלת Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

@@ -425,7 +425,7 @@ msgstr "Start KFenetre når eg loggar på"
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
-msgstr "Vis Windows-varslingar i Plasma"
+msgstr "Vis Windows-varsel i Plasma"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

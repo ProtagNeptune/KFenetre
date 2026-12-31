@@ -435,7 +435,7 @@ msgstr "KFenetre (Aukerak)"
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Windows also shows them itself. You can turn that off in the Windows settings."
-msgstr "Windowsek ere erakusten ditu. Windowsen ezarpenetan itzal dezakezu hori."
+msgstr "Windowsek ere erakusten ditu. Windowsen ezarpenetan desaktiba dezakezu hori."
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"

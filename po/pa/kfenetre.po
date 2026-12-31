@@ -425,7 +425,7 @@ msgstr "ਮੇਰੇ ਸਾਈਨ ਇਨ ਕਰਨ ਉੱਤੇ KFenetre ਸ਼�
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
-msgstr "ਪਲਾਜ਼ਮਾ ਵਿੱਚ Windows ਨੋਟੀਫਿਕੇਸ਼ਨ ਵੇਖੋ"
+msgstr "Plasma ਵਿੱਚ Windows ਨੋਟੀਫਿਕੇਸ਼ਨ ਵੇਖਾਓ"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -445,7 +445,7 @@ msgstr "ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ �
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "ਪਲਾਜ਼ਮਾ ਦੇ ਮੁੜ ਸ਼ੁਰੂ ਹੋਣ ਉੱਤੇ ਮੋਡ ਬਦਲਦਾ ਹੈ। ਕੀ ਪਲਾਜ਼ਮਾ ਹੁਣੇ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਹੈ?"
+msgstr "Plasma ਦੇ ਮੁੜ ਸ਼ੁਰੂ ਹੋਣ ਉੱਤੇ ਮੋਡ ਬਦਲਦਾ ਹੈ। ਕੀ Plasma ਹੁਣੇ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਹੈ?"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -558,7 +558,7 @@ msgstr "Windows ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚੁਣਿਆ ਵਾਲ�
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (ਪਲਾਜ਼ਮਾ ਸ਼ੁਰੂ ਕਰੋ)"
+msgstr "KFenetre (Plasma ਸ਼ੁਰੂ ਕਰੋ)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"

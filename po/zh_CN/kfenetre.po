@@ -445,7 +445,7 @@ msgstr "无法保存设置。"
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "模式会在 Plasma 下次启动时更改。现在重新启动 Plasma 吗?"
+msgstr "模式会在 Plasma 下次启动时更改。现在重新启动 Plasma 吗？"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"

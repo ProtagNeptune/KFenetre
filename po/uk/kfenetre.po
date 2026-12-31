@@ -425,7 +425,7 @@ msgstr "Запускати KFenetre під час входу до системи
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Show Windows notifications in Plasma"
-msgstr "Показувати сповіщення Windows у Плазмі"
+msgstr "Показувати сповіщення Windows у Plasma"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -445,7 +445,7 @@ msgstr "Не вдалося зберегти параметри."
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "The mode changes when Plasma starts again. Restart Plasma now?"
-msgstr "Режим зміниться після перезапуску Плазми. Перезапустити Плазму зараз?"
+msgstr "Режим зміниться після перезапуску Plasma. Перезапустити Plasma зараз?"
 
 #: src/runners/windowssearch/windowssearchrunner.cpp
 msgid "Open Containing Folder"
@@ -558,7 +558,7 @@ msgstr "Показує шпалери, вибрані у параметрах Wi
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Start Plasma)"
-msgstr "KFenetre (Запустити Плазму)"
+msgstr "KFenetre (Запустити Plasma)"
 
 #: installer/kfenetre.iss
 msgctxt "setup"
