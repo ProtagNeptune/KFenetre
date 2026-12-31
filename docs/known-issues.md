@@ -21,7 +21,7 @@ State as of 31 December 2026.
 
 - The pages for fonts and the widget style (patch 0053) are not tested. They work for Dolphin and System Settings after a restart of the program. Night light, sounds, users, default applications, autostart and pointers have a page that opens the Windows settings. The notifications page has no sounds.
 - Window shadows from Plasma, sliding popup animations.
-- Previews of minimized windows.
+- Previews of minimized windows: changed (patch 0057), not tested. A window has one only if it was used or previewed before it was minimized, otherwise its icon is shown. Protected windows, programs run as administrator and some Store apps always show the icon.
 - Sounds of notifications: changed (patch 0049), not tested. The volume widget makes no sound. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
 
 ## Limits of the new features (from reading the code, none tested)
@@ -69,7 +69,7 @@ State as of 31 December 2026.
 - Peek at Desktop and Minimize All cannot minimize programs run as administrator.
 - Screens are numbered by their Windows device name. Moving a cable to another port, or choosing another main screen, renumbers them, and with them their wallpapers and widgets.
 - Tray icons may lose their "always show" setting between sessions.
-- Blur needs Windows 11 22H2 or later with transparency effects on. Without it, popups are opaque. `KWINDOWSYSTEM_NO_BLUR=1` turns it off; `PLASMA_NO_DWM_THUMBNAILS=1` turns previews off.
+- Blur needs Windows 11 22H2 or later with transparency effects on. Without it, popups are opaque. `KWINDOWSYSTEM_NO_BLUR=1` turns it off; `PLASMA_NO_DWM_THUMBNAILS=1` turns previews off, `PLASMA_NO_MINIMIZED_PREVIEWS=1` only those of minimized windows.
 
 ## Development notes
 

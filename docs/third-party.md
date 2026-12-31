@@ -44,7 +44,7 @@ Source: the upstream tarball plus the patches in `patches/upstream/`.
 | --- | --- | --- | --- | --- |
 | plasma-workspace | 6.8.4 | 0003, 0011, 0013, 0015, 0016, 0018, 0023 to 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046 to 0048, 0053, 0054 | GPL and LGPL, per file | <https://download.kde.org/stable/plasma/6.8.4/> |
 | plasma-desktop | 6.8.4 | 0007, 0017, 0022, 0030, 0037, 0042, 0055 | GPL and LGPL, per file | same |
-| libplasma | 6.8.4 | 0002, 0009, 0020, 0028 | GPL and LGPL, per file | same |
+| libplasma | 6.8.4 | 0002, 0009, 0020, 0028, 0057 | GPL and LGPL, per file | same |
 | plasma5support | 6.8.4 | 0005 | LGPL, GPL | same |
 | plasma-activities-stats | 6.8.4 | 0004 | LGPL | same |
 | kactivitymanagerd | 6.8.4 | 0006 | GPL, LGPL | same |

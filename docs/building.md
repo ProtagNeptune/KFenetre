@@ -31,7 +31,7 @@ The result is one artifact with `KFenetre-<version>.zip` and `KFenetre-<version>
 | `kconfig` | 0010 |
 | `kglobalaccel` | 0001 |
 | `kstatusnotifieritem` | 0012 |
-| `libplasma` | 0002, 0009, 0020, 0028 |
+| `libplasma` | 0002, 0009, 0020, 0028, 0057 |
 | `kwindowsystem` | 0019 |
 | `knotifications` | 0027, 0049 |
 | `kio` | 0041 |

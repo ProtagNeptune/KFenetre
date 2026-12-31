@@ -1,0 +1,796 @@
+From: KFenetre
+Subject: [PATCH] libplasma 6.8.4: keep previews of minimized Windows tasks
+
+Goes on top of 0002, 0009, 0020 and 0028.
+
+The public DWM thumbnail API does not guarantee the last frame for iconic
+windows. Save a small frame while a source is restored. Show it through the
+scene graph while minimized and return to the live DWM preview on restore.
+A tooltip starts capture on demand and briefly enables foreground tracking.
+
+A single low-priority worker runs PrintWindow. The cache keeps eight images
+in memory and clears them on window destruction or session lock. Reject
+protected windows and use the existing fallback if a frame is unavailable.
+PLASMA_NO_MINIMIZED_PREVIEWS=1 disables the cache.
+
+The PrintWindow cache approach comes from ChPu437's patch 0005 in
+plasma-windows, as carried by MKKrisz/plasma-windows. The worker, cache
+limits, lifecycle handling and display code are written for libplasma 6.8.
+
+diff --git a/src/declarativeimports/core/CMakeLists.txt b/src/declarativeimports/core/CMakeLists.txt
+index 94a3ded..7089838 100644
+--- a/src/declarativeimports/core/CMakeLists.txt
++++ b/src/declarativeimports/core/CMakeLists.txt
+@@ -35,12 +35,12 @@ if(WITH_WAYLAND)
+ endif()
+ 
+ if(WIN32)
+-    # WindowThumbnail: live window previews drawn by DWM
++    # WindowThumbnail: live and cached window previews on Windows
+     target_sources(corebindingsplugin PRIVATE
+         windowthumbnail_win.cpp
+         windowthumbnail_win.h
+     )
+-    target_link_libraries(corebindingsplugin PRIVATE dwmapi)
++    target_link_libraries(corebindingsplugin PRIVATE advapi32 dwmapi gdi32 user32 wtsapi32)
+ endif()
+ 
+ ecm_finalize_qml_module(corebindingsplugin DESTINATION ${KDE_INSTALL_QMLDIR})
+diff --git a/src/declarativeimports/core/windowthumbnail_win.cpp b/src/declarativeimports/core/windowthumbnail_win.cpp
+index 667d796..bf22d2d 100644
+--- a/src/declarativeimports/core/windowthumbnail_win.cpp
++++ b/src/declarativeimports/core/windowthumbnail_win.cpp
+@@ -7,16 +7,454 @@
+ 
+ #include "windowthumbnail_win.h"
+ 
++#include <QCoreApplication>
+ #include <QEvent>
++#include <QHash>
+ #include <QMetaObject>
++#include <QSGImageNode>
++#include <QSGTexture>
++#include <QThread>
++
++#include <algorithm>
++#include <atomic>
++#include <cstring>
++#include <cwchar>
++#include <memory>
++#include <utility>
+ 
+ #include <windows.h>
+ 
+ #include <dwmapi.h>
++#include <wtsapi32.h>
++
++namespace
++{
++constexpr int maxFrameCount = 8;
++constexpr QSize maxFrameSize(512, 320);
++constexpr qint64 maxCapturePixels = 9 * 1024 * 1024; // 36 MiB for one 32-bit DIB, enough for 4K
++constexpr ULONGLONG captureDeadlineMs = 600;
++constexpr ULONGLONG captureIntervalMs = 750;
++constexpr ULONGLONG refreshIntervalMs = 3000;
++constexpr int foregroundDelayMs = 800;
++constexpr int previewInterestMs = 90000;
++constexpr wchar_t sessionWindowClass[] = L"PlasmaMinimizedPreviewSession";
++
++struct Frame {
++    QImage image;
++    QSize sourceSize;
++};
++
++struct Capture {
++    HWND window = nullptr;
++    DWORD process = 0;
++    DWORD thread = 0;
++    ULONGLONG started = 0;
++    std::atomic_bool discard{false};
++    Frame frame;
++};
++
++bool allowsSnapshot(HWND window)
++{
++    DWORD affinity = WDA_NONE;
++    DWORD cloaked = 0;
++    return GetWindowDisplayAffinity(window, &affinity) && affinity == WDA_NONE
++        && SUCCEEDED(DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && !cloaked;
++}
++
++bool sameWindow(HWND window, DWORD process, DWORD thread)
++{
++    DWORD currentProcess = 0;
++    return GetWindowThreadProcessId(window, &currentProcess) == thread && currentProcess == process;
++}
++
++bool isUnelevated(DWORD processId)
++{
++    const HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, processId);
++    if (!process) {
++        return false;
++    }
++    HANDLE token = nullptr;
++    TOKEN_ELEVATION elevation = {};
++    DWORD bytes = 0;
++    const bool opened = OpenProcessToken(process, TOKEN_QUERY, &token);
++    CloseHandle(process);
++    if (!opened) {
++        return false;
++    }
++    const bool queried = GetTokenInformation(token, TokenElevation, &elevation, sizeof(elevation), &bytes);
++    CloseHandle(token);
++    return queried && !elevation.TokenIsElevated;
++}
++
++bool shouldDiscard(const Capture &job)
++{
++    return job.discard.load() || GetTickCount64() - job.started >= captureDeadlineMs;
++}
++
++Frame captureWindow(const Capture &job)
++{
++    const HWND source = job.window;
++    wchar_t className[256];
++    if (shouldDiscard(job) || !sameWindow(source, job.process, job.thread) || IsIconic(source) || IsHungAppWindow(source)
++        || !GetClassNameW(source, className, 256) || std::wcscmp(className, L"ApplicationFrameWindow") == 0
++        || !isUnelevated(job.process) || !allowsSnapshot(source)) {
++        return {};
++    }
++
++    // Keep GetWindowRect and the bitmap in physical pixels on every monitor.
++    if (!SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)) {
++        return {};
++    }
++    RECT rect = {};
++    if (!GetWindowRect(source, &rect)) {
++        return {};
++    }
++    const qint64 captureWidth = qint64(rect.right) - rect.left;
++    const qint64 captureHeight = qint64(rect.bottom) - rect.top;
++    if (captureWidth <= 0 || captureHeight <= 0 || captureWidth > maxCapturePixels / captureHeight) {
++        return {};
++    }
++
++    const HDC dc = CreateCompatibleDC(nullptr);
++    if (!dc) {
++        return {};
++    }
++    const int width = int(captureWidth);
++    const int height = int(captureHeight);
++    BITMAPINFO info = {};
++    info.bmiHeader.biSize = sizeof(info.bmiHeader);
++    info.bmiHeader.biWidth = width;
++    info.bmiHeader.biHeight = -height;
++    info.bmiHeader.biPlanes = 1;
++    info.bmiHeader.biBitCount = 32;
++    info.bmiHeader.biCompression = BI_RGB;
++
++    void *pixels = nullptr;
++    const HBITMAP bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &pixels, nullptr, 0);
++    const HGDIOBJ previous = bitmap ? SelectObject(dc, bitmap) : nullptr;
++    QImage preview;
++    if (previous && previous != HGDI_ERROR && pixels) {
++        std::memset(pixels, 0, size_t(width) * height * 4);
++        // PrintWindow can still block if the window hangs after this check.
++        const bool rendered = !shouldDiscard(job) && sameWindow(source, job.process, job.thread) && !IsIconic(source) && !IsHungAppWindow(source)
++            && allowsSnapshot(source) && PrintWindow(source, dc, PW_RENDERFULLCONTENT);
++        GdiFlush();
++        if (rendered && !shouldDiscard(job) && !IsIconic(source) && allowsSnapshot(source)) {
++            const QImage view(static_cast<const uchar *>(pixels), width, height, QImage::Format_RGB32);
++            const bool shrink = width > maxFrameSize.width() || height > maxFrameSize.height();
++            preview = shrink ? view.scaled(maxFrameSize, Qt::KeepAspectRatio, Qt::SmoothTransformation) : view.copy();
++        }
++        SelectObject(dc, previous);
++    }
++    DeleteDC(dc);
++    if (bitmap) {
++        DeleteObject(bitmap);
++    }
++
++    if (preview.isNull()) {
++        return {};
++    }
++
++    // Some applications return success with an empty bitmap. Ignore solid
++    // colours and make the undefined alpha bytes in the DIB opaque.
++    const QRgb first = preview.pixel(0, 0) | 0xff000000u;
++    bool varied = false;
++    for (int y = 0; y < preview.height(); ++y) {
++        auto *line = reinterpret_cast<QRgb *>(preview.scanLine(y));
++        for (int x = 0; x < preview.width(); ++x) {
++            line[x] |= 0xff000000u;
++            varied |= line[x] != first;
++        }
++    }
++    return varied ? Frame{std::move(preview), QSize(width, height)} : Frame{};
++}
++
++bool sessionIsUnlocked()
++{
++    LPWSTR buffer = nullptr;
++    DWORD bytes = 0;
++    if (!WTSQuerySessionInformationW(WTS_CURRENT_SERVER_HANDLE, WTS_CURRENT_SESSION, WTSSessionInfoEx, &buffer, &bytes)) {
++        return false;
++    }
++    const auto *info = reinterpret_cast<const WTSINFOEXW *>(buffer);
++    const bool unlocked = info && bytes >= sizeof(*info) && info->Level == 1 && info->Data.WTSInfoExLevel1.SessionState == WTSActive
++        && info->Data.WTSInfoExLevel1.SessionFlags == WTS_SESSIONSTATE_UNLOCK;
++    WTSFreeMemory(buffer);
++    return unlocked;
++}
++}
++
++class MinimizedPreviewCache final : public QObject
++{
++    Q_OBJECT
++
++public:
++    static MinimizedPreviewCache *instance()
++    {
++        if (!s_instance && !QCoreApplication::closingDown()) {
++            new MinimizedPreviewCache;
++        }
++        return s_instance;
++    }
++
++    ~MinimizedPreviewCache() override
++    {
++        s_instance = nullptr;
++        stopWatchingForeground();
++        if (m_destroyHook) {
++            UnhookWinEvent(m_destroyHook);
++        }
++        if (m_sessionRegistered) {
++            WTSUnRegisterSessionNotification(m_sessionWindow);
++        }
++        if (m_sessionWindow) {
++            DestroyWindow(m_sessionWindow);
++        }
++        if (m_classRegistered) {
++            UnregisterClassW(sessionWindowClass, GetModuleHandleW(nullptr));
++        }
++        if (m_capture) {
++            m_capture->discard.store(true);
++        }
++    }
++
++    void noteTooltipUse()
++    {
++        if (!m_unlocked || !m_destroyHook) {
++            return;
++        }
++        if (!m_foregroundHook) {
++            m_foregroundHook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr, &winEvent, 0, 0, WINEVENT_OUTOFCONTEXT);
++            if (m_foregroundHook) {
++                foregroundChanged(GetForegroundWindow());
++            }
++        }
++        if (m_foregroundHook) {
++            m_interestTimer.start();
++        }
++    }
++
++    // False means that a visible tooltip can try again on its next audit.
++    bool request(HWND source)
++    {
++        if (!m_unlocked || !m_destroyHook || !source || !IsWindowVisible(source) || IsIconic(source) || GetAncestor(source, GA_ROOT) != source
++            || source == GetShellWindow()) {
++            return true;
++        }
++        const LONG_PTR style = GetWindowLongPtrW(source, GWL_EXSTYLE);
++        if (!(style & WS_EX_APPWINDOW) && ((style & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE)) || GetWindow(source, GW_OWNER))) {
++            return true;
++        }
++        const ULONGLONG now = GetTickCount64();
++        const auto cached = m_frames.constFind(source);
++        if (cached != m_frames.cend() && now - cached->captured < refreshIntervalMs) {
++            return true;
++        }
++        if (m_capture) {
++            return source == m_capture->window && !m_capture->discard.load();
++        }
++        if (now - m_lastCapture < captureIntervalMs) {
++            return false;
++        }
++
++        DWORD process = 0;
++        const DWORD thread = GetWindowThreadProcessId(source, &process);
++        if (!thread || !process || process == GetCurrentProcessId()) {
++            return true;
++        }
++        m_lastCapture = now;
++        auto job = std::make_shared<Capture>();
++        job->window = source;
++        job->process = process;
++        job->thread = thread;
++        job->started = now;
++        m_capture = job;
++
++        // A stuck call keeps the single slot until it returns. Neither the GUI
++        // nor shutdown waits for it, and its result is discarded after the deadline.
++        QThread *worker = QThread::create([job] {
++            job->frame = captureWindow(*job);
++        });
++        connect(worker, &QThread::finished, this, [this, job] {
++            m_capture.reset();
++            if (m_unlocked && !shouldDiscard(*job) && !job->frame.image.isNull() && sameWindow(job->window, job->process, job->thread)
++                && allowsSnapshot(job->window)) {
++                insertFrame(*job);
++            }
++        }, Qt::QueuedConnection);
++        connect(worker, &QThread::finished, worker, &QObject::deleteLater);
++        worker->start(QThread::LowPriority);
++        return true;
++    }
++
++    Frame frameFor(HWND source)
++    {
++        auto found = m_frames.find(source);
++        if (found == m_frames.end()) {
++            return {};
++        }
++        if (!sameWindow(source, found->process, found->thread) || !allowsSnapshot(source)) {
++            m_frames.erase(found);
++            return {};
++        }
++        return found->frame;
++    }
++
++Q_SIGNALS:
++    void framesChanged(quintptr source);
++
++private:
++    explicit MinimizedPreviewCache()
++        : QObject(QCoreApplication::instance())
++    {
++        s_instance = this;
++        const HINSTANCE module = GetModuleHandleW(nullptr);
++        WNDCLASSW sessionClass = {};
++        sessionClass.lpfnWndProc = &sessionMessage;
++        sessionClass.hInstance = module;
++        sessionClass.lpszClassName = sessionWindowClass;
++        m_classRegistered = RegisterClassW(&sessionClass) != 0;
++        if (m_classRegistered) {
++            m_sessionWindow = CreateWindowExW(WS_EX_TOOLWINDOW, sessionWindowClass, L"", WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, module, nullptr);
++        }
++        m_sessionRegistered = m_sessionWindow && WTSRegisterSessionNotification(m_sessionWindow, NOTIFY_FOR_THIS_SESSION);
++        if (!m_sessionRegistered) {
++            return;
++        }
++        m_unlocked = sessionIsUnlocked();
++        m_destroyHook = SetWinEventHook(EVENT_OBJECT_DESTROY, EVENT_OBJECT_DESTROY, nullptr, &winEvent, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
++        m_interestTimer.setSingleShot(true);
++        m_interestTimer.setInterval(previewInterestMs);
++        connect(&m_interestTimer, &QTimer::timeout, this, &MinimizedPreviewCache::stopWatchingForeground);
++        m_focusTimer.setSingleShot(true);
++        m_focusTimer.setInterval(foregroundDelayMs);
++        connect(&m_focusTimer, &QTimer::timeout, this, [this] {
++            if (m_foreground == GetForegroundWindow()) {
++                request(m_foreground);
++            }
++        });
++    }
++
++    void insertFrame(Capture &job)
++    {
++        HWND evicted = nullptr;
++        if (m_frames.size() >= maxFrameCount && !m_frames.contains(job.window)) {
++            const auto oldest = std::min_element(m_frames.begin(), m_frames.end(), [](const Entry &a, const Entry &b) {
++                return a.captured < b.captured;
++            });
++            evicted = oldest.key();
++            m_frames.erase(oldest);
++        }
++        m_frames.insert(job.window, Entry{std::move(job.frame), job.process, job.thread, job.started});
++        if (evicted) {
++            Q_EMIT framesChanged(reinterpret_cast<quintptr>(evicted));
++        }
++        Q_EMIT framesChanged(reinterpret_cast<quintptr>(job.window));
++    }
++
++    void foregroundChanged(HWND source)
++    {
++        const HWND previous = std::exchange(m_foreground, source);
++        if (previous != source) {
++            request(previous);
++            m_focusTimer.start();
++        }
++    }
++
++    void stopWatchingForeground()
++    {
++        m_focusTimer.stop();
++        m_interestTimer.stop();
++        m_foreground = nullptr;
++        if (m_foregroundHook) {
++            UnhookWinEvent(std::exchange(m_foregroundHook, nullptr));
++        }
++    }
++
++    void clear()
++    {
++        m_unlocked = false;
++        stopWatchingForeground();
++        if (m_capture) {
++            m_capture->discard.store(true);
++        }
++        m_frames.clear();
++        Q_EMIT framesChanged(0);
++    }
++
++    static void CALLBACK winEvent(HWINEVENTHOOK hook, DWORD event, HWND source, LONG object, LONG child, DWORD, DWORD)
++    {
++        // Out-of-context events arrive on the GUI thread that installed the hook.
++        auto *cache = s_instance;
++        if (!cache || !source || object != OBJID_WINDOW || child != 0) {
++            return;
++        }
++        if (hook == cache->m_foregroundHook && event == EVENT_SYSTEM_FOREGROUND) {
++            cache->foregroundChanged(source);
++        } else if (hook == cache->m_destroyHook && event == EVENT_OBJECT_DESTROY) {
++            if (cache->m_capture && cache->m_capture->window == source) {
++                cache->m_capture->discard.store(true);
++            }
++            if (cache->m_frames.remove(source)) {
++                Q_EMIT cache->framesChanged(reinterpret_cast<quintptr>(source));
++            }
++        }
++    }
++
++    static LRESULT CALLBACK sessionMessage(HWND hwnd, UINT message, WPARAM state, LPARAM data)
++    {
++        auto *cache = s_instance;
++        if (cache && message == WM_WTSSESSION_CHANGE) {
++            switch (state) {
++            case WTS_SESSION_LOCK:
++            case WTS_SESSION_LOGOFF:
++            case WTS_CONSOLE_DISCONNECT:
++            case WTS_REMOTE_DISCONNECT:
++                cache->clear();
++                break;
++            case WTS_SESSION_UNLOCK:
++                cache->m_unlocked = true;
++                break;
++            case WTS_CONSOLE_CONNECT:
++            case WTS_REMOTE_CONNECT:
++                if (sessionIsUnlocked()) {
++                    cache->m_unlocked = true;
++                } else {
++                    cache->clear();
++                }
++                break;
++            }
++            return 0;
++        }
++        return DefWindowProcW(hwnd, message, state, data);
++    }
++
++    struct Entry {
++        Frame frame;
++        DWORD process;
++        DWORD thread;
++        ULONGLONG captured;
++    };
++
++    static inline MinimizedPreviewCache *s_instance = nullptr;
++    QHash<HWND, Entry> m_frames;
++    std::shared_ptr<Capture> m_capture;
++    QTimer m_focusTimer;
++    QTimer m_interestTimer;
++    HWND m_foreground = nullptr;
++    HWND m_sessionWindow = nullptr;
++    HWINEVENTHOOK m_foregroundHook = nullptr;
++    HWINEVENTHOOK m_destroyHook = nullptr;
++    ULONGLONG m_lastCapture = 0;
++    bool m_classRegistered = false;
++    bool m_sessionRegistered = false;
++    bool m_unlocked = false;
++};
+ 
+ WindowThumbnail::WindowThumbnail(QQuickItem *parent)
+     : QQuickItem(parent)
+ {
++    setFlag(ItemHasContents, true);
+     // Catches what no event tells: the previewed window being minimized,
+     // restored or closed, and this item being moved along with its parents.
+     m_audit.setInterval(250);
+@@ -25,8 +463,9 @@ WindowThumbnail::WindowThumbnail(QQuickItem *parent)
+ 
+ WindowThumbnail::~WindowThumbnail()
+ {
+-    if (m_thumbnail) {
+-        DwmUnregisterThumbnail(static_cast<HTHUMBNAIL>(m_thumbnail));
++    detach();
++    if (m_destination) {
++        m_destination->removeEventFilter(this);
+     }
+ }
+ 
+@@ -42,21 +481,20 @@ void WindowThumbnail::setWinId(const QVariant &winId)
+     }
+     m_winId = winId;
+     m_source = quintptr(winId.toULongLong());
+-    detach();
++    clearPreview();
+     Q_EMIT winIdChanged();
+     audit();
+ }
+ 
+ bool WindowThumbnail::thumbnailAvailable() const
+ {
+-    return m_thumbnail != nullptr;
++    return m_thumbnail != nullptr || !m_snapshot.isNull();
+ }
+ 
+ void WindowThumbnail::itemChange(ItemChange change, const ItemChangeData &data)
+ {
+-    if (change == ItemSceneChange) {
+-        // The registration belongs to the window this item was in.
+-        detach();
++    if (change == ItemSceneChange || (change == ItemVisibleHasChanged && !data.boolValue)) {
++        clearPreview();
+     }
+     QQuickItem::itemChange(change, data);
+     if (change == ItemSceneChange || change == ItemVisibleHasChanged) {
+@@ -69,20 +507,30 @@ void WindowThumbnail::geometryChange(const QRectF &newGeometry, const QRectF &ol
+ {
+     QQuickItem::geometryChange(newGeometry, oldGeometry);
+     syncDestination();
++    if (!m_snapshot.isNull()) {
++        update();
++    }
+ }
+ 
+ bool WindowThumbnail::eventFilter(QObject *watched, QEvent *event)
+ {
+-    if (m_thumbnail && watched == m_destination.data()) {
++    if (watched == m_destination.data()) {
+         switch (event->type()) {
+         case QEvent::Resize:
+         case QEvent::DevicePixelRatioChange:
+             syncDestination();
++            update();
+             break;
+         case QEvent::Hide:
++            m_audit.stop();
++            clearPreview();
++            break;
+         case QEvent::PlatformSurface:
+-            // The native window goes away, or may do so.
+-            detach();
++            clearPreview();
++            QMetaObject::invokeMethod(this, &WindowThumbnail::audit, Qt::QueuedConnection);
++            break;
++        case QEvent::Show:
++            QMetaObject::invokeMethod(this, &WindowThumbnail::audit, Qt::QueuedConnection);
+             break;
+         default:
+             break;
+@@ -94,58 +542,134 @@ bool WindowThumbnail::eventFilter(QObject *watched, QEvent *event)
+ void WindowThumbnail::audit()
+ {
+     QQuickWindow *destination = window();
++    if (m_destination.data() != destination) {
++        clearPreview();
++        if (m_destination) {
++            m_destination->removeEventFilter(this);
++        }
++        m_destination = destination;
++        if (destination) {
++            destination->installEventFilter(this);
++        }
++    }
++
+     const HWND source = reinterpret_cast<HWND>(m_source);
+-    const bool shown = isVisible() && source != nullptr && destination != nullptr;
++    if (!isVisible() || !destination || !destination->isVisible() || !destination->handle() || !IsWindow(source)
++        || qEnvironmentVariableIsSet("PLASMA_NO_DWM_THUMBNAILS")) {
++        m_audit.stop();
++        clearPreview();
++        return;
++    }
++    if (!m_audit.isActive()) {
++        m_audit.start();
++    }
+ 
+-    // PLASMA_NO_DWM_THUMBNAILS=1 switches the previews off.
+-    const bool wanted = shown && destination->isVisible() && destination->handle() != nullptr && IsWindow(source) && !IsIconic(source)
+-        && !qEnvironmentVariableIsSet("PLASMA_NO_DWM_THUMBNAILS");
++    const bool wasAvailable = thumbnailAvailable();
++    const bool iconic = IsIconic(source);
++    MinimizedPreviewCache *cache = nullptr;
++    if (!qEnvironmentVariableIsSet("PLASMA_NO_MINIMIZED_PREVIEWS")) {
++        cache = MinimizedPreviewCache::instance();
++        if (cache) {
++            if (!m_cacheConnected) {
++                connect(cache, &MinimizedPreviewCache::framesChanged, this, [this](quintptr sourceId) {
++                    if ((!sourceId || sourceId == m_source) && m_audit.isActive()) {
++                        audit();
++                    }
++                });
++                m_cacheConnected = true;
++            }
++            cache->noteTooltipUse();
++        }
++    }
+ 
+-    if (!wanted) {
++    if (iconic) {
+         detach();
+-    } else if (m_thumbnail && m_destination.data() == destination) {
+-        syncDestination();
++        m_captureRequested = false;
++        const Frame frame = cache ? cache->frameFor(source) : Frame{};
++        setSnapshot(frame.image, frame.sourceSize);
+     } else {
+-        detach();
+-        attach(destination);
+-    }
+-
+-    if (shown) {
+-        if (!m_audit.isActive()) {
+-            m_audit.start();
++        setSnapshot({});
++        attach();
++        syncDestination();
++        if (cache && !m_captureRequested) {
++            m_captureRequested = cache->request(source);
+         }
+-    } else {
+-        m_audit.stop();
++    }
++    if (thumbnailAvailable() != wasAvailable) {
++        Q_EMIT thumbnailAvailableChanged();
+     }
+ }
+ 
+-void WindowThumbnail::attach(QQuickWindow *destination)
++void WindowThumbnail::attach()
+ {
++    if (m_thumbnail) {
++        return;
++    }
+     const HWND source = reinterpret_cast<HWND>(m_source);
+-    const HWND target = reinterpret_cast<HWND>(destination->winId());
++    const HWND target = reinterpret_cast<HWND>(m_destination->winId());
+     HTHUMBNAIL thumbnail = nullptr;
+-    if (!target || target == source || FAILED(DwmRegisterThumbnail(target, source, &thumbnail)) || !thumbnail) {
+-        return;
++    if (target && target != source && SUCCEEDED(DwmRegisterThumbnail(target, source, &thumbnail))) {
++        m_thumbnail = thumbnail;
+     }
+-    m_thumbnail = thumbnail;
+-    m_destination = destination;
+-    destination->installEventFilter(this);
+-    syncDestination();
+-    Q_EMIT thumbnailAvailableChanged();
+ }
+ 
+ void WindowThumbnail::detach()
+ {
+-    if (!m_thumbnail) {
+-        return;
++    if (m_thumbnail) {
++        DwmUnregisterThumbnail(static_cast<HTHUMBNAIL>(m_thumbnail));
++        m_thumbnail = nullptr;
+     }
+-    DwmUnregisterThumbnail(static_cast<HTHUMBNAIL>(m_thumbnail));
+-    m_thumbnail = nullptr;
+-    if (m_destination) {
+-        m_destination->removeEventFilter(this);
++}
++
++void WindowThumbnail::clearPreview()
++{
++    const bool wasAvailable = thumbnailAvailable();
++    detach();
++    setSnapshot({});
++    m_captureRequested = false;
++    if (wasAvailable) {
++        Q_EMIT thumbnailAvailableChanged();
++    }
++}
++
++void WindowThumbnail::setSnapshot(const QImage &image, const QSize &sourceSize)
++{
++    if (image.cacheKey() != m_snapshot.cacheKey()) {
++        m_snapshot = image;
++        m_snapshotSourceSize = sourceSize;
++        m_snapshotChanged = true;
++        update();
+     }
+-    m_destination.clear();
+-    Q_EMIT thumbnailAvailableChanged();
++}
++
++QSGNode *WindowThumbnail::updatePaintNode(QSGNode *oldNode, UpdatePaintNodeData *)
++{
++    const QRectF bounds = boundingRect();
++    if (m_snapshot.isNull() || bounds.isEmpty() || m_snapshotChanged) {
++        delete oldNode;
++        oldNode = nullptr;
++        m_snapshotChanged = false;
++    }
++    if (m_snapshot.isNull() || bounds.isEmpty()) {
++        return nullptr;
++    }
++    auto *node = static_cast<QSGImageNode *>(oldNode);
++    if (!node) {
++        auto *texture = window()->createTextureFromImage(m_snapshot, QQuickWindow::TextureIsOpaque);
++        if (!texture) {
++            return nullptr;
++        }
++        node = window()->createImageNode();
++        node->setTexture(texture);
++        node->setOwnsTexture(true);
++        node->setFiltering(QSGTexture::Linear);
++    }
++
++    const QSizeF naturalSize = QSizeF(m_snapshotSourceSize) / window()->effectiveDevicePixelRatio();
++    const QSizeF fitted = naturalSize.scaled(bounds.size().boundedTo(naturalSize), Qt::KeepAspectRatio);
++    const QPointF topLeft = bounds.center() - QPointF(fitted.width() / 2, fitted.height() / 2);
++    node->setRect(QRectF(topLeft, fitted));
++    return node;
+ }
+ 
+ void WindowThumbnail::syncDestination()
+@@ -186,3 +710,4 @@ void WindowThumbnail::syncDestination()
+ }
+ 
+ #include "moc_windowthumbnail_win.cpp"
++#include "windowthumbnail_win.moc"
+diff --git a/src/declarativeimports/core/windowthumbnail_win.h b/src/declarativeimports/core/windowthumbnail_win.h
+index 7772f94..20824d2 100644
+--- a/src/declarativeimports/core/windowthumbnail_win.h
++++ b/src/declarativeimports/core/windowthumbnail_win.h
+@@ -8,6 +8,7 @@
+ #ifndef WINDOWTHUMBNAIL_WIN_H
+ #define WINDOWTHUMBNAIL_WIN_H
+ 
++#include <QImage>
+ #include <QPointer>
+ #include <QQuickItem>
+ #include <QQuickWindow>
+@@ -16,12 +17,8 @@
+ #include <qqmlintegration.h>
+ 
+ /*
+- * Live preview of another window, on Windows only.
+- *
+- * DWM itself draws the window, scaled, into the rectangle this item takes in
+- * its own top-level window (DwmRegisterThumbnail): always the current frame,
+- * with no capture and no copy. The item has no content of its own, and the
+- * preview is drawn over whatever else the scene has in that rectangle.
++ * Preview of another window, on Windows only. DWM draws live windows over
++ * the scene. The scene graph draws a cached image for minimized windows.
+  */
+ class WindowThumbnail : public QQuickItem
+ {
+@@ -50,10 +47,13 @@ protected:
+     void itemChange(ItemChange change, const ItemChangeData &data) override;
+     void geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) override;
+     bool eventFilter(QObject *watched, QEvent *event) override;
++    QSGNode *updatePaintNode(QSGNode *oldNode, UpdatePaintNodeData *) override;
+ 
+ private:
+     void audit();
+-    void attach(QQuickWindow *destination);
++    void attach();
++    void clearPreview();
++    void setSnapshot(const QImage &image, const QSize &sourceSize = {});
+     void detach();
+     void syncDestination();
+ 
+@@ -62,6 +62,11 @@ private:
+     QPointer<QQuickWindow> m_destination;
+     void *m_thumbnail = nullptr; // HTHUMBNAIL
+     QTimer m_audit;
++    QImage m_snapshot;
++    QSize m_snapshotSourceSize;
++    bool m_snapshotChanged = false;
++    bool m_captureRequested = false;
++    bool m_cacheConnected = false;
+ };
+ 
+ #endif
