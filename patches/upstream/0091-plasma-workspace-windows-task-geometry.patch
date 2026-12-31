@@ -1,0 +1,100 @@
+From: KFenetre
+Subject: [PATCH] task list: window positions in scaled pixels, without the invisible border
+
+Panels that avoid windows or stop floating beside them compared scaled pixels with physical ones. With display scaling
+they changed at the wrong moment. Without scaling they changed 8 pixels too early.
+
+diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
+--- a/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 14:35:36.913232400 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 14:35:57.365238900 +0100
+@@ -22,6 +22,7 @@
+ #include <QTimer>
+ #include <QUrl>
+ #include <QWindow>
++#include <QtMath>
+ 
+ #include <KApplicationTrader>
+ #include <KService>
+@@ -476,6 +477,49 @@
+     return SUCCEEDED(DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked;
+ }
+ 
++/// The screen a window is on. The monitor comes from Windows: for a minimized window it is the one the window was on
++/// before (its own rectangle is then far outside every screen), and a maximized window belongs to one screen although its
++/// frame reaches into the next. Qt keeps the top-left corner of each screen in physical pixels, also when the screens have
++/// different scale factors, so that corner finds the QScreen. A window position cannot be given to
++/// QGuiApplication::screenAt(): that wants Qt's scaled coordinates.
++const QScreen *screenOf(HWND hwnd)
++{
++    MONITORINFO mi{};
++    mi.cbSize = sizeof(mi);
++    if (GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mi)) {
++        const QPoint corner(mi.rcMonitor.left, mi.rcMonitor.top);
++        const auto screens = QGuiApplication::screens();
++        for (const QScreen *screen : screens) {
++            if (screen->geometry().topLeft() == corner) {
++                return screen;
++            }
++        }
++    }
++    return nullptr;
++}
++
++/// The visible part of a window in Qt's scaled coordinates, which is what panels compare it with.
++QRect visibleGeometry(HWND hwnd)
++{
++    // GetWindowRect includes the invisible border for resizing, about 8 pixels at the left, the right and the bottom
++    RECT r{};
++    if (FAILED(DwmGetWindowAttribute(hwnd, DWMWA_EXTENDED_FRAME_BOUNDS, &r, sizeof(r))) && !GetWindowRect(hwnd, &r)) {
++        return QRect();
++    }
++    const QScreen *screen = screenOf(hwnd);
++    if (!screen) {
++        return QRect(r.left, r.top, r.right - r.left, r.bottom - r.top);
++    }
++    const QPoint corner = screen->geometry().topLeft();
++    const qreal scale = screen->devicePixelRatio();
++    // Rounded inwards, so that a window beside a panel does not count as touching it
++    const int left = corner.x() + qCeil((r.left - corner.x()) / scale);
++    const int top = corner.y() + qCeil((r.top - corner.y()) / scale);
++    const int right = corner.x() + qFloor((r.right - corner.x()) / scale);
++    const int bottom = corner.y() + qFloor((r.bottom - corner.y()) / scale);
++    return QRect(left, top, right - left, bottom - top);
++}
++
+ /// The usual "would the Windows taskbar list this window" filter.
+ bool isTaskbarWindow(HWND hwnd)
+ {
+@@ -938,28 +982,11 @@
+         return bool(GetWindowLongPtrW(hwnd, GWL_EXSTYLE) & WS_EX_TOPMOST);
+     case VirtualDesktops:
+         return QVariantList();
+-    case Geometry: {
+-        RECT r;
+-        return GetWindowRect(hwnd, &r) ? QRect(r.left, r.top, r.right - r.left, r.bottom - r.top) : QRect();
+-    }
++    case Geometry:
++        return visibleGeometry(hwnd);
+     case ScreenGeometry: {
+-        // The monitor comes from Windows: for a minimized window it is the one the window was on before
+-        // (its own rectangle is then far outside every screen), and a maximized window belongs to one screen
+-        // although its frame reaches into the next. Qt keeps the top-left corner of each screen in physical
+-        // pixels, also when the screens have different scale factors, so that corner finds the QScreen. A
+-        // window position cannot be given to QGuiApplication::screenAt(): that wants Qt's scaled coordinates.
+-        MONITORINFO mi{};
+-        mi.cbSize = sizeof(mi);
+-        if (GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mi)) {
+-            const QPoint corner(mi.rcMonitor.left, mi.rcMonitor.top);
+-            const auto screens = QGuiApplication::screens();
+-            for (const QScreen *screen : screens) {
+-                if (screen->geometry().topLeft() == corner) {
+-                    return screen->geometry();
+-                }
+-            }
+-        }
+-        return QRect();
++        const QScreen *screen = screenOf(hwnd);
++        return screen ? screen->geometry() : QRect();
+     }
+     case Activities:
+         return QStringList();

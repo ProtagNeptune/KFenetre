@@ -42,7 +42,7 @@ Source: the upstream tarball plus the patches in `patches/upstream/`.
 
 | Component | Version | Patches | License | Upstream source |
 | --- | --- | --- | --- | --- |
-| plasma-workspace | 6.8.4 | 0003, 0011, 0013, 0015, 0016, 0018, 0023 to 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046 to 0048, 0053, 0054, 0059 to 0062, 0065 to 0068, 0070, 0072, 0073, 0075, 0078 to 0080, 0082 to 0084, 0086, 0089 | GPL and LGPL, per file | <https://download.kde.org/stable/plasma/6.8.4/> |
+| plasma-workspace | 6.8.4 | 0003, 0011, 0013, 0015, 0016, 0018, 0023 to 0026, 0029, 0031, 0032, 0034, 0035, 0043, 0046 to 0048, 0053, 0054, 0059 to 0062, 0065 to 0068, 0070, 0072, 0073, 0075, 0078 to 0080, 0082 to 0084, 0086, 0089, 0091 | GPL and LGPL, per file | <https://download.kde.org/stable/plasma/6.8.4/> |
 | plasma-desktop | 6.8.4 | 0007, 0017, 0022, 0030, 0037, 0042, 0055 | GPL and LGPL, per file | same |
 | libplasma | 6.8.4 | 0002, 0009, 0020, 0028, 0057, 0063, 0074 | GPL and LGPL, per file | same |
 | plasma5support | 6.8.4 | 0005 | LGPL, GPL | same |
