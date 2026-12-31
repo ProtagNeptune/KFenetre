@@ -129,6 +129,34 @@ void logf(const char *fmt, ...)
     std::fflush(g_log);
 }
 
+/// Gives the taskbar setting back while Windows ends the session. Explorer can take seconds to answer then, and Windows waits
+/// for this program meanwhile, so another thread asks. That thread ends with this program.
+bool giveStateToExplorer(unsigned state)
+{
+    const HANDLE thread = CreateThread(nullptr, 0, [](void *data) -> DWORD {
+        return kfenetre::explorer::TaskbarHider::applyAppBarState(static_cast<unsigned>(reinterpret_cast<UINT_PTR>(data))) ? 1 : 0;
+    }, reinterpret_cast<void *>(static_cast<UINT_PTR>(state)), 0, nullptr);
+    if (!thread) {
+        return false;
+    }
+    const ULONGLONG end = GetTickCount64() + 1000;
+    bool done = false;
+    for (ULONGLONG now = GetTickCount64(); !done && now < end; now = GetTickCount64()) {
+        // Explorer can send a message to our window about the change, and wait for the answer.
+        done = MsgWaitForMultipleObjects(1, &thread, FALSE, static_cast<DWORD>(end - now), QS_SENDMESSAGE) == WAIT_OBJECT_0;
+        MSG msg;
+        PeekMessageW(&msg, nullptr, 0, 0, PM_NOREMOVE | PM_QS_SENDMESSAGE);
+    }
+    DWORD given = 0;
+    if (done) {
+        GetExitCodeThread(thread, &given);
+    } else {
+        logf("Explorer has not answered within a second");
+    }
+    CloseHandle(thread);
+    return given == 1;
+}
+
 /// Window procedure of an invisible window. A program without a window is ended without being told.
 LRESULT CALLBACK endSessionProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
@@ -151,9 +179,9 @@ LRESULT CALLBACK endSessionProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             const bool known = g_endSession.hider->stateKnown();
             const unsigned userState = g_endSession.hider->originalState();
             const bool explorer = kfenetre::explorer::explorerRunning();
-            g_endSession.hider->restore();
-            // Windows usually ends Explorer first. The file stays for the next session if the state could not be given back.
-            const bool restored = known && (explorer || kfenetre::explorer::TaskbarHider::writeAppBarState(userState));
+            // The taskbar itself stays hidden: Explorer shows it at the next sign-in. The file stays for the next session if
+            // the state could not be given back.
+            const bool restored = known && (explorer ? giveStateToExplorer(userState) : kfenetre::explorer::TaskbarHider::writeAppBarState(userState));
             if (restored) {
                 DeleteFileW(g_endSession.stateFile.c_str());
             }
