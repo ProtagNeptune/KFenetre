@@ -40,7 +40,7 @@
 | patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Not tested |
 | patch 0062 | Follows the Windows theme, see below. Works in the virtual machine |
 | patch 0063 | Popups get the keyboard and give it back to the program used before. Not tested |
-| patch 0064 | Running programs notice changes that other KDE programs make to the settings. Not tested |
+| patches 0064, 0076 and 0077 | Running programs notice changes that other KDE programs make to the settings and the icon theme, and new widgets and wallpapers. Not tested |
 | patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Not tested |
 | patch 0066 | No panel buttons for the Start menu and search of Windows. Not tested |
 | patch 0067 | Place of the desktop and the panel among the windows: Windows+D, menus of the Windows taskbar, no "full-screen program". Not tested |

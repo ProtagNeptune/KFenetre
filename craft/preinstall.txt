@@ -27,14 +27,12 @@ kde/frameworks/tier2/kdnssd
 kde/frameworks/tier2/kdoctools
 kde/frameworks/tier2/kfilemetadata
 kde/frameworks/tier2/kjobwidgets
-kde/frameworks/tier2/kpackage
 kde/frameworks/tier2/kunitconversion
 kde/frameworks/tier2/syndication
 kde/frameworks/tier3/kbookmarks
 kde/frameworks/tier3/kcmutils
 kde/frameworks/tier3/kconfigwidgets
 kde/frameworks/tier3/kdeclarative
-kde/frameworks/tier3/kiconthemes
 kde/frameworks/tier3/knewstuff
 kde/frameworks/tier3/kparts
 kde/frameworks/tier3/kservice

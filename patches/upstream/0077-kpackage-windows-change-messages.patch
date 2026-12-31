@@ -1,0 +1,19 @@
+From: KFenetre
+Subject: [PATCH] kpackage 6.33.0: notice new widgets and wallpapers on Windows
+
+After "Get New" the lists of Plasma and System Settings are updated by a D-Bus
+message. The build leaves D-Bus out on Windows, see also 0064.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -46,6 +46,10 @@
+ # enabled per default on Linux & BSD systems
+ set(USE_DBUS_DEFAULT OFF)
+ if(UNIX AND NOT APPLE AND NOT ANDROID AND NOT HAIKU)
++    set(USE_DBUS_DEFAULT ON)
++endif()
++if(WIN32)
++    # The Plasma session on Windows has a bus.
+     set(USE_DBUS_DEFAULT ON)
+ endif()
+ option(USE_DBUS "Build components using DBus" ${USE_DBUS_DEFAULT})

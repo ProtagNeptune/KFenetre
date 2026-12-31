@@ -99,6 +99,8 @@ $builds = @(
     @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010", "0064") },
     @{ pkg = "kglobalaccel";            target = $FrameworksTarget; patches = @("0001") },
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
+    @{ pkg = "kiconthemes";             target = $FrameworksTarget; patches = @("0076") },
+    @{ pkg = "kpackage";                target = $FrameworksTarget; patches = @("0077") },
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028", "0057", "0063", "0074") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019", "0056", "0069") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027", "0049") },
@@ -219,6 +221,11 @@ try { Build-Patched @{ pkg = "breeze"; target = $PlasmaTarget; patches = @("0051
 catch { EndStep; Write-Host "::warning::Breeze was not built, its style is missing and the Colors page will be empty: $_" }
 # Not patched but built from the overlays
 foreach ($pkg in "kauth", "krunner", "breeze-icons", "knighttime") { Step "Build $pkg"; Invoke-Craft $pkg; EndStep }
+
+# The Breeze Dark icon theme: Craft installs only the icons in KF6BreezeIcons.dll, which has just Breeze. Without this theme
+# KDE programs draw black icons on dark windows when it is chosen, as the Breeze Dark Global Theme does.
+New-Item -ItemType Directory -Force "$CraftRoot\bin\data\icons" | Out-Null
+Copy-Item -Recurse -Force "$repo\craft\overlay-files\icons\*" "$CraftRoot\bin\data\icons\"
 
 # Win+E and Win+I in Hidden Mode: KDE installs these as links, which Craft cannot make on Windows
 $dst = "$CraftRoot\bin\data\kglobalaccel"
