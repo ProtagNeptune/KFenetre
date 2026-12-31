@@ -1,0 +1,210 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: keyboard for menus of the panel
+
+Goes on top of 0025 and 0065.
+
+A menu opened from the panel did not get the keyboard: Escape and a click in
+another program did not close it, and the open menu swallowed the next click.
+It now takes the keyboard and gives it back, as the popups do since 0063 of
+libplasma, whose idea comes from the plasma-windows fork by MKKrisz.
+
+diff -ruN a/shell/CMakeLists.txt b/shell/CMakeLists.txt
+--- a/shell/CMakeLists.txt	2026-12-31 12:29:26.434922600 +0100
++++ b/shell/CMakeLists.txt	2026-12-31 12:29:26.921890300 +0100
+@@ -145,6 +145,8 @@
+     # colors and icon theme from kdeglobals (no KDE platform theme on Windows)
+     target_sources(plasmashell PRIVATE windowslook.cpp windowslook.h)
+     target_link_libraries(plasmashell PRIVATE KF6::ColorScheme)
++    # the keyboard for menus opened from the panel
++    target_sources(plasmashell PRIVATE windowsmenus.cpp windowsmenus.h)
+     # follows the Windows theme by writing KDE's settings like the Colors page does
+     target_sources(plasmashell PRIVATE
+         windowsthemefollower.cpp windowsthemefollower.h
+diff -ruN a/shell/main.cpp b/shell/main.cpp
+--- a/shell/main.cpp	2026-12-31 12:29:26.455990700 +0100
++++ b/shell/main.cpp	2026-12-31 12:29:26.934412200 +0100
+@@ -12,6 +12,7 @@
+ #include "softwarerendernotifier.h"
+ #ifdef Q_OS_WIN
+ #include "windowslook.h"
++#include "windowsmenus.h"
+ #include "windowsthemefollower.h"
+ 
+ // from windows.h, whose macros are not wanted here
+@@ -147,6 +148,7 @@
+     // When Windows shuts down, end after the other programs (0x280): one of them may still cancel it.
+     SetProcessShutdownParameters(0x110, 0);
+     new WindowsLook(&app);
++    new WindowsMenus(&app);
+ #endif
+ 
+     bool replace = false;
+diff -ruN a/shell/windowsmenus.cpp b/shell/windowsmenus.cpp
+--- a/shell/windowsmenus.cpp	1970-01-01 01:00:00.000000000 +0100
++++ b/shell/windowsmenus.cpp	2026-12-31 12:29:37.447152300 +0100
+@@ -0,0 +1,128 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#include "windowsmenus.h"
++
++#include <QApplication>
++#include <QDebug>
++#include <QEvent>
++#include <QMenu>
++#include <QWindow>
++
++#include <PlasmaQuick/ContainmentView>
++
++#include <utility>
++
++#include <qt_windows.h>
++
++namespace
++{
++bool isOurs(HWND hwnd)
++{
++    DWORD pid = 0;
++    GetWindowThreadProcessId(hwnd, &pid);
++    return pid == GetCurrentProcessId();
++}
++
++// Same way as for the popups of applets in libplasma (popupplasmawindow.cpp)
++bool bringToFront(HWND hwnd)
++{
++    if (SetForegroundWindow(hwnd)) {
++        return true;
++    }
++    // The process that sent the last input may change the foreground window. 0xE8 is an unassigned key.
++    INPUT input[2] = {};
++    input[0].type = INPUT_KEYBOARD;
++    input[0].ki.wVk = 0xE8;
++    input[1] = input[0];
++    input[1].ki.dwFlags = KEYEVENTF_KEYUP;
++    SendInput(2, input, sizeof(INPUT));
++    if (SetForegroundWindow(hwnd)) {
++        return true;
++    }
++    // Share the input queue of the foreground window meanwhile. Not with a hung window: our own input would wait for it.
++    const HWND foreground = GetForegroundWindow();
++    const DWORD ownThread = GetCurrentThreadId();
++    const DWORD otherThread = foreground ? GetWindowThreadProcessId(foreground, nullptr) : 0;
++    bool ok = false;
++    if (otherThread && otherThread != ownThread && !IsHungAppWindow(foreground) && AttachThreadInput(ownThread, otherThread, TRUE)) {
++        ok = SetForegroundWindow(hwnd);
++        AttachThreadInput(ownThread, otherThread, FALSE);
++    }
++    return ok;
++}
++}
++
++WindowsMenus::WindowsMenus(QObject *parent)
++    : QObject(parent)
++{
++    m_giveBackTimer.setSingleShot(true);
++    connect(&m_giveBackTimer, &QTimer::timeout, this, &WindowsMenus::giveFocusBack);
++    qApp->installEventFilter(this);
++}
++
++bool WindowsMenus::eventFilter(QObject *watched, QEvent *event)
++{
++    if (event->type() == QEvent::Show || event->type() == QEvent::Hide) {
++        if (auto *menu = qobject_cast<QMenu *>(watched); menu && menu->isWindow()) {
++            if (event->type() == QEvent::Show) {
++                m_giveBackTimer.stop();
++                // The event comes before the native window is shown
++                QTimer::singleShot(0, menu, [this, menu]() {
++                    takeFocus(menu);
++                });
++            } else if (m_previous) {
++                m_giveBackTimer.start(50);
++            }
++        }
++    }
++    return QObject::eventFilter(watched, event);
++}
++
++void WindowsMenus::takeFocus(QMenu *menu)
++{
++    if (!menu->isVisible() || !menu->windowHandle() || !menu->windowHandle()->handle()) {
++        return;
++    }
++    const HWND foreground = GetForegroundWindow();
++    if (foreground && isOurs(foreground) && QGuiApplication::focusWindow()) {
++        return; // Qt passes the keys on to the menu. This includes submenus.
++    }
++    if (foreground && !isOurs(foreground)) {
++        m_previous = foreground;
++    }
++    if (!bringToFront(reinterpret_cast<HWND>(menu->windowHandle()->winId()))) {
++        qWarning() << "Windows did not give the keyboard to a menu";
++    }
++}
++
++void WindowsMenus::giveFocusBack()
++{
++    // Another menu is open, or a click is still going on, which a change of the foreground window could cancel
++    if (QApplication::activePopupWidget() || ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON) | GetAsyncKeyState(VK_MBUTTON)) & 0x8000)) {
++        m_giveBackTimer.start(50);
++        return;
++    }
++    const HWND previous = std::exchange(m_previous, nullptr);
++    if (!previous || !IsWindow(previous) || !IsWindowVisible(previous) || IsIconic(previous)) {
++        return;
++    }
++    // Only if nothing else came to the front: another program, or a window of Plasma that the menu opened
++    if (const HWND foreground = GetForegroundWindow(); foreground && IsWindowVisible(foreground)) {
++        if (!isOurs(foreground)) {
++            return;
++        }
++        const QWindow *focusWindow = QGuiApplication::focusWindow();
++        if (focusWindow && focusWindow->isVisible() && !qobject_cast<const PlasmaQuick::ContainmentView *>(focusWindow)) {
++            return;
++        }
++    }
++    // A program that was just started from the menu must still be able to come to the front
++    AllowSetForegroundWindow(ASFW_ANY);
++    SetForegroundWindow(previous);
++}
++
++#include "moc_windowsmenus.cpp"
+diff -ruN a/shell/windowsmenus.h b/shell/windowsmenus.h
+--- a/shell/windowsmenus.h	1970-01-01 01:00:00.000000000 +0100
++++ b/shell/windowsmenus.h	2026-12-31 12:29:37.446151200 +0100
+@@ -0,0 +1,33 @@
++/*
++    SPDX-FileCopyrightText: 2026 KFenetre contributors
++
++    SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
++*/
++
++#pragma once
++
++#include <QObject>
++#include <QTimer>
++
++class QMenu;
++struct HWND__; // windows.h, without its macros
++
++// The panel never has the keyboard, so a menu opened from it has no keyboard
++// either. Escape and the arrow keys then go to another program, and Qt does not
++// notice a click in another program, which should close the menu. This class
++// gives the keyboard to the menu, and back to the program used before.
++class WindowsMenus : public QObject
++{
++    Q_OBJECT
++public:
++    explicit WindowsMenus(QObject *parent = nullptr);
++
++    bool eventFilter(QObject *watched, QEvent *event) override;
++
++private:
++    void takeFocus(QMenu *menu);
++    void giveFocusBack();
++
++    HWND__ *m_previous = nullptr;
++    QTimer m_giveBackTimer;
++};
