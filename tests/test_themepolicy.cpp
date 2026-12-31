@@ -8,7 +8,7 @@ namespace
 {
 bool writesNothing(const ThemePlan &p)
 {
-    return !p.setOption && !p.writeColors && !p.writeIcons && !p.writeStyle && !p.setWindows;
+    return !p.setOption && !p.writeColors && !p.writeIcons && !p.writeStyle && !p.writeGlobalTheme && !p.setWindows;
 }
 
 /// With the look of the schemes used here.
@@ -130,6 +130,28 @@ int main()
     chosen.scheme = "BreezeLight";
     p = planTheme(FollowTheme::On, darkTheme, chosen, p.state);
     CHECK(p.setWindows && *p.setWindows == lightTheme && p.settings.icons == "breeze");
+
+    // The name of the Global Theme follows for the two of Breeze, in both directions, and comes back with the user's colors
+    CHECK(onLight.settings.globalTheme.empty() && !onLight.writeGlobalTheme);
+    p = planTheme(FollowTheme::On, darkTheme, onLight.settings, onLight.state);
+    CHECK(p.writeGlobalTheme && p.settings.globalTheme == "org.kde.breezedark.desktop");
+    CHECK(writesNothing(planTheme(FollowTheme::On, darkTheme, p.settings, p.state)));
+    chosen = p.settings;
+    chosen.scheme = "BreezeLight";
+    p = planTheme(FollowTheme::On, darkTheme, chosen, p.state);
+    CHECK(p.setWindows && *p.setWindows == lightTheme && p.settings.globalTheme == "org.kde.breeze.desktop");
+    KdeTheme breezeUser = ownTheme();
+    breezeUser.globalTheme.clear();
+    p = planTheme(FollowTheme::On, darkTheme, breezeUser, none);
+    CHECK(p.settings.globalTheme == "org.kde.breezedark.desktop");
+    CHECK(planTheme(FollowTheme::Off, darkTheme, p.settings, p.state).settings == breezeUser);
+    // A state from before this existed: corrected once, although nothing changed in Windows
+    chosen = p.settings;
+    chosen.globalTheme.clear();
+    FollowState unnamed = p.state;
+    unnamed.written.globalTheme.clear();
+    p = planTheme(FollowTheme::On, darkTheme, chosen, unnamed);
+    CHECK(p.writeGlobalTheme && !p.writeColors && !p.setWindows && p.settings.globalTheme == "org.kde.breezedark.desktop");
 
     // Another accent color: only that changes in Windows, also with a dark taskbar and light windows
     chosen = on.settings;

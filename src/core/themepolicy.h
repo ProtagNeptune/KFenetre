@@ -47,7 +47,7 @@ struct KdeTheme {
     bool accentFromWallpaper = false; ///< kdeglobals [General] accentColorFromWallpaper
     std::string icons; ///< kdeglobals [Icons] Theme
     std::string style; ///< plasmarc [Theme] name
-    std::string globalTheme; ///< kdeglobals [KDE] LookAndFeelPackage; only read
+    std::string globalTheme; ///< kdeglobals [KDE] LookAndFeelPackage
 
     bool operator==(const KdeTheme &o) const
     {
@@ -89,6 +89,7 @@ struct ThemePlan {
     bool writeColors = false; ///< scheme, accent and accentFromWallpaper
     bool writeIcons = false;
     bool writeStyle = false;
+    bool writeGlobalTheme = false; ///< only its name: the rest is in the other settings
     std::optional<WindowsTheme> setWindows; ///< the new theme of Windows, if the user chose something in KDE's settings
 };
 
@@ -96,6 +97,8 @@ namespace theme
 {
 constexpr const char *light = "BreezeLight"; ///< KDE's default color scheme
 constexpr const char *dark = "BreezeDark";
+constexpr const char *lightGlobal = "org.kde.breeze.desktop"; ///< KDE's default Global Theme
+constexpr const char *darkGlobal = "org.kde.breezedark.desktop";
 
 inline std::string orDefault(const std::string &value, const char *defaultValue)
 {
@@ -115,6 +118,16 @@ inline std::string iconsName(const KdeTheme &t)
 inline std::string styleName(const KdeTheme &t)
 {
     return orDefault(t.style, "default");
+}
+
+inline std::string globalName(const KdeTheme &t)
+{
+    return orDefault(t.globalTheme, lightGlobal);
+}
+
+inline bool breezeGlobal(const KdeTheme &t)
+{
+    return globalName(t) == lightGlobal || globalName(t) == darkGlobal;
 }
 
 inline bool breezeIcons(const KdeTheme &t)
@@ -164,6 +177,9 @@ inline ThemePlan planTheme(FollowTheme option, const WindowsTheme &windows, cons
                 plan.settings.scheme = theme::schemeName(state.before);
                 plan.settings.accent = state.before.accent;
                 plan.settings.accentFromWallpaper = state.before.accentFromWallpaper;
+                if (theme::breezeGlobal(now) && theme::breezeGlobal(state.before)) {
+                    plan.settings.globalTheme = state.before.globalTheme;
+                }
             }
             if (state.followIcons && iconsUntouched) {
                 plan.settings.icons = state.before.icons;
@@ -242,6 +258,11 @@ inline ThemePlan planTheme(FollowTheme option, const WindowsTheme &windows, cons
                 plan.settings.style = wanted;
             }
         }
+        // Quick Settings marks the Global Theme by its name. With the wrong one of the two marked, it cannot be chosen there.
+        const std::string wantedGlobal = appsDark ? theme::darkGlobal : theme::lightGlobal;
+        if (theme::breezeGlobal(now) && theme::globalName(now) != wantedGlobal) {
+            plan.settings.globalTheme = wantedGlobal;
+        }
         plan.state.written = plan.settings;
     }
 
@@ -249,6 +270,7 @@ inline ThemePlan planTheme(FollowTheme option, const WindowsTheme &windows, cons
         || plan.settings.accentFromWallpaper != now.accentFromWallpaper;
     plan.writeIcons = plan.settings.icons != now.icons;
     plan.writeStyle = plan.settings.style != now.style;
+    plan.writeGlobalTheme = plan.settings.globalTheme != now.globalTheme;
     return plan;
 }
 

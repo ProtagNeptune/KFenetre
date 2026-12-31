@@ -1,0 +1,26 @@
+From: KFenetre
+Subject: [PATCH] theme sync: name the Global Theme that matches light or dark
+
+Quick Settings marks Breeze or Breeze Dark by the name of the Global Theme. With only the colors changed, it still marked the
+other one, and that one could not be chosen.
+
+diff -ruN a/shell/windowsthemefollower.cpp b/shell/windowsthemefollower.cpp
+--- a/shell/windowsthemefollower.cpp	2026-12-31 20:40:00.000000000 +0100
++++ b/shell/windowsthemefollower.cpp	2026-12-31 20:40:01.000000000 +0100
+@@ -422,12 +422,15 @@
+     if (plan.writeIcons) {
+         writeOrDelete(KConfigGroup(globals, QStringLiteral("Icons")), "Theme", plan.settings.icons);
+     }
++    if (plan.writeGlobalTheme) {
++        writeOrDelete(KConfigGroup(globals, QStringLiteral("KDE")), "LookAndFeelPackage", plan.settings.globalTheme, KConfig::Notify);
++    }
+     if (plan.writeStyle) {
+         // libplasma follows this notification
+         writeOrDelete(KConfigGroup(plasmarc, QStringLiteral("Theme")), "name", plan.settings.style, KConfig::Notify);
+     }
+     bool saved = true;
+-    if (plan.writeColors || plan.writeIcons) {
++    if (plan.writeColors || plan.writeIcons || plan.writeGlobalTheme) {
+         saved = globals->sync();
+     }
+     if (plan.writeStyle) {
