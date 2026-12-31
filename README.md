@@ -29,7 +29,9 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | Task manager for Windows apps, Dolphin, system tray with Windows tray icons | works |
 | Maximized windows stop at the panel; Hidden Mode; recovery hotkey; restart after a crash | works |
 | Apps opened from Plasma stay open when the session ends | not tested |
-| Fixes for Store apps (focus, icon), tray popup position | not tested |
+| Tray popup position; light or dark mode and accent color the same in Windows and Plasma, both ways; adding, renaming and promoting a local account on the Users page | works |
+| Programs with a text window (Command Prompt, PowerShell) opened from the launcher or KRunner | works |
+| Fixes for Store apps (focus, icon) | not tested |
 | Wallpaper set in Windows, shown on the desktop | works |
 | Tray widgets: volume, battery, network, Bluetooth, brightness | they open; not tested with real devices |
 | More widgets: clipboard history, clocks, and others | works; media player and notifications not tested |

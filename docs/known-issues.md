@@ -6,13 +6,13 @@ State as of 31 December 2026.
 
 | Problem | State |
 | --- | --- |
-| In Hybrid Mode, Plasma's panel covers Explorer's taskbar and both show through | changed (patch 0032 puts the panel next to it); not tested |
+| In Hybrid Mode, Plasma's panel covers Explorer's taskbar and both show through | fixed (patches 0032 and 0086): the panel is at the opposite edge |
 | System Settings had one page and no icons | changed (patches 0018, 0021); not tested |
 | Few widgets; "show desktop", spacer and pager failed to load | changed (0017, 0024, 0026, tray widgets); not tested |
 | No blur, so text behind the launcher showed through | changed (0019, 0020); not tested |
 | Window previews were empty | changed (0020, 0022); not tested |
 | A Store app opened behind other windows and had no panel icon | changed (0023); not tested |
-| A tray popup opened at the top left, partly off screen | changed (tray host); not tested |
+| A tray popup opened at the top left, partly off screen | fixed (tray host) |
 | The recovery hotkey also closed apps started from Plasma | changed; not tested. **Save your work before using it** |
 | Some launcher text in English on French Windows | partly addressed; not tested |
 | Clicking the panel button of a minimized window sometimes did nothing | two likely causes changed (patches 0054, 0055); not tested |
@@ -20,17 +20,17 @@ State as of 31 December 2026.
 ## Missing
 
 - The pages for fonts and the widget style (patch 0053) are not tested. They work for Dolphin and System Settings after a restart of the program. The notifications page has no sounds.
-- The pages for night light, pointers, system sounds, autostart, users and default applications (patches 0059 to 0061) change the settings of Windows itself. They are not tested. Each has a button for the Windows page, because some things can only be changed there:
+- The pages for night light, pointers, system sounds, autostart, users and default applications (patches 0059 to 0061) change the settings of Windows itself. Only the Users page is tested. Each has a button for the Windows page, because some things can only be changed there:
   - Night light: only on Windows versions where it is known to work, 26H2 included. Elsewhere the page shows the state. It must have been turned on once in Windows Settings.
   - Pointers: the color. The size is on the page (patch 0095, not tested). It uses a Windows function that Microsoft does not document, so an update of Windows can break it. Sounds: the sound of a single event.
   - Autostart: entries for all users and of Store apps are only shown.
-  - Users: the picture, removing an account, and the name and password of a Microsoft account, which are kept online. New local accounts, administrator or standard, and the name and password of local accounts are on the page (patch 0096). `kfenetre-accounts` is tested on a real account by the CI, the page is not tested.
+  - Users: the picture, removing an account, and the name and password of a Microsoft account, which are kept online. New local accounts, administrator or standard, and the name and password of local accounts are on the page (patch 0096). Listing, creating and renaming a local account and making it an administrator work on the page. Changing a password is only tested by the CI.
   - Default applications: Windows lets only its own page change them. "Change" opens it at the right program.
 - Window shadows from Plasma and sliding popup animations: changed (patch 0056), not tested. The shadows are for the panel and popups of Plasma, and only while there is no blur behind them, because Windows draws one with the blur. Menus of Dolphin have none. `KWINDOWSYSTEM_NO_SLIDE=1` and `KWINDOWSYSTEM_NO_SHADOW=1` turn them off.
 - Previews of minimized windows: changed (patch 0057), not tested. A window has one only if it was used or previewed before it was minimized, otherwise its icon is shown. Protected windows, programs run as administrator and some Store apps always show the icon.
 - Sounds of notifications: changed (patch 0049), not tested. The volume widget makes no sound. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
 
-## Limits of the new features (from reading the code, none tested)
+## Limits of the new features (from reading the code, most not tested)
 
 **Start at sign-in**
 
@@ -68,12 +68,12 @@ State as of 31 December 2026.
 - Folders opened from the desktop open in Explorer.
 
 **Keyboard shortcuts**
-- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not tested). Alt+F2 or typing on the desktop also opens KRunner (patch 0100, not tested). It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner (not tested). Typing on the desktop opens KRunner. Alt+F2 does too, but this is not tested. It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
 
 **Windows theme**
-- Only light or dark mode and the accent color are the same in Windows and in Plasma. The other colors, sounds, fonts and pointers are not. A choice made in System Settings changes Windows too (patch 0099, not tested). A high contrast theme of Windows is never changed.
+- Only light or dark mode and the accent color are the same in Windows and in Plasma. The other colors, sounds, fonts and pointers are not. A choice made in System Settings changes Windows too (patch 0099). A high contrast theme of Windows is never changed.
 - High contrast: Breeze Light or Breeze Dark, whichever is closer, not the exact colors of the contrast theme.
 - Turning transparency effects on or off reaches Plasma after up to five seconds.
 - Turned off without an earlier choice of KDE colors, Plasma keeps the colors it has at that moment.
