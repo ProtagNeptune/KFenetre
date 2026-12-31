@@ -40,6 +40,7 @@
 | patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Not tested |
 | patch 0062 | Follows the Windows theme, see below. Works in the virtual machine |
 | patches 0063 and 0079 | Popups and the menus of the panel get the keyboard and give it back to the program used before. Not tested |
+| patch 0081 and `src/exitguard` | A KDE program really ends when it is closed. Windows ends the D-Bus thread before the libraries, and some of those wait for it. Tested by `test_exitguard` |
 | patches 0064, 0076 and 0077 | Running programs notice changes that other KDE programs make to the settings and the icon theme, and new widgets and wallpapers. Not tested |
 | patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Not tested |
 | patch 0066 | No panel buttons for the Start menu and search of Windows. Not tested |

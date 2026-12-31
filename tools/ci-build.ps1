@@ -96,7 +96,7 @@ EndStep
 # ---- 3. patched packages, in dependency order (kconfig/kglobalaccel first: nothing may pull them in unpatched) ------------------------------------------------------------------------
 $patch = "C:\Program Files\Git\usr\bin\patch.exe"
 $builds = @(
-    @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010", "0064") },
+    @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010", "0064", "0081") },
     @{ pkg = "kglobalaccel";            target = $FrameworksTarget; patches = @("0001") },
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
     @{ pkg = "kiconthemes";             target = $FrameworksTarget; patches = @("0076") },
@@ -110,7 +110,7 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008", "0045") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048", "0053", "0054", "0059", "0060", "0061", "0062", "0065", "0066", "0067", "0068", "0070", "0072", "0073", "0075", "0078", "0079"); coreHeaders = @("sessionconfig_win.h", "themepolicy.h") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0031", "0032", "0034", "0035", "0043", "0046", "0047", "0048", "0053", "0054", "0059", "0060", "0061", "0062", "0065", "0066", "0067", "0068", "0070", "0072", "0073", "0075", "0078", "0079", "0080"); coreHeaders = @("sessionconfig_win.h", "themepolicy.h") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030", "0037", "0042", "0055") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
@@ -246,6 +246,11 @@ foreach ($p in "globalaccel", "tray") {
     if ($LASTEXITCODE) { Note-Failure "build of kfenetre-$p failed" }
     else { Copy-Item "$repo\build\$p\kfenetre-$p.exe" "$CraftRoot\bin\" -Force }
 }
+# KConfig loads it when a program ends. Without it, every KDE program stays as a dead process.
+cmake -S "$repo\src\exitguard" -B "$repo\build\exitguard" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+if (-not $LASTEXITCODE) { cmake --build "$repo\build\exitguard" }
+if ($LASTEXITCODE) { Note-Failure "build of kfenetre-exit failed" }
+else { Copy-Item "$repo\build\exitguard\kfenetre-exit.dll" "$CraftRoot\bin\" -Force }
 # The default wallpaper type of our libplasma, so it has to be there
 $build = "$repo\build\wallpaper"
 cmake -S "$repo\src\wallpaper" -B $build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot" -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF

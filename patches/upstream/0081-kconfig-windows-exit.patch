@@ -1,0 +1,58 @@
+From: KFenetre
+Subject: [PATCH] kconfig 6.33.0: programs end on Windows
+
+Goes on top of 0064, which makes the watchers of KConfig use D-Bus on Windows.
+Since then Dolphin and System Settings never ended after closing.
+
+Needs kfenetre-exit.dll (src/exitguard) next to KF6ConfigCore.dll.
+
+diff -ruN a/src/core/kconfigwatcher.cpp b/src/core/kconfigwatcher.cpp
+--- a/src/core/kconfigwatcher.cpp	2026-12-31 12:57:31.995495600 +0100
++++ b/src/core/kconfigwatcher.cpp	2026-12-31 12:57:32.480671000 +0100
+@@ -24,6 +24,34 @@
+ #include <QPointer>
+ #include <QThreadStorage>
+ 
++#if defined(Q_OS_WIN) && KCONFIG_USE_DBUS
++#include <corecrt_startup.h>
++#include <cstdio>
++#include <qt_windows.h>
++
++// Windows ends all other threads before it destroys the static objects of the libraries. A watcher that is one of them, such as
++// the one of KStandardShortcut, then waits forever for the D-Bus thread of Qt, and the program never ends. This library is
++// loaded last, so Windows calls it first, and it ends the program right then.
++static void loadExitGuard()
++{
++    std::fflush(nullptr);
++    HMODULE self = nullptr;
++    wchar_t path[1024] = {};
++    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
++                            reinterpret_cast<const wchar_t *>(&loadExitGuard),
++                            &self)) {
++        return;
++    }
++    const DWORD length = GetModuleFileNameW(self, path, 1024);
++    if (length == 0 || length >= 1024) {
++        return;
++    }
++    const QString file = QString::fromWCharArray(path, length);
++    const QString guard = file.left(file.lastIndexOf(QLatin1Char('\\')) + 1) + QStringLiteral("kfenetre-exit.dll");
++    LoadLibraryW(reinterpret_cast<const wchar_t *>(guard.utf16()));
++}
++#endif
++
+ class KConfigWatcherPrivate
+ {
+ public:
+@@ -69,6 +97,11 @@
+     }
+ 
+ #if KCONFIG_USE_DBUS
++#ifdef Q_OS_WIN
++    // Called by exit(), when the threads still run. atexit() in a library is only called when it is unloaded.
++    static const int registered = _crt_atexit(loadExitGuard);
++    Q_UNUSED(registered)
++#endif
+     qDBusRegisterMetaType<QByteArrayList>();
+     qDBusRegisterMetaType<QHash<QString, QByteArrayList>>();
+ 

@@ -8,6 +8,10 @@ endif()
 add_subdirectory(tools/kfenetre-ctl)
 add_subdirectory(apps)
 
+if(WIN32)
+    add_subdirectory(exitguard)
+endif()
+
 if(KFENETRE_BUILD_SESSION)
     add_subdirectory(session)
 endif()

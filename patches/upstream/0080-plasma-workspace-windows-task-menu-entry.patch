@@ -1,0 +1,70 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: match windows to the menu entry of their program
+
+Goes on top of 0003 and 0023.
+
+Three or more menu entries start System Settings. The panel took any of them,
+so that the running System Settings got a second button next to the pinned one.
+Windows without an icon of their own now get the icon of their program.
+
+diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
+--- a/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 12:40:17.517619900 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2026-12-31 12:40:17.834670300 +0100
+@@ -94,6 +94,7 @@
+     {
+         byExe.clear();
+         byAppId.clear();
++        QHash<QString, int> bestRank;
+         const KService::List services = KApplicationTrader::query([](const KService::Ptr &) {
+             return true;
+         });
+@@ -116,7 +117,16 @@
+                 }
+                 continue;
+             }
+-            if (!base.isEmpty() && !byExe.contains(base)) {
++            if (base.isEmpty()) {
++                continue;
++            }
++            // Several entries can run the same program: System Settings has one for KDE, one for other desktops and one
++            // for each of its pages. Take the one of the menu.
++            const QString entryName = svc->desktopEntryName().toLower();
++            const bool named = entryName == base || entryName.endsWith(QLatin1Char('.') + base);
++            const int rank = 1 + (named ? 1 : 0) + (svc->noDisplay() ? 0 : 2);
++            if (rank > bestRank.value(base)) {
++                bestRank.insert(base, rank);
+                 byExe.insert(base, svc);
+             }
+         }
+@@ -133,7 +143,8 @@
+     return index;
+ }
+ 
+-QIcon windowIcon(HWND hwnd)
++/// @param classIcon also the icon of the window class, which can be the general one of Windows
++QIcon windowIcon(HWND hwnd, bool classIcon)
+ {
+     HICON hicon = nullptr;
+     DWORD_PTR r = 0;
+@@ -143,10 +154,10 @@
+             break;
+         }
+     }
+-    if (!hicon) {
++    if (!hicon && classIcon) {
+         hicon = reinterpret_cast<HICON>(GetClassLongPtrW(hwnd, GCLP_HICON));
+     }
+-    if (!hicon) {
++    if (!hicon && classIcon) {
+         hicon = reinterpret_cast<HICON>(GetClassLongPtrW(hwnd, GCLP_HICONSM));
+     }
+     if (!hicon) {
+@@ -849,7 +860,7 @@
+         if (id.frame && !id.icon.isNull()) {
+             return id.icon;
+         }
+-        const QIcon icon = windowIcon(hwnd);
++        const QIcon icon = windowIcon(hwnd, id.icon.isNull());
+         return icon.isNull() ? id.icon : icon;
+     }
+     case AppId:

@@ -56,6 +56,7 @@ Get-ChildItem $bin -File | ForEach-Object { $binFiles[$_.Name.ToLowerInvariant()
 $exeRoots = '^(plasmashell|dolphin|systemsettings|kfenetre-.*|dbus-.*|kioworker|kioexec|kiod6|kded6|kbuildsycoca6|kcmshell6|kquitapp6|kreadconfig6|kwriteconfig6|kpackagetool6|kglobalacceld|kactivitymanagerd|kmimetypefinder6|update-mime-database|qdbus|kdialog|kstart|ksvgtopng6|krunner|kdeinit.*|kf6-.*|kconf_update.*|plasma-apply-.*|plasma-changeicons|ksmserver-logout-greeter|kcolorschemeeditor)\.exe$'
 $roots = @()
 $roots += Get-ChildItem $bin -File -Filter *.exe | Where-Object { $_.Name -match $exeRoots } | ForEach-Object FullName
+$roots += Get-ChildItem $bin -File -Filter kfenetre-*.dll | ForEach-Object FullName # loaded by name
 # Folders in the Craft folder that nothing in the package uses (docs/third-party.md says how that was checked)
 $leaveOut = @(
     # Qt Charts and the QML compiler are GPL-3.0 only. Their only users are these plugins, and no QML file imports QtCharts.

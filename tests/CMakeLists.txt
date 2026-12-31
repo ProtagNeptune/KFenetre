@@ -24,4 +24,13 @@ kfenetre_add_test(test_toastrules KFenetre::Core)
 kfenetre_add_test(test_nightlight KFenetre::NightLight)
 kfenetre_add_test(test_themepolicy KFenetre::Core)
 
-# Windows-only integration tests live in tests/win/ (added from M2).
+# Windows-only tests
+if(WIN32)
+    add_library(exitguard_slow SHARED win/exitguard_slow.cpp)
+    kfenetre_target_defaults(exitguard_slow)
+    add_executable(test_exitguard win/test_exitguard.cpp)
+    target_link_libraries(test_exitguard PRIVATE exitguard_slow)
+    kfenetre_target_defaults(test_exitguard)
+    add_dependencies(test_exitguard kfenetre-exit)
+    add_test(NAME test_exitguard COMMAND test_exitguard $<TARGET_FILE:kfenetre-exit>)
+endif()
