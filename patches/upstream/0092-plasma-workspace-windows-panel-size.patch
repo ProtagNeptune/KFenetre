@@ -1,0 +1,44 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace: resize the panel window on Windows
+
+On Wayland the compositor applies the desired size of a panel. On Windows nothing did, so a panel
+kept its first size when its height, length or the display scaling changed.
+
+diff -ruN a/shell/panelview.cpp b/shell/panelview.cpp
+--- a/shell/panelview.cpp	2026-12-31 14:42:01.680343900 +0100
++++ b/shell/panelview.cpp	2026-12-31 14:42:02.102427800 +0100
+@@ -726,6 +726,11 @@
+ 
+     updateLayerWindow();
+ 
++#ifdef Q_OS_WIN
++    // There is no compositor that applies the desired size, so the window has to be resized here
++    m_layerWindow->setDesiredSize(geom.size());
++    setGeometry(geom);
++#else
+     // At least one QWindow setGeometry is needed to avoid a protocol error
+     if (!size().isEmpty()) {
+         m_layerWindow->setDesiredSize(geom.size());
+@@ -736,6 +741,7 @@
+     } else {
+         setGeometry(geom);
+     }
++#endif
+     updateMask();
+ 
+     if (geomChanged) {
+@@ -1220,6 +1226,14 @@
+     case QEvent::Show:
+         positionAndResizePanel();
+         break;
++#ifdef Q_OS_WIN
++    case QEvent::DevicePixelRatioChange:
++        // Windows gives the window its new scaling, and a size of its own choice, only after the screen has changed
++        for (const auto delay : {0ms, 1000ms}) {
++            QTimer::singleShot(delay, this, &PanelView::positionAndResizePanel);
++        }
++        break;
++#endif
+     case QEvent::Enter:
+         m_containsMouse = true;
+         if (edgeActivated()) {
