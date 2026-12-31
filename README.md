@@ -6,7 +6,7 @@ It is early software. Try it in a virtual machine first.
 
 ## Modes
 
-- **Hybrid Mode:** Explorer's taskbar stays. Plasma adds its desktop and panel. Today Plasma's panel covers Explorer's taskbar and both show through, so Hidden Mode looks better.
+- **Hybrid Mode:** Explorer's taskbar stays. Plasma adds its desktop and its panel. If both are at the same edge, the panel sits next to the taskbar.
 - **Hidden Mode:** Explorer's taskbar is hidden while Plasma runs, and comes back when it ends. Nothing is changed for good.
 
 KFenetre always runs on top of Windows. It does not replace Explorer as the Windows shell.
@@ -19,30 +19,31 @@ KFenetre always runs on top of Windows. It does not replace Explorer as the Wind
 
 Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 
-"Tested" means one run of an early package in a Windows 11 virtual machine on 30 December 2026. Nothing has been tested on a real PC with this package.
+"Works" means that it worked in a Windows 11 26H2 virtual machine on 30 or 31 December 2026: one screen, no graphics card, no sound, French Windows. Nothing has been tested on a real PC.
 
 | Piece | State |
 | --- | --- |
-| Panel, clock, application launcher with search, Windows key | tested |
-| Task manager for Windows apps, Dolphin, system tray with Windows tray icons | tested |
-| Maximized windows stop at the panel; Hidden Mode; recovery hotkey; restart after a crash | tested |
+| Panel, clock, application launcher with search, Windows key | works |
+| Task manager for Windows apps, Dolphin, system tray with Windows tray icons | works |
+| Maximized windows stop at the panel; Hidden Mode; recovery hotkey; restart after a crash | works |
 | Apps opened from Plasma stay open when the session ends | not tested |
 | Fixes for Store apps (focus, icon), tray popup position | not tested |
-| Wallpaper set in Windows, shown on the desktop | not tested |
-| Tray widgets: volume, battery, network, Bluetooth, brightness | not tested |
-| More widgets: clipboard history, notifications, media player, clocks, lock and log out, and others | not tested |
-| More System Settings pages, live colors and icons | not tested |
-| System monitor widgets (processor, memory, disks, network) | not tested |
-| Shortcuts that leave Windows its own keys | not tested |
-| All 105 languages of KDE. Our own texts (about 200) are translated in 54 of them and partly in 45 more; the rest is in English | not tested |
+| Wallpaper set in Windows, shown on the desktop | works |
+| Tray widgets: volume, battery, network, Bluetooth, brightness | they open; not tested with real devices |
+| More widgets: clipboard history, clocks, and others | works; media player and notifications not tested |
+| More System Settings pages, colors that follow Windows | works; live icons not tested |
+| System monitor widgets | the processor works; memory, disks and network not tested |
+| Shortcuts that leave Windows its own keys | works |
+| All 105 languages of KDE. Our own texts (about 200) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
 | Dolphin: Recycle Bin, junctions, Windows shortcuts, OneDrive files | not tested |
 | Blur, shadows and sliding animations of panels and popups, live window previews, last picture of minimized windows | not tested |
 | KDE app notifications shown by Plasma | not tested |
 | Several screens, real graphics cards, sleep and wake, full-screen games | not tested |
-| Start at sign-in | not tested |
-| Uninstalling and updating | not tested |
+| Start at sign-in | works |
+| Updating, also while Plasma runs | works |
+| Uninstalling | not tested |
 
-"Not tested" work may not even build yet. See [docs/known-issues.md](docs/known-issues.md).
+See [docs/known-issues.md](docs/known-issues.md).
 
 ## Install
 

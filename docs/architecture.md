@@ -29,24 +29,24 @@
 
 | Source | What |
 | --- | --- |
-| `src/wallpaper` | Wallpaper type `org.kfenetre.windowswallpaper`: shows the wallpaper set in Windows and follows changes. Default for new desktops. Not tested |
+| `src/wallpaper` | Wallpaper type `org.kfenetre.windowswallpaper`: shows the wallpaper set in Windows and follows changes. Default for new desktops. Works in the virtual machine |
 | `src/applets-backends` | Tray widgets for volume, battery, network, Bluetooth, brightness. One plugin each; slow Windows calls run on worker threads. Not tested |
 | patch 0019 | KWindowSystem plugin for Windows: blur behind windows. Not tested |
 | patch 0056 | Sliding popups, and shadows for windows without blur. Not tested |
 | patch 0020 | Live window previews through DWM, opaque fallback without blur. Not tested |
 | patch 0057 | A small picture of the last windows used, kept in memory only, shown while they are minimized. Not tested |
-| patch 0026 | Clipboard history without Wayland. Not tested |
+| patch 0026 | Clipboard history without Wayland. Works in the virtual machine |
 | patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
-| patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Not tested |
+| patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Work in the virtual machine |
 | patch 0062 | Follows the Windows theme, see below. Works in the virtual machine |
 | patch 0083 | At the start, the desktop of Explorer stays visible until the one of Plasma is loaded. Not tested |
 | patch 0082 | Without a window in front, and with Windows+D, the desktop of Plasma gets the keyboard, not the hidden desktop of Explorer. A click on the desktop also gives it the keyboard. Not tested |
 | patches 0063 and 0079 | Popups and the menus of the panel get the keyboard and give it back to the program used before. Not tested |
 | patch 0081 and `src/exitguard` | A KDE program really ends when it is closed. Windows ends the D-Bus thread before the libraries, and some of those wait for it. Tested by `test_exitguard` |
 | patches 0064, 0076 and 0077 | Running programs notice changes that other KDE programs make to the settings and the icon theme, and new widgets and wallpapers. Not tested |
-| patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Not tested |
-| patch 0066 | No panel buttons for the Start menu and search of Windows. Not tested |
-| patch 0067 | Place of the desktop and the panel among the windows: Windows+D, menus of the Windows taskbar, no "full-screen program". Not tested |
+| patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Work in the virtual machine |
+| patch 0066 | No panel buttons for the Start menu and search of Windows. Works in the virtual machine |
+| patch 0067 | Place of the desktop and the panel among the windows: Windows+D, menus of the Windows taskbar, no "full-screen program". Works in the virtual machine |
 
 ## Other folders in `src/`
 
