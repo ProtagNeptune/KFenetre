@@ -13,7 +13,9 @@ if ((Resolve-Path $src).Path -ne (Resolve-Path -ErrorAction SilentlyContinue $De
     if ($LASTEXITCODE -ge 8) { throw "Copying runtime failed (robocopy $LASTEXITCODE): a file is in use or the disk is full. The installation is incomplete: run install.ps1 again." }
     robocopy "$src\tools" "$Dest\tools" /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Copying tools failed (robocopy $LASTEXITCODE). Run install.ps1 again." }
-    Copy-Item "$src\uninstall.ps1", "$src\README.md" $Dest -Force -ErrorAction SilentlyContinue
+    if (Test-Path "$src\LICENSES") { robocopy "$src\LICENSES" "$Dest\LICENSES" /MIR /NFL /NDL /NJH /NJS /NP | Out-Null }
+    # the licenses of the other software are in runtime\licenses
+    Copy-Item "$src\uninstall.ps1", "$src\README.md", "$src\CREDITS.md" $Dest -Force -ErrorAction SilentlyContinue
 }
 # Start Menu entries
 $sm = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\KFenetre"

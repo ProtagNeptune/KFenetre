@@ -4,7 +4,11 @@
  Layout produced (dist\KFenetre-<ver>\):  runtime\ (bin, plugins, qml, data...), tools\ (launchers), install.ps1, uninstall.ps1
  Only the DLL closure of the shell/apps is copied from <Craft>\bin (Craft's bin also holds clang/llvm/python: ~3 GB of dev tools).
 #>
-param([string]$CraftRoot = "C:\CraftRoot", [string]$Out = "dist", [string]$Version = "0.1.0", [switch]$NoZip)
+param([string]$CraftRoot = "C:\CraftRoot", [string]$Out = "dist", [string]$Version = "0.1.0", [switch]$NoZip,
+    # What to do when a file has no known component, or a component has no license text: nothing, warn, or stop
+    [ValidateSet("off", "warn", "fail")][string]$LicenseCheck = "warn",
+    # Start no new download of license texts after this many seconds (0 = no limit). The next build continues where this one stopped.
+    [int]$LicenseTimeLimit = 0)
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
 $stage = Join-Path (Resolve-Path -LiteralPath (New-Item -ItemType Directory -Force $Out)) "KFenetre-$Version"
@@ -52,9 +56,21 @@ Get-ChildItem $bin -File | ForEach-Object { $binFiles[$_.Name.ToLowerInvariant()
 $exeRoots = '^(plasmashell|dolphin|systemsettings|kfenetre-.*|dbus-.*|kioworker|kioexec|kiod6|kded6|kbuildsycoca6|kcmshell6|kquitapp6|kreadconfig6|kwriteconfig6|kpackagetool6|kglobalacceld|kactivitymanagerd|kmimetypefinder6|update-mime-database|qdbus|kdialog|kstart|ksvgtopng6|krunner|kdeinit.*|kf6-.*|kconf_update.*|plasma-apply-.*|plasma-changeicons|ksmserver-logout-greeter|kcolorschemeeditor)\.exe$'
 $roots = @()
 $roots += Get-ChildItem $bin -File -Filter *.exe | Where-Object { $_.Name -match $exeRoots } | ForEach-Object FullName
+# Folders in the Craft folder that nothing in the package uses (docs/third-party.md says how that was checked)
+$leaveOut = @(
+    # Qt Charts and the QML compiler are GPL-3.0 only. Their only users are these plugins, and no QML file imports QtCharts.
+    "qml\QtCharts", "plugins\qmllint", "plugins\qmlls",
+    # Data for developers
+    "bin\data\man", "bin\data\info", "bin\data\aclocal", "bin\data\pkgconfig", "bin\data\kdevappwizard", "bin\data\common-lisp",
+    "bin\data\gettext", "bin\data\gettext-1.0", "bin\data\glib-2.0\codegen", "bin\data\glib-2.0\gdb", "bin\data\glib-2.0\gettext",
+    "share\qt6\wayland", "libexec\gettext"
+) | ForEach-Object { Join-Path $CraftRoot $_ }
 foreach ($d in "plugins", "qml") {
     $p = Join-Path $CraftRoot $d
-    if (Test-Path $p) { $roots += Get-ChildItem $p -Recurse -File -Filter *.dll | ForEach-Object FullName }
+    if (Test-Path $p) {
+        $roots += Get-ChildItem $p -Recurse -File -Filter *.dll | ForEach-Object FullName |
+            Where-Object { $f = $_; -not ($leaveOut | Where-Object { $f.StartsWith("$_\", [StringComparison]::OrdinalIgnoreCase) }) }
+    }
 }
 $keep = New-Object 'System.Collections.Generic.HashSet[string]'
 $queue = New-Object System.Collections.Generic.Queue[string]
@@ -73,15 +89,15 @@ Write-Host "bin: $($keep.Count) files in the dependency closure"
 New-Item -ItemType Directory -Force "$rt\bin" | Out-Null
 foreach ($f in $keep) { Copy-Item -LiteralPath $f -Destination "$rt\bin\" }
 # non-binary runtime data next to the executables
-foreach ($pat in "*.bat", "*.conf", "*.manifest") { Get-ChildItem $bin -File -Filter $pat -ErrorAction SilentlyContinue | Copy-Item -Destination "$rt\bin\" }
+# (the other .bat files start Perl, Clang and Qt build scripts that are not in the package)
+foreach ($pat in "dbus-*.bat", "*.conf", "*.manifest") { Get-ChildItem $bin -File -Filter $pat -ErrorAction SilentlyContinue | Copy-Item -Destination "$rt\bin\" }
 
-function Copy-Tree($rel, [string[]]$exclude = @()) {
+function Copy-Tree($rel, [string[]]$excludeFiles = @()) {
     $src = Join-Path $CraftRoot $rel
     if (-not (Test-Path $src)) { return }
     $dst = Join-Path $rt $rel
     New-Item -ItemType Directory -Force $dst | Out-Null
-    $xd = @(); foreach ($e in $exclude) { $xd += "/XF"; $xd += $e }
-    robocopy $src $dst /E /NFL /NDL /NJH /NJS /NP /XF *.pdb *.lib *.exp *.ilk *.obj | Out-Null
+    robocopy $src $dst /E /NFL /NDL /NJH /NJS /NP /XF *.pdb *.lib *.exp *.ilk *.obj @excludeFiles /XD @leaveOut | Out-Null
 }
 Copy-Tree "bin\data"
 # One French catalog per package that brings its own, plus Qt's: a missing one means that part would be in English
@@ -93,7 +109,8 @@ foreach ($c in "bin\data\locale\fr\LC_MESSAGES\libplasma6.mo", "bin\data\locale\
 Copy-Tree "plugins"
 Copy-Tree "qml"
 Copy-Tree "translations"
-Copy-Tree "libexec"
+# GnuPG helpers (only gpg and gpg-agent start them, and those are not in the package) and Clang analyzer scripts
+Copy-Tree "libexec" @("gpg-*", "keyboxd.exe", "scdaemon.exe", "analyze-c*", "ccc-analyzer*", "c++-analyzer*", "intercept-c*")
 foreach ($s in "fonts", "locale", "qt6", "poppler") { Copy-Tree "share\$s" }
 foreach ($e in "dbus-1", "xdg", "ssl", "xml") { Copy-Tree "etc\$e" }
 if (Test-Path "$CraftRoot\bin\kconf_update_bin") { Copy-Tree "bin\kconf_update_bin" }
@@ -101,6 +118,20 @@ if (Test-Path "$CraftRoot\bin\kconf_update_bin") { Copy-Tree "bin\kconf_update_b
 Copy-Item "$repo\tools\*.cmd", "$repo\tools\*.ps1" "$stage\tools\" -Exclude probe-*.ps1, package.ps1, ci-build.ps1
 Copy-Item "$repo\installer\install.ps1", "$repo\installer\uninstall.ps1" $stage
 Copy-Item "$repo\README.md", "$repo\CREDITS.md", "$repo\LICENSES" $stage -Recurse -ErrorAction SilentlyContinue
+
+# License texts and component list: runtime\licenses. The record is what the source archive of a release is made from.
+if ($LicenseCheck -ne "off") {
+    $python = @($env:CRAFT_PYTHON, "$CraftRoot\etc\virtualenv\craft\Scripts\python.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+    if (-not $python) { $python = "python" }
+    $env:PYTHONUTF8 = "1"
+    & $python "$PSScriptRoot\third_party.py" collect --craft-root $CraftRoot --stage $stage --build-dir "$repo\build" --version $Version `
+        --record "$stage-components.json" --check $LicenseCheck --time-limit $LicenseTimeLimit
+    if ($LASTEXITCODE) {
+        if ($LicenseCheck -eq "fail") { throw "license check failed (see the list above)" }
+        Write-Host "::warning::the license texts could not be collected: this package must not be published"
+    }
+}
+
 $size = (Get-ChildItem $stage -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 Write-Host ("staged {0:N0} MB in {1}" -f $size, $stage)
 if (-not $NoZip) {

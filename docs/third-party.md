@@ -6,16 +6,33 @@ This page lists what a KFenetre build ships and where its source is. It records 
 
 **Licenses in the tables.** They are the licenses the upstream projects publish. Only these were checked against sources or build output: the FFmpeg build options, the SPDX lines of six patched KDE tarballs, and the Qt module licenses on doc.qt.io. Check the others against each source tree before a release.
 
-## What is wrong with the package today
+## What the build does about licenses
 
-1. It holds no third-party license texts. `LICENSES/` has only KFenetre's own folder. Apart from that there are only a few files that happen to be installed (ICU, KDE documentation pages, a GnuPG readme).
-2. `installer/install.ps1` does not copy `LICENSES/` or `CREDITS.md`. `installer/kfenetre.iss` does not copy `CREDITS.md`.
-3. No source archive and no source offer is published with a build.
-4. Some files in the package are probably not needed, and each one adds obligations:
-   - GnuPG programs in `runtime/libexec` (GPL-3.0-or-later);
-   - Clang static analyzer scripts in `runtime/libexec` (Apache-2.0 with LLVM exception);
-   - Qt Charts and the Qt QML compiler libraries (GPL-3.0 only, see below);
-   - development data in `runtime/bin/data` (man pages, info pages, aclocal, pkg-config, app templates).
+`tools/package.ps1` runs `tools/third_party.py` on every package.
+
+1. It reads Craft's install database, which says which component installed each file. Libraries that the recipes name as dependencies are included too, because they can be linked into other files.
+2. It takes the license and copyright files from the original source of each component and puts them in `runtime/licenses/<component>/`. The texts are kept in Craft's download folder, so later builds do not download the sources again.
+3. It writes `runtime/licenses/THIRD-PARTY.txt` and `third-party.json`: version, source address, SHA-256 and patches of each component, and the commits of Craft, its recipes and KFenetre.
+4. It reports program files that no component installed, and components without a license text, a source address or an entry in `tools/third-party.json`. Today this is a warning. `tools/ci-build.ps1 -LicenseCheck fail` makes it stop the build.
+
+Both installers copy `runtime/licenses/`, `LICENSES/` and `CREDITS.md`.
+
+For tags, or with the `sources` option of the packaging workflow, CI also makes `KFenetre-<version>-sources*.tar`: the original sources, Craft's patches and recipes, Craft itself and this repository. If one source is missing or has changed, the step fails and nothing is attached to the release.
+
+A new component needs an entry in `tools/third-party.json`. Read its license first.
+
+## Left out of the package
+
+Checked on the package of 30 December 2026: the import tables of all 626 program files, the names inside them, and all QML files.
+
+| Left out | Why nothing needs it |
+| --- | --- |
+| `qml/QtCharts`, Qt Charts libraries (GPL-3.0 only) | Only the Qt Charts QML plugin uses the libraries. No QML file or compiled QML outside that folder names `QtCharts`. |
+| `plugins/qmllint`, `plugins/qmlls`, Qt QML Compiler library (GPL-3.0 only) | These plugins are the library's only users. The programs that load them (`qmllint`, `qmlls`) are not in the package. |
+| GnuPG programs in `libexec` | `gpg` and `gpg-agent` start them, and neither is in the package. The GPGME library stays: Poppler needs it. |
+| Clang analyzer scripts, gettext tools in `libexec` | Developer tools without the programs they need. |
+| Batch files of Perl, Clang and Qt's build tools | Same. |
+| `man`, `info`, `aclocal`, `pkgconfig`, `kdevappwizard`, `common-lisp`, `gettext*` and parts of `glib-2.0` in `bin/data`; `share/qt6/wayland` | Data for developers and for Unix. |
 
 ## Components
 
@@ -47,7 +64,6 @@ Craft may apply its own patches. They are part of the source. Craft's blueprints
 | --- | --- | --- | --- |
 | Qt (base, declarative, multimedia, location, positioning, speech, SVG, image formats, tools, translations, WebSockets, Qt5 compatibility) | 6.12.1 | LGPL-3.0 or GPL; bundled third-party code has its own licenses | <https://download.qt.io/official_releases/qt/6.12/6.12.1/> |
 | Qt Shader Tools runtime | 6.12.1 | LGPL-3.0 or GPL-2.0; bundles glslang and SPIRV-Cross | same |
-| Qt Charts, Qt QML Compiler | 6.12.1 | **GPL-3.0 only** (open-source edition) | same |
 | Other KDE Frameworks, Breeze icons | 6.33.0 | mostly LGPL | <https://download.kde.org/stable/frameworks/6.33/> |
 | Plasma Activities, KNightTime, Breeze | 6.8.4 | GPL, LGPL | <https://download.kde.org/stable/plasma/6.8.4/> |
 | Dolphin, kio-extras, ffmpegthumbs, libkexiv2, mobipocket | 26.12.0 | GPL, LGPL | <https://download.kde.org/stable/release-service/26.12.0/src/> |
@@ -89,9 +105,9 @@ Read the license texts for the exact terms. In short:
 
 A practical way to meet this:
 
-1. Collect every license text and notice into `runtime/licenses/` during packaging. Make both installers copy it.
-2. For each release, attach a source archive next to the binaries: all upstream tarballs, Craft's patches, our patches and the repository.
-3. Record the commits of Craft and of its blueprints. CI takes their current `master` and does not record them today.
+1. Read the license report in the build log and fix every line of it.
+2. Publish the source archive in the same release as the package.
+3. Compare the licenses in `tools/third-party.json` with the texts in `runtime/licenses/`.
 4. Keep the archives. Do not rely on KDE's binary cache or download servers to keep old versions.
 
 A link to upstream alone may not be enough for the GPL parts.
@@ -122,6 +138,5 @@ So the two kinds can meet in `plasmashell`.
 
 - Can the authors of the GPL-2.0-only code allow "or later"? Otherwise: move the brightness code to a separate process, or rewrite it.
 - Does Qt's "GPL-2.0" option cover every Qt module and bundled part that is loaded?
-- Should Qt Charts, the QML compiler, GnuPG and the analyzer scripts be removed from the package? Test that nothing needs them.
 - Which Microsoft runtime redistribution terms apply to files copied by the CI build?
 - Are there patent concerns for the video codecs? The licenses above do not settle this.

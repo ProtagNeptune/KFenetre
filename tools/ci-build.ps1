@@ -8,7 +8,11 @@ param(
     [string]$Version = "0.1.0",
     [string]$Abi = "windows-cl-msvc2026-x86_64",
     [string]$PlasmaTarget = "6.8.4",
-    [string]$FrameworksTarget = "6.33.0"
+    [string]$FrameworksTarget = "6.33.0",
+    # "fail" stops the build when a shipped file or component has no known license, "warn" only lists it
+    [ValidateSet("off", "warn", "fail")][string]$LicenseCheck = "warn",
+    # A package to publish: collect all license texts, however long the downloads take
+    [switch]$Release
 )
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
@@ -247,7 +251,7 @@ EndStep
 Step "Package"
 Assert-FFmpegLicense
 $out = Join-Path $repo "dist"
-& "$PSScriptRoot\package.ps1" -CraftRoot $CraftRoot -Out $out -Version $Version
+& "$PSScriptRoot\package.ps1" -CraftRoot $CraftRoot -Out $out -Version $Version -LicenseCheck $LicenseCheck -LicenseTimeLimit $(if ($Release) { 0 } else { 120 })
 $stage = Join-Path $out "KFenetre-$Version"
 $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
 if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }

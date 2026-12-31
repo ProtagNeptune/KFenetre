@@ -27,6 +27,7 @@ DisableProgramGroupPage=yes
 Source: "{#Stage}\runtime\*"; DestDir: "{app}\runtime"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "{#Stage}\tools\*"; DestDir: "{app}\tools"; Flags: recursesubdirs ignoreversion
 Source: "{#Stage}\README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Stage}\CREDITS.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\LICENSES\*"; DestDir: "{app}\LICENSES"; Flags: recursesubdirs ignoreversion skipifsourcedoesntexist
 ; unpacked to {tmp} by PrepareToInstall, to stop a running older version before its files are replaced
 Source: "{#Stage}\tools\stop-kfenetre.ps1"; Flags: dontcopy
