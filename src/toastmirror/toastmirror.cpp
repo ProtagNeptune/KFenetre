@@ -34,6 +34,8 @@
 #include <winrt/Windows.UI.Notifications.h>
 #include <winrt/Windows.UI.Notifications.Management.h>
 
+#undef interface // COM defines it as "struct", but QDBusConnection has a function with this name
+
 #include <chrono>
 #include <iterator>
 #include <utility>
