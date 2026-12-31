@@ -45,7 +45,7 @@ The Start menu then has a "KFenetre" folder. "KFenetre session (hide Explorer ta
 
 ## How it works
 
-Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (0001 to 0030). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
+Plasma's code is built from the official sources plus small patches, kept in [patches/upstream/](patches/upstream/) (0001 to 0034). Windows-specific programs and plugins are in [src/](src/). See [docs/architecture.md](docs/architecture.md).
 
 The platform-neutral cores and their tests build on any system:
 

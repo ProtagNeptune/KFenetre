@@ -148,6 +148,20 @@ struct Found {
     ComPtr<IShellItem> item;
 };
 
+/// Name shown by the Start Menu: Windows translates those of its own apps, whose file names stay in English.
+std::wstring shortcutName(const fs::path &lnk)
+{
+    std::wstring result = lnk.stem().wstring();
+    ComPtr<IShellItem> item;
+    PWSTR name = nullptr;
+    if (SUCCEEDED(SHCreateItemFromParsingName(lnk.c_str(), nullptr, IID_PPV_ARGS(&item))) && SUCCEEDED(item->GetDisplayName(SIGDN_NORMALDISPLAY, &name))
+        && name && *name && lowerW(name) != lowerW(lnk.filename().wstring())) {
+        result = name;
+    }
+    CoTaskMemFree(name);
+    return result;
+}
+
 void scanStartMenu(const std::wstring &root, std::vector<Found> &out)
 {
     if (root.empty()) {
@@ -177,7 +191,7 @@ void scanStartMenu(const std::wstring &root, std::vector<Found> &out)
         }
         Found f;
         f.app.kind = AppEntry::Kind::Exe;
-        f.app.name = narrow(it->path().stem().wstring());
+        f.app.name = narrow(shortcutName(it->path()));
         f.app.comment = narrow(desc);
         f.app.target = narrow(target);
         f.app.arguments = narrow(expand(args));

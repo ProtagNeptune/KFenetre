@@ -96,7 +96,7 @@ $builds = @(
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
     @{ pkg = "kactivitymanagerd";       target = $PlasmaTarget;     patches = @("0006") },
     @{ pkg = "kglobalacceld";           target = $PlasmaTarget;     patches = @("0008") },
-    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029") },
+    @{ pkg = "plasma-workspace";        target = $PlasmaTarget;     patches = @("0003", "0011", "0013", "0015", "0016", "0018", "0023", "0024", "0025", "0026", "0029", "0034") },
     @{ pkg = "plasma-desktop";          target = $PlasmaTarget;     patches = @("0007", "0017", "0022", "0030") }
 )
 # A build stops at its first error, and each CI attempt takes over an hour. After a failure, compile everything that still
@@ -200,6 +200,12 @@ if ($LASTEXITCODE) { throw "build of the wallpaper type failed" }
 foreach ($f in "qml\org\kfenetre\wallpaper\qmldir", "bin\data\plasma\wallpapers\org.kfenetre.windowswallpaper\metadata.json") {
     if (-not (Test-Path "$CraftRoot\$f")) { throw "the wallpaper type did not install $f" }
 }
+# Translations of our own texts. Without them, the package is still usable: these texts are in English.
+$build = "$repo\build\po"
+cmake -S "$repo\po" -B $build -G Ninja "-DCMAKE_PREFIX_PATH=$CraftRoot" "-DCMAKE_INSTALL_PREFIX=$CraftRoot"
+if (-not $LASTEXITCODE) { cmake --build $build }
+if (-not $LASTEXITCODE) { cmake --install $build }
+if ($LASTEXITCODE) { Write-Host "::warning::the translations of the KFenetre texts were not built" }
 # Tray widgets: each one is a separate plugin, so build them one by one. A widget that fails is left out of the package.
 foreach ($a in "volume", "battery", "network", "bluetooth", "brightness") {
     $build = "$repo\build\applets-$a"

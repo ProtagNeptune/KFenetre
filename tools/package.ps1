@@ -84,6 +84,12 @@ function Copy-Tree($rel, [string[]]$exclude = @()) {
     robocopy $src $dst /E /NFL /NDL /NJH /NJS /NP /XF *.pdb *.lib *.exp *.ilk *.obj | Out-Null
 }
 Copy-Tree "bin\data"
+# One French catalog per package that brings its own, plus Qt's: a missing one means that part would be in English
+foreach ($c in "bin\data\locale\fr\LC_MESSAGES\libplasma6.mo", "bin\data\locale\fr\LC_MESSAGES\libkicker.mo",
+    "bin\data\locale\fr\LC_MESSAGES\plasma_applet_org.kde.plasma.kickoff.mo", "bin\data\locale\fr\LC_MESSAGES\systemsettings.mo",
+    "bin\data\locale\fr\LC_MESSAGES\kfenetre.mo", "translations\qtbase_fr.qm") {
+    if (-not (Test-Path "$CraftRoot\$c")) { Write-Host "::warning::translations missing from the package: $c" }
+}
 Copy-Tree "plugins"
 Copy-Tree "qml"
 Copy-Tree "translations"

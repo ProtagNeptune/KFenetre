@@ -1,0 +1,20 @@
+From: KFenetre
+Subject: [PATCH] plasma-workspace 6.8.4: install the translations on Windows
+
+The Windows block of the top-level CMakeLists.txt returns before the
+ki18n_install(po) at the end of the file, so no catalog of plasma-workspace was
+built. The launcher (libkicker), the clock, the system tray, notifications and
+the settings pages were in English in every language.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index eb0adc9..0649cf1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -417,6 +417,7 @@ configure_file(config-appstream.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-appst
+ configure_file(config-KDECI_BUILD.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-KDECI_BUILD.h )
+ if(WIN32)
+     # KFenetre: minimal shell on Windows. Everything else is still Linux-only.
++    ki18n_install(po) # here because of the return() below
+     add_subdirectory(libkworkspace)
+     add_subdirectory(libklookandfeel)
+     add_subdirectory(libclock)

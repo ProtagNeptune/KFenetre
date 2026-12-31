@@ -9,6 +9,11 @@ set QT_PLUGIN_PATH=%CRAFTROOT%\plugins
 set QML_IMPORT_PATH=%CRAFTROOT%\qml
 set QML2_IMPORT_PATH=%CRAFTROOT%\qml
 set XDG_DATA_DIRS=%CRAFTROOT%\bin\data;%CRAFTROOT%\share
+rem Language: Plasma follows the display language and the regional format of Windows, unless plasma-localerc has a choice made in Plasma.
+if exist "%LOCALAPPDATA%\plasma-localerc" for /f "usebackq tokens=1,* delims==" %%A in ("%LOCALAPPDATA%\plasma-localerc") do (
+    if "%%A"=="LANGUAGE" set "LANGUAGE=%%B"
+    if "%%A"=="LANG" set "LANG=%%B"
+)
 if not defined KFENETRE_MODE set KFENETRE_MODE=companion
 set QSG_RHI_PREFER_SOFTWARE_RENDERER=1
 rem NOTE: do NOT set QT_STYLE_OVERRIDE here: it also hits QtQuick Controls and breaks all QML applets ("module windowsvista is not installed"). Use run-kapp.cmd for Dolphin.

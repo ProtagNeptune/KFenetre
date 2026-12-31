@@ -8,7 +8,7 @@
         ],
         "Category": "System Information",
         "Description": "Bluetooth switch and paired devices",
-        "Description[fr]": "Activation du Bluetooth et appareils jumelés",
+        "Description[fr]": "Activation du Bluetooth et périphériques associés",
         "EnabledByDefault": true,
         "Icon": "preferences-system-bluetooth",
         "Id": "org.kfenetre.bluetooth",
