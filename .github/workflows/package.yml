@@ -1,7 +1,8 @@
 name: Package (Windows)
 
 # Builds the Plasma runtime from source with KDE Craft and produces KFenetre-<version>.zip and
-# KFenetre-v<version>-Installer.exe. Slow (hours) and not yet proven on a fresh runner; run it by hand first.
+# KFenetre-v<version>-Installer.exe. Takes about 45 minutes with full caches, and more than two hours for a release.
+# release.yml uses it to publish a release.
 on:
   workflow_dispatch:
     inputs:
@@ -9,12 +10,21 @@ on:
         description: "Package version"
         default: "0.1.0"
       sources:
-        description: "Also make the source archive (tags always do)"
+        description: "Build it like a release: from scratch, with all license texts and the source archive"
         type: boolean
         default: false
-  push:
-    branches: [ci-packaging]
-    tags: ["v*"]
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      sources:
+        type: boolean
+        default: false
+      tag:
+        description: "Publish the files as this release"
+        type: string
+        default: ""
 
 jobs:
   package:
@@ -22,7 +32,8 @@ jobs:
     runs-on: windows-2025-vs2026
     timeout-minutes: 360
     env:
-      RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.sources == true }}
+      RELEASE: ${{ inputs.sources }}
+      VERSION: ${{ inputs.version }}
       SCCACHE_DIR: ${{ github.workspace }}\.sccache
     steps:
       - uses: actions/checkout@v7
@@ -45,19 +56,13 @@ jobs:
         shell: pwsh
         run: choco install innosetup -y --no-progress
 
-      - name: Resolve version
-        id: v
+      - name: Check the version
         shell: pwsh
-        run: |
-          $v = "${{ github.event.inputs.version }}"
-          if (-not $v) {
-            if ("${{ github.ref }}".StartsWith("refs/tags/v")) { $v = "${{ github.ref_name }}".TrimStart('v') }
-            else { $v = "0.0.0-" + "${{ github.sha }}".Substring(0, 7) }
-          }
-          "version=$v" >> $env:GITHUB_OUTPUT
+        run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') { throw "The version needs three or four numbers, such as 2026.12.31" }
 
       # Three things are kept between runs: Craft's downloads, FFmpeg and the compiled files (the last two not for a release).
       # GitHub deletes the oldest ones when all of them together exceed 10 GB, so the first two are only saved when they change.
+      # A release also downloads the source code of everything, so it saves nothing.
       - uses: actions/cache/restore@v6
         id: downloads
         with:
@@ -84,7 +89,7 @@ jobs:
       - name: Build and package
         id: build
         shell: pwsh
-        run: tools\ci-build.ps1 -Version ${{ steps.v.outputs.version }} -Release:$${{ env.RELEASE }} -FFmpegCache C:\kfenetre-ffmpeg
+        run: tools\ci-build.ps1 -Version $env:VERSION -Release:$${{ env.RELEASE }} -FFmpegCache C:\kfenetre-ffmpeg
 
       # Also after a failure, as FFmpeg is built early
       - uses: actions/cache/save@v6
@@ -105,7 +110,7 @@ jobs:
             ForEach-Object { "{0}: {1} files, {2:n0} MB" -f $_.Name, $_.Count, (($_.Group | Measure-Object Length -Sum).Sum / 1MB) }
 
       - uses: actions/cache/save@v6
-        if: steps.new-downloads.outputs.key != steps.downloads.outputs.cache-matched-key
+        if: env.RELEASE != 'true' && steps.new-downloads.outputs.key != steps.downloads.outputs.cache-matched-key
         with:
           path: C:\CraftRoot\download
           key: ${{ steps.new-downloads.outputs.key }}
@@ -114,7 +119,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: KFenetre-${{ steps.v.outputs.version }}${{ job.status == 'failure' && '-incomplete' || '' }}
+          name: KFenetre-${{ inputs.version }}${{ job.status == 'failure' && '-incomplete' || '' }}
           path: |
             dist/*.zip
             dist/*-Installer.exe
@@ -122,20 +127,19 @@ jobs:
 
       # The GPL and LGPL parts may only be published together with their source. If this step fails, nothing is attached to
       # the release. The test package above is still there.
-      - name: Make the source archive (tags, or on request)
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.sources == true
+      - name: Make the source archive
+        if: inputs.sources
         shell: pwsh
         env:
-          VERSION: ${{ steps.v.outputs.version }}
           PYTHONUTF8: "1"
         run: |
           python tools\third_party.py sources --craft-root C:\CraftRoot --record "dist\KFenetre-$env:VERSION-components.json" --out dist\sources
           if ($LASTEXITCODE) { exit 1 }
 
       - uses: actions/upload-artifact@v7
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.sources == true
+        if: inputs.sources
         with:
-          name: KFenetre-${{ steps.v.outputs.version }}-sources
+          name: KFenetre-${{ inputs.version }}-sources
           path: dist/sources/*
           compression-level: 0
           if-no-files-found: error
@@ -147,10 +151,24 @@ jobs:
           name: craft-logs
           path: C:\CraftRoot\logs
 
-      - name: Attach to GitHub release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish the release
+        if: inputs.sources && inputs.tag
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ inputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: KFenetre ${{ inputs.version }}
+          body: |
+            KDE Plasma 6.8.4 as the desktop of Windows 11 26H2. Explorer keeps running underneath.
+
+            This is early software. Try it in a virtual machine first.
+
+            - `KFenetre-v${{ inputs.version }}-Installer.exe`: the installer. It has everything and needs no internet connection.
+            - `KFenetre-${{ inputs.version }}.zip`: the same files without an installer.
+            - The other files are the source code of the parts that KFenetre contains.
+
+            The installer is not signed, so Windows may show a warning.
+          fail_on_unmatched_files: true
           files: |
             dist/*.zip
             dist/*-Installer.exe

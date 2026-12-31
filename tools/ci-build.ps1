@@ -19,6 +19,7 @@ param(
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
 $env:KF_IGNORE_PLATFORM_CHECK = "ON"
+$env:KFENETRE_VERSION = $Version   # for the version in our programs, see cmake\KFenetreIcon.cmake
 
 $script:tail = New-Object System.Collections.Generic.Queue[string]
 function Capture { process { $l = "$_"; Write-Host $l; $script:tail.Enqueue($l); if ($script:tail.Count -gt 25) { [void]$script:tail.Dequeue() } } }
