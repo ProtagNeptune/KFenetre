@@ -1,0 +1,206 @@
+From: KFenetre
+Subject: [PATCH] Windows: the keyboard goes to the desktop of Plasma, not to the hidden one
+
+Without a window in front, and with Windows+D, Windows gives the keyboard to the
+desktop of Explorer, below the one of Plasma. The Delete key would then delete
+files nobody can see. Give the keyboard to the desktop of Plasma, also after a
+click on it, and keep it below all windows meanwhile.
+
+diff -ruN a/shell/windows/layershell/LayerShellQt/zorder_win.cpp b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+--- a/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 13:11:56.680038900 +0100
++++ b/shell/windows/layershell/LayerShellQt/zorder_win.cpp	2026-12-31 13:11:57.378221500 +0100
+@@ -4,8 +4,12 @@
+ */
+ #include "window.h"
+ 
++#include "../../../windowsmenus.h"
++
+ #include <cwchar>
+ #include <initializer_list>
++#include <QAbstractNativeEventFilter>
++#include <QCoreApplication>
+ #include <QTimer>
+ #include <QtGlobal>
+ #include <windows.h>
+@@ -155,6 +159,45 @@
+ constexpr int kMaxDesktops = 16;
+ HWND s_desktops[kMaxDesktops] = {}; // Plasma's desktop on every screen
+ 
++bool isDesktop(HWND hwnd)
++{
++    for (HWND desktop : s_desktops) {
++        if (desktop && desktop == hwnd) {
++            return true;
++        }
++    }
++    return false;
++}
++
++int s_placing = 0; // above 0 while we move a desktop ourselves
++
++struct Placing {
++    Placing()
++    {
++        ++s_placing;
++    }
++    ~Placing()
++    {
++        --s_placing;
++    }
++    Q_DISABLE_COPY_MOVE(Placing)
++};
++
++// Windows puts a window on top of the others when it becomes active, for example after a click. Plasma's desktop
++// has to stay where it is.
++class DesktopOrder : public QAbstractNativeEventFilter
++{
++public:
++    bool nativeEventFilter(const QByteArray &, void *message, qintptr *) override
++    {
++        const MSG *msg = static_cast<const MSG *>(message);
++        if (msg->message == WM_WINDOWPOSCHANGING && s_placing == 0 && isDesktop(msg->hwnd)) {
++            reinterpret_cast<WINDOWPOS *>(msg->lParam)->flags |= SWP_NOZORDER;
++        }
++        return false;
++    }
++};
++
+ void placeAllDesktops()
+ {
+     for (HWND desktop : s_desktops) {
+@@ -164,12 +207,51 @@
+     }
+ }
+ 
++// When no window is left, or with Windows+D, Windows gives the keyboard to Explorer's desktop. Nobody can see that one:
++// the Delete key would delete files there. Plasma's desktop gets the keyboard instead, on the screen with the pointer.
++void takeKeyboardFromExplorer()
++{
++    static QTimer *timer = nullptr;
++    static ULONGLONG last = 0;
++    if (!timer) {
++        timer = new QTimer(QCoreApplication::instance());
++        timer->setSingleShot(true);
++        QObject::connect(timer, &QTimer::timeout, timer, takeKeyboardFromExplorer);
++    }
++    const HWND foreground = GetForegroundWindow();
++    if (!foreground || !kfenetreIsExplorerDesktop(foreground)) {
++        return;
++    }
++    // Not in the middle of a click, and at most once a second should Explorer ever insist
++    const ULONGLONG now = GetTickCount64();
++    if (now - last < 1000 || ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON) | GetAsyncKeyState(VK_MBUTTON)) & 0x8000)) {
++        timer->start(200);
++        return;
++    }
++    POINT pointer{};
++    GetCursorPos(&pointer);
++    const HMONITOR monitor = MonitorFromPoint(pointer, MONITOR_DEFAULTTOPRIMARY);
++    HWND chosen = nullptr;
++    for (HWND desktop : s_desktops) {
++        if (desktop && IsWindow(desktop) && IsWindowVisible(desktop)) {
++            if (!chosen || MonitorFromWindow(desktop, MONITOR_DEFAULTTONEAREST) == monitor) {
++                chosen = desktop;
++            }
++        }
++    }
++    if (chosen) {
++        last = now;
++        kfenetreBringToFront(chosen);
++    }
++}
++
+ void CALLBACK foregroundChanged(HWINEVENTHOOK, DWORD, HWND, LONG, LONG, DWORD, DWORD)
+ {
+     placeAllDesktops();
+     // Explorer moves its desktop shortly before or after this event
+     QTimer::singleShot(150, []() {
+         placeAllDesktops();
++        takeKeyboardFromExplorer();
+     });
+ }
+ 
+@@ -178,6 +260,11 @@
+     static const HWINEVENTHOOK hook =
+         SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr, foregroundChanged, 0, 0, WINEVENT_OUTOFCONTEXT);
+     Q_UNUSED(hook)
++    static DesktopOrder *order = nullptr;
++    if (!order) {
++        order = new DesktopOrder; // as long as the program runs
++        QCoreApplication::instance()->installNativeEventFilter(order);
++    }
+     HWND *free = nullptr;
+     for (HWND &desktop : s_desktops) {
+         if (desktop == hwnd) {
+@@ -200,6 +287,7 @@
+     if (!hwnd || !IsWindowVisible(hwnd)) {
+         return;
+     }
++    const Placing placing;
+     constexpr UINT flags = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE;
+     HWND shown = nullptr;
+     for (HWND above = GetWindow(hwnd, GW_HWNDPREV); above; above = GetWindow(above, GW_HWNDPREV)) {
+@@ -236,7 +324,9 @@
+     HWND after = HWND_TOPMOST;
+     UINT order = 0;
+     if (layer <= 1) { // Background, Bottom
+-        ex |= WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
++        // A click gives it the keyboard, as with Explorer's desktop: widgets on it have text fields
++        ex |= WS_EX_TOOLWINDOW;
++        ex &= ~static_cast<LONG_PTR>(WS_EX_NOACTIVATE);
+         after = HWND_BOTTOM;
+         rememberDesktop(hwnd);
+         // It fills the screen: without this, Explorer takes it for a full-screen program and hides its taskbar
+@@ -249,6 +339,7 @@
+     } else {
+         ex |= WS_EX_TOOLWINDOW; // keep panels out of Alt-Tab / taskbar
+     }
++    const Placing placing;
+     SetWindowLongPtr(hwnd, GWL_EXSTYLE, ex);
+     SetWindowPos(hwnd, after, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED | order);
+ }
+diff -ruN a/shell/windowsmenus.cpp b/shell/windowsmenus.cpp
+--- a/shell/windowsmenus.cpp	2026-12-31 13:11:56.740435400 +0100
++++ b/shell/windowsmenus.cpp	2026-12-31 13:11:57.377224400 +0100
+@@ -26,9 +26,10 @@
+     GetWindowThreadProcessId(hwnd, &pid);
+     return pid == GetCurrentProcessId();
+ }
++}
+ 
+ // Same way as for the popups of applets in libplasma (popupplasmawindow.cpp)
+-bool bringToFront(HWND hwnd)
++bool kfenetreBringToFront(HWND hwnd)
+ {
+     if (SetForegroundWindow(hwnd)) {
+         return true;
+@@ -54,7 +55,6 @@
+     }
+     return ok;
+ }
+-}
+ 
+ WindowsMenus::WindowsMenus(QObject *parent)
+     : QObject(parent)
+@@ -94,7 +94,7 @@
+     if (foreground && !isOurs(foreground)) {
+         m_previous = foreground;
+     }
+-    if (!bringToFront(reinterpret_cast<HWND>(menu->windowHandle()->winId()))) {
++    if (!kfenetreBringToFront(reinterpret_cast<HWND>(menu->windowHandle()->winId()))) {
+         qWarning() << "Windows did not give the keyboard to a menu";
+     }
+ }
+diff -ruN a/shell/windowsmenus.h b/shell/windowsmenus.h
+--- a/shell/windowsmenus.h	2026-12-31 13:11:56.728883400 +0100
++++ b/shell/windowsmenus.h	2026-12-31 13:11:57.376221400 +0100
+@@ -12,6 +12,9 @@
+ class QMenu;
+ struct HWND__; // windows.h, without its macros
+ 
++// Makes a window of Plasma the active one, also while another program has the keyboard
++bool kfenetreBringToFront(HWND__ *hwnd);
++
+ // The panel never has the keyboard, so a menu opened from it has no keyboard
+ // either. Escape and the arrow keys then go to another program, and Qt does not
+ // notice a click in another program, which should close the menu. This class
