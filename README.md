@@ -15,7 +15,7 @@ KFenetre always runs on top of Windows. It does not replace Explorer as the Wind
 
 **Start at sign-in:** tick "Start KFenetre when I sign in" in the installer or in the options. After three failed starts in a row, KFenetre no longer starts by itself, and you get the normal Windows desktop.
 
-**To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "KFenetre (Restore Taskbar)" in the Windows Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
+**To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "KFenetre (Restore Taskbar)" in the Windows Start menu, or create an empty text file named `restore-explorer.txt` in the folder `%LOCALAPPDATA%\kfenetre`.
 
 ## Status (1 January 2027)
 

@@ -8,13 +8,14 @@
 //   - watchdog:   exit code != 0 counts as a crash (WatchdogPolicy); too many crashes => Explorer fallback
 //   - Hidden Mode:  Explorer's taskbar is hidden/auto-hidden from the moment Plasma has a panel, restored afterwards
 //   - sign-in:    with --autostart, Plasma does not start if the last three starts failed (StartGuard)
-//   - recovery:   Ctrl+Alt+Shift+E (RegisterHotKey, works even if Plasma is frozen) or the flag file
-//                 %LOCALAPPDATA%\kfenetre\restore-explorer.flag => stop Plasma, restore Explorer, exit
+//   - recovery:   Ctrl+Alt+Shift+E (RegisterHotKey, works even if Plasma is frozen) or the file
+//                 %LOCALAPPDATA%\kfenetre\restore-explorer.txt => stop Plasma, restore Explorer, exit
 //   - end of the Windows session: Explorer's taskbar is put back before Windows ends us, because Explorer saves its
 //                 auto-hide setting for the next session. Nothing is touched while the shutdown can still be cancelled
 #include "launchershell_win.h"
 #include "launchpolicy.h"
 #include "panelwait.h"
+#include "recoveryfile_win.h"
 #include "sessionconfig_win.h"
 #include "sessionmessages.h"
 #include "sessionoptions.h"
@@ -567,11 +568,6 @@ void endLeftPrograms(const std::string &runtimeBin)
     }
 }
 
-bool restoreRequested(const std::wstring &flag)
-{
-    return fileExists(flag);
-}
-
 /// Reads a number from a file. False if there is no usable file.
 bool readNumber(const std::wstring &path, unsigned *number)
 {
@@ -686,7 +682,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     }
 
     // One session per desktop. A second one would take the taskbar that the first one hid for the user's own
-    // setting, remove the first one's restore flag and start a second Plasma. "Local\\" = this logon session only,
+    // setting, remove the first one's recovery file and start a second Plasma. "Local\\" = this logon session only,
     // so each user keeps a session of their own with fast user switching. The handle is held until the process ends.
     const HANDLE single = CreateMutexW(nullptr, FALSE, L"Local\\KFenetreSession");
     if (!single) {
@@ -733,9 +729,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 
     const bool hide = opts.mode == SessionOptions::Mode::Hidden;
     SetEnvironmentVariableW(L"KFENETRE_MODE", hide ? L"hidden" : L"hybrid");
-    const std::wstring flag = state + L"\\restore-explorer.flag";
     const std::wstring stopFlag = state + L"\\stop-session.flag";
-    DeleteFileW(flag.c_str());
+    kfenetre::RecoveryFile::remove(state);
     DeleteFileW(stopFlag.c_str());
 
     // The recovery hotkey must work no matter what the shell is doing.
@@ -792,9 +787,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     int exitCode = 0;
     bool stop = false;
     const char *reason = "shell exited";
-    bool emergency = false; // hotkey, restore flag, crash loop: show Explorer's taskbar no matter what
+    bool emergency = false; // hotkey, recovery file, crash loop: show Explorer's taskbar no matter what
 
-    /// Handles messages, the hotkey and the restore flag; sets `stop` when the session has to end.
+    /// Handles messages, the hotkey and the recovery file; sets `stop` when the session has to end.
     const auto handleRequests = [&]() {
         MSG m;
         while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) {
@@ -807,9 +802,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }
-        if (restoreRequested(flag)) {
-            logf("restore flag found");
-            reason = "restore flag";
+        if (kfenetre::RecoveryFile::exists(state)) {
+            logf("recovery file found");
+            reason = "recovery file";
             stop = true;
             emergency = true;
         } else if (!stop && !windowsSessionEnding() && fileExists(stopFlag)) {
@@ -976,7 +971,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         }
         kfenetre::explorer::TaskbarHider::showAll();
     }
-    DeleteFileW(flag.c_str());
+    kfenetre::RecoveryFile::remove(state);
     DeleteFileW(stopFlag.c_str());
     if (hide) {
         if (explorerOk && !restorePending) {

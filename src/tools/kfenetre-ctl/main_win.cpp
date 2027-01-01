@@ -4,6 +4,7 @@
 //   status | start [--mode hybrid|hidden] | stop | restore | dump [--out file]
 //   notifications [status|on|off|exclude <program>|include <program>]
 #include "ctloptions.h"
+#include "recoveryfile_win.h"
 #include "taskbar.h"
 #include "toastconfig_win.h"
 #include "windowsbuild.h"
@@ -181,7 +182,7 @@ std::string status()
             o << "\n";
         }
     }
-    o << "restore flag: " << (fileExists(state + L"\\restore-explorer.flag") ? "PENDING" : "no") << "\n";
+    o << "recovery file: " << (kfenetre::RecoveryFile::exists(state) ? "PENDING" : "no") << "\n";
     o << "saved AppBar state: " << (fileExists(state + L"\\taskbar-state.txt") ? "yes (Hidden Mode active)" : "no") << "\n";
     return o.str();
 }
@@ -242,7 +243,7 @@ int restore()
 {
     // 1. ask a running session to wind down (it also kills Plasma and the tray host)
     if (sessionRunning()) {
-        touch(stateDir() + L"\\restore-explorer.flag");
+        touch(kfenetre::RecoveryFile::path(stateDir()));
         for (int i = 0; i < 50 && sessionRunning(); ++i) {
             Sleep(100);
         }
@@ -272,7 +273,7 @@ int restore()
     if (ok) {
         DeleteFileW(stateFile.c_str()); // otherwise keep it for the next attempt
     }
-    DeleteFileW((stateDir() + L"\\restore-explorer.flag").c_str());
+    kfenetre::RecoveryFile::remove(stateDir());
     std::printf("Explorer taskbar restored (%s)\n", ok ? "Explorer running" : "Explorer NOT running");
     return ok ? 0 : 1;
 }

@@ -28,7 +28,7 @@ public:
     void tick();
     /// Undoes hide(): restores the remembered state and shows the taskbar windows. No-op if hide() was not called.
     void restore();
-    /// Emergency path (hotkey, crash loop, restore flag): show Explorer's taskbar windows no matter who hid them.
+    /// Emergency path (hotkey, crash loop, recovery file): show Explorer's taskbar windows no matter who hid them.
     void forceRestore();
     bool hidden() const
     {
