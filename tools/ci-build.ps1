@@ -106,9 +106,10 @@ Copy-Item -Force "$repo\craft\overlay-files\dbus-interfaces\*.xml" "$CraftRoot\b
 EndStep
 
 # ---- 3. packages from cache (everything that needs no patch) ---------------------------------------------------------
-# ---- 3. patched packages, in dependency order (kconfig/kglobalaccel first: nothing may pull them in unpatched) ------------------------------------------------------------------------
+# ---- 3. patched packages, in dependency order (kcoreaddons/kconfig/kglobalaccel first: nothing may pull them in unpatched) ------------------------------------------------------------------------
 $patch = "C:\Program Files\Git\usr\bin\patch.exe"
 $builds = @(
+    @{ pkg = "kcoreaddons";             target = $FrameworksTarget; patches = @("0109") },
     @{ pkg = "kconfig";                 target = $FrameworksTarget; patches = @("0010", "0064", "0081", "0101") },
     @{ pkg = "kglobalaccel";            target = $FrameworksTarget; patches = @("0001") },
     @{ pkg = "kstatusnotifieritem";     target = $FrameworksTarget; patches = @("0012") },
@@ -118,7 +119,7 @@ $builds = @(
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028", "0057", "0063", "0074", "0102") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019", "0056", "0069") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027", "0049") },
-    @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041", "0088", "0097", "0106", "0108") },
+    @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041", "0088", "0097", "0106", "0108", "0111") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
     @{ pkg = "plasma-activities-stats"; target = $PlasmaTarget;     patches = @("0004") },
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
@@ -186,8 +187,8 @@ function Build-OrNote($b) {
         $script:failed += $b.pkg
     }
 }
-$early = $builds | Select-Object -First 2
-$later = $builds | Select-Object -Skip 2
+$early = $builds | Select-Object -First 3
+$later = $builds | Select-Object -Skip 3
 foreach ($b in $early) { Build-Patched $b }
 # Shows early in the log whether the compiler cache works
 if ($env:KFENETRE_SCCACHE) { & $sccache --show-stats }
@@ -264,7 +265,7 @@ foreach ($b in $later) {
 }
 # Applications (their dependencies are all installed by now)
 Step "KAuth"; Invoke-Craft kde/frameworks/tier2/kauth; EndStep
-Build-OrNote @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050", "0090"); platformTheme = $true }
+Build-OrNote @{ pkg = "dolphin"; target = "26.12.0"; patches = @("0040", "0050", "0090", "0110"); platformTheme = $true }
 Build-OrNote @{ pkg = "systemsettings"; target = $PlasmaTarget; patches = @("0021", "0052", "0071"); platformTheme = $true }
 # Breeze has the widget style and the color schemes that the Colors and Global Theme pages offer. The rest works without them.
 try { Build-Patched @{ pkg = "breeze"; target = $PlasmaTarget; patches = @("0051") } }

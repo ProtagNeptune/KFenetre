@@ -1,0 +1,56 @@
+KCoreAddons 6.33.0: watch the top folder of a drive on Windows.
+
+Dolphin did not show new files at the top of a drive, such as a USB stick, until it was
+refreshed by hand. Paths are kept without the slash at the end, but Windows does not find
+"D:", only "D:/", so the folder was taken for a missing one and never watched.
+
+diff -ruN a/src/lib/io/kdirwatch.cpp b/src/lib/io/kdirwatch.cpp
+--- a/src/lib/io/kdirwatch.cpp	2027-01-01 01:37:28.903184200 +0100
++++ b/src/lib/io/kdirwatch.cpp	2027-01-01 01:37:28.906189700 +0100
+@@ -168,6 +168,22 @@
+ static const char s_envNfsMethod[] = "KDIRWATCH_NFSMETHOD";
+ static const char s_envVerboseDebug[] = "KDIRWATCH_VERBOSE";
+ 
++// The form in which paths are kept: without a slash at the end. For Windows, "C:" is not the top folder of the drive, only
++// "C:/" is. It cannot be watched without the slash.
++static QString normalizedPath(const QString &_path)
++{
++    QString path(_path);
++    if (path.length() > 1 && path.endsWith(QLatin1Char('/'))) {
++        path.chop(1);
++    }
++#ifdef Q_OS_WIN
++    if (path.length() == 2 && path.at(1) == QLatin1Char(':')) {
++        path += QLatin1Char('/');
++    }
++#endif
++    return path;
++}
++
+ static int statPath(const QString &path, QT_STATBUF *statBuffer)
+ {
+ #ifdef Q_OS_WIN
+@@ -693,11 +709,7 @@
+         return nullptr;
+     }
+ 
+-    QString path(_path);
+-
+-    if (path.length() > 1 && path.endsWith(QLatin1Char('/'))) {
+-        path.chop(1);
+-    }
++    const QString path = normalizedPath(_path);
+ 
+     auto it = m_mapEntries.find(path);
+     return it != m_mapEntries.end() ? &it.value() : nullptr;
+@@ -840,9 +852,7 @@
+         return; // Don't even go there.
+     }
+ 
+-    if (path.length() > 1 && path.endsWith(QLatin1Char('/'))) {
+-        path.chop(1);
+-    }
++    path = normalizedPath(path);
+ 
+     auto it = m_mapEntries.find(path);
+     if (it != m_mapEntries.end()) {

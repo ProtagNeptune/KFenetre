@@ -1,0 +1,31 @@
+Dolphin 26.12.0: show the window after the tabs are restored on Windows.
+
+A Dolphin window that was closed maximized came back as maximized, but with the height of
+its normal size.
+
+diff -ruN a/src/main.cpp b/src/main.cpp
+--- a/src/main.cpp	2027-01-01 01:37:29.099253300 +0100
++++ b/src/main.cpp	2027-01-01 01:37:29.101252800 +0100
+@@ -264,7 +264,9 @@
+         mainWindow->openDirectories(urls, splitView);
+     }
+ 
++#ifndef Q_OS_WIN
+     mainWindow->show();
++#endif
+ 
+     // Allow starting Dolphin on a system that is not running DBus:
+     KDBusService::StartupOptions serviceOptions = KDBusService::Multiple;
+@@ -316,6 +318,12 @@
+         }
+     }
+ 
++#ifdef Q_OS_WIN
++    // Restoring the tabs sets the saved size again. Windows would do that to a maximized window too, which then no longer
++    // fills the screen. Show the window when that is done.
++    mainWindow->show();
++#endif
++
+     mainWindow->setSessionAutoSaveEnabled(GeneralSettings::rememberOpenedTabs());
+ 
+ #ifdef Q_OS_MACOS

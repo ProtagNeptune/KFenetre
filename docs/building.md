@@ -30,6 +30,7 @@ To save time, a build reuses three things from earlier builds: Craft's downloads
 
 | Package | Patches |
 | --- | --- |
+| `kcoreaddons` | 0109 |
 | `kconfig` | 0010, 0064, 0081, 0101 |
 | `kglobalaccel` | 0001 |
 | `kstatusnotifieritem` | 0012 |
@@ -39,7 +40,7 @@ To save time, a build reuses three things from earlier builds: Craft's downloads
 | `libplasma` | 0002, 0009, 0020, 0028, 0057, 0063, 0074, 0102 |
 | `kwindowsystem` | 0019, 0056, 0069 |
 | `knotifications` | 0027, 0049 |
-| `kio` | 0041, 0088, 0097, 0106, 0108 |
+| `kio` | 0041, 0088, 0097, 0106, 0108, 0111 |
 | `krunner` | 0014 |
 | `plasma-activities-stats` | 0004 |
 | `plasma5support` | 0005 |
@@ -49,7 +50,7 @@ To save time, a build reuses three things from earlier builds: Craft's downloads
 | `libksysguard` | 0044 |
 | `milou` | none |
 | `plasma-desktop` | 0007, 0017, 0022, 0030, 0037, 0042, 0055 |
-| `dolphin` | 0040, 0050, 0090 |
+| `dolphin` | 0040, 0050, 0090, 0110 |
 | `systemsettings` | 0021, 0052, 0071 |
 | `breeze` | 0051 |
 

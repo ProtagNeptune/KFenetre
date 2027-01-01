@@ -1,0 +1,27 @@
+KIO 6.33.0: do not look for half a computer name in the network on Windows.
+
+Dolphin stopped for many seconds while an address such as \\server\share was typed.
+
+diff -ruN a/src/widgets/kurlcompletion.cpp b/src/widgets/kurlcompletion.cpp
+--- a/src/widgets/kurlcompletion.cpp	2027-01-01 01:37:29.257390000 +0100
++++ b/src/widgets/kurlcompletion.cpp	2027-01-01 01:37:29.260389000 +0100
+@@ -913,6 +913,19 @@
+         return true;
+     }
+ 
++#ifdef Q_OS_WIN
++    // \\server: the name is only complete at the next separator. Until then, Windows would look for each part of it in the
++    // network, and the next key has to wait for that.
++    static const QRegularExpression partOfServerName(QStringLiteral("^[\\\\/]{2}[^\\\\/]*$"));
++    if (partOfServerName.match(url.url()).hasMatch()) {
++        q->stop();
++        q->clear();
++        setListedUrl(CTNone);
++        pMatch->clear();
++        return true;
++    }
++#endif
++
+     // qDebug() << "fileCompletion" << url << "dir=" << dir;
+ 
+     // Find directories to search for completions, either

@@ -2,7 +2,6 @@ kde/frameworks/extra-cmake-modules
 kde/frameworks/tier1/attica
 kde/frameworks/tier1/karchive
 kde/frameworks/tier1/kcodecs
-kde/frameworks/tier1/kcoreaddons
 kde/frameworks/tier1/kdbusaddons
 kde/frameworks/tier1/kguiaddons
 kde/frameworks/tier1/kholidays
