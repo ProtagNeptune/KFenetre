@@ -26,6 +26,7 @@
 #include <windows.h>
 #include <share.h>
 #include <shellapi.h>
+#include <tlhelp32.h>
 
 #include <algorithm>
 #include <chrono>
@@ -518,6 +519,54 @@ std::string findRuntimeBin(const std::wstring &launcher)
     return narrow((craftRoot.empty() ? std::wstring(L"C:\\CraftRoot") : craftRoot) + L"\\bin");
 }
 
+/// Ends Plasma's own programs in this logon session. They are still there when an earlier kfenetre-session was killed: a second
+/// Plasma would then run beside the first one. Programs that the user opened from Plasma stay open.
+void endLeftPrograms(const std::string &runtimeBin)
+{
+    DWORD windowsSession = 0;
+    const HANDLE list = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (list == INVALID_HANDLE_VALUE || !ProcessIdToSessionId(GetCurrentProcessId(), &windowsSession)) {
+        logf("could not look for programs of an earlier session (%lu)", GetLastError());
+        if (list != INVALID_HANDLE_VALUE) {
+            CloseHandle(list);
+        }
+        return;
+    }
+    std::vector<HANDLE> launchers; // first, so that they do not start the others again
+    std::vector<HANDLE> programs;
+    PROCESSENTRY32W entry{};
+    entry.dwSize = sizeof(entry);
+    for (BOOL more = Process32FirstW(list, &entry); more; more = Process32NextW(list, &entry)) {
+        DWORD session = 0;
+        if (entry.th32ProcessID == GetCurrentProcessId() || !ProcessIdToSessionId(entry.th32ProcessID, &session) || session != windowsSession) {
+            continue;
+        }
+        const HANDLE h = OpenProcess(PROCESS_TERMINATE | PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, entry.th32ProcessID);
+        if (!h) {
+            continue; // already gone, or not ours to stop
+        }
+        switch (kfenetre::classifySessionProcess(narrow(processPath(h)), runtimeBin)) {
+        case SessionProcess::ShellLauncher: launchers.push_back(h); break;
+        case SessionProcess::Shell: programs.push_back(h); break;
+        default: CloseHandle(h);
+        }
+    }
+    CloseHandle(list);
+    unsigned ended = 0;
+    for (const auto &group : {launchers, programs}) {
+        for (const HANDLE h : group) {
+            if (TerminateProcess(h, 1)) {
+                WaitForSingleObject(h, 2000);
+                ++ended;
+            }
+            CloseHandle(h);
+        }
+    }
+    if (ended > 0) {
+        logf("ended %u program(s) that an earlier session left behind", ended);
+    }
+}
+
 bool restoreRequested(const std::wstring &flag)
 {
     return fileExists(flag);
@@ -774,6 +823,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         }
     };
 
+    endLeftPrograms(shell.runtimeBin);
     while (!stop) {
         if (!shell.start(launcher)) {
             reason = "could not start the shell";
