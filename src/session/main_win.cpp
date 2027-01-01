@@ -183,7 +183,9 @@ LRESULT CALLBACK endSessionProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             const bool explorer = kfenetre::explorer::explorerRunning();
             // The taskbar itself stays hidden: Explorer shows it at the next sign-in. The file stays for the next session if
             // the state could not be given back.
-            const bool restored = known && (explorer ? giveStateToExplorer(userState) : kfenetre::explorer::TaskbarHider::writeAppBarState(userState));
+            // First its settings: Windows can end this program before a busy Explorer has answered.
+            const bool written = known && kfenetre::explorer::TaskbarHider::writeAppBarState(userState);
+            const bool restored = known && (explorer ? giveStateToExplorer(userState) : written);
             if (restored) {
                 DeleteFileW(g_endSession.stateFile.c_str());
             }
