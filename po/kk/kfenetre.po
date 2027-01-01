@@ -438,6 +438,11 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr ""
 
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr ""
+
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
@@ -451,6 +456,11 @@ msgstr ""
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr ""
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr ""
 
 #: src/options/optionsdialog.cpp
@@ -867,6 +877,203 @@ msgstr ""
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr ""
+
+# source: KDE c4b0589c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Терезені сол жаққа қатарлау"
+
+# source: KDE e17d75ec
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Терезені оң жаққа қатарлау"
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr ""
+
+# source: KDE 9286aa13
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Терезені жоғары сол жаққа қатарлау"
+
+# source: KDE 3137b70e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Терезені төмен сол жаққа қатарлау"
+
+# source: KDE 10be8240
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Терезені жоғары оң жаққа қатарлау"
+
+# source: KDE a9d4d307
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Терезені төмен оң жаққа қатарлау"
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr ""
+
+# source: KDE 796402d8
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Терезені жабу"
+
+# source: KDE a7ae4779
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Терезені кең жаю"
+
+# source: KDE eac8f5a0
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Терезені түю"
+
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr ""
+
+# source: KDE 1d1d23fa
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Терезені бет алдында ұстау"
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr ""
+
+# source: KDE d06ea00a
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Терезені сол жағына жылжыту"
+
+# source: KDE 873f4e3b
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Терезені оң жағына жылжыту"
+
+# source: KDE 5a81b951
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Терезені жоғары жағына жылжыту"
+
+# source: KDE 3c9975e2
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Терезені төмен жағына жылжыту"
+
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr ""
+
+# source: KDE 45457fcc
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Сол жақ терезеге ауысу"
+
+# source: KDE 5dedfbd2
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Оң жақ терезеге ауысу"
+
+# source: KDE b62ae6d5
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Үстіңгі терезеге ауысу"
+
+# source: KDE dc5503bb
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Төменгі терезеге ауысу"
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr ""
+
+# source: KDE baea27f7
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Жабу"
+
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr ""
+
+# source: KDE 6a6bfb27
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Өшіру"
 
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Usar o mesmo tema en Windows e en Plasma"
 
+# source: AI 6ec54c2b
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Dispor as xanelas en mosaico e usar os atallos de xanelas de KDE"
+
 # source: AI c2842fa3
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows tamén as amosa. Pode desactivalo na configuración de Windows."
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "O modo claro ou escuro e a cor de realce mantéñense iguais, tanto se os cambia en Windows como en Plasma."
+
+# source: AI 8270cf73
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+teclas de frecha poñen unha xanela nunha metade ou nun cuarto da pantalla. Windows+T abre o editor de teselas. Manteña premida a tecla Maiús mentres arrastra unha xanela para poñela nunha tesela."
 
 # source: AI d8437df2
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Todas as pantallas mostran o fondo de escritorio escollido en Windows, e
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Abrir a configuración de Windows…"
+
+# source: KDE 1280a0e5
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Dispor rapidamente a xanela en mosaico cara á esquerda"
+
+# source: KDE c975a73a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Dispor rapidamente a xanela en mosaico cara á dereita"
+
+# source: KDE e1ded173
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Dispor rapidamente a xanela en mosaico cara arriba"
+
+# source: KDE 5b100fab
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Dispor rapidamente a xanela en mosaico cara abaixo"
+
+# source: KDE 39f6b219
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Dispor rapidamente a xanela en mosaico cara arriba á esquerda"
+
+# source: KDE ebb59cc6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Dispor rapidamente a xanela en mosaico cara ao fondo á esquerda"
+
+# source: KDE 50856caa
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Dispor rapidamente a xanela en mosaico cara arriba á dereita"
+
+# source: KDE d988d599
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Dispor rapidamente a xanela en mosaico cara ao fondo á dereita"
+
+# source: KDE 0d65d312
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Dispor rapidamente a xanela en mosaico cara á esquerda (personalizada)"
+
+# source: KDE 77d316b5
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Dispor rapidamente a xanela en mosaico cara á dereita (personalizada)"
+
+# source: KDE 64e5e7a0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Dispor rapidamente a xanela en mosaico cara arriba (personalizada)"
+
+# source: KDE 0a656996
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Dispor rapidamente a xanela en mosaico cara abaixo (personalizada)"
+
+# source: KDE 46f93489
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Conmutar o editor de teselas"
+
+# source: KDE 64bed409
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Pechar a xanela"
+
+# source: KDE 755a6a06
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maximizar a xanela"
+
+# source: KDE 09855275
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimizar a xanela"
+
+# source: AI b7338ecc
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Restaurar a xanela"
+
+# source: KDE 468faba8
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Manter a xanela sobre as outras"
+
+# source: KDE 3692441d
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Mover a xanela ao centro"
+
+# source: KDE f7f3cb46
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Mover a xanela á esquerda"
+
+# source: KDE 613f3805
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Mover a xanela á dereita"
+
+# source: KDE 4fde90e9
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Subir a xanela"
+
+# source: KDE c5abf263
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Baixar a xanela"
+
+# source: KDE 5137b871
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Expandir a xanela horizontalmente"
+
+# source: KDE 89275501
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Recoller a xanela horizontalmente"
+
+# source: KDE 970500df
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Expandir a xanela verticalmente"
+
+# source: KDE c9d23303
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Recoller a xanela verticalmente"
+
+# source: KDE 4fa3b133
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Ir á xanela da esquerda"
+
+# source: KDE 5d8f0430
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Ir á xanela da dereita"
+
+# source: KDE 6d1a2605
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Ir á xanela de riba"
+
+# source: KDE 37964c4d
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Ir á xanela en baixo"
+
+# source: KDE 729122e9
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Mover a xanela á seguinte pantalla"
+
+# source: KDE b8092ac9
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Mover a xanela á pantalla anterior"
+
+# source: KDE a19bfa97
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Mover a xanela unha pantalla á dereita"
+
+# source: KDE 30d066cd
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Mover a xanela unha pantalla á esquerda"
+
+# source: KDE 48b52a5b
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Subir a xanela unha pantalla"
+
+# source: KDE 4cfc7e60
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Baixar a xanela unha pantalla"
+
+# source: KDE 9c724b2a
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Recheo:"
+
+# source: KDE 3dc5eb19
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Cargar unha disposición…"
+
+# source: KDE d789e64a
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Pechar"
+
+# source: KDE 67154a29
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Dividir en esquerda e dereita"
+
+# source: KDE 2541e335
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Dividir en superior e inferior"
+
+# source: KDE 728ccb30
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Engadir unha tesela flotante"
+
+# source: KDE c9894cf0
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Eliminar"
 
 # source: AI 8bd02699
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "שימוש באותה ערכת עיצוב ב־Windows וב־Plasma"
 
+# source: AI da9cb147
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "סידור חלונות כאריחים ושימוש בקיצורי המקשים של KDE לחלונות"
+
 # source: AI 8003061e
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "גם Windows מציגה אותן בעצמה. אפשר לכבות זאת 
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "המצב הבהיר או הכהה וצבע ההדגשה נשארים זהים, בין שמשנים אותם ב־Windows ובין שמשנים אותם ב־Plasma."
+
+# source: AI 81069267
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+מקשי החצים מציבים חלון בחצי או ברבע מהמסך. Windows+T פותח את עורך האריחים. יש להחזיק את Shift בזמן גרירת חלון כדי להציב אותו באריח."
 
 # source: AI fa0e90e5
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "בכל המסכים מוצגת תמונת הרקע שנבחרה ב־Wind
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "פתיחת ההגדרות של Windows…"
+
+# source: KDE e91a423a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "הצמדת החלון לשמאל כאריח"
+
+# source: KDE 99fc2307
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "הצמדת החלון לימין כאריח"
+
+# source: KDE 0acc0f0d
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "הצמדת החלון כאריח למעלה"
+
+# source: KDE 67e23aa8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "הצמגת החלון כאריח למטה"
+
+# source: KDE bce7b7fc
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "הצמדת החלון לצד השמאלי למעלה כאריח"
+
+# source: KDE 15f5c13c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "הצמדת החלון לצד השמאלי למטה כאריח"
+
+# source: KDE 2b0a09ec
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "הצמדת החלון לצד הימני למעלה כאריח"
+
+# source: KDE 177aaff5
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "הצמדת החלון לצד הימני למטה כאריח"
+
+# source: KDE a9473f8f
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "הצמדת החלון לשמאל כאריח בהתאמה אישית"
+
+# source: KDE dbb483ba
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "הצמדת החלון לימין כאריח בהתאמה אישית"
+
+# source: KDE 2b2238ff
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "הצמדת החלון כאריח למעלה בהתאמה אישית"
+
+# source: KDE cb6c8aee
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "הצמגת החלון כאריח למטה בהתאמה אישית"
+
+# source: KDE da230dd0
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "החלפת הצגת עורך אריחים"
+
+# source: KDE 4cfdcc73
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "סגירת חלון"
+
+# source: KDE 6b69c27a
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "הגדלת חלון"
+
+# source: KDE 55772549
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "מזעור חלון"
+
+# source: KDE 90354f76
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "שחזור חלון"
+
+# source: KDE ec95f61e
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "ריחוף החלון מעל השאר"
+
+# source: KDE 7b9f814b
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "העברת החלון למרכז"
+
+# source: KDE 84b759a4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "העברת החלון שמאלה"
+
+# source: KDE 97f7d61e
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "העברת החלון ימינה"
+
+# source: KDE 1ef0651b
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "העברת החלון למעלה"
+
+# source: KDE 9c6197b6
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "העברת החלון למטה"
+
+# source: KDE 017cc024
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "הרחבת החלון אופקית"
+
+# source: KDE 30fa6f3c
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "כיווץ החלון אופקית"
+
+# source: KDE aa6ce621
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "הרחבת החלון אנכית"
+
+# source: KDE c271db35
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "כיווץ החלון אנכית"
+
+# source: KDE 1b8cc420
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "מעבר לחלון משמאל"
+
+# source: KDE ad27354b
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "מעבר לחלון מימין"
+
+# source: KDE be0d0f19
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "מעבר לחלון מעל"
+
+# source: KDE 94da0633
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "מעבר לחלון מתחת"
+
+# source: KDE 86a8b9c0
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "העברת החלון למסך הבא"
+
+# source: KDE cb43edf4
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "העברת החלון למסך הקודם"
+
+# source: KDE abe687df
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "העברת החלון מסך אחד ימינה"
+
+# source: KDE c78178ad
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "העברת החלון מסך אחד שמאלה"
+
+# source: KDE e51e53a5
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "העברת החלון מסך אחד למעלה"
+
+# source: KDE 78b3e6e9
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "העברת החלון מסך אחד למטה"
+
+# source: KDE abb54657
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "ריפוד:"
+
+# source: KDE 7cb8fb5b
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "טעינת פריסה…"
+
+# source: KDE 527e6dec
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "סגירה"
+
+# source: KDE ee94cc28
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "פיצול שמאל/ימין"
+
+# source: KDE 2addb938
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "פיצול למעלה/למטה"
+
+# source: KDE d6ce1aba
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "הוספת אריח צף"
+
+# source: KDE 7ab37c8d
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "מחיקה"
 
 # source: AI 4d8b8681
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Usar le mesme thema in Windows e Plasma"
 
+# source: AI 922d9b4e
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Pone fenestras in tegulas e usa le vias breve de fenestras de KDE"
+
 # source: AI 30dce28d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows mesme anque los monstra. Tu pote disactivar isto in le preferent
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Le modo clar o obscur e le color de accento remane equal, si vos los cambia in Windows o in Plasma."
+
+# source: AI b4ccfe17
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+claves de flecha pone un fenestra in un medietate o un quarto del schermo. Windows+T aperi le editor de tegulas. Tene premite Shift durante que tu trahe un fenestra pro poner lo in un tegula."
 
 # source: AI 276eb795
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Omne schermos monstra le tapete de papiro seligite in Windows, e lo sequ
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Aperi le preferentias de Windows…"
+
+# source: KDE 6a21b572
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Fenestra de tegula rapide a sinistra"
+
+# source: KDE 919a0ad4
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Fenestra de tegula rapide a dextera"
+
+# source: KDE 3957201f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Fenestra de tegula rapide in alto"
+
+# source: KDE 896ab360
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Fenestra de tegula rapide a basso"
+
+# source: KDE 0a6780c9
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Fenestra de tegula rapide in alto a sinistra"
+
+# source: KDE ff08d579
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Fenestra de tegula rapide a basso a sinistra"
+
+# source: KDE 3676923f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Fenestra de tegula rapide in alto a dextera"
+
+# source: KDE 855f1073
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Fenestra de tegula rapide in basso a dextera"
+
+# source: KDE e7cb6ce5
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Fenestra de tegula rapide personaliate a sinistra"
+
+# source: KDE 10d374de
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Fenestra de tegula rapide personalisate a dextera"
+
+# source: KDE 3bb3cc5d
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Fenestra de tegula rapide personalisate  in alto"
+
+# source: KDE 333604d9
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Fenestra de tegula rapide personalisate a basso"
+
+# source: KDE 8c77a59a
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Commuta Editor de Tegulas (tiles)"
+
+# source: KDE 17fe8641
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Claude fenestra"
+
+# source: KDE fce83756
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maximisa fenestra"
+
+# source: KDE 08206d69
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimisa fenestra"
+
+# source: KDE 36025da4
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Restabili fenestra"
+
+# source: KDE 5b207ef0
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Mantene fenestra super alteres"
+
+# source: KDE cdd67f99
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Move fenestra al Centro"
+
+# source: KDE f9a250c8
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Move Fenestra a sinistra"
+
+# source: KDE 75c27198
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Move Fenestra a dextera"
+
+# source: KDE 0af36665
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Move Fenestra in  alto"
+
+# source: KDE dcd8a136
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Move Fenestra a basso"
+
+# source: KDE afa682ce
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Expande fenestra horizontalmente"
+
+# source: KDE 1e63689c
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Comprime fenestra horizontalmente"
+
+# source: KDE 48da0f09
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Expande fenestra verticalmente"
+
+# source: KDE b7cc5895
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Comprime fenestra verticalmente"
+
+# source: KDE 35337b96
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Passa a fenestra a sinistra"
+
+# source: KDE ff69a134
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Passa a fenestra a dextera"
+
+# source: KDE 5128dc00
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Passa a fenestra de supra"
+
+# source: KDE 94092dbf
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Passa a fenestra a basso"
+
+# source: KDE 0dcdbe2a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Move Fenestra a proxime Schermo"
+
+# source: KDE 960e0052
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Move Fenestra a Previe Schermo"
+
+# source: KDE cc6e58ff
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Move Fenestra un schermo a dextera"
+
+# source: KDE ddb5bf4a
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Move Fenestra un schermo a sinistra"
+
+# source: KDE c6ddc66f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Move Fenestra un Schermo in alto"
+
+# source: KDE 8aa398e9
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Move Fenestra un schermo a basso"
+
+# source: KDE 4dd18482
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Borrar (Padding):"
+
+# source: KDE da13a22d
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Carga disposition..."
+
+# source: KDE 0615570f
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Claude"
+
+# source: KDE 63f04719
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Scinde Sinistra/Dextera"
+
+# source: KDE 2b679369
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Scinde Alto/ a Basso"
+
+# source: KDE d78f9502
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Adde Tegula flottante"
+
+# source: KDE abe42674
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Dele"
 
 # source: AI f6e5546b
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

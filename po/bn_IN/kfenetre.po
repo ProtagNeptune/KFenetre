@@ -433,6 +433,11 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr ""
 
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr ""
+
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
@@ -446,6 +451,11 @@ msgstr ""
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr ""
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr ""
 
 #: src/options/optionsdialog.cpp
@@ -862,6 +872,189 @@ msgstr ""
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr ""
+
+# source: KDE e31e7d3e
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "উইন্ডো বন্ধ করুন"
+
+# source: KDE c796dcb1
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "উইন্ডো বড় করুন"
+
+# source: KDE 1a9630e9
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "উইন্ড আড়াল করুন"
+
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr ""
+
+# source: KDE 9c38f012
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "সকল উইন্ডোর শীর্ষে এই উইন্ডো স্থাপন করুন"
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr ""
+
+# source: KDE e7dbccdd
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr ""
+
+# source: KDE f8e70925
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "মুছে ফেলুন"
 
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"

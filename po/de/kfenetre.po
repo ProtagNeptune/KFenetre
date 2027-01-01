@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Dasselbe Design in Windows und Plasma verwenden"
 
+# source: AI 865353ac
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Fenster anordnen und die Fenster-Kurzbefehle von KDE verwenden"
+
 # source: AI cf2b5652
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows zeigt sie auch selbst an. Das lässt sich in den Windows-Einstel
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Heller oder dunkler Modus und Akzentfarbe bleiben gleich, egal ob Sie sie in Windows oder in Plasma ändern."
+
+# source: AI 94560a76
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+Pfeiltasten setzen ein Fenster in eine Hälfte oder ein Viertel des Bildschirms. Windows+T öffnet den Tiling-Editor. Halten Sie beim Ziehen eines Fensters die Umschalttaste gedrückt, um es in eine Kachel zu setzen."
 
 # source: AI 80d37059
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Jeder Bildschirm zeigt das in Windows ausgewählte Hintergrundbild und �
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows-Einstellungen öffnen …"
+
+# source: KDE da8dc586
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Fenster am linken Bildschirmrand anordnen"
+
+# source: KDE eba27e9e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Fenster am rechten Bildschirmrand anordnen"
+
+# source: KDE f713e10e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Fenster am oberen Bildschirmrand anordnen"
+
+# source: KDE df4587fc
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Fenster am unteren Bildschirmrand anordnen"
+
+# source: KDE 429a9b72
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Fenster am linken oberen Bildschirmrand anordnen"
+
+# source: KDE 447686fd
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Fenster am linken unteren Bildschirmrand anordnen"
+
+# source: KDE b16e8275
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Fenster am rechten oberen Bildschirmrand anordnen"
+
+# source: KDE a2f9d3f8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Fenster am rechten unteren Bildschirmrand anordnen"
+
+# source: KDE 9539e4d0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Fenster im benutzerdefinierten Raster nach links anordnen"
+
+# source: KDE 0cd4bf69
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Fenster im benutzerdefinierten Raster nach rechts anordnen"
+
+# source: KDE c6bdd448
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Fenster im benutzerdefinierten Raster nach oben anordnen"
+
+# source: KDE dd581de2
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Fenster im benutzerdefinierten Raster nach unten anordnen"
+
+# source: KDE 2b60b338
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Tiling-Editor ein-/ausschalten"
+
+# source: KDE 5680f4c5
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Fenster schließen"
+
+# source: KDE 59774628
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Fenster maximieren"
+
+# source: KDE 4707864a
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Fenster minimieren"
+
+# source: KDE 4f9b31af
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Fenster wiederherstellen"
+
+# source: KDE 0054c0a0
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Fenster im Vordergrund halten"
+
+# source: KDE a5608efa
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Fenster zentrieren"
+
+# source: KDE 4993ad2b
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Fenster nach links verschieben"
+
+# source: KDE c77fbb13
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Fenster nach rechts verschieben"
+
+# source: KDE f5c422ec
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Fenster nach oben verschieben"
+
+# source: KDE 5ad463ba
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Fenster nach unten verschieben"
+
+# source: KDE 069d8fac
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Fenster waagerecht maximieren"
+
+# source: KDE b4d47c7d
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Fenster waagerecht verkleinern"
+
+# source: KDE 719e4905
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Fenster senkrecht maximieren"
+
+# source: KDE aa4b106b
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Fenster senkrecht verkleinern"
+
+# source: KDE f34274c9
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Zum Fenster links wechseln"
+
+# source: KDE dc53d7e2
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Zum Fenster rechts wechseln"
+
+# source: KDE 474102db
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Zum Fenster darüber wechseln"
+
+# source: KDE 58b52798
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Zum Fenster darunter wechseln"
+
+# source: KDE 027eb63e
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Fenster auf nächsten Bildschirm verschieben"
+
+# source: KDE bc86c440
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Fenster auf vorherigen Bildschirm verschieben"
+
+# source: KDE c19a3631
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Fenster einen Bildschirm nach rechts verschieben"
+
+# source: KDE d9dae6cf
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Fenster einen Bildschirm nach links verschieben"
+
+# source: KDE 26f9aee4
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Fenster einen Bildschirm nach oben verschieben"
+
+# source: KDE fb95c2e5
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Fenster einen Bildschirm nach unten verschieben"
+
+# source: KDE d75c2905
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Zwischenraum:"
+
+# source: KDE a4df07ce
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Layout laden …"
+
+# source: KDE b808f6e9
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Schließen"
+
+# source: KDE 95c3654a
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Nach Links/Rechts teilen"
+
+# source: KDE ef2ba0f3
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Nach Oben/Unten teilen"
+
+# source: KDE b90ebc7b
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Schwebende Kachel hinzufügen"
+
+# source: KDE 3828375a
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Entfernen"
 
 # source: AI 6456023e
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

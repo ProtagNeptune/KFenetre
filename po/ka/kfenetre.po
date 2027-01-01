@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "იგივე თემის გამოყენება Windows-სა და Plasma-ში"
 
+# source: AI 3b85566a
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "ფანჯრების ფილებად დალაგება და KDE-ის ფანჯრების მალსახმობების გამოყენება"
+
 # source: AI 70cfb291
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "მათ Windows-იც აჩვენებს. ამის გა�
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "ღია ან მუქი რეჟიმი და აქცენტის ფერი ერთნაირი რჩება, მიუხედავად იმისა, Windows-ში შეცვლით მათ თუ Plasma-ში."
+
+# source: AI 6dbd3036
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+ისრები ფანჯარას ეკრანის ნახევარში ან მეოთხედში ათავსებს. Windows+T ფილების რედაქტორს ხსნის. ფანჯრის ფილაში მოსათავსებლად მისი გადათრევისას Shift დაჭერილი გეჭიროთ."
 
 # source: AI a1800a59
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "ყველა ეკრანზე ჩანს Windows-ში არ
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows-ის პარამეტრების გახსნა…"
+
+# source: KDE d47cb119
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "ფანჯრის ეკრანის მარცხენა მხარეს გაშლა"
+
+# source: KDE 1cf56cb2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "ფანჯრის ეკრანის მარჯვენა მხარეს გაშლა"
+
+# source: KDE 60a252ea
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "ფანჯრის ეკრანის ზედა მხარეს გაშლა"
+
+# source: KDE 72e68280
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "ფანჯრის ეკრანის ქვედა მხარეს გაშლა"
+
+# source: KDE d54822a8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "ფანჯრის ეკრანის ზედა მარცხენა მხარეს გაშლა"
+
+# source: KDE 25d0727a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "ფანჯრის ეკრანის ქვედა მარცხენა მხარეს გაშლა"
+
+# source: KDE f19ccb2b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "ფანჯრის ეკრანის ზედა მარჯვენა მხარეს გაშლა"
+
+# source: KDE 2adb5c98
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "ფანჯრის ეკრანის ქვედა მარჯვენა მხარეს გაშლა"
+
+# source: KDE af9085fd
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "მორგებული სწრაფი მოზაიკის ფანჯარა მარცხნივ"
+
+# source: KDE 63eb4f49
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "მორგებული სწრაფი მოზაიკის ფანჯარა მარჯვნივ"
+
+# source: KDE f36fda5a
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "მორგებული სწრაფი მოზაიკის ფანჯარა ზემოთ"
+
+# source: KDE 144b51b3
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "მორგებული სწრაფი მოზაიკის ფანჯარა ქვემოთ"
+
+# source: KDE 3e80e439
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "ფილების რედაქტორის გადართვა"
+
+# source: KDE 045ff184
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "ფანჯრის დახურვა"
+
+# source: KDE 1c29659e
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "ფანჯრის გადიდება"
+
+# source: KDE eb81e713
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "ფანჯრის ჩაკეცვა"
+
+# source: KDE a4a41ac9
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "ფანჯრის აღდგენა"
+
+# source: AI edd8d8a4
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "ფანჯრის სხვებზე ზემოთ დატოვება"
+
+# source: KDE 04062424
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "ფანჯრის ცენტრისკენ გადატანა"
+
+# source: KDE c54d182c
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "ფანჯრის მარცხნივ გადატანა"
+
+# source: KDE acbecabe
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "ფანჯრის მარჯვენივ გადატანა"
+
+# source: KDE 539448fd
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "ფანჯრის მაღლა ატანა"
+
+# source: KDE cfb522b8
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "ფანჯრის დაბლა ჩამოტანა"
+
+# source: KDE 380bf0c9
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "ფანჯრის ჰორიზონტალური გაფართოება"
+
+# source: KDE 0bcf5c0c
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "ფანჯრის ჰორიზონტალურად შემცირება"
+
+# source: KDE 1773fd3c
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "ფანჯრის ვერტიკალური გაფართოება"
+
+# source: KDE 260f3e01
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "ფანჯრის ვერტიკალურად შემცირება"
+
+# source: KDE 12549228
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "მარცხენა ფანჯარაზე გადართვა"
+
+# source: KDE 02365b66
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "მარჯვენა ფანჯარაზე გადართვა"
+
+# source: KDE c551aaeb
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "ზედა ფანჯარაზე გადართვა"
+
+# source: KDE 5871c00b
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "ქვედა ფანჯარაზე გადართვა"
+
+# source: KDE 14f583bb
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "ფანჯრის შემდეგ ეკრანზე გადატანა"
+
+# source: KDE 4421d793
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "ფანჯრის წინა ეკრანზე გადატანა"
+
+# source: KDE d4806d7e
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "ფანჯრის ერთი ეკრანით მარჯვნივ გაწევა"
+
+# source: KDE d5b8307f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "ფანჯრის ერთი ეკრანით მარცხნივ გაწევა"
+
+# source: KDE 62cee48f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "ფანჯრის ერთი ეკრანით მაღლა აწევა"
+
+# source: KDE 9a3cca8d
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "ფანჯრის ერთი ეკრანით დაბლა ჩამოწევა"
+
+# source: KDE 18e5c76b
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "შევსება:"
+
+# source: KDE 5d3a1d7b
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "განლაგების ჩატვირთვა…"
+
+# source: KDE 4861d698
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "დახურვა"
+
+# source: KDE 3d5f798a
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "ხედის მარჯვენა/მარცხენაზე გაყოფა"
+
+# source: KDE 1486c1fa
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "ხედის ზედა/ქვედაზე გაყოფა"
+
+# source: KDE 60f769a9
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "მოლივლივე ფილის დამატება"
+
+# source: KDE 5af54b19
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "წაშლა"
 
 # source: AI 97846be8
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

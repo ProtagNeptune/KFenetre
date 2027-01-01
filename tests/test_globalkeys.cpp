@@ -255,6 +255,14 @@ int main()
         CHECK(neither(keys::Alt | F1));
         CHECK(neither(keys::Meta | keys::Alt | 'P'));
         CHECK(neither(keys::Control | (F1 + 11)));
+        // what kfenetre-wm takes over while it is switched on
+        for (const int chord : {keys::Meta | keys::Left, keys::Meta | keys::Up, keys::Meta | keys::Right, keys::Meta | keys::Down, keys::Meta | int('T'), keys::Meta | keys::Shift | keys::Left,
+                                keys::Meta | keys::Shift | keys::Right}) {
+            CHECK(both(chord) && belongsToWindowManager(chord));
+        }
+        for (const int chord : {keys::Meta | int('L'), keys::Meta | keys::Shift | keys::Up, keys::Meta | keys::Shift | int('T'), keys::Meta | keys::Control | keys::Left, keys::Alt | keys::F4, keys::Left}) {
+            CHECK(!belongsToWindowManager(chord));
+        }
     }
     return kfResult();
 }

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Lietot vienu un to pašu motīvu sistēmās „Windows“ un „Plasma“"
 
+# source: AI 56a25a08
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Flīzēt logus un izmantot KDE logu saīsnes"
+
 # source: AI 0c75d01d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Arī pati „Windows“ tos rāda. To var izslēgt „Windows“ iestat�
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Gaišais vai tumšais režīms un akcenta krāsa paliek vienādi neatkarīgi no tā, vai tos maināt „Windows“ vai „Plasma“."
+
+# source: AI c722a98f
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+bultiņu taustiņi novieto logu ekrāna pusē vai ceturtdaļā. Windows+T atver flīžu redaktoru. Lai logu novietotu flīzē, velkot to, turiet nospiestu Shift."
 
 # source: AI 431d28c0
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Katrā ekrānā ir redzams sistēmā „Windows“ izvēlētais fona att
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Atvērt „Windows“ iestatījumus…"
+
+# source: KDE 8a1268a5
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Ātri flīzēt logu pie kreisās malas"
+
+# source: KDE 101927dd
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Ātri flīzēt logu pie labās malas"
+
+# source: KDE 92d706ad
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Ātri flīzēt logu pie augšējās malas"
+
+# source: KDE 642a55fc
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Ātri flīzēt logu pie apakšējās malas"
+
+# source: KDE 53b5c1e9
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Ātri flīzēt logu kreisajā augšējā stūrī"
+
+# source: KDE d804c089
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Ātri flīzēt logu kreisajā apakšējā stūrī"
+
+# source: KDE b5c43796
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Ātri flīzēt logu labajā augšējā stūrī"
+
+# source: KDE f6763c82
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Ātri flīzēt logu labajā apakšējā stūrī"
+
+# source: KDE 68b19ce3
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Pielāgota ātrā logu flīzēšana kreisajā pusē"
+
+# source: KDE 380ed895
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Pielāgota ātrā logu flīzēšana labajā pusē"
+
+# source: KDE 07e85c09
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Pielāgota ātrā logu flīzēšana augšpusē"
+
+# source: KDE 128208b9
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Pielāgota ātrā logu flīzēšana apakšpusē"
+
+# source: KDE a4b69f4d
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Iesl./izsl. flīžu redaktoru"
+
+# source: KDE 7e238634
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Aizvērt logu"
+
+# source: KDE 4e9ce2f2
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maksimizēt logu"
+
+# source: KDE 497ce1d4
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimizēt logu"
+
+# source: AI 242baf84
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Atjaunot logu"
+
+# source: KDE 3b6b23bf
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Paturēt logu virs citiem logiem"
+
+# source: KDE 41e5942a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Pārvietot logu uz centru"
+
+# source: KDE 7d5fa394
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Pārvietot logu pa kreisi"
+
+# source: KDE 35090669
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Pārvietot logu pa labi"
+
+# source: KDE 22090679
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Pārvietot logu augšup"
+
+# source: KDE e86c0aa3
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Pārvietot logu lejup"
+
+# source: KDE cff46e24
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Paplašināt logu horizontāli"
+
+# source: KDE 793da409
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Saīsināt logu horizontāli"
+
+# source: KDE b06f76be
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Paplašināt logu vertikāli"
+
+# source: KDE ba4d18cb
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Saīsināt logu vertikāli"
+
+# source: KDE 72d3bbcf
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Pārslēgties uz logu pa kreisi"
+
+# source: KDE 7756151a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Pārslēgties uz logu pa labi"
+
+# source: KDE 33af6f04
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Pārslēgties uz logu augstāk"
+
+# source: KDE 5564d567
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Pārslēgties uz logu zemām"
+
+# source: KDE 6b69d88a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Pārvietot logu uz nākamo ekrānu"
+
+# source: KDE de207af2
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Pārvietot logu uz iepriekšējo ekrānu"
+
+# source: KDE d3e12657
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Pārvietot logu vienu ekrānu pa labi"
+
+# source: KDE fb5c844b
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Pārvietot logu vienu ekrānu pa kreisi"
+
+# source: KDE 9b8f5c81
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Pārvietot logu vienu ekrānu augstāk"
+
+# source: KDE 6cff7b36
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Pārvietot logu vienu ekrānu zemāk"
+
+# source: KDE 9cbffae0
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Atstarpes:"
+
+# source: KDE a303cdce
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Ielādēt izkārtojumu…"
+
+# source: KDE 3bcff809
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Aizvērt"
+
+# source: KDE 6fa7b041
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Sadalīt kreisajā/labajā"
+
+# source: KDE 51b52cda
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Sadalīt augšējā/apakšējā"
+
+# source: KDE fd90476c
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Pievienot peldošu flīzi"
+
+# source: KDE 2966d026
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Dzēst"
 
 # source: AI 08a46d06
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

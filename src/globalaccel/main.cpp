@@ -36,6 +36,7 @@
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
+#include "sessionconfig_win.h"
 #include "sessionmutex_win.h"
 #undef interface // objbase.h: clashes with QDBusConnection::interface()
 
@@ -364,7 +365,12 @@ void dispatch(const KeyDecision &decision)
 bool belongsToWindows(const QKeySequence &sequence)
 {
     static const kfenetre::Mode mode = kfenetre::currentMode();
-    return sequence.count() == 1 && kfenetre::belongsToWindows(sequence[0].toCombined(), mode);
+    if (sequence.count() != 1) {
+        return false;
+    }
+    const int chord = sequence[0].toCombined();
+    // The option can change while this program runs
+    return kfenetre::belongsToWindows(chord, mode) && !(kfenetre::belongsToWindowManager(chord) && kfenetre::SessionConfig::windowManager());
 }
 
 /// Earlier builds saved Plasma's shortcuts as "none" when plasmashell started faster than this program, and took some
@@ -461,15 +467,21 @@ int main(int argc, char **argv)
     QObject::connect(&daemon, &KGlobalAccelD::activeKeySequencesChanged, &publish, qOverload<>(&QTimer::start));
     publish.start();
 
-    // plasmashell takes back its shortcuts when it quits, but not when it crashes. Without it, its keys must reach
-    // Windows and Win must open the Start menu. It registers them again when it is back.
-    QDBusServiceWatcher shellWatcher(QStringLiteral("org.kde.plasmashell"), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForUnregistration);
-    QObject::connect(&shellWatcher, &QDBusServiceWatcher::serviceUnregistered, &daemon, [&daemon] {
-        const QList<QStringList> actions = daemon.allActionsForComponent({QStringLiteral("plasmashell"), QString(), QString(), QString()});
+    // plasmashell and kfenetre-wm take back their shortcuts when they quit, but not when they crash. Without them, the keys must
+    // reach Windows: Win must open the Start menu, and Win and an arrow key must snap. They register them again when they are back.
+    const QString shellService = QStringLiteral("org.kde.plasmashell");
+    const QString windowManagerService = QStringLiteral("org.kfenetre.WindowManager");
+    QDBusServiceWatcher watcher;
+    watcher.setConnection(QDBusConnection::sessionBus());
+    watcher.setWatchMode(QDBusServiceWatcher::WatchForUnregistration);
+    watcher.setWatchedServices({shellService, windowManagerService});
+    QObject::connect(&watcher, &QDBusServiceWatcher::serviceUnregistered, &daemon, [&daemon, shellService](const QString &service) {
+        const QString component = service == shellService ? QStringLiteral("plasmashell") : QStringLiteral("kwin");
+        const QList<QStringList> actions = daemon.allActionsForComponent({component, QString(), QString(), QString()});
         for (const QStringList &action : actions) {
             daemon.setInactive(action);
         }
-        qInfo() << "kfenetre-globalaccel: plasmashell left the bus: its shortcuts are off, Win opens Start";
+        qInfo().noquote() << "kfenetre-globalaccel:" << service << "left the bus: its shortcuts are off";
     });
 
     end.code = app.exec();

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Käytä samaa teemaa Windowsissa ja Plasmassa"
 
+# source: AI 3909d301
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Pinoa ikkunat ja käytä KDE:n ikkunapikanäppäimiä"
+
 # source: AI bed28b51
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Myös Windows näyttää ne itse. Voit poistaa sen käytöstä Windowsin
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Vaalea tai tumma tila ja korostusväri pysyvät samoina, vaihdoitpa ne Windowsissa tai Plasmassa."
+
+# source: AI 089eb09f
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+nuolinäppäimet asettavat ikkunan näytön puolikkaaseen tai neljännekseen. Windows+T avaa paneelimuokkaimen. Aseta ikkuna paneeliin pitämällä vaihtonäppäintä (Shift) painettuna, kun vedät ikkunaa."
 
 # source: AI a2407fd9
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Kaikissa näytöissä on Windowsissa valittu taustakuva, ja se vaihtuu s
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Avaa Windowsin asetukset…"
+
+# source: KDE 2f4864ad
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Pinoa ikkuna vasemmalle"
+
+# source: KDE d5ce3501
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Pinoa ikkuna oikealle"
+
+# source: KDE 2d430f16
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Pinoa ikkuna ylös"
+
+# source: KDE dd002a23
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Pinoa ikkuna alas"
+
+# source: KDE 0caa8cbe
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Pinoa ikkuna vasempaan yläkulmaan"
+
+# source: KDE 422f02a4
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Pinoa ikkuna vasempaan alakulmaan"
+
+# source: KDE d399c7c8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Pinoa ikkuna oikeaan yläkulmaan"
+
+# source: KDE 964e53f8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Pinoa ikkuna oikeaan alakulmaan"
+
+# source: KDE 4df4c533
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Mukautettu ikkunan pikalaatoitus vasemmalle"
+
+# source: KDE 980eb435
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Mukautettu ikkunan pikalaatoitus oikealle"
+
+# source: KDE 8447328e
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Mukautettu ikkunan pikalaatoitus ylös"
+
+# source: KDE fe182989
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Mukautettu ikkunan pikalaatoitus alas"
+
+# source: KDE 582c0675
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Näytä tai piilota paneelimuokkain"
+
+# source: KDE 3991f6d8
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Sulje ikkuna"
+
+# source: KDE a856483e
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Suurenna ikkuna"
+
+# source: KDE 9a0e1e9d
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Pienennä ikkuna"
+
+# source: KDE a153785a
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Palauta ikkuna"
+
+# source: KDE df351fe2
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Pidä ikkuna muiden yllä"
+
+# source: KDE f00cbc06
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Siirrä ikkuna keskelle"
+
+# source: KDE c37f62d1
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Siirrä ikkunaa vasemmalle"
+
+# source: KDE 46a968e4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Siirrä ikkunaa oikealle"
+
+# source: KDE 2d8ea1f8
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Siirrä ikkunaa ylemmäs"
+
+# source: KDE 65f5e32a
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Siirrä ikkunaa alemmas"
+
+# source: KDE f7cf0791
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Laajenna ikkuna vaakasuunnassa"
+
+# source: KDE 9752f8c2
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Pienennä ikkunan kokoa vaakasuunnassa"
+
+# source: KDE 018fd83d
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Laajenna ikkuna pystysuunnassa"
+
+# source: KDE 902f2ec4
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Pienennä ikkunan kokoa pystysuunnassa"
+
+# source: KDE 3dcc73fc
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Vaihda ikkunaa vasemmalle"
+
+# source: KDE 5a783f7f
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Vaihda ikkunaa oikealle"
+
+# source: KDE 9f30e223
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Vaihda ikkunaa ylemmäs"
+
+# source: KDE 1cce038c
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Vaihda ikkunaa alemmas"
+
+# source: KDE 47606be9
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Siirrä ikkuna seuraavaan näyttöön"
+
+# source: KDE 1b48f9cb
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Siirrä ikkuna edelliseen näyttöön"
+
+# source: KDE 9592d8a3
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Siirrä ikkuna yhtä näyttöä oikealle"
+
+# source: KDE 9821ed8c
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Siirrä ikkuna yhtä näyttöä vasemmalle"
+
+# source: KDE c3a6ea8e
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Siirrä ikkunaa yhtä näyttöä ylemmäs"
+
+# source: KDE 0e6fc2c7
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Siirrä ikkunaa yhtä näyttöä alemmas"
+
+# source: KDE aed25396
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Täyte:"
+
+# source: KDE 27885722
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Lataa asettelu…"
+
+# source: KDE a2503d19
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Sulje"
+
+# source: KDE a372d47c
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Jaa vasempaan ja oikeaan osaan"
+
+# source: KDE ef475369
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Jaa ylä- ja alaosaan"
+
+# source: KDE 4b7f3a7e
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Lisää kelluva paneeli"
+
+# source: KDE dd3ef206
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Poista"
 
 # source: AI bce2dfce
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Windows और Plasma में एक ही थीम इस्तेमाल करें"
 
+# source: AI 65fb5953
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "विंडो को टाइल करें और केडीई के विंडो शॉर्टकट उपयोग करें"
+
 # source: AI 43091aed
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows भी इन्हें स्वयं दिखाता ह
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "हल्का या गहरा मोड और एक्सेंट रंग एक जैसे रहते हैं, चाहे आप उन्हें Windows में बदलें या Plasma में।"
+
+# source: AI a63372f2
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+तीर कुंजियाँ विंडो को स्क्रीन के आधे या चौथाई भाग में रखती हैं। Windows+T टाइल संपादक खोलता है। विंडो को किसी टाइल में रखने के लिए उसे खींचते समय Shift दबाए रखें।"
 
 # source: AI d879103b
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "हर स्क्रीन पर Windows में चुना ग�
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows सेटिंग्स खोलें…"
+
+# source: AI adadf4e3
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "विंडो को शीघ्र बाएँ टाइल करें"
+
+# source: AI ca403437
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "विंडो को शीघ्र दाएँ टाइल करें"
+
+# source: AI 303dd7b1
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "विंडो को शीघ्र ऊपर टाइल करें"
+
+# source: AI 8fe78564
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "विंडो को शीघ्र नीचे टाइल करें"
+
+# source: AI c7652344
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "विंडो को शीघ्र ऊपर बाएँ टाइल करें"
+
+# source: AI fb6516c6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "विंडो को शीघ्र नीचे बाएँ टाइल करें"
+
+# source: AI b238d3b6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "विंडो को शीघ्र ऊपर दाएँ टाइल करें"
+
+# source: AI fa34a6c1
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "विंडो को शीघ्र नीचे दाएँ टाइल करें"
+
+# source: AI 35d76570
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "विंडो को शीघ्र बाईं मनपसंद टाइल में रखें"
+
+# source: AI 19fbf715
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "विंडो को शीघ्र दाईं मनपसंद टाइल में रखें"
+
+# source: AI 69bb7718
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "विंडो को शीघ्र ऊपर की मनपसंद टाइल में रखें"
+
+# source: AI 52cc05b7
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "विंडो को शीघ्र नीचे की मनपसंद टाइल में रखें"
+
+# source: AI 0adaebdd
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "टाइल संपादक चालू/बंद करें"
+
+# source: KDE 47c47d86
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "विंडो बंद करें"
+
+# source: KDE f915b8a9
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "विंडो अधिकतम करें"
+
+# source: KDE ba7efbbb
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "विंडो न्यूनतम करें"
+
+# source: AI 6f26bbe6
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "विंडो बहाल करें"
+
+# source: KDE f78b0193
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "विंडो अन्यों के ऊपर रखें"
+
+# source: AI bcbd3806
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "विंडो को केंद्र में ले जाएँ"
+
+# source: AI 746d9fd4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "विंडो को बाएँ ले जाएँ"
+
+# source: AI 3357b4bf
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "विंडो को दाएँ ले जाएँ"
+
+# source: AI bcec7351
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "विंडो को ऊपर ले जाएँ"
+
+# source: AI e88dd302
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "विंडो को नीचे ले जाएँ"
+
+# source: AI 103faa7b
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "विंडो को आड़ा फैलाएँ"
+
+# source: AI a6ec71dc
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "विंडो को आड़ा सिकोड़ें"
+
+# source: AI 3e101d1f
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "विंडो को खड़ा फैलाएँ"
+
+# source: AI 50840acf
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "विंडो को खड़ा सिकोड़ें"
+
+# source: AI a13eb37d
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "बाईं ओर की विंडो पर जाएँ"
+
+# source: AI bf3e6042
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "दाईं ओर की विंडो पर जाएँ"
+
+# source: AI 4679ca56
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "ऊपर की विंडो पर जाएँ"
+
+# source: AI 740d271f
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "नीचे की विंडो पर जाएँ"
+
+# source: AI e8ddcd16
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "विंडो को अगली स्क्रीन पर ले जाएँ"
+
+# source: AI bf624af8
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "विंडो को पिछली स्क्रीन पर ले जाएँ"
+
+# source: AI 345044a4
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "विंडो को एक स्क्रीन दाएँ ले जाएँ"
+
+# source: AI 99a27d47
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "विंडो को एक स्क्रीन बाएँ ले जाएँ"
+
+# source: AI 601261ce
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "विंडो को एक स्क्रीन ऊपर ले जाएँ"
+
+# source: AI 9d05c7da
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "विंडो को एक स्क्रीन नीचे ले जाएँ"
+
+# source: AI 9d1f49de
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "अंतराल:"
+
+# source: AI 163e171f
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "ख़ाका लोड करें…"
+
+# source: KDE ef9cca4a
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "बंद करें"
+
+# source: AI 26072cda
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "बाएँ/दाएँ बाँटें"
+
+# source: AI e17d3ca1
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "ऊपर/नीचे बाँटें"
+
+# source: AI 472dc434
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "तैरती टाइल जोड़ें"
+
+# source: KDE d78cc7c3
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "मिटाएँ"
 
 # source: AI d70eaa62
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

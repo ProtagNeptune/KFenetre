@@ -446,6 +446,11 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr ""
 
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr ""
+
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
@@ -459,6 +464,11 @@ msgstr ""
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr ""
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr ""
 
 #: src/options/optionsdialog.cpp
@@ -875,6 +885,203 @@ msgstr ""
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr ""
+
+# source: KDE 08b7045e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Finster fix na de linke Kant schuven"
+
+# source: KDE b134fdcb
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Finster fix na de rechte Kant schuven"
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr ""
+
+# source: KDE 5b3ed3e0
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Finster fix na de Kant baven links schuven"
+
+# source: KDE 3e271346
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Finster fix na de Kant nerrn links schuven"
+
+# source: KDE d98fc325
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Finster fix na de Kant baven rechts schuven"
+
+# source: KDE 8490aeb2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Finster fix na de Kant nerrn rechts schuven"
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr ""
+
+# source: KDE 74a0215c
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Finster tomaken"
+
+# source: KDE 45a35c10
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Finster maximeren"
+
+# source: KDE 4b36265c
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Finster minimeren"
+
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr ""
+
+# source: KDE 863b01aa
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Finster vörn hollen"
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr ""
+
+# source: KDE 48386397
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Finster na links verschuven"
+
+# source: KDE 7a523f17
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Finster na rechts verschuven"
+
+# source: KDE 77922b23
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Finster na baven  verschuven"
+
+# source: KDE dfc7ee6b
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Finster na nerrn verschuven"
+
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr ""
+
+# source: KDE 06262fc1
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Na Finster linkerhand wesseln"
+
+# source: KDE 8f7fc61a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Na Finster rechterhand wesseln"
+
+# source: KDE f9b7589a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Na Finster baven wesseln"
+
+# source: KDE 64239842
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Na Finster nerrn wesseln"
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr ""
+
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr ""
+
+# source: KDE a4dc5633
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Tomaken"
+
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr ""
+
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr ""
+
+# source: KDE 2cefb054
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Wegdoon"
 
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"

@@ -138,7 +138,7 @@ msgstr "हेडफोन"
 msgid "Audio device"
 msgstr "श्रव्ययन्त्रम्"
 
-# source: AI 7e23279c
+# source: KDE 7e23279c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "कीबोर्ड"
@@ -522,6 +522,11 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr ""
 
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr ""
+
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
@@ -535,6 +540,11 @@ msgstr ""
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr ""
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr ""
 
 #: src/options/optionsdialog.cpp
@@ -1026,6 +1036,226 @@ msgstr "प्रत्येकं स्क्रीनः Windows-मध्�
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows-सेटिंग्स् उद्घाटयन्तु…"
+
+# source: KDE dd11b6de
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "वामभागे द्रुत टाइल विण्डो"
+
+# source: KDE cf79c754
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "द्रुत टाइल विण्डो दक्षिणतः"
+
+# source: KDE 75b807cf
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "शीघ्रं टाइल् विण्डो उपरि गच्छति"
+
+# source: KDE f2830158
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "त्वरित टाइल विण्डो तः अधः"
+
+# source: KDE 12c59ce2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "उपरि वामभागे द्रुत टाइल विण्डो"
+
+# source: KDE b647767f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "त्वरित टाइल विण्डो अधः वामभागे"
+
+# source: KDE f7b3aa17
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "उपरि दक्षिणतः द्रुत टाइल विण्डो"
+
+# source: KDE 97dabde2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "त्वरित टाइल विण्डो अधः दक्षिणतः"
+
+# source: KDE a0fa8d45
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "वामतः कस्टम् त्वरित टाइल विण्डो"
+
+# source: KDE 4d07d4e1
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "कस्टम् त्वरित टाइल विण्डो दक्षिणतः"
+
+# source: KDE e2b355f3
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "शीर्षं प्रति कस्टम् त्वरित टाइल विण्डो"
+
+# source: KDE aa952ea2
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Custom Quick Tile Window to the bottom इति"
+
+# source: KDE 2157715d
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "टाइल्स एडिटर टॉगल"
+
+# source: KDE 04569fb2
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "विण्डो बन्दं कुर्वन्तु"
+
+# source: KDE 63354eff
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "विण्डो अधिकतमं कुर्वन्तु"
+
+# source: KDE fcd07325
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "विण्डो न्यूनीकरोतु"
+
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr ""
+
+# source: KDE 9d00091b
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "अन्येभ्यः उपरि विण्डो रक्षन्तु"
+
+# source: KDE 8d46c518
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "विण्डो इत्येतत् केन्द्रं प्रति गच्छन्तु"
+
+# source: KDE 52ec0c83
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "विण्डो वामभागे चालयन्तु"
+
+# source: KDE c5461402
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "विण्डो राइट् चालयन्तु"
+
+# source: KDE 6fc00ce4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "विण्डो उपरि चालयन्तु"
+
+# source: KDE 97984d47
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "विण्डो अधः चालयन्तु"
+
+# source: KDE e4b940fe
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "विण्डो क्षैतिजरूपेण विस्तारयन्तु"
+
+# source: KDE cf64f4a8
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "खिडकी क्षैतिज रूप से संकुचित करें"
+
+# source: KDE 90aa2f97
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "विण्डो लंबवत विस्तारं कुर्वन्तु"
+
+# source: KDE 21946c46
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "खिडकी लंबवत संकुचित करें"
+
+# source: KDE 696db159
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "वामभागे विण्डो इत्यत्र गच्छन्तु"
+
+# source: KDE df8de646
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Window to the Right इत्यत्र गच्छन्तु"
+
+# source: KDE d87a5a0c
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Window Above इत्यत्र स्विच कुर्वन्तु"
+
+# source: KDE 9e58338a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Window Below इत्यत्र गच्छन्तु"
+
+# source: KDE 472e8228
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "विण्डो इत्येतत् अग्रिमपर्दे गच्छन्तु"
+
+# source: KDE 58c4fd35
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "विण्डो पूर्वपर्दे स्थानान्तरयन्तु"
+
+# source: KDE 2f32d576
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Window One Screen इत्येतत् दक्षिणतः चालयन्तु"
+
+# source: KDE d50b55e9
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Window One Screen इत्येतत् वामभागे गच्छन्तु"
+
+# source: KDE c0480ea1
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "विण्डो एकं स्क्रीनम् उपरि चालयन्तु"
+
+# source: KDE 62bd4ea7
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "विण्डो एकं स्क्रीनम् अधः चालयन्तु"
+
+# source: KDE bda60550
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "गद्दी : गद्दी :"
+
+# source: KDE 053592c4
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "लोड लेआउट..."
+
+# source: KDE b4aca976
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "पिधानं करोतु"
+
+# source: KDE d0527887
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "वाम/दक्षिण विभक्त"
+
+# source: KDE 7980736b
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "विभक्तं उपरि/तलम्"
+
+# source: KDE 9e202979
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Floating Tile योजयन्तु"
+
+# source: KDE 699040cd
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "लुप्"
 
 # source: AI 642ac9cf
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

@@ -139,7 +139,7 @@ msgstr "Qulaqlıqlar"
 msgid "Audio device"
 msgstr "Səs cihazı"
 
-# source: AI 7a2ae44a
+# source: KDE 7a2ae44a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Klaviatura"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Windows və Plasma-da eyni mövzunu istifadə etmək"
 
+# source: AI efea53c5
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Pəncərələri döşəmək və KDE pəncərə qısayollarından istifadə etmək"
+
 # source: AI 234d2669
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows da onları göstərir. Bunu Windows parametrlərində söndürə
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Açıq və ya tünd rejim və vurğu rəngi, onları Windows-da və ya Plasma-da dəyişməyinizdən asılı olmayaraq, eyni qalır."
+
+# source: AI e6021490
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+ox düymələri pəncərəni ekranın yarısına və ya dörddə birinə yerləşdirir. Windows+T mozaika redaktorunu açır. Pəncərəni mozaikaya yerləşdirmək üçün onu sürükləyərkən Shift düyməsini basıb saxlayın."
 
 # source: AI d781db87
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Bütün ekranlar Windows-da seçilmiş divar kağızını göstərir və
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows parametrlərini açın…"
+
+# source: KDE b4b7d8df
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Pəncərəni Ekranın Sol Yarısı Qədər Açmaq"
+
+# source: KDE 428f6b5c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Pəncərəni Ekranın Sağ Yarısı Qədər Açmaq"
+
+# source: KDE 3cdac5b8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Pəncərəni Ekranın Yuxarı Yarısı Qədər Açmaq"
+
+# source: KDE a048ca6b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Pəncərəni Ekranın Aşağı Yarısı Qədər Açmaq"
+
+# source: KDE ab9380c0
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Pəncərəni Ekranın Sol Yuxarı Dörddə Biri Qədər Açmaq"
+
+# source: KDE cb1bf957
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Pəncərəni Ekranın Sol Aşağı Dörddə Biri Qədər Açmaq"
+
+# source: KDE 587b63d8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Pəncərəni Ekranın Sağ Yuxarı Dörddə Biri Qədər Açmaq"
+
+# source: KDE 0c7c514e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Pəncərəni Ekranın Sağ Aşağı Dörddə Biri Qədər Açmaq"
+
+# source: AI 76b7f873
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Pəncərəni soldakı fərdi mozaikaya yerləşdirmək"
+
+# source: AI 625e9c5c
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Pəncərəni sağdakı fərdi mozaikaya yerləşdirmək"
+
+# source: AI 1a6bf135
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Pəncərəni yuxarıdakı fərdi mozaikaya yerləşdirmək"
+
+# source: AI df49a5f0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Pəncərəni aşağıdakı fərdi mozaikaya yerləşdirmək"
+
+# source: AI 6e9ee24d
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Mozaika redaktorunu açmaq/bağlamaq"
+
+# source: KDE 98725da1
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Pəncərəni Bağlamaq"
+
+# source: KDE e5b9f49a
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Pəncərəni Böyütmək"
+
+# source: KDE 80b3231e
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Pəncərəni Yığmaq"
+
+# source: AI fdbd5f3a
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Pəncərəni bərpa etmək"
+
+# source: KDE 86ea2f2b
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Pəncərənin Digərilərinin Üzərində Tutmaq"
+
+# source: KDE 15b065fd
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Pəncərəni küncə köçürün"
+
+# source: KDE 5ec117fd
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Pəncərəni sola köçürün"
+
+# source: KDE b6cbf1b6
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Pəncərəni sağa köçürün"
+
+# source: KDE 7808c6c9
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Pəncərəni yuxarı köçürün"
+
+# source: KDE 43fa7f21
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Pəncərəni aşağı köçürün"
+
+# source: KDE 85cdb226
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Pəncərəni üfüqi açın"
+
+# source: KDE cc4e4155
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Pəncərəni üfüqi yığın"
+
+# source: KDE 98a2a327
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Pəncərəni şaquli açın"
+
+# source: KDE 9f47fd26
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Pəncərəni şaquli yığın"
+
+# source: KDE ec5b87af
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Soldakı Pəncərəyə Keçmək"
+
+# source: KDE 7eba7b6b
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Sağdakı Pəncərəyə Keçmək"
+
+# source: KDE 1e71ed86
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Üstdəki Pəncərəyə Keçmək"
+
+# source: KDE 22d30367
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Altdakı Pəncərəyə Keçmək"
+
+# source: AI 27b63361
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Pəncərəni növbəti ekrana köçürmək"
+
+# source: AI 031cff7a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Pəncərəni əvvəlki ekrana köçürmək"
+
+# source: AI 654f929b
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Pəncərəni bir ekran sağa köçürmək"
+
+# source: AI a9e23869
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Pəncərəni bir ekran sola köçürmək"
+
+# source: AI 0a1b4713
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Pəncərəni bir ekran yuxarı köçürmək"
+
+# source: AI 2d5247d8
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Pəncərəni bir ekran aşağı köçürmək"
+
+# source: AI 70ea4f7e
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Ara məsafəsi:"
+
+# source: AI e33e4ad5
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Tərtibatı yükləmək…"
+
+# source: KDE 2540f6b7
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Bağlamaq"
+
+# source: AI ce737f4b
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Sola/sağa bölmək"
+
+# source: AI 8587873b
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Yuxarı/aşağı bölmək"
+
+# source: AI 0d9aafa1
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Üzən mozaika əlavə etmək"
+
+# source: KDE 9a30e751
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Silmək"
 
 # source: AI c81cfda7
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

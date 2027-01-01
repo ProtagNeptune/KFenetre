@@ -24,6 +24,7 @@ kfenetre_add_test(test_windowsbuild KFenetre::Core)
 kfenetre_add_test(test_toastrules KFenetre::Core)
 kfenetre_add_test(test_nightlight KFenetre::NightLight)
 kfenetre_add_test(test_themepolicy KFenetre::Core)
+kfenetre_add_test(test_tiles KFenetre::WmCore)
 
 # Windows-only tests
 if(WIN32)

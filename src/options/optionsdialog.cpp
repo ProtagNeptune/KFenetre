@@ -10,6 +10,7 @@
 #include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QFile>
 #include <QIcon>
 #include <QLabel>
 #include <QMessageBox>
@@ -43,6 +44,7 @@ OptionsDialog::OptionsDialog()
     , m_autostart(new QCheckBox(i18nc("setup", "Start KFenetre when I sign in"), this))
     , m_notifications(new QCheckBox(i18nc("options", "Show Windows notifications in Plasma"), this))
     , m_theme(new QCheckBox(i18nc("options", "Use the same theme in Windows and Plasma"), this))
+    , m_windowManager(new QCheckBox(i18nc("options", "Tile windows and use the KDE window shortcuts"), this))
 {
     setWindowTitle(i18nc("setup", "KFenetre (Options)"));
     QIcon icon;
@@ -62,6 +64,10 @@ OptionsDialog::OptionsDialog()
     m_themeBefore = kfenetre::SessionConfig::followsWindowsTheme();
     m_theme->setChecked(m_themeBefore);
     m_theme->setToolTip(i18nc("options", "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."));
+
+    m_windowManager->setChecked(kfenetre::SessionConfig::windowManager());
+    m_windowManager->setToolTip(i18nc("options", "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."));
+    m_windowManager->setVisible(QFile::exists(program("kfenetre-wm.exe")));
 
     // PowerShell needs a moment: the box can be used once the answer is there
     m_autostart->setEnabled(false);
@@ -84,6 +90,7 @@ OptionsDialog::OptionsDialog()
     layout->addWidget(m_autostart);
     layout->addWidget(m_notifications);
     layout->addWidget(m_theme);
+    layout->addWidget(m_windowManager);
     layout->addSpacing(12);
     layout->addWidget(buttons);
 }
@@ -140,6 +147,14 @@ void OptionsDialog::accept()
         m_themeBefore = m_theme->isChecked();
         PostMessageW(HWND_BROADCAST, kfenetre::SessionConfig::followThemeMessage(), 0, 0); // a running Plasma changes at once
     }
+    if (m_windowManager->isChecked() != kfenetre::SessionConfig::windowManager()) {
+        if (!kfenetre::SessionConfig::setWindowManager(m_windowManager->isChecked())) {
+            setSaving(false);
+            QMessageBox::warning(this, windowTitle(), i18nc("options", "The settings could not be saved."));
+            return;
+        }
+        PostMessageW(HWND_BROADCAST, kfenetre::SessionConfig::windowManagerMessage(), 0, 0); // starts or ends kfenetre-wm
+    }
     const bool notifications = m_notifications->isChecked();
     if (notifications == kfenetre::ToastConfig::read().enabled) {
         saveAutostart();
@@ -173,6 +188,7 @@ void OptionsDialog::setSaving(bool saving)
     m_autostart->setEnabled(!saving && m_autostartKnown);
     m_notifications->setEnabled(!saving);
     m_theme->setEnabled(!saving);
+    m_windowManager->setEnabled(!saving);
 }
 
 void OptionsDialog::saveAutostart()

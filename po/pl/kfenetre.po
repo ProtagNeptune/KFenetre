@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Używaj tego samego motywu w Windows i Plazmie"
 
+# source: AI e522d3c9
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Kafelkuj okna i używaj skrótów KDE do okien"
+
 # source: AI 7d8de92c
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "System Windows także sam je pokazuje. Można to wyłączyć w ustawieni
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Tryb jasny lub ciemny i barwa akcentu pozostają takie same bez względu na to, czy zmienisz je w Windows, czy w Plazmie."
+
+# source: AI 30c1330f
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+klawisze strzałek umieszczają okno w połowie lub ćwiartce ekranu. Windows+T otwiera edytor kafelków. Aby umieścić okno w kafelku, przytrzymaj Shift podczas jego przeciągania."
 
 # source: AI 3d5cd0d0
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Każdy ekran pokazuje tapetę wybraną w systemie Windows. Gdy zmienisz 
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Otwórz ustawienia systemu Windows…"
+
+# source: KDE d758c869
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Kafelka z okna na lewej krawędzi"
+
+# source: KDE 62ed983d
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Kafelka z okna na prawej krawędzi"
+
+# source: KDE f8b0c124
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Kafelka z okna na górnej krawędzi"
+
+# source: KDE 6f2da006
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Kafelka z okna na dolnej krawędzi"
+
+# source: KDE f2d69326
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Kafelka z okna w górnym lewym narożniku"
+
+# source: KDE 586cc613
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Kafelka z okna w dolnym lewym narożniku"
+
+# source: KDE 19a630e8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Kafelka z okna w górnym prawym narożniku"
+
+# source: KDE aa1c0904
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Kafelka z okna w dolnym prawym narożniku"
+
+# source: KDE 647b8628
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Własna szybka kafelka z okna po lewo"
+
+# source: KDE 0d6092e8
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Własna szybka kafelka z okna po prawo"
+
+# source: KDE 8468b276
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Własna szybka kafelka z okna na górze"
+
+# source: KDE 22c9e9d8
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Własna szybka kafelka z okna na dole"
+
+# source: KDE b40f3607
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Przełącz edytora kafelków"
+
+# source: KDE a91ce1f5
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Zamknij okno"
+
+# source: KDE f3d6ce87
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Zmaksymalizuj okno"
+
+# source: KDE 516e199d
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Zminimalizuj okno"
+
+# source: KDE 1fdcb08a
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Przywróć okno"
+
+# source: KDE 63074740
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Wyświetlaj okno nad innymi"
+
+# source: KDE 0f57831b
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Przesuń okno na środek"
+
+# source: KDE 6d37553b
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Dosuń okno do lewej"
+
+# source: KDE 82047e0b
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Dosuń okno do prawej"
+
+# source: KDE 19544fd4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Dosuń okno do góry"
+
+# source: KDE 8eb8fd77
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Dosuń okno do dołu"
+
+# source: KDE 10218bb9
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Rozszerz okno w poziomie"
+
+# source: KDE 75a9e409
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Skurcz okno w poziomie"
+
+# source: KDE 688ae2ee
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Rozszerz okno w pionie"
+
+# source: KDE dde90390
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Skurcz okno w pionie"
+
+# source: KDE 01cb817f
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Przełącz do okna z lewej"
+
+# source: KDE 14668f75
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Przełącz do okna z prawej"
+
+# source: KDE 563cb977
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Przełącz do okna powyżej"
+
+# source: KDE b11cb80d
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Przełącz do okna poniżej"
+
+# source: KDE a6649da1
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Przenieś okno na następny ekran"
+
+# source: KDE cca268c0
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Przenieś okno na poprzedni ekran"
+
+# source: KDE 0415fea0
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Przenieś okno na ekran po prawej"
+
+# source: KDE 5a5bdb5a
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Przenieś okno na ekran po lewej"
+
+# source: KDE 3356c63f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Przenieś okno na ekran na górze"
+
+# source: KDE acd47f7c
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Przenieś okno na ekran na dole"
+
+# source: KDE d888695f
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Wypełnianie:"
+
+# source: KDE bd3e0643
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Wczytaj układ…"
+
+# source: KDE 00b8d851
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Zamknij"
+
+# source: KDE 750da0d3
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Podziel lewo/prawo"
+
+# source: KDE b517cd8d
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Podziel góra/dół"
+
+# source: KDE f3d3ad5e
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Dodaj pływające okno"
+
+# source: KDE ae2d7e6c
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Usuń"
 
 # source: AI fbab7382
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

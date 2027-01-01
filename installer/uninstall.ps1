@@ -10,7 +10,7 @@ if (Test-Path -LiteralPath $autostart) { & $autostart -Action Off | Out-Null }
 # Stop the session first (it restores Explorer's taskbar), then everything else that runs from this installation.
 $stop = Join-Path $Dest "tools\stop-kfenetre.ps1"
 if (Test-Path -LiteralPath $stop) { & $stop -Dest $Dest } else {
-    Get-Process kfenetre-session, plasmashell, kfenetre-tray, kfenetre-globalaccel, kfenetre-mprisbridge, dbus-daemon -ErrorAction SilentlyContinue |
+    Get-Process kfenetre-session, plasmashell, kfenetre-tray, kfenetre-globalaccel, kfenetre-wm, kfenetre-mprisbridge, dbus-daemon -ErrorAction SilentlyContinue |
         Where-Object { $_.Path -and $_.Path.StartsWith("$Dest\", [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force
 }
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer }

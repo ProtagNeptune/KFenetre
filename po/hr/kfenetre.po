@@ -116,9 +116,10 @@ msgstr ""
 msgid "Audio device"
 msgstr ""
 
+# source: KDE c1393fa3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
-msgstr ""
+msgstr "Tipkovnica"
 
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Mouse"
@@ -222,9 +223,10 @@ msgstr ""
 msgid "No screen with adjustable brightness"
 msgstr ""
 
+# source: KDE c40a37ed
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
-msgstr ""
+msgstr "Ugrađeni zaslon"
 
 #: src/applets-backends/brightness/qml/main.qml
 #, kde-format
@@ -436,6 +438,11 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr ""
 
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr ""
+
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
@@ -449,6 +456,11 @@ msgstr ""
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr ""
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr ""
 
 #: src/options/optionsdialog.cpp
@@ -866,6 +878,226 @@ msgstr ""
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr ""
+
+# source: KDE 7bbbbdb7
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Brzo složi prozor ulijevo"
+
+# source: KDE 628d398e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Brzo složi prozor udesno"
+
+# source: KDE 98eccae0
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Brzo složi prozor na vrh"
+
+# source: KDE da27004d
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Brzo složi prozor na dno"
+
+# source: KDE 48be464f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Brzo složi prozor gore ulijevo"
+
+# source: KDE a7ec876f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Brzo složi prozor dolje ulijevo"
+
+# source: KDE 33087746
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Brzo složi prozor gore udesno"
+
+# source: KDE c6820604
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Brzo složi prozor dolje udesno"
+
+# source: KDE f6fb83a9
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Prilagođeno složi prozor ulijevo"
+
+# source: KDE bc00a5b6
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Prilagođeno složi prozor udesno"
+
+# source: KDE 1650b15f
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Prilagođeno složi prozor na vrh"
+
+# source: KDE e02039bf
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Prilagođeno složi prozor na dno"
+
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr ""
+
+# source: KDE c89a1968
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Zatvori prozor"
+
+# source: KDE 75ec9280
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Uvećaj prozor"
+
+# source: KDE ad9ef4f3
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Spusti prozor"
+
+# source: KDE 42969452
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Vrati prozor"
+
+# source: KDE 3eaea4b8
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Prikvači iznad ostalih prozora"
+
+# source: KDE 992463f6
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Pomakni prozor u sredinu"
+
+# source: KDE 9589aa4c
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Pomakni prozor ulijevo"
+
+# source: KDE 653cfd35
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Pomakni prozor udesno"
+
+# source: KDE 455672d2
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Pomakni prozor prema gore"
+
+# source: KDE b6f9c313
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Pomakni prozor prema dolje"
+
+# source: KDE 69acad69
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Proširi prozor vodoravno"
+
+# source: KDE e6f984ab
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Smanji prozor vodoravno"
+
+# source: KDE 82ed0361
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Proširi prozor okomito"
+
+# source: KDE fbacd215
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Smanji prozor okomito"
+
+# source: KDE 4b33e396
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Prebaci na prozor lijevo"
+
+# source: KDE 54db364e
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Prebaci na prozor desno"
+
+# source: KDE a82470bb
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Prebaci na prozor iznad"
+
+# source: KDE 504851cb
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Prebaci na prozor ispod"
+
+# source: KDE 1b626c28
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Pomakni prozor na sljedeći zaslon"
+
+# source: KDE 37c1a7b6
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Pomakni prozor na prošli zaslon"
+
+# source: KDE 44c90844
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Pomakni prozor jedan zaslon udesno"
+
+# source: KDE e1bb0e9d
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Pomakni prozor jedan zaslon ulijevo"
+
+# source: KDE 17de2c6a
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Pomakni prozor jedan zaslon gore"
+
+# source: KDE 4fd5e28c
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Pomakni prozor jedan zaslon dolje"
+
+# source: KDE b3de08dc
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Razmak:"
+
+# source: KDE a225113e
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Učitaj raspored..."
+
+# source: KDE 1618712a
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Zatvori"
+
+# source: KDE 6626af97
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Prelomi okomito"
+
+# source: KDE 5d795b82
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Prelomi vodoravno"
+
+# source: KDE dad54c0f
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Dodaj lebdeći prozor"
+
+# source: KDE ce442212
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Izbriši"
 
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch
 msgctxt "kio"

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Erabili gai bera Windowsen eta Plasman"
 
+# source: AI 0d98f4cb
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Jarri leihoak mosaikoan eta erabili KDEren leihoen lasterbideak"
+
 # source: AI 05cff01d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windowsek ere erakusten ditu. Windowsen ezarpenetan desaktiba dezakezu h
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Modu argia edo iluna eta azentu-kolorea berdin mantentzen dira, bai Windowsen bai Plasman aldatuta ere."
+
+# source: AI fb5341d3
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+gezi-teklek leihoa pantailaren erdian edo laurdenean jartzen dute. Windows+T-k lauza editorea irekitzen du. Eduki sakatuta Shift leihoa arrastatzean, lauza batean jartzeko."
 
 # source: AI 4badedf8
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Pantaila guztiek Windowsen aukeratutako horma-papera erakusten dute, eta
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Ireki Windowsen ezarpenak…"
+
+# source: KDE 7c9d2867
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Jarri leihoa mosaikoan ezkerrean"
+
+# source: KDE 012a2f5f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Jarri leihoa mosaikoan eskuinean"
+
+# source: KDE e014ab79
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Jarri leihoa mosaikoan goian"
+
+# source: KDE f5674b0e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Jarri leihoa mosaikoan behean"
+
+# source: KDE 24071d80
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Jarri leihoa mosaikoan goian ezkerrean"
+
+# source: KDE 4b6146d7
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Jarri leihoa mosaikoan behean ezkerrean"
+
+# source: KDE ef64865c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Jarri leihoa mosaikoan goian, eskuinean"
+
+# source: KDE 5e278d05
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Jarri leihoa mosaikoan behean, eskuinean"
+
+# source: KDE 495f311b
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Jarri leihoa mosaikoan ezkerrean neurrira"
+
+# source: KDE b5a21ae4
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Jarri leihoa mosaikoan eskuinean neurrira"
+
+# source: KDE ce187bf4
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Jarri leihoa mosaikoan goian neurrira"
+
+# source: KDE 363bfb9c
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Jarri leihoa mosaikoan behean neurrira"
+
+# source: KDE a08ca26e
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Txandakatu lauza editorea"
+
+# source: KDE 14cf0869
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Itxi leihoa"
+
+# source: KDE 1d22ce9e
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maximizatu leihoa"
+
+# source: KDE 3af62bf1
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Ikonotu leihoa"
+
+# source: KDE 37da7d7d
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Leihoa lehengoratu"
+
+# source: KDE eed39df5
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Mantendu leihoa besteen gainean"
+
+# source: KDE be706f0a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Mugitu leihoa erdialdera"
+
+# source: KDE 720de9cc
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Mugitu leihoa ezkerrera"
+
+# source: KDE e512c2ea
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Mugitu leihoa eskuinera"
+
+# source: KDE a0eb8dfa
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Mugitu leihoa gora"
+
+# source: KDE d1d6523d
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Mugitu leihoa behera"
+
+# source: KDE 78530aae
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Zabaldu leihoa horizontalki"
+
+# source: KDE ae92c8e7
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Txikiagotu leihoa horizontalki"
+
+# source: KDE 426694b7
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Zabaldu leihoa bertikalki"
+
+# source: KDE 298ac63a
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Txikiagotu leihoa bertikalki"
+
+# source: KDE d616b396
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Aldatu ezkerreko leihora"
+
+# source: KDE 82118f29
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Aldatu eskuineko leihora"
+
+# source: KDE 692dc433
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Aldatu gaineko leihora"
+
+# source: KDE 4c50155f
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Aldatu azpiko leihora"
+
+# source: KDE c4c669d8
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Eraman leihoa hurrengo pantailara"
+
+# source: KDE d19b76a3
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Eraman leihoa aurreko pantailara"
+
+# source: KDE dd88b9e6
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Eraman leihoa pantaila bat eskuinerantz"
+
+# source: KDE c1457039
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Eraman leihoa pantaila bat ezkerrerantz"
+
+# source: KDE 80073cc0
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Eraman leihoa pantaila bat gorantz"
+
+# source: KDE af220f41
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Eraman leihoa pantaila bat beherantz"
+
+# source: KDE edc9f939
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Betegarria:"
+
+# source: KDE 300c4af2
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Zamatu antolaera…"
+
+# source: KDE 39bc81b0
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Itxi"
+
+# source: KDE e7341796
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Zatitu ezker/eskuin"
+
+# source: KDE 0c17da54
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Zatitu goian/behean"
+
+# source: KDE de9b71f3
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Gehitu lauza higikorra"
+
+# source: KDE 349f384c
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Ezabatu"
 
 # source: AI 9f8350f1
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

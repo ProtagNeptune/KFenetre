@@ -16,6 +16,7 @@ namespace kfenetre
 ///   Mode=hidden        the Windows taskbar is hidden while Plasma runs (default)
 ///   Mode=hybrid        the Windows taskbar stays
 ///   FollowWindowsTheme=1 or 0   Plasma takes light or dark and the accent color from Windows. Without the key: see followsByDefault()
+///   WindowManager=1    kfenetre-wm tiles windows and takes the window shortcuts of KDE. Without the key: no
 struct SessionConfig {
     static std::wstring file()
     {
@@ -77,6 +78,28 @@ struct SessionConfig {
         wchar_t active[8] = {}; // written by Plasma while it follows, also left there by a removed installation
         GetPrivateProfileStringW(L"General", L"Active", L"", active, static_cast<DWORD>(std::size(active)), (local + L"\\kfenetre\\windows-theme.ini").c_str());
         return followsByDefault(lstrcmpiW(active, L"true") == 0, has(L"\\kdeglobals", L"ColorScheme"), has(L"\\kdeglobals", L"AccentColor"));
+    }
+
+    static bool windowManager()
+    {
+        return GetPrivateProfileIntW(L"Session", L"WindowManager", 0, file().c_str()) == 1;
+    }
+
+    static bool setWindowManager(bool on)
+    {
+        const std::wstring path = file();
+        if (path.empty()) {
+            return false;
+        }
+        CreateDirectoryW(path.substr(0, path.find_last_of(L'\\')).c_str(), nullptr);
+        return WritePrivateProfileStringW(L"Session", L"WindowManager", on ? L"1" : L"0", path.c_str());
+    }
+
+    /// Posted to all windows by kfenetre-options after a change of WindowManager: kfenetre-session starts kfenetre-wm, or
+    /// kfenetre-wm ends.
+    static UINT windowManagerMessage()
+    {
+        return RegisterWindowMessageW(L"KFenetreWindowManagerOption");
     }
 
     /// Posted to all windows by kfenetre-options after a change of FollowWindowsTheme; plasmashell then reads it again.

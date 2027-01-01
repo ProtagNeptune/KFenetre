@@ -139,7 +139,7 @@ msgstr "Ακουστικά"
 msgid "Audio device"
 msgstr "Συσκευή ήχου"
 
-# source: AI a9109ff3
+# source: KDE a9109ff3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Πληκτρολόγιο"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Χρήση του ίδιου θέματος στα Windows και στο Plasma"
 
+# source: AI 6968d97e
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Στοίβαξη παραθύρων και χρήση των συντομεύσεων παραθύρων του KDE"
+
 # source: AI b19aacda
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Τα Windows τις εμφανίζουν επίσης. Μπορείτε 
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Η ανοιχτόχρωμη ή σκουρόχρωμη λειτουργία και το χρώμα έμφασης παραμένουν ίδια, είτε τα αλλάξετε στα Windows είτε στο Plasma."
+
+# source: AI 6123b936
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Τα Windows+πλήκτρα βελών τοποθετούν ένα παράθυρο στο μισό ή στο ένα τέταρτο της οθόνης. Το Windows+T ανοίγει τον επεξεργαστή πλακιδίων. Κρατήστε πατημένο το Shift ενώ σύρετε ένα παράθυρο, για να το βάλετε σε ένα πλακίδιο."
 
 # source: AI 1b90dfcf
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Όλες οι οθόνες εμφανίζουν την ταπετσαρ�
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Άνοιγμα των ρυθμίσεων των Windows…"
+
+# source: KDE 442d5462
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Γρήγορη στοίβαξη παραθύρου στα αριστερά"
+
+# source: KDE 6437e2df
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Γρήγορη στοίβαξη παραθύρου στα δεξιά"
+
+# source: KDE a0ed1529
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Γρήγορη στοίβαξη παραθύρου στην κορυφή"
+
+# source: KDE 59dcc655
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Γρήγορη στοίβαξη παραθύρου κάτω"
+
+# source: KDE 705439dd
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Γρήγορη στοίβαξη παραθύρου πάνω αριστερά"
+
+# source: KDE d3edb832
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Γρήγορη στοίβαξη παραθύρου κάτω αριστερά"
+
+# source: KDE ce8d0aa5
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Γρήγορη στοίβαξη παραθύρου πάνω δεξιά"
+
+# source: KDE a99a4184
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Γρήγορη στοίβαξη παραθύρου κάτω δεξιά"
+
+# source: AI 3d5b9171
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Γρήγορη τοποθέτηση παραθύρου στο προσαρμοσμένο πλακίδιο αριστερά"
+
+# source: AI 32c94370
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Γρήγορη τοποθέτηση παραθύρου στο προσαρμοσμένο πλακίδιο δεξιά"
+
+# source: AI 2dd29184
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Γρήγορη τοποθέτηση παραθύρου στο προσαρμοσμένο πλακίδιο επάνω"
+
+# source: AI 194b4598
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Γρήγορη τοποθέτηση παραθύρου στο προσαρμοσμένο πλακίδιο κάτω"
+
+# source: AI f487f847
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Εναλλαγή επεξεργαστή πλακιδίων"
+
+# source: KDE dba6be3c
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Κλείσιμο παραθύρου"
+
+# source: KDE b3e09092
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Μεγιστοποίηση παραθύρου"
+
+# source: KDE 45b3931a
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Ελαχιστοποίηση παραθύρου"
+
+# source: AI 3f872d09
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Επαναφορά παραθύρου"
+
+# source: KDE acc502c6
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Διατήρηση παραθύρου πάνω από τα άλλα"
+
+# source: KDE 061b27c3
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Μετακίνηση παραθύρου στο κέντρο"
+
+# source: KDE bbd1b094
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Μετακίνηση παραθύρου στα αριστερά"
+
+# source: KDE f183de92
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Μετακίνηση παραθύρου στα δεξιά"
+
+# source: KDE 2491802d
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Μετακίνηση παραθύρου πάνω"
+
+# source: KDE d7005cb6
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Μετακίνηση παραθύρου κάτω"
+
+# source: AI 5d11cecd
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Οριζόντια επέκταση παραθύρου"
+
+# source: KDE 5be2897b
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Σμίκρυνση παραθύρου οριζόντια"
+
+# source: AI 779d4b3c
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Κατακόρυφη επέκταση παραθύρου"
+
+# source: KDE ce515784
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Σμίκρυνση παραθύρου κατακόρυφα"
+
+# source: KDE 0fa13db4
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Εναλλαγή στο παράθυρο αριστερά"
+
+# source: KDE dabcdf14
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Εναλλαγή στο παράθυρο δεξιά"
+
+# source: KDE 25f4f1c3
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Εναλλαγή στο πάνω παράθυρο"
+
+# source: KDE 1adf12da
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Εναλλαγή στο κάτω παράθυρο"
+
+# source: KDE d204acbc
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Μετακίνηση παραθύρου στην επόμενη οθόνη"
+
+# source: KDE d7702633
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Μετακίνηση παραθύρου στην προηγούμενη οθόνη"
+
+# source: AI bdab4a8d
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Μετακίνηση παραθύρου μία οθόνη δεξιά"
+
+# source: AI b94d40de
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Μετακίνηση παραθύρου μία οθόνη αριστερά"
+
+# source: AI 32c19697
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Μετακίνηση παραθύρου μία οθόνη επάνω"
+
+# source: AI bde0fe70
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Μετακίνηση παραθύρου μία οθόνη κάτω"
+
+# source: AI 7617582b
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Περιθώριο:"
+
+# source: AI c6d38831
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Φόρτωση διάταξης…"
+
+# source: KDE 9586fe4a
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Κλείσιμο"
+
+# source: AI 65e943dd
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Διαίρεση αριστερά/δεξιά"
+
+# source: AI e01de7f4
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Διαίρεση επάνω/κάτω"
+
+# source: AI 5e0eadcf
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Προσθήκη αιωρούμενου πλακιδίου"
+
+# source: KDE 650a9a11
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Διαγραφή"
 
 # source: AI 04e1c917
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

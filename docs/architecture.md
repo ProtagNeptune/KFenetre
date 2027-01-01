@@ -15,15 +15,16 @@
 | `plasmashell` | plasma-workspace with patches | Desktop, panel, widgets |
 | `kfenetre-tray` | `src/tray` | Receives Windows tray icons and publishes them as StatusNotifierItems; also runs the watcher (`--watcher`). Its hidden window has the class of the Windows taskbar, so it also gets other messages for the taskbar and passes them on to Explorer |
 | `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
+| `kfenetre-wm` | `src/wm` | Window tiling, tile editor and the window shortcuts of KWin (off by default). It only moves windows. Windows still draws them, and Explorer still runs |
 | `kfenetre-mprisbridge` | `src/mprisbridge` | Publishes Windows media sessions as MPRIS players |
 | `kfenetre-sysstats` | `src/sysstats` | Processor, memory, disk and network numbers for the system monitor widgets |
-| `kfenetre-options` | `src/options` | Window for the mode, the start at sign-in, the notifications of Windows programs and the Windows theme |
+| `kfenetre-options` | `src/options` | Window for the mode, the start at sign-in, the notifications of Windows programs, the Windows theme and window tiling |
 | `kfenetre-toastmirror` | `src/toastmirror` | Shows notifications of Windows programs in Plasma (off by default) |
 | `kfenetre-appsync` | `src/apps` | Turns Start menu and Store apps into `.desktop` files; starts Store apps |
 | `kfenetre-ctl` | `src/tools/kfenetre-ctl` | Status, start, stop, restore Explorer, dump |
 | `dbus-daemon` | D-Bus | Private session bus used by all of the above |
 
-`tools/launch-plasmashell.cmd` sets the environment and starts the helpers. `plasmashell`, `kfenetre-tray` and `kfenetre-globalaccel` are started by a second `kfenetre-session` process (`--run-launcher-shell`), which watches them.
+`tools/launch-plasmashell.cmd` sets the environment and starts the helpers. `plasmashell`, `kfenetre-tray`, `kfenetre-globalaccel` and, if it is switched on, `kfenetre-wm` are started by a second `kfenetre-session` process (`--run-launcher-shell`), which watches them.
 
 ## Plugins
 

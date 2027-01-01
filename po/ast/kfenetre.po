@@ -139,7 +139,7 @@ msgstr "Auriculares"
 msgid "Audio device"
 msgstr "Preséu d'audiu"
 
-# source: AI fc56ae38
+# source: KDE fc56ae38
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Tecláu"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Usar el mesmu tema en Windows y Plasma"
 
+# source: AI b1c3195e
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Poner les ventanes en mosaicu y usar los atayos de ventanes de KDE"
+
 # source: AI 2ec3d379
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows tamién los amuesa. Pues desactivar eso na configuración de Win
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "El mou claru o escuru y el color d'acentu caltiénense iguales, cámbieslos en Windows o en Plasma."
+
+# source: AI e668e76f
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+les tecles de flecha ponen una ventana na metada o nun cuartu de la pantalla. Windows+T abre l'editor de mosaicos. Ten primida la tecla Mayús mentanto arrastres una ventana pa ponela nun mosaicu."
 
 # source: AI d880e5c7
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Toles pantalles amuesen el fondu de pantalla escoyíu en Windows y anué
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Abrir la configuración de Windows…"
+
+# source: AI d55601d3
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Poner rápido la ventana en mosaicu a la izquierda"
+
+# source: AI fb065c52
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Poner rápido la ventana en mosaicu a la derecha"
+
+# source: AI e85cb36c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Poner rápido la ventana en mosaicu arriba"
+
+# source: AI dd6b3597
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Poner rápido la ventana en mosaicu abaxo"
+
+# source: AI f9f2363c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Poner rápido la ventana en mosaicu arriba a la izquierda"
+
+# source: AI 05c38914
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Poner rápido la ventana en mosaicu abaxo a la izquierda"
+
+# source: AI 2155b7ee
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Poner rápido la ventana en mosaicu arriba a la derecha"
+
+# source: AI 208d1838
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Poner rápido la ventana en mosaicu abaxo a la derecha"
+
+# source: AI cad08df5
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Poner rápido la ventana nel mosaicu personalizáu de la izquierda"
+
+# source: AI 9bf47a46
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Poner rápido la ventana nel mosaicu personalizáu de la derecha"
+
+# source: AI 227c443f
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Poner rápido la ventana nel mosaicu personalizáu d'arriba"
+
+# source: AI 167b98b4
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Poner rápido la ventana nel mosaicu personalizáu d'abaxo"
+
+# source: AI a2bf62b0
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Alternar l'editor de mosaicos"
+
+# source: AI 4e764c60
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Zarrar la ventana"
+
+# source: AI 277bf131
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maximizar la ventana"
+
+# source: AI 67363b8a
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimizar la ventana"
+
+# source: AI 11c0a7a8
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Restaurar la ventana"
+
+# source: AI 76c055cc
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Caltener la ventana penriba d'otres"
+
+# source: AI e00c2c90
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Mover la ventana al centru"
+
+# source: AI 489d0f20
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Mover la ventana a la izquierda"
+
+# source: AI fda1a8af
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Mover la ventana a la derecha"
+
+# source: AI 1a82d10a
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Mover la ventana p'arriba"
+
+# source: AI ae5173c4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Mover la ventana p'abaxo"
+
+# source: AI 094c360e
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Ensanchar la ventana n'horizontal"
+
+# source: AI 5e3c9eaf
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Encoyer la ventana n'horizontal"
+
+# source: AI ba336c3d
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Ensanchar la ventana en vertical"
+
+# source: AI e0575312
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Encoyer la ventana en vertical"
+
+# source: AI c337359a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Cambiar a la ventana de la izquierda"
+
+# source: AI 893689d3
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Cambiar a la ventana de la derecha"
+
+# source: AI cbfc6c5b
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Cambiar a la ventana d'arriba"
+
+# source: AI 2808f006
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Cambiar a la ventana d'abaxo"
+
+# source: AI 5af6e83e
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Mover la ventana a la pantalla siguiente"
+
+# source: AI 8b14674b
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Mover la ventana a la pantalla anterior"
+
+# source: AI c35bcb3f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Mover la ventana una pantalla a la derecha"
+
+# source: AI d04e8806
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Mover la ventana una pantalla a la izquierda"
+
+# source: AI 2f6e5a2a
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Mover la ventana una pantalla p'arriba"
+
+# source: AI d0bea532
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Mover la ventana una pantalla p'abaxo"
+
+# source: AI 0aaa8748
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Separación:"
+
+# source: AI 75324ac6
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Cargar una distribución…"
+
+# source: AI 3801bc33
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Zarrar"
+
+# source: AI faf24342
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Dividir n'izquierda/derecha"
+
+# source: AI 548b22cb
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Dividir n'arriba/abaxo"
+
+# source: AI 7208af78
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Amestar un mosaicu flotante"
+
+# source: AI 9f637738
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Desaniciar"
 
 # source: AI 7db7fd38
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

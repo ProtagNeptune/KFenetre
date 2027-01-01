@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Windows மற்றும் Plasma இரண்டிலும் ஒரே தோற்றத்திட்டத்தைப் பயன்படுத்து"
 
+# source: AI 1039c781
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "சாளரங்களை பகுதிகளில் பொருத்தி KDE-இன் சாளர சுருக்குவழிகளைப் பயன்படுத்து"
+
 # source: AI e071e3b6
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows-உம் அவற்றைக் காட்டுகிற�
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "வெளிர் அல்லது அடர் பயன்முறையும் முனைப்பு நிறமும், Windows அல்லது Plasma எதில் மாற்றினாலும், ஒரேபோல் இருக்கும்."
+
+# source: AI 5811dbe9
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+அம்பு விசைகள் சாளரத்தை திரையின் பாதியிலோ கால் பகுதியிலோ வைக்கும். Windows+T பகுதி திருத்தியைத் திறக்கும். சாளரத்தை ஒரு பகுதியில் வைக்க, அதை இழுக்கும்போது Shift விசையை அழுத்திப் பிடியுங்கள்."
 
 # source: AI 19f50a00
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Windows-இல் தேர்ந்தெடுக்கப்பட்
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows அமைப்புகளைத் திற…"
+
+# source: KDE 58151bcd
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "சாளரத்தை இடது பாதிக்கு பொருத்து"
+
+# source: KDE e1e82c08
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "சாளரத்தை வலது பாதிக்கு பொருத்து"
+
+# source: KDE 81625092
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "சாளரத்தை மேல் பாதிக்கு பொருத்து"
+
+# source: KDE e28f8cb1
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "சாளரத்தை கீழ் பாதிக்கு பொருத்து"
+
+# source: KDE 22ffb9bd
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "சாளரத்தை மேல்-இடது காற்பங்குக்கு பொருத்து"
+
+# source: KDE 8d859b76
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "சாளரத்தை கீழ்-இடது காற்பங்குக்கு பொருத்து"
+
+# source: KDE f7d428d0
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "சாளரத்தை மேல்-வலது காற்பங்குக்கு பொருத்து"
+
+# source: KDE 4b0dd001
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "சாளரத்தை கீழ்-வலது காற்பங்குக்கு பொருத்து"
+
+# source: AI cbf246b5
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "சாளரத்தை இடது தனிப்பயன் பகுதியில் பொருத்து"
+
+# source: AI 3bef5f9c
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "சாளரத்தை வலது தனிப்பயன் பகுதியில் பொருத்து"
+
+# source: AI 3e886fd3
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "சாளரத்தை மேல் தனிப்பயன் பகுதியில் பொருத்து"
+
+# source: AI 4f33ceb0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "சாளரத்தை கீழ் தனிப்பயன் பகுதியில் பொருத்து"
+
+# source: AI 4c26da5e
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "பகுதி திருத்தியைக் காட்டு அல்லது மறை"
+
+# source: KDE a63afbf3
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "சாளரத்தை மூடு"
+
+# source: KDE f7037113
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "சாளரத்தை அதிகபட்ச பெரிதாக்கு"
+
+# source: KDE ea48d13f
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "சாளரத்தை ஒதுக்கு"
+
+# source: KDE 807d4402
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "சாளரத்தை மீட்டெடு"
+
+# source: KDE 67d1d747
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "சாளரத்தை மற்றவற்றிற்கு மேலே வை"
+
+# source: KDE d29414a9
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "சாளரத்தை நடுப்பகுதிக்கு நகர்த்து"
+
+# source: KDE 8da480dc
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "சாளரத்தை இடதுபுறமாக நகர்த்து"
+
+# source: KDE 56759ba1
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "சாளரத்தை வலதுபுறமாக நகர்த்து"
+
+# source: KDE 2e91341d
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "சாளரத்தை மேலே நகர்த்து"
+
+# source: KDE c358dc51
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "சாளரத்தை கீழே நகர்த்து"
+
+# source: KDE 11020ccb
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "சாளரத்தை கிடைமட்டமாக பெரிதாக்கு"
+
+# source: KDE 57156710
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "சாளரத்தை கிடைமட்டமாக சுருக்கு"
+
+# source: KDE 0eac25b2
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "சாளரத்தை செங்குத்தாக பெரிதாக்கு"
+
+# source: KDE 05584416
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "சாளரத்தை செங்குத்தாக சுருக்கு"
+
+# source: KDE 1e2f1a7f
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "இடதிலுள்ள சாளரத்திற்கு தாவு"
+
+# source: KDE 614ebb8e
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "வலதிலுள்ள சாளரத்திற்கு தாவு"
+
+# source: KDE acb1b1bd
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "மேலுள்ள சாளரத்திற்கு தாவு"
+
+# source: KDE 3477bae3
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "கீழுள்ள சாளரத்திற்கு தாவு"
+
+# source: KDE 4119cf0c
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "சாளரத்தை அடுத்த திரைக்கு அனுப்பு"
+
+# source: KDE 4a48ae83
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "சாளரத்தை முந்தைய திரைக்கு அனுப்பு"
+
+# source: KDE 042ec4a3
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "சாளரத்தை வலதிலுள்ள திரைக்கு அனுப்பு"
+
+# source: KDE de0be3bf
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "சாளரத்தை இடதிலுள்ள திரைக்கு அனுப்பு"
+
+# source: KDE 1c131a56
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "சாளரத்தை மேலுள்ள திரைக்கு அனுப்பு"
+
+# source: KDE 64c4bd7c
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "சாளரத்தை கீழுள்ள திரைக்கு அனுப்பு"
+
+# source: KDE 1e8bb3bc
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "இடையிலான இடைவெளி:"
+
+# source: KDE 6f719baa
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "தளவமைப்பை ஏற்று…"
+
+# source: KDE 167aef4b
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "மூடு"
+
+# source: KDE 1919bdae
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "இடது/வலது என பிரி"
+
+# source: KDE db7b3b34
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "மேல்/கீழ் என பிரி"
+
+# source: KDE 95d43d1c
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "மிதக்கும் பகுதியை சேர்"
+
+# source: KDE 7e702c2d
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "நீக்கு"
 
 # source: AI 5250f42e
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

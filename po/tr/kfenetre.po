@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Windows ve Plasma'da aynı temayı kullan"
 
+# source: AI 57db05c0
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Pencereleri döşe ve KDE pencere kısayollarını kullan"
+
 # source: AI 7358b1d2
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows da bunları gösterir. Bunu Windows ayarlarından kapatabilirsin
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Açık veya koyu kip ve vurgu rengi, ister Windows'ta ister Plasma'da değiştirin, aynı kalır."
+
+# source: AI aa4aca99
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+ok düğmeleri, bir pencereyi ekranın yarısına veya dörtte birine yerleştirir. Windows+T, döşeme düzenleyicisini açar. Bir pencereyi bir döşemeye yerleştirmek için onu sürüklerken Shift düğmesini basılı tutun."
 
 # source: AI cc7b65c9
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Tüm ekranlar Windows’ta seçilen duvar kâğıdını gösterir ve o d
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows Ayarlarını Aç…"
+
+# source: KDE 0242b182
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Tez Pencereyi Sola Döşe"
+
+# source: KDE dc2845c9
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Tez Pencereyi Sağa Döşe"
+
+# source: KDE cd369341
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Tez Pencereyi Üste Döşe"
+
+# source: KDE 24ff7c6c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Tez Pencereyi Alta Döşe"
+
+# source: KDE b19a7aa2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Tez Pencereyi Üst Sola Döşe"
+
+# source: KDE 0b58d679
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Tez Pencereyi Alt Sola Döşe"
+
+# source: KDE 4cf883a6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Tez Pencereyi Üst Sağa Döşe"
+
+# source: KDE 9fc15025
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Tez Pencereyi Alt Sağa Döşe"
+
+# source: KDE 82cc4c65
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Tez Pencereyi Sola Özel Döşe"
+
+# source: KDE 9aa61b2a
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Tez Pencereyi Sağa Özel Döşe"
+
+# source: KDE 4bc5baba
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Tez Pencereyi Üste Özel Döşe"
+
+# source: KDE 357eeda0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Tez Pencereyi Alta Özel Döşe"
+
+# source: KDE cad0da26
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Döşeme Düzenleyicisini Aç/Kapat"
+
+# source: KDE 49a6a9b9
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Pencereyi Kapat"
+
+# source: KDE 4362fcdd
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Pencere Ekranı Kaplasın"
+
+# source: KDE 6d57465f
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Pencereyi Simge Durumuna Küçült"
+
+# source: KDE 733dbeaf
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Pencereyi Geri Yükle"
+
+# source: KDE ac8d9d62
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Pencereyi Diğerlerinin Üzerinde Tut"
+
+# source: KDE 91222f7a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Pencereyi Merkeze Taşı"
+
+# source: KDE e3839b9a
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Pencereyi Sola Taşı"
+
+# source: KDE 2b86cbf0
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Pencereyi Sağa Taşı"
+
+# source: KDE 9d230ada
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Pencereyi Yukarıya Taşı"
+
+# source: KDE bfae5708
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Pencereyi Aşağıya Taşı"
+
+# source: KDE 5abe38b3
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Pencereyi Yatay Genişlet"
+
+# source: KDE f55cf155
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Pencereyi Yatay Küçült"
+
+# source: KDE 4c27e555
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Pencereyi Dikey Genişlet"
+
+# source: KDE ab5fdbc3
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Pencereyi Dikey Küçült"
+
+# source: KDE 2f677a8c
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Soldaki Pencereye Geç"
+
+# source: KDE 3a4e9945
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Sağdaki Pencereye Geç"
+
+# source: KDE 694ce487
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Yukarıdaki Masaüstüne Geç"
+
+# source: KDE 33fd9ff7
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Aşağıdaki Masaüstüne Geç"
+
+# source: KDE e2aa61ef
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Pencereyi Sonraki Ekrana Taşı"
+
+# source: KDE 6cf21c2a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Pencereyi Önceki Ekrana Taşı"
+
+# source: KDE 2cf55cf9
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Pencereyi Bir Sağ Ekrana Taşı"
+
+# source: KDE b4b7763b
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Pencereyi Bir Sol Ekrana Taşı"
+
+# source: KDE 1cc9a1a9
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Pencereyi Bir Ekran Yukarı Taşı"
+
+# source: KDE 612631c1
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Pencereyi Bir Ekran Aşağı Taşı"
+
+# source: KDE 25b43752
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Dolgu:"
+
+# source: KDE bf5641f3
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Yerleşim Yükle…"
+
+# source: KDE 7b31a9fc
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Kapat"
+
+# source: KDE 4ef816e5
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Sağ/Sol Böl"
+
+# source: KDE 613e18cb
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Alt/Üst Böl"
+
+# source: KDE 2a94a07b
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Yüzen Döşeme Ekle"
+
+# source: KDE f698e9b4
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Sil"
 
 # source: AI 597143be
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

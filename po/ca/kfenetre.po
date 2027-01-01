@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Usa el mateix tema al Windows i al Plasma"
 
+# source: AI eeff51e5
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Situa les finestres en mosaic i usa les dreceres de finestres del KDE"
+
 # source: AI 2a1eac65
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "El Windows també les mostra. Ho podeu desactivar a la configuració del
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "El mode clar o fosc i el color d'accent es mantenen iguals, tant si els canvieu al Windows com al Plasma."
+
+# source: AI 06aaf910
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+tecles de fletxa posen una finestra en una meitat o un quart de la pantalla. Windows+T obre l'editor de mosaics. Mantingueu premuda la tecla Maj mentre arrossegueu una finestra per a posar-la en un mosaic."
 
 # source: AI f10f1b50
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Totes les pantalles mostren el fons de pantalla triat al Windows i s'act
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Obre la configuració del Windows…"
+
+# source: KDE 7bef4277
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Situa la finestra en mosaic a l'esquerra"
+
+# source: KDE 7394e20c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Situa la finestra en mosaic a la dreta"
+
+# source: KDE 075ec5d0
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Situa la finestra en mosaic a la part superior"
+
+# source: KDE 33e32624
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Situa la finestra en mosaic a la part inferior"
+
+# source: KDE cee2fb69
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Situa la finestra en mosaic a l'esquerra superior"
+
+# source: KDE 6e30862e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Situa la finestra en mosaic a l'esquerra inferior"
+
+# source: KDE 5976a8dc
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Situa la finestra en mosaic a la dreta superior"
+
+# source: KDE 4debf6e3
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Situa la finestra en mosaic a la dreta inferior"
+
+# source: KDE 3f92451e
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Situa la finestra en mosaic personalitzat a l'esquerra"
+
+# source: KDE a140db08
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Situa la finestra en mosaic personalitzat a la dreta"
+
+# source: KDE dc7f0cc0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Situa la finestra en mosaic personalitzat a la part superior"
+
+# source: KDE a53ed94c
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Situa la finestra en mosaic personalitzat a la part inferior"
+
+# source: KDE d06dbe9c
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Commuta l'editor de mosaics"
+
+# source: KDE b8326609
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Tanca la finestra"
+
+# source: KDE 47e6736e
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maximitza la finestra"
+
+# source: KDE 540fb5a4
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimitza la finestra"
+
+# source: KDE a826072c
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Restaura la finestra"
+
+# source: KDE e1f080f6
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Mantén la finestra per sobre de les altres"
+
+# source: KDE 1c0bc121
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Mou la finestra al centre"
+
+# source: KDE 003fedd1
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Mou la finestra a l'esquerra"
+
+# source: KDE 2d78f004
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Mou la finestra a la dreta"
+
+# source: KDE aec3e4f8
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Mou la finestra cap amunt"
+
+# source: KDE 29ed27e1
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Mou la finestra cap avall"
+
+# source: KDE fd3f63f8
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Expandeix la finestra en horitzontal"
+
+# source: KDE e962535d
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Encongeix la finestra en horitzontal"
+
+# source: KDE fa2e1bf5
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Expandeix la finestra en vertical"
+
+# source: KDE ce070c6f
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Encongeix la finestra en vertical"
+
+# source: KDE 0f2c1e6c
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Canvia a la finestra de l'esquerra"
+
+# source: KDE b4672a17
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Canvia a la finestra de la dreta"
+
+# source: KDE 15cbe482
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Canvia a la finestra de la part superior"
+
+# source: KDE 01414e18
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Canvia a la finestra de la part inferior"
+
+# source: KDE 9d03050d
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Mou la finestra a la pantalla següent"
+
+# source: KDE 30996e50
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Mou la finestra a la pantalla anterior"
+
+# source: KDE 2adc129f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Mou la finestra una pantalla a la dreta"
+
+# source: KDE 936eecf4
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Mou la finestra una pantalla a l'esquerra"
+
+# source: KDE 3ffcea3c
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Mou la finestra una pantalla amunt"
+
+# source: KDE c0d6d4d1
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Mou la finestra una pantalla avall"
+
+# source: KDE bd83751e
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Farciment:"
+
+# source: KDE d668e639
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Carrega una disposició…"
+
+# source: KDE 69a908cb
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Tanca"
+
+# source: KDE da7ffec3
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Divideix esquerra/dreta"
+
+# source: KDE f326f504
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Divideix superior/inferior"
+
+# source: KDE 72b53fdb
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Afegeix un mosaic flotant"
+
+# source: KDE cd9a2a7a
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Suprimeix"
 
 # source: AI a354493d
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

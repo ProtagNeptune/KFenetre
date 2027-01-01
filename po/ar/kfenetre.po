@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "استخدام السمة نفسها في Windows وPlasma"
 
+# source: AI 38b0e9cf
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "رتّب النوافذ واستخدم اختصارات نوافذ كدي"
+
 # source: AI 6874de5d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "يعرضها Windows بنفسه أيضًا. يمكنك إيقاف ذلك
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "يبقى الوضع الفاتح أو الداكن ولون التمييز متطابقين، سواء غيّرتهما في Windows أو في Plasma."
+
+# source: AI 5812994b
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "يضع Windows+مفاتيح الأسهم النافذة في نصف الشاشة أو ربعها. ويفتح Windows+T محرر الترتيب. اضغط Shift باستمرار أثناء سحب النافذة لوضعها في مساحة."
 
 # source: AI 134832ea
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "تظهر الخلفية المختارة في Windows على كل الش
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "افتح إعدادات Windows…"
+
+# source: KDE 54fa0ced
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "رتب النافذة لليسار"
+
+# source: KDE 76d80941
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "رتب النافذة لليمين"
+
+# source: KDE bce62374
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "رتب النافذة للأعلى"
+
+# source: KDE 72fcf779
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "رتب النافذة للأسفل"
+
+# source: KDE e2e6cafb
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "رتب النافذة لليسار الأعلى"
+
+# source: KDE d74598a9
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "رتب النافذة لليسار الأسفل"
+
+# source: KDE 357c110b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "رتب النافذة لليمين الأعلى"
+
+# source: KDE f754a1f2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "رتب النافذة لليمين الأسفل"
+
+# source: KDE eaeb4c6d
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "رتب النافذة لليسار ترتيبًا خاصًا"
+
+# source: KDE 7e5f6bf1
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "رتب النافذة لليمين ترتيبًا خاصًا"
+
+# source: KDE 1d7fd6e9
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "رتب النافذة للأعلى ترتيبًا خاصًا"
+
+# source: KDE 55659653
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "رتب النافذة للأسفل ترتيبًا خاصًا"
+
+# source: KDE 059b75e3
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "أظهر/اخف محرر الترتيب"
+
+# source: KDE e330b9be
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "أغلق النّافذة"
+
+# source: KDE d5173222
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "كبّر النّافذة"
+
+# source: KDE 371685f6
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "صغّر النّافذة"
+
+# source: KDE 7590aef1
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "استعد النّافذة"
+
+# source: KDE 35dd3c35
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "أبقِ النّافذة فوق غيرها"
+
+# source: KDE e98226cd
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "حرّك النافذة إلى الوسط"
+
+# source: KDE 3e22f649
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "حرّك النافذة لليسار"
+
+# source: KDE 3d25d597
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "حرّك النافذة لليمين"
+
+# source: KDE 64a159e2
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "حرّك النافذة للأعلى"
+
+# source: KDE 3f82f5fc
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "حرّك النافذة للأسفل"
+
+# source: KDE 0b5d16aa
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "كبّر النّافذة أفقيًّا"
+
+# source: KDE 1ee155ed
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "قلص النافذة أفقيًا"
+
+# source: KDE 0d194e36
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "كبّر النّافذة عموديًا"
+
+# source: KDE 0db585a2
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "قلص النافذة عموديًا"
+
+# source: KDE fa1f9639
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "بدّل إلى النّافذة اليسرى"
+
+# source: KDE 01d96b8a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "بدّل إلى النّافذة اليمنى"
+
+# source: KDE 308273a6
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "بدّل إلى النّافذة العليا"
+
+# source: KDE 8cd91154
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "بدّل إلى النّافذة السفلى"
+
+# source: KDE 9f2f5498
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "حرّك النّافذة إلى الشاشة التّالية"
+
+# source: KDE 4700ede0
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "حرّك النّافذة إلى الشاشة السابقة"
+
+# source: KDE 83ce5c85
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "حرّك النافذة إلى شاشة اليمنى التالية"
+
+# source: KDE 7e66a87e
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "حرّك النافذة إلى الشاشة اليسرى التالية"
+
+# source: KDE 8340812b
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "حرّك النّافذة إلى الشاشة العليا التالية"
+
+# source: KDE f4e317ba
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "حرّك النافذة إلى الشاشة السفلى التالية"
+
+# source: KDE 7f1a74e7
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "الحشو:"
+
+# source: KDE 470bac00
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "حمّل تخطيطًا…"
+
+# source: KDE 71511f85
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "أغلق"
+
+# source: KDE 5bf297ad
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "افصل يمين/يسار"
+
+# source: KDE 63753dec
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "افصل فوق/تحت"
+
+# source: KDE f73d2e72
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "أضف مساحة عائمة"
+
+# source: KDE 7134ea95
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "احذف"
 
 # source: AI 558517c7
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

@@ -17,6 +17,7 @@ int main()
     CHECK(kind("plasmashell.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-tray.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-globalaccel.exe") == SessionProcess::Shell);
+    CHECK(kind("kfenetre-wm.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-mprisbridge.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-sysstats.exe") == SessionProcess::Shell);
     CHECK(kind("kfenetre-toastmirror.exe") == SessionProcess::Shell);

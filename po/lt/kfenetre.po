@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Naudoti tą patį apipavidalinimą sistemose „Windows“ ir „Plasma“"
 
+# source: AI 155cdbe7
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Iškloti langus plytelėmis ir naudoti KDE langų sparčiuosius klavišus"
+
 # source: AI aa3d3602
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows juos rodo ir pati. Tai galite išjungti Windows parametruose."
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Šviesi arba tamsi veiksena ir akcento spalva išlieka vienodos, nesvarbu, ar keičiate jas sistemoje „Windows“, ar „Plasma“."
+
+# source: AI cfed9592
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+rodyklių klavišai padeda langą į ekrano pusę arba ketvirtį. Windows+T atveria plytelių redaktorių. Norėdami padėti langą į plytelę, jį vilkdami laikykite nuspaudę Lyg2 (Shift) klavišą."
 
 # source: AI 78cbd7a0
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Kiekviename ekrane rodomas sistemoje Windows pasirinktas darbalaukio fon
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Atverti Windows parametrus…"
+
+# source: KDE 846437a3
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Greitai iškloti langą kairėje"
+
+# source: KDE cf93bad0
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Greitai iškloti langą dešinėje"
+
+# source: KDE c05dbddb
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Greitai iškloti langą viršuje"
+
+# source: KDE 578425c1
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Greitai iškloti langą apačioje"
+
+# source: KDE 811d5e81
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Greitai iškloti langą viršuje kairėje"
+
+# source: KDE af2bd0fc
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Greitai iškloti langą apačioje kairėje"
+
+# source: KDE 8f8af1f4
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Greitai iškloti langą viršuje dešinėje"
+
+# source: KDE 30e4a77f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Greitai iškloti langą apačioje dešinėje"
+
+# source: KDE 345d1e9b
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Tinkintas greitas lango išklojimas kairėje"
+
+# source: KDE 4f1f9ab8
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Tinkintas greitas lango išklojimas dešinėje"
+
+# source: KDE 1dd56eaf
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Tinkintas greitas lango išklojimas viršuje"
+
+# source: KDE 1d94db26
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Tinkintas greitas lango išklojimas apačioje"
+
+# source: KDE 91526223
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Perjungti plytelių redaktorių"
+
+# source: KDE 4680dc5e
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Užverti langą"
+
+# source: KDE b65efc1e
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Išskleisti langą"
+
+# source: KDE cc81e243
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Suskleisti langą"
+
+# source: KDE c4b6e797
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Atkurti langą"
+
+# source: KDE ce676032
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Laikyti langą virš kitų"
+
+# source: KDE ccb6a232
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Perkelti langą į centrą"
+
+# source: KDE 5af2c8bd
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Perkelti langą kairėn"
+
+# source: KDE aa0c555a
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Perkelti langą dešinėn"
+
+# source: KDE af125a4e
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Perkelti langą aukštyn"
+
+# source: KDE a080ffd4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Perkelti langą žemyn"
+
+# source: KDE 76785aa8
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Išplėsti langą horizontaliai"
+
+# source: KDE 960a41ff
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Sumažinti langą horizontaliai"
+
+# source: KDE 155350a7
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Išplėsti langą vertikaliai"
+
+# source: KDE e216cb6a
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Sumažinti langą vertikaliai"
+
+# source: KDE 52ae10c8
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Perjungti į langą kairėje"
+
+# source: KDE 31af190a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Perjungti į langą dešinėje"
+
+# source: KDE afd10973
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Perjungti į langą aukščiau"
+
+# source: KDE f5d05c94
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Perjungti į langą žemiau"
+
+# source: KDE 884bff6a
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Perkelti langą į kitą ekraną"
+
+# source: KDE 84a9cb42
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Perkelti langą į ankstesnį ekraną"
+
+# source: KDE b83da609
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Perkelti langą vienu ekranu į dešinę"
+
+# source: KDE 19748efa
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Perkelti langą vienu ekranu į kairę"
+
+# source: KDE ff2874d3
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Perkelti langą vienu ekranu aukštyn"
+
+# source: KDE a726e75e
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Perkelti langą vienu ekranu žemyn"
+
+# source: KDE d572a39a
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Užpildas:"
+
+# source: KDE e09ec453
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Įkelti išdėstymą…"
+
+# source: KDE bd2dbbc9
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Užverti"
+
+# source: KDE ff7a540e
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Padalyti kairė/dešinė"
+
+# source: KDE d30db1bf
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Padalyti viršus/apačia"
+
+# source: KDE 19adbd4a
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Pridėti slankią plytelę"
+
+# source: KDE 761fab45
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Ištrinti"
 
 # source: AI ce8b31a7
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Folosește aceeași temă în Windows și în Plasma"
 
+# source: AI 88ba3d80
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Așază ferestrele în mozaic și folosește scurtăturile KDE pentru ferestre"
+
 # source: AI 55e44cbc
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows le arată și el. Puteți dezactiva acest lucru în setările Wi
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Modul luminos sau întunecat și culoarea de accent rămân identice, indiferent dacă le schimbați în Windows sau în Plasma."
+
+# source: AI 96113b01
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+tastele săgeți pun o fereastră într-o jumătate sau într-un sfert din ecran. Windows+T deschide redactorul de mozaic. Țineți apăsată tasta Shift în timp ce trageți o fereastră pentru a o pune într-o dală."
 
 # source: AI 3866c0b9
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Toate ecranele afișează tapetul ales în Windows și se actualizează 
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Deschide setările Windows…"
+
+# source: KDE 7b270a56
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Așează fereastra rapid în mozaic la stânga"
+
+# source: KDE b1406e91
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Așează fereastra rapid în mozaic la dreapta"
+
+# source: KDE ddd09c92
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Așează fereastra rapid în mozaic deasupra"
+
+# source: KDE 6ad9fd12
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Așează fereastra rapid în mozaic dedesubt"
+
+# source: KDE 8882355b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Așează fereastra rapid în mozaic la stânga-sus"
+
+# source: KDE ac4ce484
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Așează fereastra rapid în mozaic la stânga-jos"
+
+# source: KDE 4ab49748
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Așează fereastra rapid în mozaic la dreapta-sus"
+
+# source: KDE 02ddef80
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Așează fereastra rapid în mozaic la dreapta-jos"
+
+# source: KDE f4c4a493
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Fereastră în mozaic rapid personalizată la stânga"
+
+# source: KDE 52f3b912
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Fereastră în mozaic rapid personalizată la dreapta"
+
+# source: KDE 34503987
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Fereastră în mozaic rapid personalizată deasupra"
+
+# source: KDE e7237d7c
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Fereastră în mozaic rapid personalizată dedesubt"
+
+# source: KDE 9b7519d7
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Comută redactorul de mozaic"
+
+# source: KDE 89625ed8
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Închide fereastra"
+
+# source: KDE 81e60f6e
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maximizează fereastra"
+
+# source: KDE 8c812a37
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimizează fereastra"
+
+# source: KDE 6da873cc
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Restabilește fereastra"
+
+# source: KDE 77a6da25
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Fereastra este deasupra celorlalte"
+
+# source: KDE 74e9315c
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Mută fereastra la centru"
+
+# source: KDE 15fab89f
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Mută fereastra la stânga"
+
+# source: KDE 14c73cd2
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Mută fereastra la dreapta"
+
+# source: KDE 8f8f2d91
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Mută fereastra în sus"
+
+# source: KDE 216517fb
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Mută fereastra în jos"
+
+# source: KDE 43c45407
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Desfășoară fereastra pe orizontală"
+
+# source: KDE 712b77d5
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Îngustează fereastra pe orizontală"
+
+# source: KDE 4b7d199b
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Desfășoară fereastra pe verticală"
+
+# source: KDE 1d8c9712
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Îngustează fereastra pe verticală"
+
+# source: KDE 41d54e55
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Schimbă la fereastra din stânga"
+
+# source: KDE 5cb3014d
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Schimbă la fereastra din dreapta"
+
+# source: KDE 15bbe376
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Schimbă la fereastra de deasupra"
+
+# source: KDE f7a40bf0
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Comută la fereastra dedesubt"
+
+# source: KDE 5fc87262
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Mută fereastra către ecranul următor"
+
+# source: KDE 15917444
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Mută fereastra către ecranul precedent"
+
+# source: KDE af08fb92
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Mută fereastra cu un ecran la dreapta"
+
+# source: KDE 7e74bb21
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Mută fereastra cu un ecran la stânga"
+
+# source: KDE 863a9490
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Mută fereastra cu un ecran mai sus"
+
+# source: KDE 68444463
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Mută fereastra cu un ecran mai jos"
+
+# source: KDE fba60183
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Umplutură:"
+
+# source: KDE 50846d9f
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Încarcă aranjament…"
+
+# source: KDE b7f00269
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Închide"
+
+# source: KDE 6f081b23
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Desparte stânga/dreapta"
+
+# source: KDE 65a508ce
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Desparte sus/jos"
+
+# source: KDE 12eeba83
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Adaugă dală flotantă"
+
+# source: KDE 0fd6d63e
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Șterge"
 
 # source: AI 9eb9d1ce
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

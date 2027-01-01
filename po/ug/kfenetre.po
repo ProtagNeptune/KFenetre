@@ -265,7 +265,7 @@ msgstr "سىيرىلسا ئېكران يورۇقلۇق دەرىجىسى تەڭش
 msgid "No screen with adjustable brightness"
 msgstr "يورۇقلۇقىنى تەڭشىگىلى بولىدىغان ئېكران يوق"
 
-# source: AI f5468856
+# source: KDE f5468856
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "ئىچكى ئېكران"
@@ -517,6 +517,11 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr ""
 
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr ""
+
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
@@ -530,6 +535,11 @@ msgstr ""
 #: src/options/optionsdialog.cpp
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
+msgstr ""
+
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr ""
 
 #: src/options/optionsdialog.cpp
@@ -976,6 +986,226 @@ msgstr ""
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows تەڭشىكىنى ئاچ…"
+
+# source: KDE 7d603180
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "كۆزنەكنى سولغا تېز ئۈستىلەپ قوي"
+
+# source: KDE 7e1a34ca
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "كۆزنەكنى ئوڭغا تېز ئۈستىلەپ قوي"
+
+# source: KDE 0679aa67
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "كۆزنەكنى ئۈستىگە تېز ئۈستىلەپ قوي"
+
+# source: KDE 04206e19
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "كۆزنەكنى ئاستىغا تېز ئۈستىلەپ قوي"
+
+# source: KDE 96cce64e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "كۆزنەكنى ئۇستى سول تەرەپكە تېز ئۈستىلەپ قوي"
+
+# source: KDE 1f8e76a6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "كۆزنەكنى ئاستى سول تەرەپكە تېز ئۈستىلەپ قوي"
+
+# source: KDE 7865e254
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "كۆزنەكنى ئۇستى ئوڭ تەرەپكە تېز ئۈستىلەپ قوي"
+
+# source: KDE c7ca9e7b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "كۆزنەكنى ئاستى ئوڭ تەرەپكە تېز ئۈستىلەپ قوي"
+
+# source: KDE 4dfeb320
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "كۆزنەكنى سولغا ئىختىيارى تېز ئۈستىلەپ قوي"
+
+# source: KDE 36fe7fe0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "كۆزنەكنى ئوڭغا ئىختىيارى تېز ئۈستىلەپ قوي"
+
+# source: KDE 3499118f
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "كۆزنەكنى ئۈستىگە ئىختىيارى تېز ئۈستىلەپ قوي"
+
+# source: KDE 4fc375b9
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "كۆزنەكنى ئاستىغا ئىختىيارى تېز ئۈستىلەپ قوي"
+
+# source: KDE aee2ea09
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "بۆلەك تەھرىرلىگۈچ ئالماشتۇر"
+
+# source: KDE b0f8c8a8
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "كۆزنەك ياپ"
+
+# source: KDE 55b9f4be
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "كۆزنەكنى چوڭايت"
+
+# source: KDE 933abddc
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "كۆزنەكنى كىچىكلەت"
+
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr ""
+
+# source: KDE dbe6d69f
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "كۆزنەكنى باشقا كۆزنەكنىڭ ئۈستىدە تۇتىدۇ"
+
+# source: KDE 838ab390
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "كۆزنەكنى ئېكراننىڭ مەركىزىگە يۆتكە"
+
+# source: KDE 9c49c9f4
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "كۆزنەكنى سولغا يۆتكە"
+
+# source: KDE dfe30bc2
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "كۆزنەكنى ئونغا يۆتكە"
+
+# source: KDE 170995ff
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "كۆزنەكنى سۈتىگە يۆتكە"
+
+# source: KDE 09abb186
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "كۆزنەكنى ئاستىغا يۆتكە"
+
+# source: KDE 571f7155
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "كۆزنەكنى توغرىسىغا ياي"
+
+# source: KDE 175fa07d
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "كۆزنەكنى توغرىسىغا يىغ"
+
+# source: KDE 637c3318
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "كۆزنەكنى بويىغا ياي"
+
+# source: KDE 16a2a981
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "كۆزنەكنى بويىغا يىغ"
+
+# source: KDE c69f8902
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "سول تەرەپتىكى كۆزنەككە ئالماش"
+
+# source: KDE 8e45df56
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "ئوڭ تەرەپتىكى كۆزنەككە ئالماش"
+
+# source: KDE 2a2617a9
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "ئۇستىدىكى كۆزنەككە ئالماش"
+
+# source: KDE ea8a49e0
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "ئاستىدىكى كۆزنەككە ئالماش"
+
+# source: KDE 46d7c563
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "كۆزنەكنى كېيىنكى ئېكرانغا يۆتكە"
+
+# source: KDE ce3ffccb
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "كۆزنەكنى ئالدىنقى ئېكرانغا يۆتكە"
+
+# source: KDE de64f0a6
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "كۆزنەكنى ئوڭغا بىر ئېكران يۆتكە"
+
+# source: KDE c2da9f06
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "كۆزنەكنى سولغا بىر ئېكران يۆتكە"
+
+# source: KDE 78e39eb7
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "كۆزنەكنى ئۈستىگە بىر ئېكران يۆتكە"
+
+# source: KDE 8488d24f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "كۆزنەكنى ئاستىغا بىر ئېكران يۆتكە"
+
+# source: KDE 92946f83
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "يان ئارىلىقى:"
+
+# source: KDE a3c817ab
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "جايلاشتۇرۇشنى يۈكلە…"
+
+# source: KDE 733b6e12
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "ياپ"
+
+# source: KDE 0d1c4828
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "ئوڭ/سولغا بۆل"
+
+# source: KDE 7a9df2d2
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "ئۈستى/ئاستىغا بۆل"
+
+# source: KDE dfb154b1
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "لەيلىمە بۆلەك قوش"
+
+# source: KDE c4d707d8
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "ئۆچۈر"
 
 # source: AI 0793c803
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

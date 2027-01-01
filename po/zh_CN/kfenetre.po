@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "在 Windows 和 Plasma 中使用相同的主题"
 
+# source: AI a847c4a5
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "铺放窗口并使用 KDE 的窗口快捷键"
+
 # source: AI fb87b52e
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows 自身也会显示这些通知。您可以在 Windows 设置中�
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "无论在 Windows 还是 Plasma 中更改，浅色或深色模式和强调色都会保持一致。"
+
+# source: AI 11976782
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+方向键将窗口放到屏幕的一半或四分之一处。Windows+T 打开磁贴编辑器。拖动窗口时按住 Shift 可将其放入磁贴。"
 
 # source: AI 50fe1f20
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "每个屏幕都显示在 Windows 中选择的壁纸，并随其变化自
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "打开 Windows 设置…"
+
+# source: KDE 7b82c716
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "快速铺放窗口到左侧"
+
+# source: KDE a8b08045
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "快速铺放窗口到右侧"
+
+# source: KDE 17b04dce
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "快速铺放窗口到上方"
+
+# source: KDE 5a194a4e
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "快速铺放窗口到下方"
+
+# source: KDE cea6e1c2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "快速铺放窗口到左上方"
+
+# source: KDE ec3ad082
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "快速铺放窗口到左下方"
+
+# source: KDE 767b45df
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "快速铺放窗口到右上方"
+
+# source: KDE 2bbb3bad
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "快速铺放窗口到右下方"
+
+# source: KDE 9f2976ba
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "自定义快速铺放窗口到左侧"
+
+# source: KDE 6820283c
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "自定义快速铺放窗口到右侧"
+
+# source: KDE bffbaac6
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "自定义快速铺放窗口到上方"
+
+# source: KDE b3b0563f
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "自定义快速铺放窗口到下方"
+
+# source: KDE 4ba55ce0
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "磁贴编辑器开关"
+
+# source: KDE 1ae6b0a0
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "关闭窗口"
+
+# source: KDE 1813d362
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "最大化窗口"
+
+# source: KDE 6ae80538
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "最小化窗口"
+
+# source: KDE 196315c5
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "恢复窗口"
+
+# source: KDE a63886dd
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "窗口置顶"
+
+# source: KDE 6a39df6c
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "移动窗口到中央"
+
+# source: KDE fca82bed
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "左移窗口"
+
+# source: KDE 091aa391
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "右移窗口"
+
+# source: KDE 8d050fa2
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "上移窗口"
+
+# source: KDE cd4a69a6
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "下移窗口"
+
+# source: KDE c3def8a8
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "水平扩展窗口"
+
+# source: KDE b2cf88aa
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "水平缩小窗口"
+
+# source: KDE b4ec75ef
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "垂直扩展窗口"
+
+# source: KDE f4368fad
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "垂直缩小窗口"
+
+# source: KDE 9410b7eb
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "切换到左侧的窗口"
+
+# source: KDE 4158fdf5
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "切换到右侧的窗口"
+
+# source: KDE cc9077c5
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "切换到上面的窗口"
+
+# source: KDE 8f934bfc
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "切换到下面的窗口"
+
+# source: KDE fcbac8b6
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "移动窗口到下一屏幕"
+
+# source: KDE 377d9b50
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "移动窗口到上一屏幕"
+
+# source: KDE bfff8c7c
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "移动窗口到右侧屏幕"
+
+# source: KDE c8067cbd
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "移动窗口到左侧屏幕"
+
+# source: KDE e60b0174
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "移动窗口到上方屏幕"
+
+# source: KDE 8e75c895
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "移动窗口到下方屏幕"
+
+# source: KDE 5b5635a6
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "边距："
+
+# source: KDE 2e6da10b
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "加载布局…"
+
+# source: KDE 3fd47edc
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "关闭"
+
+# source: KDE 52dd5193
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "水平拆分"
+
+# source: KDE ac4b151f
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "垂直拆分"
+
+# source: KDE 20ead11d
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "添加浮动磁贴"
+
+# source: KDE 2f9daa82
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "删除"
 
 # source: AI f616ae20
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

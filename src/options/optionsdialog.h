@@ -34,6 +34,7 @@ private:
     QCheckBox *const m_autostart;
     QCheckBox *const m_notifications;
     QCheckBox *const m_theme;
+    QCheckBox *const m_windowManager;
     bool m_autostartBefore = false;
     bool m_themeBefore = false;
     bool m_autostartKnown = false;

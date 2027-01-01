@@ -364,6 +364,11 @@ cmake -S "$repo\src\toastmirror" -B "$repo\build\toastmirror" -G Ninja -DCMAKE_B
 if (-not $LASTEXITCODE) { cmake --build "$repo\build\toastmirror" }
 if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-toastmirror was not built, Windows notifications cannot be shown in Plasma" }
 else { Copy-Item "$repo\build\toastmirror\kfenetre-toastmirror.exe" "$CraftRoot\bin\" -Force }
+# Window tiling, off by default: without it, the package is still usable, and the options window does not offer it
+cmake -S "$repo\src\wm" -B "$repo\build\wm" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
+if (-not $LASTEXITCODE) { cmake --build "$repo\build\wm" -- -k 0 }
+if ($LASTEXITCODE) { Write-Host "::warning::kfenetre-wm was not built, windows cannot be tiled" }
+else { Copy-Item "$repo\build\wm\kfenetre-wm.exe" "$CraftRoot\bin\" -Force }
 # Options window. The installer makes its Start menu entry only if it is there
 cmake -S "$repo\src\options" -B "$repo\build\options" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_PREFIX_PATH=$CraftRoot"
 if (-not $LASTEXITCODE) { cmake --build "$repo\build\options" }

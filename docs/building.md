@@ -80,7 +80,7 @@ Craft needs a clean `PATH`: Git's `usr\bin` on it breaks the build.
 
 To rebuild one patched package by hand, use `craft --no-cache --fetch --unpack <pkg>`, apply its patches in the work folder, then `craft --configure --make --install --qmerge <pkg>`. A plain `craft <pkg>` unpacks again and drops the patches. For plasma-workspace, first copy `sessionconfig_win.h` and `themepolicy.h` from `src/core` to a folder `kfenetre` in the work folder.
 
-The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `options`, `sysstats`, `toastmirror`, `runners/windowssearch`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
+The programs under `src/` that need Qt or KDE are separate CMake projects (`globalaccel`, `tray`, `wallpaper`, `applets-backends`, `mprisbridge`, `options`, `sysstats`, `toastmirror`, `wm`, `runners/windowssearch`). Build them against the Craft folder as `tools/ci-build.ps1` does. `session`, `tools/kfenetre-ctl` and `apps` are built by the top-level project.
 
 ## Run
 

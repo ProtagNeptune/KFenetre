@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Использовать одну тему в Windows и Plasma"
 
+# source: AI 4ee05190
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Располагать окна мозаикой и использовать комбинации клавиш KDE для окон"
+
 # source: AI 8f94f0e2
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows тоже показывает их. Это можно отклю
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Светлый или тёмный режим и цвет акцента остаются одинаковыми, где бы вы их ни изменили: в Windows или в Plasma."
+
+# source: AI 925dcf3b
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+клавиши со стрелками помещают окно в половину или четверть экрана. Windows+T открывает редактор мозаики. Чтобы поместить окно в блок, удерживайте Shift при его перетаскивании."
 
 # source: AI 4ec119c1
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "На всех экранах показываются обои, выбр
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Открыть параметры Windows…"
+
+# source: KDE 827f2ac1
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Распахнуть окно на левую половину экрана"
+
+# source: KDE 335b2c74
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Распахнуть окно на правую половину экрана"
+
+# source: KDE 69aefde0
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Распахнуть окно на верхнюю половину экрана"
+
+# source: KDE 51e12a45
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Распахнуть окно на нижнюю половину экрана"
+
+# source: KDE 55bc988c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Распахнуть окно на левую верхнюю четверть экрана"
+
+# source: KDE 00744c6d
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Распахнуть окно на левую нижнюю четверть экрана"
+
+# source: KDE 540f7fe9
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Распахнуть окно на правую верхнюю четверть экрана"
+
+# source: KDE d51cca47
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Распахнуть окно на правую нижнюю четверть экрана"
+
+# source: KDE 9196e78d
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Распахнуть окно на левую половину экрана (настраиваемый вариант)"
+
+# source: KDE d7678d71
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Распахнуть окно на правую половину экрана (настраиваемый вариант)"
+
+# source: KDE 46bf7de0
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Распахнуть окно на верхнюю половину экрана (настраиваемый вариант)"
+
+# source: KDE 671d28ca
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Распахнуть окно на нижнюю половину экрана (настраиваемый вариант)"
+
+# source: KDE ce6b341f
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Включить или выключить редактор мозаики"
+
+# source: KDE db9cc7b2
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Закрыть окно"
+
+# source: KDE 10bc3f89
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Распахнуть окно"
+
+# source: KDE 0f0cec10
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Свернуть окно"
+
+# source: KDE 74b72663
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Восстановить окно"
+
+# source: KDE 773afdd6
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Поддерживать окно поверх остальных"
+
+# source: KDE 08432756
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Переместить окно в центр"
+
+# source: KDE 375d4ff9
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Переместить окно влево"
+
+# source: KDE ea981434
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Переместить окно вправо"
+
+# source: KDE e5f02d24
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Переместить окно вверх"
+
+# source: KDE 10c866f3
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Переместить окно вниз"
+
+# source: KDE 2c5cedf2
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Расширить окно по горизонтали"
+
+# source: KDE ac96bc3b
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Сжать окно по горизонтали"
+
+# source: KDE 5b3ccd96
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Расширить окно по вертикали"
+
+# source: KDE 32bc6249
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Сжать окно по вертикали"
+
+# source: KDE fbaef458
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Переключиться на окно слева"
+
+# source: KDE 881a3274
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Переключиться на окно справа"
+
+# source: KDE e0d4567b
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Переключиться на окно сверху"
+
+# source: KDE 8e731dee
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Переключиться на окно снизу"
+
+# source: KDE d2e1d654
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Переместить окно на следующий экран"
+
+# source: KDE d7e46d83
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Переместить окно на предыдущий экран"
+
+# source: KDE 6e1e15fb
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Переместить окно на один экран вправо"
+
+# source: KDE b6e1dba3
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Переместить окно на один экран влево"
+
+# source: KDE 22dd93dd
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Переместить окно на один экран вверх"
+
+# source: KDE 09db8fef
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Переместить окно на один экран вниз"
+
+# source: KDE 3a1cacf1
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Отступ:"
+
+# source: KDE b45615b4
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Загрузить макет…"
+
+# source: KDE a7a40336
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Закрыть"
+
+# source: KDE dc8ffc7a
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Разделить на левую и правую части"
+
+# source: KDE 0104653b
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Разделить на верхнюю и нижнюю части"
+
+# source: KDE 6e68b606
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Добавить плавающий блок"
+
+# source: KDE be99b136
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Удалить"
 
 # source: AI 1c79a4fb
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

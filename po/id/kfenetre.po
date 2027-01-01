@@ -139,7 +139,7 @@ msgstr "Headphone"
 msgid "Audio device"
 msgstr "Perangkat audio"
 
-# source: AI 2316810a
+# source: KDE 2316810a
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Keyboard"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Gunakan tema yang sama di Windows dan Plasma"
 
+# source: AI f51187f1
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Ubinkan jendela dan gunakan pintasan jendela KDE"
+
 # source: AI 562c918a
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows juga menampilkannya sendiri. Anda dapat mematikannya di pengatur
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Mode terang atau gelap dan warna aksen tetap sama, baik Anda mengubahnya di Windows maupun di Plasma."
+
+# source: AI fd7f9604
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+tombol panah menempatkan jendela di setengah atau seperempat layar. Windows+T membuka penyunting ubin. Tahan Shift sambil menyeret jendela untuk menempatkannya di sebuah ubin."
 
 # source: AI aae6b551
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Setiap layar menampilkan wallpaper yang dipilih di Windows dan ikut berg
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Buka Pengaturan Windows…"
+
+# source: KDE c820e9ca
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Ubin Jendela Cepat ke Kiri"
+
+# source: KDE 56532f9b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Ubin Jendela Cepat ke Kanan"
+
+# source: KDE 8590cbf6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Ubin Jendela Cepat ke Atas"
+
+# source: KDE a3071ca6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Ubin Jendela Cepat ke Bawah"
+
+# source: KDE 77c2e248
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Ubin Jendela Cepat ke Kiri Atas"
+
+# source: KDE f358e9b2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Ubin Jendela Cepat ke Kiri Bawah"
+
+# source: KDE 7ebab6cf
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Ubin Jendela Cepat ke Kanan Atas"
+
+# source: KDE 2b73eac6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Ubin Jendela Cepat ke Kanan Bawah"
+
+# source: AI be33a189
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Ubin Jendela Cepat Kustom ke Kiri"
+
+# source: AI 698584b4
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Ubin Jendela Cepat Kustom ke Kanan"
+
+# source: AI 9c69810a
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Ubin Jendela Cepat Kustom ke Atas"
+
+# source: AI 2a6f4eee
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Ubin Jendela Cepat Kustom ke Bawah"
+
+# source: AI b37b8ecd
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Aktif/Nonaktifkan Penyunting Ubin"
+
+# source: KDE 4708bbde
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Tutup Jendela"
+
+# source: KDE ec10ce90
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maksimalkan Jendela"
+
+# source: KDE 8fc5440d
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimalkan Jendela"
+
+# source: AI b53a765b
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Pulihkan Jendela"
+
+# source: KDE d16c7813
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Jaga Jendela di Atas Lainnya"
+
+# source: KDE d5e59786
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Pindahkan Jendela ke Tengah"
+
+# source: KDE 4de5667c
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Pindah Jendela Kiri"
+
+# source: KDE ab87eef9
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Pindah Jendela Kanan"
+
+# source: KDE 141f24f2
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Pindah Jendela Atas"
+
+# source: KDE d645f2ad
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Pindah Jendela Bawah"
+
+# source: KDE 9b77cbb0
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Perluas Jendela Secara Mendatar"
+
+# source: KDE 178d6af0
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Susutkan Jendela Secara Mendatar"
+
+# source: KDE 860be3b4
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Perluas Jendela Secara Tegak"
+
+# source: KDE 42302747
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Susutkan Jendela Secara Tegak"
+
+# source: KDE 1e075383
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Alihkan ke Jendela di Kiri"
+
+# source: KDE ca860ed2
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Alihkan ke Jendela di Kanan"
+
+# source: KDE 50b01c63
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Alihkan ke Jendela di Atas"
+
+# source: KDE 8cf128e6
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Alihkan ke Jendela di Bawah"
+
+# source: AI 49295005
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Pindahkan Jendela ke Layar Berikutnya"
+
+# source: AI 02d64ff0
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Pindahkan Jendela ke Layar Sebelumnya"
+
+# source: AI 738e4239
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Pindahkan Jendela Satu Layar ke Kanan"
+
+# source: AI d6d1d1e0
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Pindahkan Jendela Satu Layar ke Kiri"
+
+# source: AI 55fc53eb
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Pindahkan Jendela Satu Layar ke Atas"
+
+# source: AI b6f66467
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Pindahkan Jendela Satu Layar ke Bawah"
+
+# source: AI 4a283fc6
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Jarak:"
+
+# source: AI f6ea32b5
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Muat Tata Letak…"
+
+# source: KDE c2321fe2
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Tutup"
+
+# source: AI 2275982a
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Pisahkan Kiri/Kanan"
+
+# source: AI f1f2a86e
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Pisahkan Atas/Bawah"
+
+# source: AI 0ce7e926
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Tambahkan Ubin Mengambang"
+
+# source: KDE 10725a56
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Hapus"
 
 # source: AI 293eb2bd
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

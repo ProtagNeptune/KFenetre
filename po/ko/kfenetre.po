@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Windows와 Plasma에서 같은 테마 사용"
 
+# source: AI fee4325d
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "창을 타일로 배열하고 KDE 창 단축키 사용"
+
 # source: AI 39e953a1
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows에서도 알림을 직접 표시합니다. Windows 설정에서 
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "밝은/어두운 모드와 강조 색은 Windows와 Plasma 중 어디에서 바꾸어도 똑같이 유지됩니다."
+
+# source: AI eb279aad
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+화살표 키를 누르면 창을 화면의 절반 또는 4분의 1에 배치합니다. Windows+T를 누르면 타일 편집기가 열립니다. Shift 키를 누른 채로 창을 드래그하면 타일에 배치할 수 있습니다."
 
 # source: AI 3edb77b3
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "모든 화면에 Windows에서 선택한 배경 그림을 표시하고, 
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Windows 설정 열기…"
+
+# source: KDE eb14ece2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "창을 왼쪽으로 보내기"
+
+# source: KDE 51830090
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "창을 오른쪽으로 보내기"
+
+# source: KDE 34602987
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "창을 위로 보내기"
+
+# source: KDE bdee8c95
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "창을 아래로 보내기"
+
+# source: KDE f66a3555
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "창을 왼쪽 위로 보내기"
+
+# source: KDE 80c06218
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "창을 왼쪽 아래로 보내기"
+
+# source: KDE 3010fb3c
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "창을 오른쪽 위로 보내기"
+
+# source: KDE 3c0ef1fd
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "창을 오른쪽 아래로 보내기"
+
+# source: KDE 54d4e610
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "창을 왼쪽으로 사용자 정의 빠른 타일링"
+
+# source: KDE 40b12b9d
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "창을 오른쪽으로 사용자 정의 빠른 타일링"
+
+# source: KDE bd7812d2
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "창을 위로 사용자 정의 빠른 타일링"
+
+# source: KDE ccae8dac
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "창을 아래로 사용자 정의 빠른 타일링"
+
+# source: KDE b449ce03
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "타일 편집기 전환"
+
+# source: KDE f7041ae4
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "창 닫기"
+
+# source: KDE 819be3c0
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "창 최대화"
+
+# source: KDE c9193d54
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "창 최소화"
+
+# source: KDE 06864408
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "창 복원"
+
+# source: KDE 57d619ca
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "창을 항상 위에 표시"
+
+# source: KDE ec8165ca
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "창을 가운데로 이동"
+
+# source: KDE b58f3385
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "창을 왼쪽으로 이동"
+
+# source: KDE 4e402a2d
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "창을 오른쪽으로 이동"
+
+# source: KDE e6a99f34
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "창을 위로 이동"
+
+# source: KDE cfcf3ff7
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "창을 아래로 이동"
+
+# source: KDE 7c765025
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "창을 수평으로 확장"
+
+# source: KDE f1b9ddb2
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "창을 수평으로 축소"
+
+# source: KDE 938ed529
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "창을 수직으로 확장"
+
+# source: KDE 3acd7b06
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "창을 수직으로 축소"
+
+# source: KDE a162eeaf
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "왼쪽 창으로 전환"
+
+# source: KDE abacb296
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "오른쪽 창으로 전환"
+
+# source: KDE 78ecc76a
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "위쪽 창으로 전환"
+
+# source: KDE d26466dc
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "아래쪽 창으로 전환"
+
+# source: KDE 93ec89e3
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "다음 화면으로 창 이동"
+
+# source: KDE 1d0e0bc0
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "이전 화면으로 창 이동"
+
+# source: KDE 15fc392f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "창을 오른쪽으로 한 화면 이동"
+
+# source: KDE 35a9b6de
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "창을 왼쪽으로 한 화면 이동"
+
+# source: KDE fba8583a
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "창을 위쪽으로 한 화면 이동"
+
+# source: KDE be9b3bce
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "창을 아래쪽으로 한 화면 이동"
+
+# source: KDE 11d23ea1
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "공백:"
+
+# source: KDE fb7fe2fa
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "레이아웃 불러오기…"
+
+# source: KDE 1e8c1020
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "닫기"
+
+# source: KDE 17eb1838
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "왼쪽/오른쪽 나누기"
+
+# source: KDE 9873d3e6
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "위/아래 나누기"
+
+# source: KDE 5e0dc78b
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "떠다니는 타일 추가"
+
+# source: KDE 6139b6c3
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "삭제"
 
 # source: AI 68ee35e4
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

@@ -1,4 +1,5 @@
-# kfenetre-options: a small window for the mode, the start at sign-in, the notifications of Windows and its theme.
+# kfenetre-options: a small window for the mode, the start at sign-in, the notifications of Windows, its theme and the
+# window manager.
 cmake_minimum_required(VERSION 3.16)
 project(kfenetre-options CXX)
 set(CMAKE_CXX_STANDARD 20)

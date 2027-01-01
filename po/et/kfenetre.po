@@ -139,7 +139,7 @@ msgstr "Kõrvaklapid"
 msgid "Audio device"
 msgstr "Heliseade"
 
-# source: AI 23e9be2e
+# source: KDE 23e9be2e
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Klaviatuur"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Sama teema kasutamine Windowsis ja Plasmas"
 
+# source: AI 7f48f7c5
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Akende paanimine ja KDE akende kiirklahvide kasutamine"
+
 # source: AI 15184923
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows näitab neid ka ise. Selle saab välja lülitada Windowsi sätet
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Hele või tume režiim ja rõhuvärv püsivad samad, olenemata sellest, kas muudad neid Windowsis või Plasmas."
+
+# source: AI 705ef454
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+nooleklahvid panevad akna poolele või veerandile ekraanist. Windows+T avab paanide redaktori. Akna paani panemiseks hoia seda lohistades all tõstuklahvi (Shift)."
 
 # source: AI ae0006e3
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Kõigil ekraanidel on Windowsis valitud taustapilt. Kui seda seal muudet
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Ava Windowsi sätted…"
+
+# source: KDE c57bdc73
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Akna kiire nihutamine vasakule"
+
+# source: KDE ace0fab5
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Akna kiire nihutamine paremale"
+
+# source: KDE 9414d78a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Akna kiire nihutamine üles"
+
+# source: KDE d417663a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Akna kiire nihutamine alla"
+
+# source: KDE b7a0e932
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Akna kiire nihutamine üles vasakule"
+
+# source: KDE 69dbdc42
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Akna kiire nihutamine alla vasakule"
+
+# source: KDE b69989b2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Akna kiire nihutamine üles paremale"
+
+# source: KDE e9608187
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Akna kiire nihutamine alla paremale"
+
+# source: AI 5fdf42eb
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Akna panemine kohandatud paanile vasakul"
+
+# source: AI 56c1971e
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Akna panemine kohandatud paanile paremal"
+
+# source: AI 823b5080
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Akna panemine kohandatud paanile üleval"
+
+# source: AI 379e288c
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Akna panemine kohandatud paanile all"
+
+# source: AI 87bf79ca
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Paanide redaktori lülitamine sisse/välja"
+
+# source: KDE b0a5ff1d
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Akna sulgemine"
+
+# source: KDE ce8b0e01
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Akna maksimeerimine"
+
+# source: KDE fdcfa8b3
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Akna minimeerimine"
+
+# source: AI 7ed64830
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Akna taastamine"
+
+# source: KDE 410ada90
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Aken teiste akende peal"
+
+# source: KDE b78ff1af
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Akna liigutamine keskele"
+
+# source: KDE 6474fa0e
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Akna liigutamine vasakule"
+
+# source: KDE 05850f93
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Akna liigutamine paremale"
+
+# source: KDE 2ec4689a
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Akna liigutamine üles"
+
+# source: KDE 652c7bd0
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Akna liigutamine alla"
+
+# source: KDE 1f0fe621
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Akna kasvatamine rõhtsalt"
+
+# source: KDE 42f2dab0
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Akna kahandamine rõhtsalt"
+
+# source: KDE 505a1de5
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Akna kasvatamine püstiselt"
+
+# source: KDE 130c9b43
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Akna kahandamine püstiselt"
+
+# source: KDE 0cfee355
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Lülitumine vasakpoolsele aknale"
+
+# source: KDE 335a5f66
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Lülitumine parempoolsele aknale"
+
+# source: KDE 503ca706
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Lülitumine ülemisele aknale"
+
+# source: KDE c55b6bf1
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Lülitumine alumisele aknale"
+
+# source: AI 8daee903
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Akna liigutamine järgmisele ekraanile"
+
+# source: AI 56a1c8fe
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Akna liigutamine eelmisele ekraanile"
+
+# source: AI 86335c79
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Akna liigutamine ühe ekraani võrra paremale"
+
+# source: AI a3497bd2
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Akna liigutamine ühe ekraani võrra vasakule"
+
+# source: AI b2a4a879
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Akna liigutamine ühe ekraani võrra üles"
+
+# source: AI c5bc72bd
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Akna liigutamine ühe ekraani võrra alla"
+
+# source: AI f3c7608a
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Vahe:"
+
+# source: AI 6d1ace67
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Laadi paigutus…"
+
+# source: KDE 16d9ad58
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Sulge"
+
+# source: AI db588dfd
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Jaga vasakuks/paremaks"
+
+# source: AI 197c08d4
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Jaga ülemiseks/alumiseks"
+
+# source: AI 634ed99b
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Lisa ujuv paan"
+
+# source: AI b50cdab6
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Kustuta"
 
 # source: AI b9c55c25
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

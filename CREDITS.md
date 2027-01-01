@@ -40,6 +40,7 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | Here | What | From | Authors |
 | --- | --- | --- | --- |
 | `patches/upstream/0056` | Layout of the shadow tiles | [KWin](https://invent.kde.org/plasma/kwin) `src/scene/shadowitem.cpp` | Vlad Zahorodnii |
+| `src/wm` | Rules of the tiles, tile editor, format of the saved tiles; names and default keys of the shortcuts | [KWin](https://invent.kde.org/plasma/kwin) `src/tiles`, `src/plugins/tileseditor`, `src/window.cpp`, `src/useractions.cpp`, `src/placement.cpp` | Marco Martin and the other authors of KWin |
 
 ## KDE translations
 

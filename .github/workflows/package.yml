@@ -1,7 +1,7 @@
 name: Package (Windows)
 
 # Builds the Plasma runtime from source with KDE Craft and produces KFenetre-<version>.zip and
-# KFenetre-v<version>-Installer.exe. Takes about 35 minutes with full caches, and about 80 minutes for a release.
+# KFenetre-v<version>-Installer.exe. Takes about 35 minutes with full caches, and about 110 minutes for a release.
 # release.yml uses it to publish a release.
 on:
   workflow_dispatch:

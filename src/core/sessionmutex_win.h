@@ -9,6 +9,7 @@ namespace kfenetre
 inline constexpr wchar_t kGlobalAccelInstance[] = L"Local\\KFenetreGlobalAccel";
 inline constexpr wchar_t kTrayWatcherInstance[] = L"Local\\KFenetreTrayWatcher";
 inline constexpr wchar_t kTrayHostInstance[] = L"Local\\KFenetreTrayHost";
+inline constexpr wchar_t kWindowManagerInstance[] = L"Local\\KFenetreWindowManager";
 
 inline bool sessionInstanceExists(const wchar_t *name)
 {

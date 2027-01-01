@@ -139,7 +139,7 @@ msgstr "Tai nghe"
 msgid "Audio device"
 msgstr "Thiết bị âm thanh"
 
-# source: AI b2911e9c
+# source: KDE b2911e9c
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Bàn phím"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Dùng cùng một chủ đề trong Windows và Plasma"
 
+# source: AI 812daf2f
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Lát cửa sổ và dùng các phím tắt cửa sổ của KDE"
+
 # source: AI b1563895
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows cũng tự hiện chúng. Bạn có thể tắt việc đó tron
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Chế độ sáng hoặc tối và màu nhấn luôn giống nhau, dù bạn thay đổi chúng trong Windows hay trong Plasma."
+
+# source: AI f0b553fe
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+phím mũi tên đặt cửa sổ vào một nửa hoặc một phần tư màn hình. Windows+T mở trình biên tập lát. Giữ Shift trong khi kéo cửa sổ để đặt nó vào một ô."
 
 # source: AI 1d8c868c
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Mọi màn hình đều hiện phông nền đã chọn trong Windows v�
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Mở phần Cài đặt của Windows…"
+
+# source: KDE e1c210b3
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Lát nhanh cửa sổ sang trái"
+
+# source: KDE d7651637
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Lát nhanh cửa sổ sang phải"
+
+# source: KDE eb6ac4a3
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Lát nhanh cửa sổ lên trên"
+
+# source: KDE 9e65c19d
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Lát nhanh cửa sổ xuống dưới"
+
+# source: KDE 05aad1ca
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Lát nhanh cửa sổ vào góc trái trên"
+
+# source: KDE 63e73556
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Lát nhanh cửa sổ vào góc trái dưới"
+
+# source: KDE 3150e70a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Lát nhanh cửa sổ vào góc phải trên"
+
+# source: KDE f78a58c7
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Lát nhanh cửa sổ vào góc phải dưới"
+
+# source: AI 2d4af49e
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Lát nhanh cửa sổ vào ô tuỳ biến bên trái"
+
+# source: AI 24483a60
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Lát nhanh cửa sổ vào ô tuỳ biến bên phải"
+
+# source: AI 0f2a4fbf
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Lát nhanh cửa sổ vào ô tuỳ biến phía trên"
+
+# source: AI fdbef81d
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Lát nhanh cửa sổ vào ô tuỳ biến phía dưới"
+
+# source: KDE 13857d26
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Bật/tắt trình biên tập lát"
+
+# source: KDE fa7ff712
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Đóng cửa sổ"
+
+# source: KDE 533b44e4
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Phóng to cửa sổ"
+
+# source: KDE afa0fa67
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Thu nhỏ cửa sổ"
+
+# source: AI bae98600
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Khôi phục cửa sổ"
+
+# source: KDE f61a97e6
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Giữ cửa sổ trên các cửa sổ khác"
+
+# source: KDE c11a6d94
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Di chuyển cửa sổ vào tâm"
+
+# source: KDE e86c8709
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Di chuyển cửa sổ sang trái"
+
+# source: KDE 39cb5c9a
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Di chuyển cửa sổ sang phải"
+
+# source: KDE 4fd4c95f
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Di chuyển cửa sổ lên trên"
+
+# source: KDE 158f5669
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Di chuyển cửa sổ xuống dưới"
+
+# source: KDE d80864fe
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Mở rộng cửa sổ theo chiều ngang"
+
+# source: KDE 9defba3b
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Thu gọn cửa sổ theo chiều ngang"
+
+# source: KDE ee825265
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Mở rộng cửa sổ theo chiều dọc"
+
+# source: KDE 9552e0f8
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Thu gọn cửa sổ theo chiều dọc"
+
+# source: KDE d4542dfe
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Chuyển sang cửa sổ bên trái"
+
+# source: KDE 86c170e5
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Chuyển sang cửa sổ bên phải"
+
+# source: KDE 511a8f1b
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Chuyển sang cửa sổ phía trên"
+
+# source: KDE 9ca94789
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Chuyển sang cửa sổ phía dưới"
+
+# source: KDE bef0bf0c
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Di chuyển cửa sổ đến màn hình sau"
+
+# source: KDE 180e88ad
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Di chuyển cửa sổ đến màn hình trước"
+
+# source: KDE 5b974a1c
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Di chuyển cửa sổ đến màn hình bên phải"
+
+# source: KDE 51818d28
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Di chuyển cửa sổ đến màn hình bên trái"
+
+# source: KDE 44935a54
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Di chuyển cửa sổ đến màn hình phía trên"
+
+# source: KDE 317c7cc7
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Di chuyển cửa sổ đến màn hình phía dưới"
+
+# source: KDE c628fa5b
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Phần lót:"
+
+# source: AI de130554
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Nạp bố cục…"
+
+# source: KDE 5d54c2a1
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Đóng"
+
+# source: AI 5d3bcb62
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Chia trái/phải"
+
+# source: AI 803bfd0d
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Chia trên/dưới"
+
+# source: KDE 147d5a9c
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Thêm ô trôi"
+
+# source: KDE 777195ab
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Xoá"
 
 # source: AI e48008b8
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

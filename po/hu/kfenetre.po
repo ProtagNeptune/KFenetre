@@ -269,7 +269,7 @@ msgstr "Görgetés a képernyő fényerejének beállításához"
 msgid "No screen with adjustable brightness"
 msgstr "Nincs állítható fényerejű képernyő"
 
-# source: AI db602130
+# source: KDE db602130
 #: src/applets-backends/brightness/qml/main.qml
 msgid "Built-in Screen"
 msgstr "Beépített képernyő"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Azonos téma használata a Windowsban és a Plasmában"
 
+# source: AI fe4efe8c
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Ablakok mozaikba rendezése és a KDE ablakkezelő gyorsbillentyűinek használata"
+
 # source: AI 8e75b6d9
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "A Windows ezeket maga is megjeleníti. Ezt a Windows Gépházban kapcsol
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "A világos vagy sötét mód és a kiemelőszín azonos marad, akár a Windowsban, akár a Plasmában módosítja."
+
+# source: AI 1f772718
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "A Windows+nyílbillentyűk a képernyő felére vagy negyedére helyezik az ablakot. A Windows+T megnyitja a mozaikszerkesztőt. Ablak húzása közben tartsa lenyomva a Shift billentyűt, hogy egy mozaikba helyezze."
 
 # source: AI 0391fa18
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Minden képernyőn a Windowsban kiválasztott háttérkép látható, é
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "A Windows Gépház megnyitása…"
+
+# source: KDE 45235b1d
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Ablak áthelyezése balra"
+
+# source: KDE 523d99dd
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Ablak áthelyezése jobbra"
+
+# source: KDE 49b3f436
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Ablakcsempe áthelyezése fentre"
+
+# source: KDE 7f3f5bea
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Ablakcsempe áthelyezése lentre"
+
+# source: KDE 96d68c80
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Ablak áthelyezése bal felülre"
+
+# source: KDE a35f77c1
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Ablak áthelyezése bal alulra"
+
+# source: KDE aab82657
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Ablak áthelyezése jobb felülre"
+
+# source: KDE 2bbab8f8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Ablak áthelyezése jobb alulra"
+
+# source: KDE 6c0b5511
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Egyéni ablakcsempe áthelyezése balra"
+
+# source: KDE 5ad69646
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Egyéni ablakcsempe áthelyezése jobbra"
+
+# source: KDE 37b2d29b
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Egyéni ablakcsempe áthelyezése fentre"
+
+# source: KDE 1947a4f4
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Egyéni ablakcsempe áthelyezése lentre"
+
+# source: KDE 70a6bb2a
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Mozaikszerkesztő ki-be"
+
+# source: KDE fa6e5915
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Ablak bezárása"
+
+# source: KDE ff730b70
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Ablak maximalizálása"
+
+# source: KDE 7bf4caaf
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Ablak minimalizálása"
+
+# source: KDE 14ba5639
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Ablak visszaállítása"
+
+# source: KDE 3e19f47f
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Az ablak a többi fölé kerüljön"
+
+# source: KDE 7fe86995
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Ablak mozgatása középre"
+
+# source: KDE 5ddb19af
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Ablak mozgatása balra"
+
+# source: KDE d8cbcb9e
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Ablak mozgatása jobbra"
+
+# source: KDE 15154bf9
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Ablak mozgatása felfelé"
+
+# source: KDE 694300f8
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Ablak mozgatása lefelé"
+
+# source: KDE 6777731a
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Ablak kiterjesztése vízszintesen"
+
+# source: KDE fbe7ac75
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Ablak zsugorítása vízszintesen"
+
+# source: KDE 54f23f93
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Ablak kiterjesztése függőlegesen"
+
+# source: KDE b6e7f9bb
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Ablak zsugorítása függőlegesen"
+
+# source: KDE 7a4f4d2f
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Váltás a balra eső ablakra"
+
+# source: KDE d0eefe14
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Váltás a jobbra eső ablakra"
+
+# source: KDE 82fe20b5
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Váltás a lefelé levő ablakra"
+
+# source: KDE adb25523
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Váltás a felfelé levő ablakra"
+
+# source: KDE 1be17d58
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Ablak áthelyezése a következő képernyőre"
+
+# source: KDE b8a6c6cf
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Ablak áthelyezése az előző képernyőre"
+
+# source: KDE 86854e0e
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Ablak áthelyezése egy képernyővel jobbra"
+
+# source: KDE e584a3cf
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Ablak áthelyezése egy képernyővel balra"
+
+# source: KDE 1bd40e0f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Ablak áthelyezése egy képernyővel felfelé"
+
+# source: KDE a11307dc
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Ablak áthelyezése egy képernyővel lefelé"
+
+# source: KDE 0240f6ec
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Kitöltés:"
+
+# source: KDE 804a6603
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Elrendezés betöltése…"
+
+# source: KDE dc1d3dfa
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Bezárás"
+
+# source: KDE 678b3860
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Bal-jobb felosztás"
+
+# source: KDE c20ec24d
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Fent-lent felosztás"
+
+# source: KDE c26bd398
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Lebegő mozaik hozzáadása"
+
+# source: KDE 3f8cd2aa
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Törlés"
 
 # source: AI a1e3f47a
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

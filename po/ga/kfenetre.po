@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Úsáid an téama céanna in Windows agus in Plasma"
 
+# source: AI b9b8b823
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Tíligh fuinneoga agus úsáid aicearraí fuinneoige KDE"
+
 # source: AI 537fd48f
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Taispeánann Windows féin iad freisin. Is féidir leat é sin a mhúcha
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Fanann an mód geal nó dorcha agus an dath béime mar an gcéanna, cibé acu in Windows nó in Plasma a athraíonn tú iad."
+
+# source: AI d3ca1bcd
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Cuireann Windows+eochracha saighde fuinneog i leath nó i gceathrú den scáileán. Osclaíonn Windows+T an t-eagarthóir tíleanna. Coinnigh Shift síos agus fuinneog á tarraingt agat chun í a chur i dtíl."
 
 # source: AI e0d6d291
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Taispeánann gach scáileán an páipéar balla a roghnaíodh in Windows
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Oscail Socruithe Windows…"
+
+# source: AI 5768054a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Tíligh an Fhuinneog go Tapa ar Chlé"
+
+# source: AI 29dcbc60
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Tíligh an Fhuinneog go Tapa ar Dheis"
+
+# source: AI 7547a275
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Tíligh an Fhuinneog go Tapa ag an mBarr"
+
+# source: AI 7306d0b8
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Tíligh an Fhuinneog go Tapa ag an mBun"
+
+# source: AI a823d24b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Tíligh an Fhuinneog go Tapa ag an mBarr ar Chlé"
+
+# source: AI 539929f6
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Tíligh an Fhuinneog go Tapa ag an mBun ar Chlé"
+
+# source: AI be72a38f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Tíligh an Fhuinneog go Tapa ag an mBarr ar Dheis"
+
+# source: AI ed32b52a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Tíligh an Fhuinneog go Tapa ag an mBun ar Dheis"
+
+# source: AI fec0de99
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Cuir an Fhuinneog go Tapa sa Tíl Shaincheaptha ar Chlé"
+
+# source: AI 72489d15
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Cuir an Fhuinneog go Tapa sa Tíl Shaincheaptha ar Dheis"
+
+# source: AI 5d3608b4
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Cuir an Fhuinneog go Tapa sa Tíl Shaincheaptha Thuas"
+
+# source: AI dc220464
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Cuir an Fhuinneog go Tapa sa Tíl Shaincheaptha Thíos"
+
+# source: AI 941a39f1
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Scoránaigh Eagarthóir na dTíleanna"
+
+# source: KDE 0581c7a1
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Dún Fuinneog"
+
+# source: KDE 5d03cce8
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Uasmhéadaigh Fuinneog"
+
+# source: KDE 5b0e6700
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Íoslaghdaigh Fuinneog"
+
+# source: AI f7c1c808
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Athchóirigh an Fhuinneog"
+
+# source: KDE d99a0747
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Coimeád Fuinneog Os Cionn Cinn Eile"
+
+# source: AI af182afc
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Bog an Fhuinneog go dtí an Lár"
+
+# source: AI 643f7864
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Bog an Fhuinneog ar Chlé"
+
+# source: AI d517c557
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Bog an Fhuinneog ar Dheis"
+
+# source: AI 4f435a53
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Bog an Fhuinneog Suas"
+
+# source: AI c7430b1c
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Bog an Fhuinneog Síos"
+
+# source: AI 0303db0f
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Leathnaigh an Fhuinneog go Cothrománach"
+
+# source: AI e55c13b7
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Crap an Fhuinneog go Cothrománach"
+
+# source: AI 2a5d87a8
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Leathnaigh an Fhuinneog go hIngearach"
+
+# source: AI 49725886
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Crap an Fhuinneog go hIngearach"
+
+# source: AI f11bcbcf
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Athraigh go dtí an Fhuinneog ar Chlé"
+
+# source: AI 6aae0e0d
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Athraigh go dtí an Fhuinneog ar Dheis"
+
+# source: AI c1b3bca2
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Athraigh go dtí an Fhuinneog Thuas"
+
+# source: AI abdacd8f
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Athraigh go dtí an Fhuinneog Thíos"
+
+# source: AI d5846673
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Bog an Fhuinneog go dtí an Chéad Scáileán Eile"
+
+# source: AI a9cb4da0
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Bog an Fhuinneog go dtí an Scáileán Roimhe Seo"
+
+# source: AI be52c7cd
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Bog an Fhuinneog Scáileán Amháin ar Dheis"
+
+# source: AI 6cda0500
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Bog an Fhuinneog Scáileán Amháin ar Chlé"
+
+# source: AI 687c77d6
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Bog an Fhuinneog Scáileán Amháin Suas"
+
+# source: AI 879bf403
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Bog an Fhuinneog Scáileán Amháin Síos"
+
+# source: AI 22cf790f
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Stuáil:"
+
+# source: KDE 50e4f92a
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Luchtaigh Lagan Amach..."
+
+# source: KDE 9a1984b4
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Dún"
+
+# source: AI 509d92aa
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Roinn ar Chlé/ar Dheis"
+
+# source: AI c96135e7
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Roinn Barr/Bun"
+
+# source: AI 5abe64e3
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Cuir Tíl ar Snámh Leis"
+
+# source: KDE ae309d75
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Scrios"
 
 # source: AI 379a1c23
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

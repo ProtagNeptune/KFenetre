@@ -139,7 +139,7 @@ msgstr "Kapaŭdilo"
 msgid "Audio device"
 msgstr "Sona aparato"
 
-# source: AI d0ed40e3
+# source: KDE d0ed40e3
 #: src/applets-backends/bluetooth/qml/main.qml
 msgid "Keyboard"
 msgstr "Klavaro"
@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Uzi la saman etoson en Windows kaj Plasma"
 
+# source: AI 43807bf4
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Kaheligi fenestrojn kaj uzi la fenestrajn klavkombinojn de KDE"
+
 # source: AI b4c55bf9
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Windows mem ankaŭ montras ilin. Vi povas malŝalti tion en la agordoj d
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "La hela aŭ malhela reĝimo kaj la akcenta koloro restas samaj, ĉu vi ŝanĝas ilin en Windows aŭ en Plasma."
+
+# source: AI d0f29036
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+sagoklavoj metas fenestron en duonon aŭ kvaronon de la ekrano. Windows+T malfermas la kahel-redaktilon. Tenu Shift dum vi trenas fenestron por meti ĝin en kahelon."
 
 # source: AI 06e06b8b
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Ĉiu ekrano montras la ekranfonbildon elektitan en Windows kaj sekvas ĝ
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Malfermi la agordojn de Windows…"
+
+# source: KDE f6d8de74
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Rapida Kahela Fenestro maldekstren"
+
+# source: KDE 5ab005b7
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Rapida Kahela Fenestro dekstre"
+
+# source: KDE ff210d1a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Rapida Kahela Fenestro al la Supro"
+
+# source: KDE dd916bf5
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Rapida Kahela Fenestro al la Malsupro"
+
+# source: KDE 5a5d1c2a
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Rapida Kahela Fenestro al la Supre Maldekstre"
+
+# source: KDE 7f21c6e3
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Rapida Kahela Fenestro al la Malsupra Maldekstre"
+
+# source: KDE a6a9dac5
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Rapida Kahela Fenestro supre Dekstre"
+
+# source: KDE e31f6b98
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Rapida Kahela Fenestro malsupre Dekstre"
+
+# source: KDE 87548338
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Propra Rapid-Kahela Fenestro je la Maldekstro"
+
+# source: KDE ca024413
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Propra Rapid-Kahela Fenestro ja le Dekstro"
+
+# source: KDE 3a75cd8e
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Propra Rapid-Kahela Fenestro je la Supro"
+
+# source: KDE 3d782aa7
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Propra Rapid-Kahela Fenestro je la Malsupro"
+
+# source: KDE e8b7fc7c
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Baskuligi Kahel-redaktilon"
+
+# source: KDE 7554e141
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Fermi fenestron"
+
+# source: KDE 6a9c9f29
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maksimumigi fenestron"
+
+# source: KDE 05378050
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimumigi fenestron"
+
+# source: AI 93836d27
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Restarigi fenestron"
+
+# source: KDE b442578a
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Fiksi fenestron super la aliaj"
+
+# source: KDE 08d71696
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Movi Fenestron al la Centro"
+
+# source: KDE dbce1a13
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Movi Fenestron Maldekstren"
+
+# source: KDE 47403179
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Movi Fenestron Dekstren"
+
+# source: KDE bc705810
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Movi Fenestron Supren"
+
+# source: KDE 01525b26
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Movi Fenestron Malsupren"
+
+# source: KDE 9db85223
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Pligrandigi Fenestron Horizontale"
+
+# source: KDE 54ea6237
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Ŝrumpi Fenestron Horizontale"
+
+# source: KDE c22a8f44
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Vastigi Fenestron Vertike"
+
+# source: KDE a024f6bd
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Ŝrumpi Fenestron Vertikale"
+
+# source: KDE 3ee51e4b
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Ŝanĝi al Fenestro maldekstre"
+
+# source: KDE e184dde7
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Ŝanĝi al Fenestro dekstre"
+
+# source: KDE ea250048
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Ŝanĝi al Fenestro Supre"
+
+# source: KDE 882f615c
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Ŝanĝi al la Malsupra Fenestro"
+
+# source: KDE a0ad68f0
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Movi fenestron al sekva ekrano"
+
+# source: KDE f38a23e5
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Movi fenestron al antaŭa ekrano"
+
+# source: KDE ede0c9aa
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Movi fenestron unu ekranon dekstren"
+
+# source: KDE 9b65affc
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Movi fenestron unu ekranon maldekstren"
+
+# source: KDE 4db8b9a3
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Movi fenestron unu ekranon Supren"
+
+# source: KDE 2ff6bb39
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Movi fenestron unu ekranon Malsupren"
+
+# source: KDE 39c36240
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Remburaĵo:"
+
+# source: KDE 6af42c6a
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Ŝargi Aranĝon…"
+
+# source: KDE 475c37a3
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Fermi"
+
+# source: KDE e7a9e642
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Dividi Dekstre/Maldektre"
+
+# source: KDE 77a38127
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Dividi Supre/Malsupre"
+
+# source: KDE 6f223975
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Aldoni Flosantan Kahelon"
+
+# source: KDE 78bc34c2
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Forigi"
 
 # source: AI 4d184d7b
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

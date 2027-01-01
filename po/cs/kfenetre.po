@@ -529,6 +529,12 @@ msgctxt "options"
 msgid "Use the same theme in Windows and Plasma"
 msgstr "Používat stejný motiv ve Windows i v Plasmě"
 
+# source: AI 8f0f9581
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Tile windows and use the KDE window shortcuts"
+msgstr "Skládat okna do dlaždic a používat zkratky KDE pro okna"
+
 # source: AI 9784964f
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -546,6 +552,12 @@ msgstr "Systém Windows je zobrazuje také. Můžete to vypnout v nastavení sys
 msgctxt "options"
 msgid "Light or dark mode and the accent color stay the same, whether you change them in Windows or in Plasma."
 msgstr "Světlý nebo tmavý režim a barva zvýraznění zůstávají stejné, ať je změníte ve Windows, nebo v Plasmě."
+
+# source: AI 462fbe98
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
+msgstr "Windows+šipky umístí okno do poloviny nebo čtvrtiny obrazovky. Windows+T otevře editor dlaždic. Chcete-li okno umístit do dlaždice, držte při jeho přetahování klávesu Shift."
 
 # source: AI 35fe8536
 #: src/options/optionsdialog.cpp
@@ -1052,6 +1064,227 @@ msgstr "Na každé obrazovce je tapeta vybraná ve Windows. Když ji ve Windows 
 #: src/wallpaper/package/contents/ui/config.qml
 msgid "Open the Windows Settings…"
 msgstr "Otevřít nastavení Windows…"
+
+# source: KDE 19a95665
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Left"
+msgstr "Rychlá dlaždice okna doleva"
+
+# source: KDE ac58ae8b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Right"
+msgstr "Rychlá dlaždice okna doprava"
+
+# source: KDE 4c52d82b
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top"
+msgstr "Rychlá dlaždice okna nahoru"
+
+# source: KDE 27c1752d
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom"
+msgstr "Rychlá dlaždice okna dolů"
+
+# source: KDE 49e06c36
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Left"
+msgstr "Rychlá dlaždice okna doleva nahoru"
+
+# source: KDE 31ccc810
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Left"
+msgstr "Rychlá dlaždice okna doleva dolů"
+
+# source: KDE 490448d2
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Top Right"
+msgstr "Rychlá dlaždice okna doprava nahoru"
+
+# source: KDE 99d4789f
+#: src/wm/shortcuts.cpp
+msgid "Quick Tile Window to the Bottom Right"
+msgstr "Rychlá dlaždice okna doprava dolů"
+
+# source: KDE a9bde369
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Vlastní okno rychlé dlaždice vlevo"
+
+# source: KDE dfd51f97
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Vlastní okno rychlé dlaždice vpravo"
+
+# source: KDE 935fc38e
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Vlastní okno rychlé dlaždice nahoru"
+
+# source: KDE 6d9c7ad7
+#: src/wm/shortcuts.cpp
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Vlastní okno rychlé dlaždice dolů"
+
+# source: KDE 02577b1e
+#: src/wm/shortcuts.cpp
+#: src/wm/tileeditor.cpp
+msgid "Toggle Tiles Editor"
+msgstr "Přepnout editor dlaždic"
+
+# source: KDE cf0f8b0e
+#: src/wm/shortcuts.cpp
+msgid "Close Window"
+msgstr "Zavřít okno"
+
+# source: KDE 51371254
+#: src/wm/shortcuts.cpp
+msgid "Maximize Window"
+msgstr "Maximalizovat okno"
+
+# source: KDE e639059d
+#: src/wm/shortcuts.cpp
+msgid "Minimize Window"
+msgstr "Minimalizovat okno"
+
+# source: KDE e20e00c4
+#: src/wm/shortcuts.cpp
+msgid "Restore Window"
+msgstr "Obnovit okno"
+
+# source: KDE 3466c75d
+#: src/wm/shortcuts.cpp
+msgid "Keep Window Above Others"
+msgstr "Ponechat okno nad ostatními"
+
+# source: KDE 3d732759
+#: src/wm/shortcuts.cpp
+msgid "Move Window to the Center"
+msgstr "Přesunout okno na střed"
+
+# source: KDE ba7e084d
+#: src/wm/shortcuts.cpp
+msgid "Move Window Left"
+msgstr "Přesunout okno doleva"
+
+# source: KDE 68862ba1
+#: src/wm/shortcuts.cpp
+msgid "Move Window Right"
+msgstr "Přesunout okno doprava"
+
+# source: KDE 59cf2189
+#: src/wm/shortcuts.cpp
+msgid "Move Window Up"
+msgstr "Přesunout okno nahoru"
+
+# source: KDE 31ae7e22
+#: src/wm/shortcuts.cpp
+msgid "Move Window Down"
+msgstr "Přesunout okno dolů"
+
+# source: KDE 6526aef7
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Horizontally"
+msgstr "Zvětšit okno vodorovně"
+
+# source: KDE 5547ab94
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Horizontally"
+msgstr "Zmenšit okno vodorovně"
+
+# source: KDE 1df7d8f9
+#: src/wm/shortcuts.cpp
+msgid "Expand Window Vertically"
+msgstr "Zvětšit okno svisle"
+
+# source: KDE 5d2a1b09
+#: src/wm/shortcuts.cpp
+msgid "Shrink Window Vertically"
+msgstr "Zmenšit okno svisle"
+
+# source: KDE 7ceda107
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Left"
+msgstr "Přepnout se na okno doleva"
+
+# source: KDE 909aaba2
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window to the Right"
+msgstr "Přepnout se na okno doprava"
+
+# source: KDE b0dd8ce3
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Above"
+msgstr "Přepnout se na okno výš"
+
+# source: KDE 955e0289
+#: src/wm/shortcuts.cpp
+msgid "Switch to Window Below"
+msgstr "Přepnout se na okno níž"
+
+# source: KDE 3c1793bb
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Next Screen"
+msgstr "Přesunout okno na následující obrazovku"
+
+# source: KDE 00e40b43
+#: src/wm/shortcuts.cpp
+msgid "Move Window to Previous Screen"
+msgstr "Přesunout okno na předchozí obrazovku"
+
+# source: KDE 5012691f
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Right"
+msgstr "Přesunout okno o obrazovku doprava"
+
+# source: KDE 3939c1d0
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen to the Left"
+msgstr "Přesunout okno o obrazovku doleva"
+
+# source: KDE d8e365b1
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Up"
+msgstr "Přesunout okno o obrazovku výš"
+
+# source: KDE 5bc8e83b
+#: src/wm/shortcuts.cpp
+msgid "Move Window One Screen Down"
+msgstr "Přesunout okno o obrazovku níž"
+
+# source: KDE 113a25a6
+#: src/wm/tileeditor.cpp
+msgid "Padding:"
+msgstr "Odstup:"
+
+# source: KDE 3fba6d89
+#: src/wm/tileeditor.cpp
+msgid "Load Layout…"
+msgstr "Načíst rozvržení…"
+
+# source: KDE d2be042a
+#: src/wm/tileeditor.cpp
+msgid "Close"
+msgstr "Zavřít"
+
+# source: KDE a1b23b75
+#: src/wm/tileeditor.cpp
+msgid "Split Left/Right"
+msgstr "Rozdělit levý/pravý"
+
+# source: KDE 8e8160b5
+#: src/wm/tileeditor.cpp
+msgid "Split Top/Bottom"
+msgstr "Rozdělit horní/dolní"
+
+# source: KDE 53410a4c
+#: src/wm/tileeditor.cpp
+msgid "Add Floating Tile"
+msgstr "Přidat plovoucí dlaždici"
+
+# source: KDE a1ee22ba
+#: src/wm/tileeditor.cpp
+msgid "Delete"
+msgstr "Smazat"
 
 # source: AI ef231a84
 #: patches/upstream/0041-kio-windows-safe-files-and-trash.patch

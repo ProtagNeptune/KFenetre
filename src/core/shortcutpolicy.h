@@ -95,4 +95,16 @@ inline bool belongsToWindows(int chord, Mode mode)
     }
 }
 
+/// The combinations of Windows that kfenetre-wm replaces while it is switched on: snapping, moving a window to the next screen,
+/// and Win+T (the buttons of the Windows taskbar), which opens the tile editor as in KWin.
+inline bool belongsToWindowManager(int chord)
+{
+    const int mods = chord & keys::Modifiers;
+    const int key = chord & ~keys::Modifiers;
+    if (mods == keys::Meta) {
+        return key == 'T' || (key >= keys::Left && key <= keys::Down);
+    }
+    return mods == (keys::Meta | keys::Shift) && (key == keys::Left || key == keys::Right);
+}
+
 } // namespace kfenetre

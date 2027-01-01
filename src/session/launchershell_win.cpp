@@ -2,10 +2,12 @@
 #include "launchershell_win.h"
 
 #include "launchpolicy.h"
+#include "sessionconfig_win.h"
 #include "sessionmutex_win.h"
 
 #include <chrono>
 #include <cstdio>
+#include <iterator>
 #include <string>
 
 namespace kfenetre
@@ -17,6 +19,7 @@ using namespace std::chrono_literals;
 
 bool shutdownAsked = false;
 bool shutdownConfirmed = false;
+bool optionChanged = false; ///< kfenetre-options switched the window manager on or off
 
 LRESULT CALLBACK launcherWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -29,6 +32,10 @@ LRESULT CALLBACK launcherWindowProc(HWND window, UINT message, WPARAM wParam, LP
         shutdownConfirmed = wParam != FALSE;
         return 0;
     default:
+        if (message == SessionConfig::windowManagerMessage()) {
+            optionChanged = true;
+            return 0;
+        }
         return DefWindowProcW(window, message, wParam, lParam);
     }
 }
@@ -66,6 +73,7 @@ struct Helper {
     const wchar_t *args;
     const wchar_t *instance;
     HelperRetry retry;
+    bool wanted = true;
     HANDLE process = nullptr;
 
     void tick(const std::wstring &bin, Clock::time_point now)
@@ -77,7 +85,7 @@ struct Helper {
             CloseHandle(process);
             process = nullptr;
         }
-        if (retry.mayStart(now, process != nullptr, sessionEnding()) && !sessionInstanceExists(instance)) {
+        if (wanted && retry.mayStart(now, process != nullptr, sessionEnding()) && !sessionInstanceExists(instance)) {
             retry.recordStart(now);
             process = startProgram(bin, name, args);
         }
@@ -119,7 +127,12 @@ DWORD runLauncherShell()
         {L"kfenetre-globalaccel.exe", L"", kGlobalAccelInstance, HelperRetry(now)},
         {L"kfenetre-tray.exe", L" --watcher", kTrayWatcherInstance, HelperRetry(now)},
         {L"kfenetre-tray.exe", L"", kTrayHostInstance, HelperRetry(shellStart)},
+        // Off by default. It ends by itself when the user switches it off.
+        {L"kfenetre-wm.exe", L"", kWindowManagerInstance, HelperRetry(shellStart), false},
     };
+    Helper &windowManager = helpers[std::size(helpers) - 1];
+    const bool hasWindowManager = GetFileAttributesW((bin + windowManager.name).c_str()) != INVALID_FILE_ATTRIBUTES;
+    windowManager.wanted = hasWindowManager && SessionConfig::windowManager();
     HANDLE shell = nullptr;
     DWORD exitCode = 1;
     for (;;) {
@@ -134,6 +147,11 @@ DWORD runLauncherShell()
         }
         if (!ending) {
             const auto time = Clock::now();
+            if (optionChanged) {
+                optionChanged = false;
+                windowManager.wanted = hasWindowManager && SessionConfig::windowManager();
+                windowManager.retry = HelperRetry(time > shellStart ? time : shellStart);
+            }
             for (auto &helper : helpers) {
                 helper.tick(bin, time);
             }
