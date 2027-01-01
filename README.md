@@ -1,6 +1,6 @@
 # KFenetre
 
-KFenetre runs the **KDE Plasma 6.8.4 desktop on Windows 11 26H2**, with Hybrid Mode and Hidden Mode. Explorer always keeps running underneath.
+KFenetre runs the **KDE Plasma 6.8.4 desktop on Windows 11 26H2**, with Hybrid Mode and Hidden Mode. Explorer is kept running underneath.
 
 It is early software. Try it in a virtual machine first.
 
