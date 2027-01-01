@@ -55,7 +55,7 @@ See [docs/known-issues.md](docs/known-issues.md).
 
 The installer and a zip are on the [Releases page](https://github.com/ProtagNeptune/KFenetre/releases). Every change in `main` makes a new release, named after its date, such as `2026.12.31`. A second one on the same day is `2026.12.31-1`. To build it yourself, see [docs/building.md](docs/building.md). The installer works per user and needs no administrator rights.
 
-The installer asks which mode to use. Hidden Mode is the default. It can also download and install the latest [UniGetUI](https://github.com/Devolutions/UniGetUI) as the app store of the panel, if you tick that box. The installer of UniGetUI may ask for administrator rights to install the Visual C++ package of Microsoft. UniGetUI is not part of KFenetre and has its own entry in the list of installed programs. Without it, the panel has the Microsoft Store.
+The installer first asks for its language, with the one of Windows already chosen. Then it asks which mode to use. Hidden Mode is the default. It can also download and install the latest [UniGetUI](https://github.com/Devolutions/UniGetUI) as the app store of the panel, if you tick that box. The installer of UniGetUI may ask for administrator rights to install the Visual C++ package of Microsoft. UniGetUI is not part of KFenetre and has its own entry in the list of installed programs. Without it, the panel has the Microsoft Store.
 
 The last page has a box to start KFenetre at once.
 

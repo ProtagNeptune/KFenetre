@@ -24,8 +24,8 @@ SetupIconFile=..\assets\kfenetre.ico
 UninstallDisplayIcon={app}\runtime\bin\kfenetre-session.exe
 UninstallDisplayName=KFenetre (Plasma shell for Windows)
 DisableProgramGroupPage=yes
-; Asks only if Windows uses a language that the installer does not have
-ShowLanguageDialog=auto
+; Always asks for the language first, with the one of Windows (or of the installed version) already chosen. Not with /SILENT
+ShowLanguageDialog=yes
 
 ; [Languages], [LangOptions] and [CustomMessages], made from po\*\kfenetre.po by tools\update-translations.py
 #include "languages.iss"
