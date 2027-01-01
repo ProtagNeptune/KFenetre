@@ -80,6 +80,7 @@ State as of 1 January 2027.
 - Off by default. Switch it on in "KFenetre (Options)". It takes effect at once.
 - The names and default keys are those of KWin, and System Settings > Shortcuts lists them under KWin. Alt+F4 stays with Windows. Win+T no longer goes to the Windows taskbar.
 - Windows of programs run as administrator cannot be moved.
+- Tested in a virtual machine with one screen, in both modes. Moving windows to another screen is not tested.
 - The neighbours of a tiled window get their new size when you release the mouse, not while you drag. A window that you drag out of its tile gets its old size back when you release it.
 - It waits while FancyZones (PowerToys), GlazeWM or komorebi runs, because they use the same keys.
 - Snapping with the mouse at the edge of the screen is still that of Windows. Windows does not know about the tiles, so its Snap groups do not include them.
