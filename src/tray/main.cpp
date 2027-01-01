@@ -690,7 +690,30 @@ private:
             reinterpret_cast<WINDOWPOS *>(lp)->flags &= ~UINT(SWP_SHOWWINDOW); // never visible
             return 0;
         }
+        // Everything else that programs and Explorer itself tell "the taskbar", such as a new place for it
+        if (((msg >= WM_USER && msg < 0xC000) || msg == WM_COMMAND) && instance && hwnd == instance->m_hwnd) {
+            return instance->passOn(msg, wp, lp);
+        }
         return DefWindowProcW(hwnd, msg, wp, lp);
+    }
+
+    LRESULT passOn(UINT msg, WPARAM wp, LPARAM lp) const
+    {
+        HWND other = nullptr;
+        while ((other = FindWindowExW(nullptr, other, L"Shell_TrayWnd", nullptr))) {
+            if (other == m_hwnd) {
+                continue;
+            }
+            qDebug("kfenetre-tray: message 0x%x for the Windows taskbar", msg);
+            if (!InSendMessage()) {
+                PostMessageW(other, msg, wp, lp);
+                return 0;
+            }
+            DWORD_PTR result = 0;
+            SendMessageTimeoutW(other, msg, wp, lp, SMTO_ABORTIFHUNG, 1000, &result);
+            return LRESULT(result);
+        }
+        return 0;
     }
 
     LRESULT forwardToExplorer(WPARAM wp, LPARAM lp)
