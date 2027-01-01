@@ -6,6 +6,7 @@ the old packages are gone. Craft then compiles everything from source, which tak
 
 An earlier build leaves every package it downloaded in <craft>/download/cache. This script writes a list for the packages
 that KDE's own list lacks, and makes Craft read it. Nothing changes for packages that KDE lists.
+The files it takes are also copied to <craft>/saved-packages. The workflow passes them on to branches without saved downloads.
 
     python saved-packages.py C:\\CraftRoot
 
@@ -16,6 +17,7 @@ import datetime
 import hashlib
 import json
 import re
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -100,8 +102,16 @@ def main(craft_root):
             "packages": {"-".join(ABI): [{"name": name, "build": entries[name]} for name in sorted(entries)]},
         }, indent=1), encoding="utf-8")
     print(f"KDE lists {len(listed)} packages, {len(entries)} others are taken from an earlier build")
+    copies = craft_root / "saved-packages"
+    shutil.rmtree(copies, ignore_errors=True)
     if not entries:
         return
+    for name in entries:
+        for build_type in BUILD_TYPES:
+            for file in (root / build_type / name).glob("*.7z"):
+                copy = copies / file.relative_to(downloads)
+                copy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(file, copy)
     for name in sorted(entries):
         print(f"  {name} {', '.join(build['version'] for build in entries[name])}")
     replace_once(craft_root / "etc" / "CraftSettings.ini", "[Packager]\n", f"[Packager]\nCacheDir = {downloads}\n")

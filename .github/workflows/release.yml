@@ -38,6 +38,7 @@ jobs:
     needs: version
     permissions:
       contents: write
+      actions: read # the packages that an earlier build passes on
     uses: ./.github/workflows/package.yml
     with:
       version: ${{ needs.version.outputs.version }}

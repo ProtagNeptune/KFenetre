@@ -1,7 +1,7 @@
 name: Package (Windows)
 
 # Builds the Plasma runtime from source with KDE Craft and produces KFenetre-<version>.zip and
-# KFenetre-v<version>-Installer.exe. Takes about 45 minutes with full caches, and more than two hours for a release.
+# KFenetre-v<version>-Installer.exe. Takes about 35 minutes with full caches, and about 80 minutes for a release.
 # release.yml uses it to publish a release.
 on:
   workflow_dispatch:
@@ -70,6 +70,24 @@ jobs:
           key: craft-download-latest
           restore-keys: craft-download-
 
+      # GitHub keeps the cache of each branch apart: main does not see the downloads of another branch. Packages that KDE's
+      # server lacks at the moment would then be missing, so the newest build that had them passes them on.
+      - name: Get packages that KDE lacks from an earlier build
+        if: steps.downloads.outputs.cache-matched-key == ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $found = (gh api "repos/$env:GITHUB_REPOSITORY/actions/artifacts?name=craft-packages&per_page=30" | ConvertFrom-Json).artifacts |
+            Where-Object { -not $_.expired -and $_.workflow_run.head_repository_id -eq $_.workflow_run.repository_id } |
+            Sort-Object created_at -Descending | Select-Object -First 1
+          if ($found) {
+            gh run download $found.workflow_run.id -R $env:GITHUB_REPOSITORY -n craft-packages -D C:\CraftRoot\download\cache
+            if ($LASTEXITCODE) { throw "The packages of run $($found.workflow_run.id) cannot be downloaded" }
+            Get-ChildItem C:\CraftRoot\download\cache -Recurse -File -Filter *.7z | ForEach-Object Name
+          } else { "No earlier build has passed on packages" }
+          exit 0
+
       - uses: actions/cache/restore@v6
         id: ffmpeg
         if: env.RELEASE != 'true'
@@ -108,6 +126,14 @@ jobs:
           "key=craft-download-$((Get-FileHash "$env:RUNNER_TEMP\downloads.txt").Hash.Substring(0, 20).ToLower())" >> $env:GITHUB_OUTPUT
           $files | Group-Object { $_.FullName.Substring($root.Length + 1).Split("\")[0] } |
             ForEach-Object { "{0}: {1} files, {2:n0} MB" -f $_.Name, $_.Count, (($_.Group | Measure-Object Length -Sum).Sum / 1MB) }
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: craft-packages
+          path: C:\CraftRoot\saved-packages
+          compression-level: 0
+          if-no-files-found: ignore
 
       - uses: actions/cache/save@v6
         if: env.RELEASE != 'true' && steps.new-downloads.outputs.key != steps.downloads.outputs.cache-matched-key

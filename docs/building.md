@@ -19,7 +19,7 @@ To save time, a build reuses three things from earlier builds: Craft's downloads
 
 ## What `tools/ci-build.ps1` does
 
-1. Installs Craft, with `ABI = windows-cl-msvc2026-x86_64` and `RelWithDebInfo`. KDE publishes its binary cache only for this compiler. While KDE rebuilds that cache, its package list is missing or incomplete. `tools/saved-packages.py` then uses the packages that an earlier build left in the download cache.
+1. Installs Craft, with `ABI = windows-cl-msvc2026-x86_64` and `RelWithDebInfo`. KDE publishes its binary cache only for this compiler. While KDE rebuilds that cache, its package list is missing or incomplete. `tools/saved-packages.py` then uses the packages that an earlier build left in the download cache. GitHub keeps that cache apart for each branch, so a build also passes these packages on as the artifact `craft-packages`, for branches without a cache.
 2. Copies the blueprints from `craft/blueprints/kde/`, applies `craft/blueprints/blueprint-edits.patch`, selects Plasma 6.8.4 and checks that Craft uses KDE Frameworks 6.33.0.
 3. Builds the patched packages in order. FFmpeg is built without nonfree code and checked. Packages named in `craft/preinstall.txt` come from the binary cache.
 4. Builds Dolphin, System Settings and the Breeze color schemes.
