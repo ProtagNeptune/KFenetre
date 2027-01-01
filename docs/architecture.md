@@ -49,6 +49,7 @@
 | patch 0096 and `src/accounts` | Changes to accounts on the Users page. Only `kfenetre-accounts.exe` gets administrator rights, for one change, after Windows has asked. The request goes through a pipe for this user and administrators, because it can contain a password. It refuses the built-in accounts and the last administrator, and loads libraries only from System32. Changing a password needs no administrator: Windows checks the current one. The helper is tested by `test_accounts` in the CI, the page works in the virtual machine for listing, creating and renaming accounts and for making an administrator |
 | patches 0064, 0076 and 0077 | Running programs notice changes that other KDE programs make to the settings and the icon theme, and new widgets and wallpapers. The settings and the icons work in the virtual machine |
 | patch 0107 | The panel leaves its floating state when a window is maximized or touches it. Works in the virtual machine |
+| patch 0112 | Name and icon of Explorer windows in the task manager, also while Explorer is busy |
 | patches 0106 and 0108 to 0111 | Dolphin: refreshes after the bin was emptied, moves folders to another drive, notices changes in the top folder of a drive, keeps its size when it was maximized, and stays usable while the address of a server is typed |
 | patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Work in the virtual machine |
 | patch 0066 | No panel buttons for the Start menu and search of Windows. Works in the virtual machine |

@@ -7,6 +7,8 @@
 #include <objbase.h>
 #include <servprov.h>
 
+#include <initializer_list>
+
 namespace kfenetre
 {
 

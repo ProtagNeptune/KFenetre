@@ -1,0 +1,92 @@
+From: KFenetre
+Subject: [PATCH] Windows: name and icon of Explorer windows in the task manager
+
+The task manager asks each window for its icon and waits up to 50 ms. Explorer often needs longer while it opens a folder.
+Its button then stayed without an icon. Now the window keeps its last one, or gets the one of its program.
+
+Folder windows have no AppUserModelID. They were called "explorer" and did not belong to Explorer pinned to the panel.
+
+diff -ruN a/libtaskmanager/windows/windowstasksmodel.cpp b/libtaskmanager/windows/windowstasksmodel.cpp
+--- a/libtaskmanager/windows/windowstasksmodel.cpp	2027-01-01 23:32:47.593138000 +0100
++++ b/libtaskmanager/windows/windowstasksmodel.cpp	2027-01-01 23:36:20.894453800 +0100
+@@ -144,6 +144,8 @@
+     return index;
+ }
+ 
++QIcon iconFromHandle(HICON hicon);
++
+ /// @param classIcon also the icon of the window class, which can be the general one of Windows
+ QIcon windowIcon(HWND hwnd, bool classIcon)
+ {
+@@ -161,6 +163,23 @@
+     if (!hicon && classIcon) {
+         hicon = reinterpret_cast<HICON>(GetClassLongPtrW(hwnd, GCLP_HICONSM));
+     }
++    return iconFromHandle(hicon);
++}
++
++/// The icon of the program file
++QIcon programIcon(const QString &path)
++{
++    SHFILEINFOW info{};
++    if (path.isEmpty() || !SHGetFileInfoW(reinterpret_cast<LPCWSTR>(QDir::toNativeSeparators(path).utf16()), 0, &info, sizeof(info), SHGFI_ICON | SHGFI_LARGEICON)) {
++        return {};
++    }
++    const QIcon icon = iconFromHandle(info.hIcon);
++    DestroyIcon(info.hIcon);
++    return icon;
++}
++
++QIcon iconFromHandle(HICON hicon)
++{
+     if (!hicon) {
+         return {};
+     }
+@@ -290,7 +309,13 @@
+         }
+         return corePid != pid ? appIdOfProcess(corePid) : QString();
+     }
+-    // 3. packaged desktop apps (Terminal, Notepad) own their window
++    // 3. the folder windows of Explorer have none, but the Start menu knows Explorer by this one
++    wchar_t windowClass[64] = {};
++    GetClassNameW(hwnd, windowClass, static_cast<int>(std::size(windowClass)));
++    if (lstrcmpW(windowClass, L"CabinetWClass") == 0) {
++        return QStringLiteral("Microsoft.Windows.Explorer");
++    }
++    // 4. packaged desktop apps (Terminal, Notepad) own their window
+     return appIdOfProcess(pid);
+ }
+ 
+@@ -651,6 +676,7 @@
+         flashing.removeAll(hwnd);
+         identities.remove(hwnd);
+         lastActivated.remove(hwnd);
++        lastIcons.remove(hwnd);
+         places.remove(hwnd);
+         if (active == hwnd) {
+             active = nullptr;
+@@ -870,6 +896,7 @@
+     QList<HWND> windows;
+     QList<HWND> flashing;
+     QHash<HWND, QDateTime> lastActivated;
++    QHash<HWND, QIcon> lastIcons;
+     QHash<HWND, QRect> places; // where each window was at the last look, in real pixels
+     QHash<HWND, WindowIdentity> identities;
+     HWINEVENTHOOK cloakHook = nullptr;
+@@ -922,8 +949,15 @@
+         if (id.frame && !id.icon.isNull()) {
+             return id.icon;
+         }
++        // A busy window does not answer in time. It had an icon before, or its program has one.
++        QIcon &last = d->lastIcons[hwnd];
+         const QIcon icon = windowIcon(hwnd, id.icon.isNull());
+-        return icon.isNull() ? id.icon : icon;
++        if (!icon.isNull()) {
++            last = icon;
++        } else if (last.isNull()) {
++            last = id.icon.isNull() ? programIcon(id.path) : id.icon;
++        }
++        return last;
+     }
+     case AppId:
+     case AppName:
