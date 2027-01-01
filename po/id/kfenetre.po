@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Ubinkan jendela dan gunakan pintasan jendela KDE"
 
+# source: KDE f6ac8302
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Wobbly Windows"
+
 # source: AI 562c918a
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Mode terang atau gelap dan warna aksen tetap sama, baik Anda mengubahnya
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+tombol panah menempatkan jendela di setengah atau seperempat layar. Windows+T membuka penyunting ubin. Tahan Shift sambil menyeret jendela untuk menempatkannya di sebuah ubin."
+
+# source: KDE 9fc03afb
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Lenturkan jendela selagi ia dipindah"
 
 # source: AI aae6b551
 #: src/options/optionsdialog.cpp

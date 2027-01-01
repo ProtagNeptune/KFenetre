@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Tíligh fuinneoga agus úsáid aicearraí fuinneoige KDE"
 
+# source: AI dad76f15
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Fuinneoga Creathacha"
+
 # source: AI 537fd48f
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Fanann an mód geal nó dorcha agus an dath béime mar an gcéanna, cib�
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Cuireann Windows+eochracha saighde fuinneog i leath nó i gceathrú den scáileán. Osclaíonn Windows+T an t-eagarthóir tíleanna. Coinnigh Shift síos agus fuinneog á tarraingt agat chun í a chur i dtíl."
+
+# source: AI 4fe57b53
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Cuir fuinneoga as a riocht agus iad á mbogadh"
 
 # source: AI e0d6d291
 #: src/options/optionsdialog.cpp

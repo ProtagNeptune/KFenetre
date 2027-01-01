@@ -41,6 +41,9 @@ This fork also adapts code from other Plasma ports for Windows. Thank you to the
 | --- | --- | --- | --- |
 | `patches/upstream/0056` | Layout of the shadow tiles | [KWin](https://invent.kde.org/plasma/kwin) `src/scene/shadowitem.cpp` | Vlad Zahorodnii |
 | `src/wm` | Rules of the tiles, tile editor, format of the saved tiles; names and default keys of the shortcuts | [KWin](https://invent.kde.org/plasma/kwin) `src/tiles`, `src/plugins/tileseditor`, `src/window.cpp`, `src/useractions.cpp`, `src/placement.cpp` | Marco Martin and the other authors of KWin |
+| `src/wm/wobblymesh.*` | Springs of the wobbly windows and their five levels | [KWin](https://invent.kde.org/plasma/kwin) `src/plugins/wobblywindows` | Cédric Borgese |
+
+The live picture of a wobbly window (`src/wm/livepicture_win.cpp`) uses functions of Windows that Microsoft does not document. ADeltaX described them in [these notes](https://gist.github.com/ADeltaX/aea6aac248604d0cb7d423a61b06e247). No code was taken from there.
 
 ## KDE translations
 

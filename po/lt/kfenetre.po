@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Iškloti langus plytelėmis ir naudoti KDE langų sparčiuosius klavišus"
 
+# source: KDE ac40e785
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Svirduliuojantys langai"
+
 # source: AI aa3d3602
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Šviesi arba tamsi veiksena ir akcento spalva išlieka vienodos, nesvarb
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+rodyklių klavišai padeda langą į ekrano pusę arba ketvirtį. Windows+T atveria plytelių redaktorių. Norėdami padėti langą į plytelę, jį vilkdami laikykite nuspaudę Lyg2 (Shift) klavišą."
+
+# source: KDE 95a0e0b6
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deformuoti langus, kai jie juda"
 
 # source: AI 78cbd7a0
 #: src/options/optionsdialog.cpp

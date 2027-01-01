@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Розташовувати вікна плиткою і використовувати клавіатурні скорочення KDE для вікон"
 
+# source: KDE b76f8dd2
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Желейні вікна"
+
 # source: AI 825948fc
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Світлий або темний режим і колір акцент
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+клавіші зі стрілками розташовують вікно у половині або чверті екрана. Windows+T відкриває редактор плиток. Щоб розташувати вікно у плитці, утримуйте Shift під час його перетягування."
+
+# source: KDE a410d61b
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Деформація вікон під час їхнього пересування"
 
 # source: AI 0aa7a1b6
 #: src/options/optionsdialog.cpp

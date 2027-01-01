@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Flislegg vindauge og bruk KDE-snarvegane for vindauge"
 
+# source: KDE 7faaeafd
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Vaklande vindauge"
+
 # source: AI 38a40eeb
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Lys eller mørk modus og aksentfargen held seg like, anten du endrar dei
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+piltastane legg eit vindauge i ei halvdel eller ein firedel av skjermen. Windows+T opnar flisredigeringa. Hald Shift nede medan du dreg eit vindauge, for å leggja det i ei flis."
+
+# source: KDE 10621618
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deformer vindauga når dei vert flytte"
 
 # source: AI 761cb0f5
 #: src/options/optionsdialog.cpp

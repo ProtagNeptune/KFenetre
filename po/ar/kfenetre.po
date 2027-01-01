@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "رتّب النوافذ واستخدم اختصارات نوافذ كدي"
 
+# source: KDE 93a41a24
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "نوافذ متذبذبة"
+
 # source: AI 6874de5d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "يبقى الوضع الفاتح أو الداكن ولون التميي
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "يضع Windows+مفاتيح الأسهم النافذة في نصف الشاشة أو ربعها. ويفتح Windows+T محرر الترتيب. اضغط Shift باستمرار أثناء سحب النافذة لوضعها في مساحة."
+
+# source: KDE 1d2baf8d
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "تمايل النوافذ أثناء تحركها"
 
 # source: AI 134832ea
 #: src/options/optionsdialog.cpp

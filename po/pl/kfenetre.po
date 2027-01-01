@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Kafelkuj okna i używaj skrótów KDE do okien"
 
+# source: KDE c5ed916a
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Chwiejne okna"
+
 # source: AI 7d8de92c
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Tryb jasny lub ciemny i barwa akcentu pozostają takie same bez względu
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+klawisze strzałek umieszczają okno w połowie lub ćwiartce ekranu. Windows+T otwiera edytor kafelków. Aby umieścić okno w kafelku, przytrzymaj Shift podczas jego przeciągania."
+
+# source: KDE a3b6ffd8
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Odkształca okna przy ich przemieszczaniu"
 
 # source: AI 3d5cd0d0
 #: src/options/optionsdialog.cpp

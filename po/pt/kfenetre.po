@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Organizar as janelas em mosaico e usar os atalhos de janelas do KDE"
 
+# source: KDE 14c01cc2
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Janelas Trémulas"
+
 # source: AI 4c9101ae
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "O modo claro ou escuro e a cor de destaque mantêm-se iguais, quer os al
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+teclas de setas colocam uma janela numa metade ou num quarto do ecrã. Windows+T abre o editor de mosaicos. Mantenha a tecla Shift premida enquanto arrasta uma janela para a colocar num mosaico."
+
+# source: KDE a8edc232
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deformar janelas enquanto estão a ser movidas"
 
 # source: AI 2b69cdd0
 #: src/options/optionsdialog.cpp

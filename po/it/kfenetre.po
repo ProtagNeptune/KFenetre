@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Affianca le finestre e usa le scorciatoie di KDE per le finestre"
 
+# source: KDE 3451b464
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Finestre tremolanti"
+
 # source: AI 0d7dc12e
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "La modalità chiara o scura e il colore d'accento restano uguali, sia ch
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+tasti freccia mettono una finestra in una metà o in un quarto dello schermo. Windows+T apre l'editor dei riquadri. Tieni premuto Maiusc mentre trascini una finestra per metterla in un riquadro."
+
+# source: KDE 1657d865
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deforma le finestre durante il loro spostamento"
 
 # source: AI 9c8ee86a
 #: src/options/optionsdialog.cpp

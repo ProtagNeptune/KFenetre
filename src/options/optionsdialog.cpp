@@ -11,11 +11,13 @@
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
+#include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
 #include <QMessageBox>
 #include <QProcess>
 #include <QRadioButton>
+#include <QStyle>
 #include <QVBoxLayout>
 
 #include <windows.h>
@@ -45,6 +47,7 @@ OptionsDialog::OptionsDialog()
     , m_notifications(new QCheckBox(i18nc("options", "Show Windows notifications in Plasma"), this))
     , m_theme(new QCheckBox(i18nc("options", "Use the same theme in Windows and Plasma"), this))
     , m_windowManager(new QCheckBox(i18nc("options", "Tile windows and use the KDE window shortcuts"), this))
+    , m_wobbly(new QCheckBox(i18nc("options", "Wobbly Windows"), this))
 {
     setWindowTitle(i18nc("setup", "KFenetre (Options)"));
     QIcon icon;
@@ -69,6 +72,12 @@ OptionsDialog::OptionsDialog()
     m_windowManager->setToolTip(i18nc("options", "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."));
     m_windowManager->setVisible(QFile::exists(program("kfenetre-wm.exe")));
 
+    m_wobbly->setChecked(kfenetre::SessionConfig::wobblyWindows() > 0);
+    m_wobbly->setToolTip(i18nc("options", "Deform windows while they are moving"));
+    m_wobbly->setVisible(QFile::exists(program("kfenetre-wm.exe")));
+    m_wobbly->setEnabled(m_windowManager->isChecked()); // kfenetre-wm does both
+    connect(m_windowManager, &QCheckBox::toggled, m_wobbly, &QCheckBox::setEnabled);
+
     // PowerShell needs a moment: the box can be used once the answer is there
     m_autostart->setEnabled(false);
     autostart(QStringLiteral("Status"), [this](int code, const QString &output) {
@@ -91,6 +100,11 @@ OptionsDialog::OptionsDialog()
     layout->addWidget(m_notifications);
     layout->addWidget(m_theme);
     layout->addWidget(m_windowManager);
+    auto *below = new QHBoxLayout; // in line with the text above it
+    below->addSpacing(style()->pixelMetric(QStyle::PM_IndicatorWidth) + style()->pixelMetric(QStyle::PM_CheckBoxLabelSpacing));
+    below->addWidget(m_wobbly);
+    below->addStretch();
+    layout->addLayout(below);
     layout->addSpacing(12);
     layout->addWidget(buttons);
 }
@@ -147,13 +161,10 @@ void OptionsDialog::accept()
         m_themeBefore = m_theme->isChecked();
         PostMessageW(HWND_BROADCAST, kfenetre::SessionConfig::followThemeMessage(), 0, 0); // a running Plasma changes at once
     }
-    if (m_windowManager->isChecked() != kfenetre::SessionConfig::windowManager()) {
-        if (!kfenetre::SessionConfig::setWindowManager(m_windowManager->isChecked())) {
-            setSaving(false);
-            QMessageBox::warning(this, windowTitle(), i18nc("options", "The settings could not be saved."));
-            return;
-        }
-        PostMessageW(HWND_BROADCAST, kfenetre::SessionConfig::windowManagerMessage(), 0, 0); // starts or ends kfenetre-wm
+    if (!saveWindowManager()) {
+        setSaving(false);
+        QMessageBox::warning(this, windowTitle(), i18nc("options", "The settings could not be saved."));
+        return;
     }
     const bool notifications = m_notifications->isChecked();
     if (notifications == kfenetre::ToastConfig::read().enabled) {
@@ -173,6 +184,22 @@ void OptionsDialog::accept()
         });
 }
 
+bool OptionsDialog::saveWindowManager()
+{
+    using kfenetre::SessionConfig;
+    const bool tile = m_windowManager->isChecked();
+    const bool wobble = m_wobbly->isChecked();
+    const bool otherTile = tile != SessionConfig::windowManager();
+    const bool otherWobble = wobble != (SessionConfig::wobblyWindows() > 0);
+    if ((otherTile && !SessionConfig::setWindowManager(tile)) || (otherWobble && !SessionConfig::setWobblyWindows(wobble ? 1 : 0))) {
+        return false;
+    }
+    if (otherTile || otherWobble) {
+        PostMessageW(HWND_BROADCAST, SessionConfig::windowManagerMessage(), 0, 0); // starts, changes or ends kfenetre-wm
+    }
+    return true;
+}
+
 void OptionsDialog::reject()
 {
     if (!m_saving) { // closing now would stop the script halfway
@@ -189,6 +216,7 @@ void OptionsDialog::setSaving(bool saving)
     m_notifications->setEnabled(!saving);
     m_theme->setEnabled(!saving);
     m_windowManager->setEnabled(!saving);
+    m_wobbly->setEnabled(!saving && m_windowManager->isChecked());
 }
 
 void OptionsDialog::saveAutostart()

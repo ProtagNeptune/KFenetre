@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "סידור חלונות כאריחים ושימוש בקיצורי המקשים של KDE לחלונות"
 
+# source: KDE 4ff13fa3
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "חלונות מתנועעים"
+
 # source: AI 8003061e
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "המצב הבהיר או הכהה וצבע ההדגשה נשארים ז�
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+מקשי החצים מציבים חלון בחצי או ברבע מהמסך. Windows+T פותח את עורך האריחים. יש להחזיק את Shift בזמן גרירת חלון כדי להציב אותו באריח."
+
+# source: KDE 7fa79be2
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "עיוות החלונות בזמן תזוזתם"
 
 # source: AI fa0e90e5
 #: src/options/optionsdialog.cpp

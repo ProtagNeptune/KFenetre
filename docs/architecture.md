@@ -15,10 +15,10 @@
 | `plasmashell` | plasma-workspace with patches | Desktop, panel, widgets |
 | `kfenetre-tray` | `src/tray` | Receives Windows tray icons and publishes them as StatusNotifierItems; also runs the watcher (`--watcher`). Its hidden window has the class of the Windows taskbar, so it also gets other messages for the taskbar and passes them on to Explorer |
 | `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
-| `kfenetre-wm` | `src/wm` | Window tiling, tile editor and the window shortcuts of KWin (off by default). It only moves windows. Windows still draws them, and Explorer still runs |
+| `kfenetre-wm` | `src/wm` | Window tiling, tile editor and the window shortcuts of KWin (off by default). It only moves windows. Windows still draws them, and Explorer still runs. Also the wobbly windows, see below |
 | `kfenetre-mprisbridge` | `src/mprisbridge` | Publishes Windows media sessions as MPRIS players |
 | `kfenetre-sysstats` | `src/sysstats` | Processor, memory, disk and network numbers for the system monitor widgets |
-| `kfenetre-options` | `src/options` | Window for the mode, the start at sign-in, the notifications of Windows programs, the Windows theme and window tiling |
+| `kfenetre-options` | `src/options` | Window for the mode, the start at sign-in, the notifications of Windows programs, the Windows theme, window tiling and wobbly windows |
 | `kfenetre-toastmirror` | `src/toastmirror` | Shows notifications of Windows programs in Plasma (off by default) |
 | `kfenetre-appsync` | `src/apps` | Turns Start menu and Store apps into `.desktop` files; starts Store apps |
 | `kfenetre-ctl` | `src/tools/kfenetre-ctl` | Status, start, stop, restore Explorer, dump |
@@ -76,6 +76,16 @@ Explorer stays the Windows shell in both modes. Registering Plasma as the shell 
 Light or dark mode and the accent color are the same in Windows and in Plasma, wherever the user changes them. The option is `FollowWindowsTheme` in `session.ini`. If it was never set, it is on, unless the user already chose KDE colors. `plasmashell` (patch 0062) listens to the theme messages of Windows and writes KDE's normal settings: Breeze Light or Breeze Dark, the accent color, and a dark or light Plasma style if the Windows taskbar differs from the apps. Icons and Plasma style change only while they are Breeze. The rules are in `src/core/themepolicy.h`.
 
 The user's own settings are kept in `%LOCALAPPDATA%\kfenetre\windows-theme.ini` and come back when the option is turned off. If they had no colors, Plasma stays as it looks. That file also says what was written last: if the color scheme, accent color or Global Theme is something else, the user chose it in System Settings, and Windows gets the same mode and accent color (patch 0099). If Windows differs from what the file says, the user changed it there. The last light and the last dark color scheme that the user chose are used again after a change in Windows. The accent color is set with a function of `uxtheme.dll` that Microsoft does not document, the one that the Settings of Windows use.
+
+## Wobbly windows
+
+Nothing is loaded into other programs. When a window starts to move, `kfenetre-wm` shows a live picture of it in a window of its own just above it. The picture is a grid of small parts that DirectComposition bends. The springs are those of KWin (`src/wm/wobblymesh.*`). The window itself is hidden and still moved by Windows, so snapping and the contents work as usual. When the springs have settled, the window is shown and the picture goes away.
+
+A window must never stay hidden, whatever fails:
+
+- Each hidden window carries the property `KFenetreHiddenWindow`, so any process can find and show it (`src/core/hiddenwindows_win.h`).
+- `kfenetre-ctl --guard-windows` runs while the option is on. It shows the windows when `kfenetre-wm` ends or does not answer for three seconds (`src/core/windowguard_win.h`).
+- `kfenetre-session` shows them at its start and end and whenever a helper ends. `kfenetre-wm` does at its start, `kfenetre-ctl restore` on request.
 
 ## Build
 

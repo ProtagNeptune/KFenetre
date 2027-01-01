@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Pone fenestras in tegulas e usa le vias breve de fenestras de KDE"
 
+# source: KDE dd042eaa
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Fenestras Tremulante"
+
 # source: AI 30dce28d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Le modo clar o obscur e le color de accento remane equal, si vos los cam
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+claves de flecha pone un fenestra in un medietate o un quarto del schermo. Windows+T aperi le editor de tegulas. Tene premite Shift durante que tu trahe un fenestra pro poner lo in un tegula."
+
+# source: KDE 8ba7ce67
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deforma fenestras durante que illes es movente"
 
 # source: AI 276eb795
 #: src/options/optionsdialog.cpp

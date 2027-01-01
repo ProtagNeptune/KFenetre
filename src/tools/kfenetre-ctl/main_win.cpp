@@ -7,6 +7,7 @@
 #include "recoveryfile_win.h"
 #include "taskbar.h"
 #include "toastconfig_win.h"
+#include "windowguard_win.h"
 #include "windowsbuild.h"
 
 #include <windows.h>
@@ -241,6 +242,7 @@ int stop()
 
 int restore()
 {
+    kfenetre::HiddenWindow::showAll(); // in case kfenetre-wm has crashed while a window wobbled
     // 1. ask a running session to wind down (it also kills Plasma and the tray host)
     if (sessionRunning()) {
         touch(kfenetre::RecoveryFile::path(stateDir()));
@@ -400,6 +402,9 @@ void help()
 
 int wmain(int argc, wchar_t **argv)
 {
+    if (argc > 1 && lstrcmpW(argv[1], kfenetre::WindowGuard::kArgument) == 0) { // started by kfenetre-wm
+        return kfenetre::WindowGuard::run(argv + 2, argc - 2);
+    }
     std::vector<std::string> args;
     for (int i = 1; i < argc; ++i) {
         args.push_back(narrow(argv[i]));

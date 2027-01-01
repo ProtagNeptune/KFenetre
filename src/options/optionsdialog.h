@@ -25,6 +25,7 @@ private:
     /// tools\autostart.ps1
     void autostart(const QString &action, const std::function<void(int, const QString &)> &done);
     void setSaving(bool saving);
+    bool saveWindowManager();
     void saveAutostart();
     void offerRestart();
     void restartPlasma();
@@ -35,6 +36,7 @@ private:
     QCheckBox *const m_notifications;
     QCheckBox *const m_theme;
     QCheckBox *const m_windowManager;
+    QCheckBox *const m_wobbly;
     bool m_autostartBefore = false;
     bool m_themeBefore = false;
     bool m_autostartKnown = false;

@@ -6,7 +6,7 @@ kfenetre_target_defaults(KFenetreCtlCore)
 
 if(WIN32 AND KFENETRE_BUILD_EXPLORER)
     add_executable(kfenetre-ctl main_win.cpp)
-    target_link_libraries(kfenetre-ctl PRIVATE KFenetre::CtlCore KFenetre::Core KFenetre::Explorer user32 shell32)
+    target_link_libraries(kfenetre-ctl PRIVATE KFenetre::CtlCore KFenetre::Core KFenetre::Explorer user32 shell32 dwmapi ole32)
     target_compile_definitions(kfenetre-ctl PRIVATE UNICODE _UNICODE)
     kfenetre_target_defaults(kfenetre-ctl)
     kfenetre_add_icon(kfenetre-ctl "${PROJECT_SOURCE_DIR}/assets/kfenetre-restore.ico" "KFenetre control")

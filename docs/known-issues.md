@@ -84,7 +84,16 @@ State as of 1 January 2027.
 - The neighbours of a tiled window get their new size when you release the mouse, not while you drag. A window that you drag out of its tile gets its old size back when you release it.
 - It waits while FancyZones (PowerToys), GlazeWM or komorebi runs, because they use the same keys.
 - Snapping with the mouse at the edge of the screen is still that of Windows. Windows does not know about the tiles, so its Snap groups do not include them.
-- Not there yet: window rules, moving windows with Meta and the mouse, the overview, virtual desktops of KWin and its effects.
+- Not there yet: window rules, moving windows with Meta and the mouse, the overview, virtual desktops of KWin and its other effects.
+
+**Wobbly windows**
+- Off by default. Switch them on in "KFenetre (Options)", under window tiling. They need the window tiling.
+- While you move a window, a live picture of it bends and the window itself is hidden. It comes back when it has settled.
+- If `kfenetre-wm` crashes or hangs, a second small process shows the window again. "KFenetre (Restore Taskbar)" does it too.
+- Only moving a window makes it wobble. Resizing, maximizing and the keyboard do not.
+- They rest while Windows animations are off, in battery saver and in a remote session.
+- Windows of programs run as administrator do not wobble.
+- They use functions of Windows that Microsoft does not document. If an update of Windows changes those, windows move as usual.
 
 **Windows theme**
 - Only light or dark mode and the accent color are the same in Windows and in Plasma. The other colors, sounds, fonts and pointers are not. A choice made in System Settings changes Windows too (patch 0099). A high contrast theme of Windows is never changed.

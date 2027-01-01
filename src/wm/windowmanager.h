@@ -5,11 +5,13 @@
 #include "quicktiles.h"
 #include "tilelayout.h"
 #include "window_win.h"
+#include "wobbler_win.h"
 
 #include <QObject>
 #include <QTimer>
 
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -32,6 +34,9 @@ class WindowManager : public QObject
 public:
     explicit WindowManager(QObject *parent = nullptr);
     ~WindowManager() override;
+
+    /// 0: windows do not wobble. Otherwise see SessionConfig::wobblyWindows().
+    void setWobble(int level);
 
     void quickTile(unsigned tile);
     void customTile(Edge edge);
@@ -104,6 +109,8 @@ private:
     QTimer m_dragTimer;
     QTimer m_screensTimer;
     Outline m_outline;
+    std::unique_ptr<Wobbler> m_wobbler;
+    int m_wobble = 0;
     HWINEVENTHOOK m_hook = nullptr;
     HWND m_listener = nullptr;
 };

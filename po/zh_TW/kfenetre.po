@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "鋪排視窗並使用 KDE 的視窗快捷鍵"
 
+# source: KDE a2df56e5
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "擺動視窗"
+
 # source: AI d1743209
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "無論在 Windows 或 Plasma 中變更，淺色或深色模式與強調�
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+方向鍵會將視窗放到螢幕的一半或四分之一。Windows+T 會開啟方塊編輯器。拖曳視窗時按住 Shift 可將其放入方塊中。"
+
+# source: KDE a293b153
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "移動視窗時讓它們變形"
 
 # source: AI 22e0bdae
 #: src/options/optionsdialog.cpp

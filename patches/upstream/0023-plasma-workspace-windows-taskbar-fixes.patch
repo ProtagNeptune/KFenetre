@@ -525,7 +525,7 @@ index 3e1e8c4..058c20f 100644
 +        }
 +        if (event == EVENT_OBJECT_UNCLOAKED) {
 +            self->add(hwnd);
-+        } else if (event == EVENT_OBJECT_CLOAKED) {
++        } else if (event == EVENT_OBJECT_CLOAKED && !GetPropW(hwnd, L"KFenetreHiddenWindow")) { // kfenetre-wm shows a picture of it
 +            self->remove(hwnd);
 +        }
 +    }

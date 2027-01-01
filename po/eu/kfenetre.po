@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Jarri leihoak mosaikoan eta erabili KDEren leihoen lasterbideak"
 
+# source: KDE a9926981
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Leiho dardartiak"
+
 # source: AI 05cff01d
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Modu argia edo iluna eta azentu-kolorea berdin mantentzen dira, bai Wind
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+gezi-teklek leihoa pantailaren erdian edo laurdenean jartzen dute. Windows+T-k lauza editorea irekitzen du. Eduki sakatuta Shift leihoa arrastatzean, lauza batean jartzeko."
+
+# source: KDE f39311f2
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deformatu leihoak mugitzen ari diren bitartean"
 
 # source: AI 4badedf8
 #: src/options/optionsdialog.cpp

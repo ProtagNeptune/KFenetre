@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Στοίβαξη παραθύρων και χρήση των συντομεύσεων παραθύρων του KDE"
 
+# source: AI 3347960b
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Ταλαντευόμενα παράθυρα"
+
 # source: AI b19aacda
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Η ανοιχτόχρωμη ή σκουρόχρωμη λειτουργί
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Τα Windows+πλήκτρα βελών τοποθετούν ένα παράθυρο στο μισό ή στο ένα τέταρτο της οθόνης. Το Windows+T ανοίγει τον επεξεργαστή πλακιδίων. Κρατήστε πατημένο το Shift ενώ σύρετε ένα παράθυρο, για να το βάλετε σε ένα πλακίδιο."
+
+# source: AI 8d92a577
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Παραμόρφωση των παραθύρων κατά τη μετακίνησή τους"
 
 # source: AI 1b90dfcf
 #: src/options/optionsdialog.cpp

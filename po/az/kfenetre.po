@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Pəncərələri döşəmək və KDE pəncərə qısayollarından istifadə etmək"
 
+# source: KDE aa452925
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Titrək pəncərələr"
+
 # source: AI 234d2669
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Açıq və ya tünd rejim və vurğu rəngi, onları Windows-da və ya P
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+ox düymələri pəncərəni ekranın yarısına və ya dörddə birinə yerləşdirir. Windows+T mozaika redaktorunu açır. Pəncərəni mozaikaya yerləşdirmək üçün onu sürükləyərkən Shift düyməsini basıb saxlayın."
+
+# source: KDE 059507b2
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Hərəkət etdirildiyində pəncərələr dartılır/yığılır"
 
 # source: AI d781db87
 #: src/options/optionsdialog.cpp

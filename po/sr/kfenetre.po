@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Поплочај прозоре и користи КДЕ‑ове пречице за прозоре"
 
+# source: KDE 74c51c36
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Лелујајући прозори"
+
 # source: AI a2b3302a
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Светли или тамни режим и боја нагласка �
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+тастери са стрелицама постављају прозор у половину или четвртину екрана. Windows+T отвара уређивач плочица. Држите Shift док превлачите прозор да бисте га поставили у плочицу."
+
+# source: KDE 066f2e25
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Прозори се деформишу при премештању"
 
 # source: AI 8b021476
 #: src/options/optionsdialog.cpp

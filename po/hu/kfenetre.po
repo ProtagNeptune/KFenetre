@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Ablakok mozaikba rendezése és a KDE ablakkezelő gyorsbillentyűinek használata"
 
+# source: KDE 7fdc659d
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Tekergő ablakok"
+
 # source: AI 8e75b6d9
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "A világos vagy sötét mód és a kiemelőszín azonos marad, akár a W
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "A Windows+nyílbillentyűk a képernyő felére vagy negyedére helyezik az ablakot. A Windows+T megnyitja a mozaikszerkesztőt. Ablak húzása közben tartsa lenyomva a Shift billentyűt, hogy egy mozaikba helyezze."
+
+# source: KDE d5d60095
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Mozgatás közben deformálja az ablakokat"
 
 # source: AI 0391fa18
 #: src/options/optionsdialog.cpp

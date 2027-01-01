@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "window_win.h"
 
+#include "hiddenwindows_win.h"
+
 #include <dwmapi.h>
 
 #include <algorithm>
@@ -19,7 +21,7 @@ Rect fromRect(const RECT &r)
 bool isCloaked(HWND window)
 {
     DWORD cloaked = 0;
-    return SUCCEEDED(DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked != 0;
+    return SUCCEEDED(DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked != 0 && !HiddenWindow::isHidden(window);
 }
 
 bool isShellWindow(HWND window)

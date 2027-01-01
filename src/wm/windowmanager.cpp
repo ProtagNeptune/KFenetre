@@ -101,6 +101,17 @@ WindowManager::~WindowManager()
     g_manager = nullptr;
 }
 
+void WindowManager::setWobble(int level)
+{
+    if (level != m_wobble) {
+        m_wobble = level;
+        m_wobbler.reset(); // before the new one: it may still show a window
+        if (level > 0) {
+            m_wobbler = std::make_unique<Wobbler>(level);
+        }
+    }
+}
+
 // ---- tiles -----------------------------------------------------------------------------------------------------------
 
 const Screen *WindowManager::screen(const std::wstring &id) const
@@ -600,6 +611,9 @@ void WindowManager::dragged()
         }
         const bool move = m_drag.wasLarge ? !m_drag.atBorder : sameSize(now, m_drag.start);
         m_drag.kind = move ? Drag::Kind::Move : Drag::Kind::Resize;
+        if (move && m_wobbler) {
+            m_wobbler->start(window);
+        }
     }
     if (m_drag.kind != Drag::Kind::Move || !isResizable(window)) {
         return;
@@ -628,6 +642,9 @@ void WindowManager::dragEnded()
     m_outline.hide();
     const Drag drag = std::exchange(m_drag, Drag{});
     const HWND window = drag.window;
+    if (m_wobbler) {
+        m_wobbler->release(window);
+    }
     const auto it = m_tiled.find(window);
     if (!window || drag.kind == Drag::Kind::Unknown) {
         return;

@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "சாளரங்களை பகுதிகளில் பொருத்தி KDE-இன் சாளர சுருக்குவழிகளைப் பயன்படுத்து"
 
+# source: KDE 15f91e67
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "ஆடும் சாளரங்கள்"
+
 # source: AI e071e3b6
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "வெளிர் அல்லது அடர் பயன்முற
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+அம்பு விசைகள் சாளரத்தை திரையின் பாதியிலோ கால் பகுதியிலோ வைக்கும். Windows+T பகுதி திருத்தியைத் திறக்கும். சாளரத்தை ஒரு பகுதியில் வைக்க, அதை இழுக்கும்போது Shift விசையை அழுத்திப் பிடியுங்கள்."
+
+# source: KDE f267b6ac
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "சாளரங்களை நகர்த்தும்போது அவற்றை தள்ளாட செய்யும்"
 
 # source: AI 19f50a00
 #: src/options/optionsdialog.cpp

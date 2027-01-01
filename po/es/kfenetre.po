@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Situar las ventanas en mosaico y usar los atajos de ventanas de KDE"
 
+# source: KDE 26b87937
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Ventanas tambaleantes"
+
 # source: AI 2ec3d379
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "El modo claro u oscuro y el color de énfasis se mantienen iguales, tant
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+teclas de flecha sitúan una ventana en una mitad o en un cuarto de la pantalla. Windows+T abre el editor de mosaico. Mantenga pulsada la tecla Mayúsculas mientras arrastra una ventana para situarla en un mosaico."
+
+# source: KDE a3a52551
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deformar las ventanas mientras se mueven"
 
 # source: AI 16a24720
 #: src/options/optionsdialog.cpp

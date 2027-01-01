@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Pinoa ikkunat ja käytä KDE:n ikkunapikanäppäimiä"
 
+# source: KDE d8ab1b4f
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Heiluvat ikkunat"
+
 # source: AI bed28b51
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Vaalea tai tumma tila ja korostusväri pysyvät samoina, vaihdoitpa ne W
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+nuolinäppäimet asettavat ikkunan näytön puolikkaaseen tai neljännekseen. Windows+T avaa paneelimuokkaimen. Aseta ikkuna paneeliin pitämällä vaihtonäppäintä (Shift) painettuna, kun vedät ikkunaa."
+
+# source: KDE faaa0520
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Vääristä liikkuvia ikkunoita"
 
 # source: AI a2407fd9
 #: src/options/optionsdialog.cpp

@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Vensters in tegels ordenen en de venstersneltoetsen van KDE gebruiken"
 
+# source: KDE d62e9b2f
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Wiebelende vensters"
+
 # source: AI 0ad96ab6
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "De lichte of donkere modus en de accentkleur blijven gelijk, of u ze nu 
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+pijltjestoetsen zetten een venster in een helft of een kwart van het scherm. Windows+T opent de tegelbewerker. Houd Shift ingedrukt terwijl u een venster versleept om het in een tegel te zetten."
+
+# source: KDE d1e67cbf
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Vervormt vensters wanneer ze verplaatst worden"
 
 # source: AI 3cc0ee56
 #: src/options/optionsdialog.cpp

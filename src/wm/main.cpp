@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // kfenetre-wm: window tiling and the window shortcuts of KWin, for the windows of Windows. Off by default, see WindowManager in
 // session.ini. Started by kfenetre-session --run-launcher-shell. Windows still draws the windows and Explorer keeps running: this
-// program only moves windows, and hides none, so nothing has to be put back when it ends.
+// program only moves windows. With WobblyWindows it also hides the one that the user moves and shows a bent picture of it. If it
+// ends meanwhile, kfenetre-ctl and kfenetre-session show the window again, see HiddenWindow.
 #include "shortcuts.h"
 #include "tileeditor.h"
 #include "windowmanager.h"
 
+#include "hiddenwindows_win.h"
 #include "sessionconfig_win.h"
 #include "sessionmutex_win.h"
 
@@ -16,6 +18,7 @@
 #include <tlhelp32.h>
 
 #include <cstdio>
+#include <functional>
 #include <memory>
 
 #undef interface // objbase.h: clashes with QDBusConnection::interface()
@@ -29,14 +32,22 @@ using namespace kfenetre;
 class OptionFilter : public QAbstractNativeEventFilter
 {
 public:
+    explicit OptionFilter(std::function<void()> changed)
+        : m_changed(std::move(changed))
+    {
+    }
+
     bool nativeEventFilter(const QByteArray &, void *message, qintptr *) override
     {
         static const UINT changed = SessionConfig::windowManagerMessage();
-        if (static_cast<MSG *>(message)->message == changed && !SessionConfig::windowManager()) {
-            QCoreApplication::quit();
+        if (static_cast<MSG *>(message)->message == changed) {
+            QTimer::singleShot(0, qApp, m_changed); // not in the middle of something else, and once for all windows is enough
         }
         return false;
     }
+
+private:
+    std::function<void()> m_changed;
 };
 
 /// Another program that tiles windows and uses the same keys and the same gestures. It goes first.
@@ -79,8 +90,7 @@ int main(int argc, char **argv)
     app.setQuitOnLastWindowClosed(false);
     app.setQuitLockEnabled(false);
     app.setApplicationName(QStringLiteral("kfenetre-wm"));
-    OptionFilter filter;
-    app.installNativeEventFilter(&filter);
+    HiddenWindow::showAll(); // left behind by a crash
 
     // kfenetre-globalaccel takes the shortcuts back if this name disappears
     QDBusConnection::sessionBus().registerService(QStringLiteral("org.kfenetre.WindowManager"));
@@ -103,7 +113,12 @@ int main(int argc, char **argv)
             editor = std::make_unique<wm::TileEditor>(*manager);
             shortcuts = std::make_unique<wm::Shortcuts>(*manager, *editor);
         }
+        if (manager) {
+            manager->setWobble(SessionConfig::wobblyWindows());
+        }
     };
+    OptionFilter filter(check);
+    app.installNativeEventFilter(&filter);
     check();
     QTimer timer;
     timer.setInterval(10'000);

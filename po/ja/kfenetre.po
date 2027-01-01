@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "ウィンドウをタイル化し、KDE のウィンドウショートカットを使う"
 
+# source: KDE cb2342f1
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "ふにゃふにゃウィンドウ"
+
 # source: AI 05324289
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "ライト/ダークモードとアクセントカラーは、Windows と
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+矢印キーでウィンドウを画面の半分または四分の一に配置します。Windows+T でタイルエディタを開きます。Shift を押しながらウィンドウをドラッグすると、タイルに配置できます。"
+
+# source: KDE 7ebf14a3
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "ウィンドウを移動時にふにゃふにゃにします"
 
 # source: AI ae3f75d4
 #: src/options/optionsdialog.cpp

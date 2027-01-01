@@ -40,7 +40,8 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | System monitor widgets | processor, memory, disks and network work; no temperatures or graphics card |
 | Shortcuts that leave Windows its own keys | works |
 | Window tiling with the keyboard, a tile editor and Shift + drag, as in KWin (off by default) | works; several screens not tested |
-| All 105 languages of KDE. Our own texts (302) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
+| Wobbly windows, as in KWin, for KDE and Windows programs (off by default) | not tested |
+| All 105 languages of KDE. Our own texts (304) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
 | Dolphin: Recycle Bin, other drives, junctions, network folders by address | works; Windows shortcuts and OneDrive files not tested |
 | Live window previews | works |
 | Blur, shadows and sliding animations of panels and popups, last picture of minimized windows | not tested |
@@ -63,7 +64,7 @@ The last page has a box to start KFenetre at once.
 The Windows Start menu then has three entries:
 
 - **KFenetre (Start Plasma)** starts Plasma in the mode you chose. While it runs, the Windows key opens Plasma's own launcher.
-- **KFenetre (Options)** changes the mode, the start at sign-in, whether Plasma shows the notifications of Windows programs, whether it follows the Windows theme (light or dark, accent color), and window tiling with the shortcuts of KDE.
+- **KFenetre (Options)** changes the mode, the start at sign-in, whether Plasma shows the notifications of Windows programs, whether it follows the Windows theme (light or dark, accent color), window tiling with the shortcuts of KDE, and wobbly windows.
 - **KFenetre (Restore Taskbar)** ends Plasma and brings the Windows taskbar back.
 
 ## How it works

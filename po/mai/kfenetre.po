@@ -438,6 +438,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr ""
 
+# source: AI 08cce0bc
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "डगमगाइत विंडो"
+
 #: installer/kfenetre.iss
 msgctxt "setup"
 msgid "KFenetre (Options)"
@@ -457,6 +463,12 @@ msgstr ""
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr ""
+
+# source: AI b2052026
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "घुसकाबैत काल विंडोक आकार बदलैत अछि"
 
 #: src/options/optionsdialog.cpp
 msgctxt "options"

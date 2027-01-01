@@ -17,6 +17,7 @@ namespace kfenetre
 ///   Mode=hybrid        the Windows taskbar stays
 ///   FollowWindowsTheme=1 or 0   Plasma takes light or dark and the accent color from Windows. Without the key: see followsByDefault()
 ///   WindowManager=1    kfenetre-wm tiles windows and takes the window shortcuts of KDE. Without the key: no
+///   WobblyWindows=1    kfenetre-wm lets windows wobble while the user moves them. 2 to 5: more and more. Without the key: no
 struct SessionConfig {
     static std::wstring file()
     {
@@ -95,8 +96,25 @@ struct SessionConfig {
         return WritePrivateProfileStringW(L"Session", L"WindowManager", on ? L"1" : L"0", path.c_str());
     }
 
-    /// Posted to all windows by kfenetre-options after a change of WindowManager: kfenetre-session starts kfenetre-wm, or
-    /// kfenetre-wm ends.
+    /// 0: not at all. Otherwise from 1 to 5, the "Wobbliness" of KWin.
+    static int wobblyWindows()
+    {
+        const int level = static_cast<int>(GetPrivateProfileIntW(L"Session", L"WobblyWindows", 0, file().c_str()));
+        return level < 0 ? 0 : level > 5 ? 5 : level;
+    }
+
+    static bool setWobblyWindows(int level)
+    {
+        const std::wstring path = file();
+        if (path.empty()) {
+            return false;
+        }
+        CreateDirectoryW(path.substr(0, path.find_last_of(L'\\')).c_str(), nullptr);
+        return WritePrivateProfileStringW(L"Session", L"WobblyWindows", std::to_wstring(level).c_str(), path.c_str());
+    }
+
+    /// Posted to all windows by kfenetre-options after a change of WindowManager or WobblyWindows: kfenetre-session starts
+    /// kfenetre-wm, or kfenetre-wm changes or ends.
     static UINT windowManagerMessage()
     {
         return RegisterWindowMessageW(L"KFenetreWindowManagerOption");

@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Flislegg vinduer og bruk KDEs vindussnarveier"
 
+# source: KDE 9e901573
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Vinglende vinduer"
+
 # source: AI 2482d405
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Lys eller mørk modus og aksentfargen forblir like, enten du endrer dem 
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+piltastene legger et vindu i en halvdel eller en firedel av skjermen. Windows+T åpner flisredigeringen. Hold Shift nede mens du drar et vindu, for å legge det i en flis."
+
+# source: KDE a44486d8
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deformer vinduer når de flyttes"
 
 # source: AI 741c4735
 #: src/options/optionsdialog.cpp

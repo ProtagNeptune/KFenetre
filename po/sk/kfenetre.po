@@ -535,6 +535,12 @@ msgctxt "options"
 msgid "Tile windows and use the KDE window shortcuts"
 msgstr "Ukladať okná do dlaždíc a používať skratky KDE pre okná"
 
+# source: KDE b8972c6d
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Wobbly Windows"
+msgstr "Zvlnené okná"
+
 # source: AI 9784964f
 #: installer/kfenetre.iss
 msgctxt "setup"
@@ -558,6 +564,12 @@ msgstr "Svetlý alebo tmavý režim a farba zvýraznenia zostávajú rovnaké, �
 msgctxt "options"
 msgid "Windows+arrow keys put a window in a half or a quarter of the screen. Windows+T opens the tile editor. Hold Shift while you drag a window to put it in a tile."
 msgstr "Windows+šípky umiestnia okno do polovice alebo štvrtiny obrazovky. Windows+T otvorí editor dlaždíc. Ak chcete okno umiestniť do dlaždice, držte pri jeho presúvaní kláves Shift."
+
+# source: KDE 49d7c124
+#: src/options/optionsdialog.cpp
+msgctxt "options"
+msgid "Deform windows while they are moving"
+msgstr "Deformuje okná pri ich presúvaní"
 
 # source: AI 052089ff
 #: src/options/optionsdialog.cpp
