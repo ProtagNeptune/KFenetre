@@ -140,7 +140,8 @@ std::vector<long> freeAreas()
 /// when the taskbar is restored.
 /// `visibleThickness`: of this taskbar before it was hidden. Plasma's panel can come first and is then placed next to the
 /// taskbar. A taskbar at the bottom leaves its strip when it hides itself, but the panel's own strip stays where it was.
-void releaseStrip(HWND taskbar, int visibleThickness)
+/// Returns true if the free area was changed.
+bool releaseStrip(HWND taskbar, int visibleThickness)
 {
     HMONITOR monitor = MonitorFromWindow(taskbar, MONITOR_DEFAULTTONULL);
     MONITORINFO mi{};
@@ -148,7 +149,7 @@ void releaseStrip(HWND taskbar, int visibleThickness)
     RECT bar{};
     RECT shown{};
     if (!monitor || !GetMonitorInfoW(monitor, &mi) || !GetWindowRect(taskbar, &bar) || !IntersectRect(&shown, &bar, &mi.rcMonitor)) {
-        return;
+        return false;
     }
     const RECT &screen = mi.rcMonitor;
     const RECT before = mi.rcWork;
@@ -168,9 +169,7 @@ void releaseStrip(HWND taskbar, int visibleThickness)
             after.right = screen.right - freeAreaInset(screen.right - before.right, thickness, panelThickness(monitor, 8));
         }
     }
-    if (!EqualRect(&after, &before)) {
-        SystemParametersInfoW(SPI_SETWORKAREA, 0, &after, 0);
-    }
+    return !EqualRect(&after, &before) && SystemParametersInfoW(SPI_SETWORKAREA, 0, &after, 0);
 }
 } // namespace
 
@@ -287,7 +286,9 @@ void TaskbarHider::tick()
     const DPI_AWARENESS_CONTEXT dpi = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     eachExplorerTaskbar([this](HWND h) {
         const auto known = m_thickness.find(h);
-        releaseStrip(h, known == m_thickness.end() ? 0 : known->second);
+        if (releaseStrip(h, known == m_thickness.end() ? 0 : known->second)) {
+            m_settleTicks = kSettleTicks; // Explorer has moved the windows, even if the free area is now as before
+        }
     });
     const std::vector<long> areas = freeAreas();
     if (areas != m_freeAreas) {
