@@ -158,6 +158,7 @@ jobs:
         shell: pwsh
         env:
           PYTHONUTF8: "1"
+          GH_TOKEN: ${{ github.token }}
         run: |
           python tools\third_party.py sources --craft-root C:\CraftRoot --record "dist\KFenetre-$env:VERSION-components.json" --out dist\sources
           if ($LASTEXITCODE) { exit 1 }
@@ -185,7 +186,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: KFenetre ${{ inputs.version }}
           body: |
-            KDE Plasma 6.8.4 as the desktop of Windows 11 26H2. Explorer keeps running underneath.
+            KDE Plasma 6.8.4 as the desktop of Windows 11 26H2. Explorer is kept running underneath.
 
             This is early software. Try it in a virtual machine first.
 

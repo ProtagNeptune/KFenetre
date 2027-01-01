@@ -195,11 +195,11 @@ def digest(value):
 _tls = None
 
 
-def open_url(url, timeout=30):
+def open_url(url, timeout=30, headers=None):
     global _tls
     if _tls is None:
         _tls = ssl.create_default_context()
-    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=timeout, context=_tls)
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})}), timeout=timeout, context=_tls)
 
 
 def download(url, dest, deadline=None):
@@ -240,8 +240,91 @@ def check_digest(archive, path):
     return True
 
 
+class RemoteFile(io.RawIOBase):
+    """A file on a web server, read in parts."""
+
+    def __init__(self, url):
+        with open_url(url, headers={"Range": "bytes=0-0"}) as r:
+            if r.status != 206:
+                raise OSError(f"{url}: the server does not send parts of files")
+            self.url, self.size = r.geturl(), int(r.headers["Content-Range"].rpartition("/")[2])
+        self.position = 0
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.position
+
+    def seek(self, offset, whence=os.SEEK_SET):
+        self.position = offset + {os.SEEK_SET: 0, os.SEEK_CUR: self.position, os.SEEK_END: self.size}[whence]
+        return self.position
+
+    def readinto(self, buffer):
+        end = min(self.position + len(buffer), self.size)
+        if end <= self.position:
+            return 0
+        with open_url(self.url, headers={"Range": f"bytes={self.position}-{end - 1}"}) as r:
+            data = r.read()
+        if r.status != 206 or len(data) != end - self.position:
+            raise OSError("the server sent the wrong part of the file")
+        buffer[:len(data)] = data
+        self.position = end
+        return len(data)
+
+
+class PreviousRelease:
+    """The source archives of the latest release of this repository. They help when the server of a project is down."""
+
+    def __init__(self):
+        self.repository = os.environ.get("GITHUB_REPOSITORY", "")
+        self.lock = threading.Lock()
+        self.files = None
+
+    def find(self):
+        files = {}
+        if self.repository:
+            token = os.environ.get("GH_TOKEN")
+            with open_url(f"https://api.github.com/repos/{self.repository}/releases/latest",
+                          headers={"Authorization": f"Bearer {token}"} if token else None) as r:
+                release = json.load(r)
+            for asset in release["assets"]:
+                if re.fullmatch(r".*-sources(-\d+of\d+)?\.tar", asset["name"]):
+                    remote = RemoteFile(asset["browser_download_url"])
+                    with tarfile.open(fileobj=io.BufferedReader(remote, 1 << 14), mode="r:") as t:
+                        for m in t:
+                            if m.isfile() and "/components/" in m.name:
+                                files.setdefault(PurePosixPath(m.name).name, []).append((remote.url, m.offset_data, m.size))
+        return files
+
+    def fetch(self, archive, dest):
+        """Returns False when the release does not have this exact file."""
+        with self.lock:
+            if self.files is None:
+                self.files = {}
+                self.files = self.find()
+        for url, offset, size in self.files.get(Path(archive["file"]).name, []):
+            with open_url(url, headers={"Range": f"bytes={offset}-{offset + size - 1}"}) as r, open(dest, "wb") as f:
+                if r.status != 206:
+                    continue
+                shutil.copyfileobj(r, f, 1 << 20)
+            try:
+                # the checksum of our own build, or the one in the recipe
+                if sha256(dest) == archive["sha256"] if archive.get("sha256") else check_digest(archive, dest):
+                    return True
+            except OSError:
+                pass
+        return False
+
+
+previous_release = PreviousRelease()
+
+
 def fetch_archive(archive, dest, mirrors, deadline=None):
-    """Download and verify. A mirror is only used when the recipe has a checksum to compare with."""
+    """Download and verify. Mirrors and our latest release are only used when there is a checksum to compare with."""
     urls = [archive["url"]]
     if archive.get("digest"):
         name = re.split(r"[-_]v?\d", archive["file"], maxsplit=1)[0].lower()
@@ -256,6 +339,14 @@ def fetch_archive(archive, dest, mirrors, deadline=None):
             raise
         except OSError as e:
             errors.append(str(e))
+    if archive.get("digest") or archive.get("sha256"):
+        try:
+            if previous_release.fetch(archive, dest):
+                log(f"{archive['file']}: taken from the latest release, because of {errors[0]}")
+                return
+            errors.append("the latest release does not have this file")
+        except (OSError, ValueError, KeyError, tarfile.TarError) as e:
+            errors.append(f"latest release: {e}")
     raise OSError("; ".join(errors))
 
 
