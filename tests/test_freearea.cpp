@@ -3,6 +3,13 @@
 #include "freearea.h"
 
 using kfenetre::freeAreaInset;
+using kfenetre::maximizedSides;
+using kfenetre::Sides;
+
+static bool same(const Sides &a, const Sides &b)
+{
+    return a.left == b.left && a.top == b.top && a.right == b.right && a.bottom == b.bottom;
+}
 
 int main()
 {
@@ -17,5 +24,14 @@ int main()
     CHECK(freeAreaInset(118, 48, 40) == 118); // the same, with a panel
     CHECK(freeAreaInset(2, 2, 0) == 2); // a taskbar that hides itself
     CHECK(freeAreaInset(0, 0, 0) == 0);
+
+    // A panel of 50 pixels at the right, windows with a frame of 9 pixels
+    const Sides area{0, 0, 1230, 800};
+    const Sides right{-9, -9, 1239, 809};
+    CHECK(same(maximizedSides(right, area), right)); // already in its place
+    CHECK(same(maximizedSides({-9, -9, 1219, 809}, area), right)); // moved too far
+    CHECK(same(maximizedSides({41, -9, 1289, 809}, area), right)); // the panel was at the left before
+    CHECK(same(maximizedSides({0, 0, 1170, 800}, area), area)); // a window without a frame
+    CHECK(same(maximizedSides({41, -9, 1219, 700}, area), {41, -9, 1219, 700})); // no two sides agree
     return kfResult();
 }

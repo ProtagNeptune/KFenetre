@@ -21,6 +21,8 @@ constexpr wchar_t kOwnTrayTitle[] = L"KFenetreTray";
 /// tick() runs every 500 ms: wait this many ticks before talking to a taskbar that has just appeared,
 /// so that Explorer has finished starting.
 constexpr int kNewTaskbarTicks = 6;
+/// For this many ticks after a change of the free area, maximized windows are put in their place again.
+constexpr int kSettleTicks = 8;
 
 /// Shell_TrayWnd is the taskbar of the main screen, Shell_SecondaryTrayWnd the one of every other screen.
 template<typename F>
@@ -91,39 +93,45 @@ int panelThickness(HMONITOR monitor, int edge)
     return search.thickness;
 }
 
-/// Windows does not move maximized windows when the free area changes without a message.
-void moveMaximizedWindows(HMONITOR monitor, const RECT &before, const RECT &after)
+/// Windows does not move maximized windows when the free area changes without a message. Explorer can change it at the
+/// same moment, so each window gets its place from the free area as it is now and not from the size of the change.
+void placeMaximizedWindows()
 {
-    struct Change {
-        HMONITOR monitor;
-        RECT before;
-        RECT after;
-    } change{monitor, before, after};
-    EnumWindows([](HWND h, LPARAM lp) -> BOOL {
-        const auto &c = *reinterpret_cast<const Change *>(lp);
+    EnumWindows([](HWND h, LPARAM) -> BOOL {
         RECT r{};
-        if (!IsWindowVisible(h) || !IsZoomed(h) || IsIconic(h) || MonitorFromWindow(h, MONITOR_DEFAULTTONULL) != c.monitor
-            || !GetWindowRect(h, &r)) {
+        if (!IsWindowVisible(h) || !IsZoomed(h) || IsIconic(h) || !GetWindowRect(h, &r)) {
             return TRUE;
         }
-        // The frame of a maximized window lies a few pixels outside of the free area. A window that is further
-        // away from it, such as a full-screen program, stays where it is.
-        RECT moved = r;
-        const auto follow = [](LONG &side, LONG from, LONG to, LONG outside) {
-            if (from != to && outside >= 0 && outside <= 32) {
-                side += to - from;
-            }
-        };
-        follow(moved.left, c.before.left, c.after.left, c.before.left - r.left);
-        follow(moved.top, c.before.top, c.after.top, c.before.top - r.top);
-        follow(moved.right, c.before.right, c.after.right, r.right - c.before.right);
-        follow(moved.bottom, c.before.bottom, c.after.bottom, r.bottom - c.before.bottom);
-        if (!EqualRect(&moved, &r)) {
-            SetWindowPos(h, nullptr, moved.left, moved.top, moved.right - moved.left, moved.bottom - moved.top,
+        HMONITOR monitor = MonitorFromWindow(h, MONITOR_DEFAULTTONULL);
+        MONITORINFO mi{};
+        mi.cbSize = sizeof(mi);
+        if (!monitor || !GetMonitorInfoW(monitor, &mi) || EqualRect(&r, &mi.rcMonitor)) {
+            return TRUE; // a full-screen program stays where it is
+        }
+        const RECT &work = mi.rcWork;
+        const Sides place = maximizedSides({r.left, r.top, r.right, r.bottom}, {work.left, work.top, work.right, work.bottom});
+        if (place.left != r.left || place.top != r.top || place.right != r.right || place.bottom != r.bottom) {
+            SetWindowPos(h, nullptr, place.left, place.top, place.right - place.left, place.bottom - place.top,
                          SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
         }
         return TRUE;
-    }, reinterpret_cast<LPARAM>(&change));
+    }, 0);
+}
+
+/// The free area of every screen, one after the other
+std::vector<long> freeAreas()
+{
+    std::vector<long> areas;
+    EnumDisplayMonitors(nullptr, nullptr, [](HMONITOR monitor, HDC, LPRECT, LPARAM lp) -> BOOL {
+        MONITORINFO mi{};
+        mi.cbSize = sizeof(mi);
+        if (GetMonitorInfoW(monitor, &mi)) {
+            auto &list = *reinterpret_cast<std::vector<long> *>(lp);
+            list.insert(list.end(), {mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom});
+        }
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(&areas));
+    return areas;
 }
 
 /// Windows 11 can only hide a taskbar at the bottom by itself. At another edge its strip stays out of the free area, and
@@ -160,8 +168,8 @@ void releaseStrip(HWND taskbar, int visibleThickness)
             after.right = screen.right - freeAreaInset(screen.right - before.right, thickness, panelThickness(monitor, 8));
         }
     }
-    if (!EqualRect(&after, &before) && SystemParametersInfoW(SPI_SETWORKAREA, 0, &after, 0)) {
-        moveMaximizedWindows(monitor, before, after);
+    if (!EqualRect(&after, &before)) {
+        SystemParametersInfoW(SPI_SETWORKAREA, 0, &after, 0);
     }
 }
 } // namespace
@@ -281,6 +289,15 @@ void TaskbarHider::tick()
         const auto known = m_thickness.find(h);
         releaseStrip(h, known == m_thickness.end() ? 0 : known->second);
     });
+    const std::vector<long> areas = freeAreas();
+    if (areas != m_freeAreas) {
+        m_freeAreas = areas;
+        m_settleTicks = kSettleTicks;
+    }
+    if (m_settleTicks > 0) {
+        --m_settleTicks;
+        placeMaximizedWindows();
+    }
     if (dpi) {
         SetThreadDpiAwarenessContext(dpi);
     }
@@ -314,6 +331,8 @@ void TaskbarHider::forceRestore()
     m_appliedTo = nullptr;
     m_pendingTicks = 0;
     m_thickness.clear();
+    m_freeAreas.clear();
+    m_settleTicks = 0;
 }
 
 PlasmaWindows plasmaWindows(unsigned long processId)

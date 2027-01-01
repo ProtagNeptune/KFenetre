@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include <algorithm>
 #include <cstdlib>
 
 namespace kfenetre
@@ -23,6 +24,32 @@ inline int freeAreaInset(int reserved, int taskbar, int panel)
     // Windows puts Plasma's panel at the edge or next to the taskbar.
     const bool onlyTaskbar = reserved - taskbar <= 1 || (panel > 0 && std::abs(reserved - taskbar - panel) <= 1);
     return onlyTaskbar ? panel : reserved;
+}
+
+/// The sides of a screen area or of a window, in pixels
+struct Sides {
+    long left;
+    long top;
+    long right;
+    long bottom;
+};
+
+/// Where a maximized window belongs in the free area `area`. Its frame lies outside of it by the same few pixels on
+/// every side, so two sides that agree show how many. Returns `window` itself when that cannot be told.
+inline Sides maximizedSides(const Sides &window, const Sides &area)
+{
+    constexpr long widestFrame = 32;
+    const long outside[] = {area.left - window.left, area.top - window.top, window.right - area.right, window.bottom - area.bottom};
+    for (int i = 0; i < 4; ++i) {
+        if (outside[i] < 0 || outside[i] > widestFrame) {
+            continue;
+        }
+        if (std::count(outside + i + 1, outside + 4, outside[i]) > 0) {
+            const long frame = outside[i];
+            return {area.left - frame, area.top - frame, area.right + frame, area.bottom + frame};
+        }
+    }
+    return window;
 }
 
 } // namespace kfenetre

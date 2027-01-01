@@ -4,6 +4,7 @@
 #ifdef _WIN32
 
 #include <map>
+#include <vector>
 
 namespace kfenetre::explorer
 {
@@ -62,6 +63,8 @@ private:
     void *m_appliedTo = nullptr; ///< Primary taskbar window (HWND) that last received the auto-hide state.
     int m_pendingTicks = 0;
     std::map<void *, int> m_thickness; ///< Of each taskbar window (HWND) while it was visible, in physical pixels.
+    std::vector<long> m_freeAreas; ///< Of all screens at the last tick.
+    int m_settleTicks = 0; ///< How many ticks maximized windows are still put in their place.
 };
 
 /// The windows that Plasma shows now
