@@ -1,21 +1,21 @@
 # Known issues
 
-State as of 31 December 2026.
+State as of 1 January 2027.
 
 ## Seen in the test of 30 December (virtual machine)
 
 | Problem | State |
 | --- | --- |
 | In Hybrid Mode, Plasma's panel covers Explorer's taskbar and both show through | fixed (patches 0032 and 0086): the panel is at the opposite edge |
-| System Settings had one page and no icons | changed (patches 0018, 0021); not tested |
-| Few widgets; "show desktop", spacer and pager failed to load | changed (0017, 0024, 0026, tray widgets); not tested |
+| System Settings had one page and no icons | fixed (patches 0018, 0021) |
+| Few widgets; "show desktop", spacer and pager failed to load | fixed (0017, 0024, 0026, tray widgets) |
 | No blur, so text behind the launcher showed through | changed (0019, 0020); not tested |
-| Window previews were empty | changed (0020, 0022); not tested |
-| A Store app opened behind other windows and had no panel icon | changed (0023); not tested |
+| Window previews were empty | fixed (0020, 0022) |
+| A Store app opened behind other windows and had no panel icon | fixed (0023) |
 | A tray popup opened at the top left, partly off screen | fixed (tray host) |
-| The recovery hotkey also closed apps started from Plasma | changed; not tested. **Save your work before using it** |
+| The recovery hotkey also closed apps started from Plasma | fixed: they stay open |
 | Some launcher text in English on French Windows | partly addressed; not tested |
-| Clicking the panel button of a minimized window sometimes did nothing | two likely causes changed (patches 0054, 0055); not tested |
+| Clicking the panel button of a minimized window sometimes did nothing | fixed (patches 0054, 0055) |
 
 ## Missing
 
@@ -37,7 +37,8 @@ State as of 31 December 2026.
 - The Windows taskbar may show for a moment after signing in.
 - KFenetre does not start with administrator rights (Run as administrator): every program opened from Plasma would have them too. If User Account Control is off, Windows gives every program those rights and KFenetre starts anyway.
 - The shortcut helper and the two tray helpers are started again if they fail, up to three times until Plasma starts again.
-- Hidden Mode frees the space of the Windows taskbar with its auto-hide setting. Windows offers auto-hide only for a taskbar at the bottom, so an empty strip may stay if yours is at the top or at a side.
+- Hidden Mode frees the space of the Windows taskbar with its auto-hide setting. Windows offers auto-hide only for a taskbar at the bottom, so KFenetre frees the space itself if yours is at the top or at a side. All four edges work in the virtual machine, also when the position is changed while Plasma runs.
+- In Hidden Mode, Windows Terminal keeps two pixels free around a maximized window. It does so whenever the Windows taskbar hides itself.
 
 **Languages**
 
@@ -51,7 +52,7 @@ State as of 31 December 2026.
 - Restart and Shut down are refused while another person is signed in, so that their programs are not closed by force. Pending Windows updates are not installed by these entries.
 - Sleep on PCs with Modern Standby turns the screen off with a call that Microsoft does not document.
 - Volume: no level above 100 %, cannot move an app to another device.
-- Network folders (`\\server\share`): open in Dolphin when you type the address (patch 0088, not tested). Dolphin does not search the network for PCs, and Windows asks for a password only in Explorer.
+- Network folders (`\\server\share`): open in Dolphin when you type the address (patches 0088 and 0111). Dolphin does not search the network for PCs, and Windows asks for a password only in Explorer.
 - Network: connects only to networks Windows has saved. Listing Wi-Fi networks needs Windows location access on recent versions.
 - Bluetooth: shows paired devices. Pairing and connecting open the Windows settings.
 - Brightness: some monitors do not answer over DDC/CI and are not listed.
@@ -64,11 +65,12 @@ State as of 31 December 2026.
 - No Meta+V shortcut by default. "Clear History" also empties the Windows clipboard.
 
 **Files (Dolphin and the desktop)**
+- The names of file types are in English.
 - A folder with a junction or a link to a folder in it cannot be moved to another drive, or into a folder of the same name. Dolphin shows a message and leaves it where it is, because the files behind the link would be moved too. Copy it, then delete the original.
 - Folders opened from the desktop open in Explorer.
 
 **Keyboard shortcuts**
-- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner. Typing on the desktop opens KRunner. Alt+F2 does too, but this is not tested. It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner. Typing on the desktop opens KRunner. Alt+F2 does too. It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
 

@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | `kfenetre-session` | `src/session` | Starts the launcher script, restarts a crashed shell and helpers that fail, returns to Explorer after repeated crashes, recovery hotkey Ctrl+Alt+Shift+E |
 | `plasmashell` | plasma-workspace with patches | Desktop, panel, widgets |
-| `kfenetre-tray` | `src/tray` | Receives Windows tray icons and publishes them as StatusNotifierItems; also runs the watcher (`--watcher`) |
+| `kfenetre-tray` | `src/tray` | Receives Windows tray icons and publishes them as StatusNotifierItems; also runs the watcher (`--watcher`). Its hidden window has the class of the Windows taskbar, so it also gets other messages for the taskbar and passes them on to Explorer |
 | `kfenetre-globalaccel` | `src/globalaccel` | Global shortcuts, including the Windows key |
 | `kfenetre-mprisbridge` | `src/mprisbridge` | Publishes Windows media sessions as MPRIS players |
 | `kfenetre-sysstats` | `src/sysstats` | Processor, memory, disk and network numbers for the system monitor widgets |
@@ -33,20 +33,22 @@
 | `src/applets-backends` | Tray widgets for volume, battery, network, Bluetooth, brightness. One plugin each; slow Windows calls run on worker threads. Not tested |
 | patch 0019 | KWindowSystem plugin for Windows: blur behind windows. Not tested |
 | patch 0056 | Sliding popups, and shadows for windows without blur. Not tested |
-| patch 0020 | Live window previews through DWM, opaque fallback without blur. Not tested |
+| patch 0020 | Live window previews through DWM, opaque fallback without blur. The previews work in the virtual machine |
 | patch 0057 | A small picture of the last windows used, kept in memory only, shown while they are minimized. Not tested |
 | patch 0026 | Clipboard history without Wayland. Works in the virtual machine |
 | patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
 | patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Work in the virtual machine |
 | patches 0062, 0099 and 0104 | The same theme in Windows and Plasma, see below. Both directions work in the virtual machine. 0104 marks the matching theme in Quick Settings, which works there too |
-| patch 0105 | `plasmashell` loads the icon engine of KDE, which gives the Breeze icons the color of the text, and uses KDE's style for plain QML controls. The platform theme does both on Linux. Not tested |
+| patch 0105 | `plasmashell` loads the icon engine of KDE, which gives the Breeze icons the color of the text, and uses KDE's style for plain QML controls. The platform theme does both on Linux. Works in the virtual machine |
 | patch 0086 | The edge of the first panel: opposite the Windows taskbar in Hybrid Mode, in its place in Hidden Mode. Both work in the virtual machine |
 | patch 0083 | At the start, the desktop of Explorer stays visible until the one of Plasma is loaded. Works in the virtual machine |
-| patch 0082 | Without a window in front, and with Windows+D, the desktop of Plasma gets the keyboard, not the hidden desktop of Explorer. A click on the desktop also gives it the keyboard. Not tested |
+| patch 0082 | Without a window in front, and with Windows+D, the desktop of Plasma gets the keyboard, not the hidden desktop of Explorer. A click on the desktop also gives it the keyboard. Works in the virtual machine |
 | patches 0063 and 0079 | Popups and the menus of the panel get the keyboard and give it back to the program used before. Tested with the launcher |
 | patch 0081 and `src/exitguard` | A KDE program really ends when it is closed. Windows ends the D-Bus thread before the libraries, and some of those wait for it. Tested by `test_exitguard` |
 | patch 0096 and `src/accounts` | Changes to accounts on the Users page. Only `kfenetre-accounts.exe` gets administrator rights, for one change, after Windows has asked. The request goes through a pipe for this user and administrators, because it can contain a password. It refuses the built-in accounts and the last administrator, and loads libraries only from System32. Changing a password needs no administrator: Windows checks the current one. The helper is tested by `test_accounts` in the CI, the page works in the virtual machine for listing, creating and renaming accounts and for making an administrator |
-| patches 0064, 0076 and 0077 | Running programs notice changes that other KDE programs make to the settings and the icon theme, and new widgets and wallpapers. Not tested |
+| patches 0064, 0076 and 0077 | Running programs notice changes that other KDE programs make to the settings and the icon theme, and new widgets and wallpapers. The settings and the icons work in the virtual machine |
+| patch 0107 | The panel leaves its floating state when a window is maximized or touches it. Works in the virtual machine |
+| patches 0106 and 0108 to 0111 | Dolphin: refreshes after the bin was emptied, moves folders to another drive, notices changes in the top folder of a drive, keeps its size when it was maximized, and stays usable while the address of a server is typed |
 | patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Work in the virtual machine |
 | patch 0066 | No panel buttons for the Start menu and search of Windows. Works in the virtual machine |
 | patch 0067 | Place of the desktop and the panel among the windows: Windows+D, menus of the Windows taskbar, no "full-screen program". Works in the virtual machine |
@@ -62,7 +64,7 @@
 
 ## Modes
 
-`kfenetre-session [--mode hybrid|hidden]`. Without `--mode`, it reads `Mode` from `%LOCALAPPDATA%\kfenetre\session.ini`, which the installer and `kfenetre-options` write. In Hidden Mode Explorer keeps running. As soon as Plasma has a visible panel that keeps its own space, or 20 seconds after its first window if there is none, the taskbar is set to auto-hide and its windows are hidden. They are restored at the end. A slow start therefore never leaves the user without a taskbar (not tested). `KFENETRE_MODE` is `hybrid` by default.
+`kfenetre-session [--mode hybrid|hidden]`. Without `--mode`, it reads `Mode` from `%LOCALAPPDATA%\kfenetre\session.ini`, which the installer and `kfenetre-options` write. In Hidden Mode Explorer keeps running. As soon as Plasma has a visible panel that keeps its own space, or 20 seconds after its first window if there is none, the taskbar is set to auto-hide and its windows are hidden. They are restored at the end. A slow start therefore never leaves the user without a taskbar. If an earlier `kfenetre-session` was killed, the next one first ends the programs of Plasma that it left behind. `KFENETRE_MODE` is `hybrid` by default.
 
 Explorer stays the Windows shell in both modes. Registering Plasma as the shell is not a goal: the user would see the same desktop, and Windows notifications, startup programs, virtual desktops and parts of Store apps would have to be replaced.
 

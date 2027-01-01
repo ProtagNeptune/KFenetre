@@ -17,30 +17,32 @@ KFenetre always runs on top of Windows. It does not replace Explorer as the Wind
 
 **To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "KFenetre (Restore Taskbar)" in the Windows Start menu, or create the file `%LOCALAPPDATA%\kfenetre\restore-explorer.flag`.
 
-## Status (31 December 2026)
+## Status (1 January 2027)
 
 Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 
-"Works" means that it worked in a Windows 11 26H2 virtual machine on 30 or 31 December 2026: one screen, no graphics card, no sound, French Windows. Nothing has been tested on a real PC.
+"Works" means that it worked in a Windows 11 26H2 virtual machine between 30 December 2026 and 1 January 2027: one screen, no graphics card, no sound, French Windows. Nothing has been tested on a real PC.
 
 | Piece | State |
 | --- | --- |
 | Panel, clock, application launcher with search, Windows key | works |
 | Task manager for Windows apps, Dolphin, system tray with Windows tray icons | works |
 | Maximized windows stop at the panel; Hidden Mode; recovery hotkey; restart after a crash | works |
-| Apps opened from Plasma stay open when the session ends | not tested |
+| The Windows taskbar at any of the four edges, also when it is moved while Plasma runs | works |
+| Apps opened from Plasma stay open when the session ends | works |
 | Tray popup position; light or dark mode and accent color the same in Windows and Plasma, both ways; adding, renaming and promoting a local account on the Users page | works |
 | Programs with a text window (Command Prompt, PowerShell) opened from the launcher or KRunner | works |
-| Fixes for Store apps (focus, icon) | not tested |
+| Store apps come to the front and have their icon in the panel | works |
 | Wallpaper set in Windows, shown on the desktop | works |
 | Tray widgets: volume, battery, network, Bluetooth, brightness | they open; not tested with real devices |
 | More widgets: clipboard history, clocks, and others | works; media player and notifications not tested |
-| More System Settings pages, colors that follow Windows | works; live icons not tested |
-| System monitor widgets | the processor works; memory, disks and network not tested |
+| More System Settings pages, colors and icons that follow Windows | works |
+| System monitor widgets | processor, memory, disks and network work; no temperatures or graphics card |
 | Shortcuts that leave Windows its own keys | works |
 | All 105 languages of KDE. Our own texts (252) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
-| Dolphin: Recycle Bin, junctions, Windows shortcuts, OneDrive files | not tested |
-| Blur, shadows and sliding animations of panels and popups, live window previews, last picture of minimized windows | not tested |
+| Dolphin: Recycle Bin, other drives, junctions, network folders by address | works; Windows shortcuts and OneDrive files not tested |
+| Live window previews | works |
+| Blur, shadows and sliding animations of panels and popups, last picture of minimized windows | not tested |
 | KDE app notifications shown by Plasma | not tested |
 | Several screens, real graphics cards, sleep and wake, full-screen games | not tested |
 | Start at sign-in | works |
