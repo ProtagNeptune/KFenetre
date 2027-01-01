@@ -107,7 +107,7 @@ void saveLayout(const std::wstring &screen, const TileLayout &layout, int paddin
     KConfigGroup saved = group(config, screen);
     saved.writeEntry("tiles", QJsonDocument(write(layout.root())).toJson(QJsonDocument::Compact));
     saved.writeEntry("padding", padding);
-    config.sync();
+    config.syncNow();
 }
 
 } // namespace kfenetre::wm

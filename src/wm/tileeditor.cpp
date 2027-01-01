@@ -13,6 +13,7 @@
 #include <QPainter>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QStyle>
 #include <QStyleFactory>
 
 #include <algorithm>
