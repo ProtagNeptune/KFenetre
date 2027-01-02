@@ -438,8 +438,8 @@ struct Shell {
     }
 
     /// Stops the launcher, plasmashell, tray and global-shortcut host. Apps opened from Plasma stay open, and so do
-    /// the services shared with KDE apps while one of those is running.
-    void stopShell()
+    /// the services shared with KDE apps while one of those is running. Without their message bus, these are of no use.
+    void stopShell(bool messageBusLost = false)
     {
         if (g_endSession.ended) {
             // Windows ends all of them, and waits for this program meanwhile: after five seconds it counts as holding up the shutdown.
@@ -451,8 +451,8 @@ struct Shell {
         }
         if (job) {
             // Twice: a process may have been starting while the first pass ran.
-            stopJobProcesses();
-            const size_t left = stopJobProcesses();
+            stopJobProcesses(messageBusLost);
+            const size_t left = stopJobProcesses(messageBusLost);
             if (left > 0) {
                 logf("left %zu process(es) started from Plasma running", left);
             }
@@ -467,11 +467,12 @@ struct Shell {
 
 private:
     /// One pass over the job. Returns how many processes were left running.
-    size_t stopJobProcesses()
+    size_t stopJobProcesses(bool messageBusLost)
     {
         struct Entry {
             HANDLE handle;
             SessionProcess kind;
+            bool needsMessageBus;
         };
         std::vector<Entry> entries;
         for (const DWORD id : jobProcessIds(job)) {
@@ -485,7 +486,8 @@ private:
                 CloseHandle(h);
                 continue;
             }
-            entries.push_back({h, kfenetre::classifySessionProcess(narrow(processPath(h)), runtimeBin)});
+            const std::string path = narrow(processPath(h));
+            entries.push_back({h, kfenetre::classifySessionProcess(path, runtimeBin), !kfenetre::worksWithoutMessageBus(path)});
         }
         const bool kdeAppOpen = std::any_of(entries.begin(), entries.end(), [](const Entry &e) {
             return e.kind == SessionProcess::KdeApp;
@@ -496,7 +498,7 @@ private:
         });
         size_t left = 0;
         for (const Entry &e : entries) {
-            if (e.kind == SessionProcess::ShellLauncher || e.kind == SessionProcess::Shell || (e.kind == SessionProcess::Support && !kdeAppOpen)) {
+            if (e.kind == SessionProcess::ShellLauncher || e.kind == SessionProcess::Shell || (e.kind == SessionProcess::Support && (!kdeAppOpen || (messageBusLost && e.needsMessageBus)))) {
                 TerminateProcess(e.handle, 1);
                 WaitForSingleObject(e.handle, 2000);
             } else {
@@ -834,6 +836,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         bool shellExited = false;
         bool endingSeen = false;
         bool checkAfterCancel = false;
+        bool messageBusLost = false;
         kfenetre::PanelWait panelWait;
         std::vector<std::string> lasting; // what ran before Windows started to end the session
         auto nextLook = startedAt + std::chrono::seconds(15);
@@ -893,6 +896,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                     break;
                 }
                 checkAfterCancel = false;
+                if (std::any_of(lasting.begin(), lasting.end(), kfenetre::isMessageBus) && std::none_of(running.begin(), running.end(), kfenetre::isMessageBus)) {
+                    logf("the message bus has ended");
+                    messageBusLost = true;
+                    code = ERROR_BROKEN_PIPE;
+                    break;
+                }
                 lasting = std::move(running);
             }
         }
@@ -909,7 +918,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             shell.stopShell();
             break;
         }
-        if (!shellExited || windowsSessionEnding() || endingSeen || g_endSession.cancelled || checkAfterCancel) {
+        if ((!shellExited && !messageBusLost) || windowsSessionEnding() || endingSeen || g_endSession.cancelled || checkAfterCancel) {
             // Not a crash. Wait until Windows ends us, or start Plasma again if the shutdown is cancelled.
             if (shellExited) {
                 logf("Plasma ended with the Windows session");
@@ -926,7 +935,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             logf("starting Plasma again after a cancelled shutdown");
             continue;
         }
-        shell.stopShell(); // clean up tray / global-shortcut host left behind by the launcher
+        shell.stopShell(messageBusLost); // clean up tray / global-shortcut host left behind by the launcher
         const auto upMs = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - startedAt).count();
         logf("shell exited with code 0x%lX after %lld ms", code, static_cast<long long>(upMs));
         if (code == 0) {

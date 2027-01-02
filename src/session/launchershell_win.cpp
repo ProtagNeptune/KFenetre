@@ -72,7 +72,7 @@ HANDLE startProgram(const std::wstring &bin, const wchar_t *name, const wchar_t 
 struct Helper {
     const wchar_t *name;
     const wchar_t *args;
-    const wchar_t *instance;
+    const wchar_t *instance; ///< null: it finds out through D-Bus that another one runs, and ends
     HelperRetry retry;
     bool wanted = true;
     HANDLE process = nullptr;
@@ -87,7 +87,7 @@ struct Helper {
             process = nullptr;
             HiddenWindow::showAllSoon(); // kfenetre-wm may have left one behind
         }
-        if (wanted && retry.mayStart(now, process != nullptr, sessionEnding()) && !sessionInstanceExists(instance)) {
+        if (wanted && retry.mayStart(now, process != nullptr, sessionEnding()) && !(instance && sessionInstanceExists(instance))) {
             retry.recordStart(now);
             process = startProgram(bin, name, args);
         }
@@ -130,11 +130,18 @@ DWORD runLauncherShell()
         {L"kfenetre-globalaccel.exe", L"", kGlobalAccelInstance, HelperRetry(now)},
         {L"kfenetre-tray.exe", L" --watcher", kTrayWatcherInstance, HelperRetry(now)},
         {L"kfenetre-tray.exe", L"", kTrayHostInstance, HelperRetry(shellStart)},
+        // Windows media sessions as MPRIS players, for the media widget
+        {L"kfenetre-mprisbridge.exe", L"", nullptr, HelperRetry(shellStart)},
+        // Sensors of the system monitor widgets. It measures only while a widget asks.
+        {L"kfenetre-sysstats.exe", L"", nullptr, HelperRetry(shellStart)},
         // Off by default. It ends by itself when the user switches it off.
-        {L"kfenetre-wm.exe", L"", kWindowManagerInstance, HelperRetry(shellStart), false},
+        {L"kfenetre-wm.exe", L"", kWindowManagerInstance, HelperRetry(shellStart)},
     };
     Helper &windowManager = helpers[std::size(helpers) - 1];
-    const bool hasWindowManager = GetFileAttributesW((bin + windowManager.name).c_str()) != INVALID_FILE_ATTRIBUTES;
+    for (Helper &helper : helpers) {
+        helper.wanted = GetFileAttributesW((bin + helper.name).c_str()) != INVALID_FILE_ATTRIBUTES;
+    }
+    const bool hasWindowManager = windowManager.wanted;
     windowManager.wanted = hasWindowManager && SessionConfig::windowManager();
     HANDLE shell = nullptr;
     DWORD exitCode = 1;

@@ -21,6 +21,12 @@ std::string normalized(std::string s)
     return s;
 }
 
+std::string fileName(const std::string &path)
+{
+    const std::string p = normalized(path);
+    return p.substr(p.find_last_of('\\') + 1); // npos + 1 == 0: the whole string
+}
+
 bool isOneOf(const std::string &name, std::initializer_list<const char *> names)
 {
     return std::any_of(names.begin(), names.end(), [&name](const char *n) {
@@ -29,10 +35,19 @@ bool isOneOf(const std::string &name, std::initializer_list<const char *> names)
 }
 } // namespace
 
+bool isMessageBus(const std::string &path)
+{
+    return fileName(path) == "dbus-daemon.exe";
+}
+
+bool worksWithoutMessageBus(const std::string &path)
+{
+    return fileName(path) == "kioworker.exe";
+}
+
 bool isLastingProcess(const std::string &path)
 {
-    const std::string p = normalized(path);
-    return isOneOf(p.substr(p.find_last_of('\\') + 1),
+    return isOneOf(fileName(path),
                    {"plasmashell.exe", "kfenetre-tray.exe", "kfenetre-globalaccel.exe", "kfenetre-mprisbridge.exe", "dbus-daemon.exe", "kactivitymanagerd.exe"});
 }
 

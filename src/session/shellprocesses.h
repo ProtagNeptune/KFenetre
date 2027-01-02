@@ -26,6 +26,12 @@ SessionProcess classifySessionProcess(const std::string &path, const std::string
 /// The processes that run as long as Plasma does, unlike KRunner or the KIO workers, which come and go.
 bool isLastingProcess(const std::string &path);
 
+/// The message bus. Programs do not connect to a new one, so Plasma has to start again when it ends.
+bool isMessageBus(const std::string &path);
+
+/// True if it still works after the message bus has ended, and may be busy: it copies files for an open KDE app.
+bool worksWithoutMessageBus(const std::string &path);
+
 /// True if a process of `before` is missing from `now` (paths; the same path may appear several times).
 bool lostProcess(std::vector<std::string> before, std::vector<std::string> now);
 

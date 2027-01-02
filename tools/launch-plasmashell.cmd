@@ -28,10 +28,6 @@ rem tasklist takes many seconds right after sign-in.
 rem Programs started from Plasma begin in this folder: the user's own one, as with Explorer. After the last
 rem %%~dp0, which a script started with a relative path would then look up here.
 cd /d "%USERPROFILE%"
-rem Windows media sessions as MPRIS players (media widget)
-if exist "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-mprisbridge.exe"
-rem sensors of the system monitor widgets (it measures only while a widget asks)
-if exist "%CRAFTROOT%\bin\kfenetre-sysstats.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-sysstats.exe"
 rem notifications of Windows programs in Plasma: ends at once unless "kfenetre-ctl notifications on" was used
 if exist "%CRAFTROOT%\bin\kfenetre-toastmirror.exe" start "" /b "%CRAFTROOT%\bin\kfenetre-toastmirror.exe"
 rem keeps the launcher up to date when a program is installed or removed; a second one ends at once

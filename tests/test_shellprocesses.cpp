@@ -54,6 +54,10 @@ int main()
     CHECK(!isLastingProcess(bin + "\\krunner.exe"));
     CHECK(!isLastingProcess(bin + "\\dolphin.exe"));
     CHECK(!isLastingProcess(""));
+    CHECK(isMessageBus(bin + "\\DBus-Daemon.exe"));
+    CHECK(!isMessageBus(bin + "\\dbus-launch.exe"));
+    CHECK(worksWithoutMessageBus(bin + "\\kioworker.exe"));
+    CHECK(!worksWithoutMessageBus(bin + "\\kactivitymanagerd.exe"));
     CHECK(!lostProcess({}, {}));
     CHECK(!lostProcess({}, {"a.exe"}));
     CHECK(!lostProcess({"b.exe", "A.exe"}, {"a.exe", "c.exe", "B.exe"}));
