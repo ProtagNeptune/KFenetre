@@ -17,6 +17,9 @@ rem Qt's windows11 style does not paint Dolphin's item selection (selected label
 rem Dolphin and System Settings take their style from the KDE settings if our platform theme is there.
 set "QT_STYLE_OVERRIDE=windowsvista"
 if exist "%CRAFTROOT%\plugins\kfenetre-apps\platformthemes\kfenetre-platformtheme.dll" for %%E in (dolphin systemsettings) do if /i "%~n1"=="%%E" set "QT_STYLE_OVERRIDE="
+rem Qt waits for the next refresh of a screen without a time limit. A virtual screen, such as one behind a USB dock,
+rem sends none while nothing on it changes, and then no window is drawn any more.
+if not defined QT_D3D_NO_VBLANK_THREAD set "QT_D3D_NO_VBLANK_THREAD=1"
 set "QT_FORCE_STDERR_LOGGING=1"
 set "QT_ASSUME_STDERR_HAS_CONSOLE=1"
 set "QT_LOGGING_TO_CONSOLE=1"

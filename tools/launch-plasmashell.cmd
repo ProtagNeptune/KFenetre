@@ -18,6 +18,9 @@ rem First starts: icon theme, then desktop folder and pinned apps once Plasma ha
 rem has finished once, only adds settings that are not there yet, and so never replaces a choice of the user.
 if not exist "%LOCALAPPDATA%\kfenetre\first-run-done" if exist "%~dp0first-run-config.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0first-run-config.ps1" -Auto >nul 2>&1
 rem NOTE: do NOT set QT_STYLE_OVERRIDE here: it also hits QtQuick Controls and breaks all QML applets ("module windowsvista is not installed"). Use run-kapp.cmd for Dolphin.
+rem Qt waits for the next refresh of a screen without a time limit. A virtual screen, such as one behind a USB dock,
+rem sends none while nothing on it changes, and then no window is drawn any more.
+if not defined QT_D3D_NO_VBLANK_THREAD set "QT_D3D_NO_VBLANK_THREAD=1"
 set "QT_FORCE_STDERR_LOGGING=1"
 set "QT_ASSUME_STDERR_HAS_CONSOLE=1"
 set "QT_LOGGING_TO_CONSOLE=1"
