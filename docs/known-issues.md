@@ -72,7 +72,7 @@ State as of 1 January 2027.
 - Folders opened from the desktop open in Explorer.
 
 **Keyboard shortcuts**
-- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner. Typing on the desktop opens KRunner. Alt+F2 does too. It finds programs, settings, files, folders and commands, but does not calculate. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
+- Win opens the launcher and Win+1 to 9 the task manager entries. In Hybrid Mode, Win+E, Win+I and Alt+Space stay with Windows; in Hidden Mode they open Dolphin, System Settings and KRunner. Typing on the desktop opens KRunner. Alt+F2 does too. It finds programs, settings, files, folders and commands, and calculates. The calculator has no units or currencies. Other Windows combinations stay with Windows. System Settings > Shortcuts can change this.
 - They do not work while a program run as administrator is in front. Win then opens the Start menu.
 - System Settings cannot record a combination that Windows or Plasma already uses.
 

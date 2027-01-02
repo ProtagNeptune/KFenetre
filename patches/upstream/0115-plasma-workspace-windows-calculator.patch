@@ -1,0 +1,130 @@
+From: KFenetre
+Subject: [PATCH] Windows: the calculator of KRunner
+
+libqalculate is not available for Windows, so a small engine of KFenetre does the calculations (kfenetre/calculator.h, which
+the build copies from src/core).
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -450,6 +450,7 @@
+     add_subdirectory(runners/services)
+     add_subdirectory(runners/shell)
+     add_subdirectory(runners/locations)
++    add_subdirectory(runners/calculator)
+     # KFenetre: Alt+Space, Alt+F2 or typing on the desktop. The list of results is in the Milou package.
+     add_subdirectory(krunner)
+     add_subdirectory(applets/systemtray)
+diff --git a/runners/calculator/CMakeLists.txt b/runners/calculator/CMakeLists.txt
+--- a/runners/calculator/CMakeLists.txt
++++ b/runners/calculator/CMakeLists.txt
+@@ -6,24 +6,35 @@
+     qalculate_engine.cpp
+     qalculate_engine.h
+ )
++if(WIN32) # libqalculate is not available
++    set(qalculate_engine_SRCS
++        qalculate_engine_win.cpp
++        qalculate_engine.h
++        ../../kfenetre/calculator.h
++    )
++endif()
+ set(krunner_calculatorrunner_SRCS
+     calculatorrunner.cpp
+     calculatorrunner.h
+ )
+ 
+-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-deprecated")
++if(NOT MSVC)
++    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-deprecated")
++endif()
+ kde_enable_exceptions()
+ 
+ kcoreaddons_add_plugin(calculator SOURCES ${qalculate_engine_SRCS} ${krunner_calculatorrunner_SRCS} INSTALL_NAMESPACE "kf6/krunner")
+ target_link_libraries(calculator
+-    PkgConfig::QALCULATE
+     KF6::KIOCore
+     KF6::Runner
+     KF6::I18n
+     Qt::Network
+     Qt::Widgets
+ )
++if(NOT WIN32)
++    target_link_libraries(calculator PkgConfig::QALCULATE)
++endif()
+ 
+-if(BUILD_TESTING)
++if(BUILD_TESTING AND NOT WIN32)
+     add_subdirectory(autotests)
+ endif()
+diff --git a/runners/calculator/qalculate_engine_win.cpp b/runners/calculator/qalculate_engine_win.cpp
+--- /dev/null
++++ b/runners/calculator/qalculate_engine_win.cpp
+@@ -0,0 +1,67 @@
++/*
++    SPDX-FileCopyrightText: 2027 KFenetre contributors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++// The engine of the calculator runner for Windows, where libqalculate is not available.
++
++#include "qalculate_engine.h"
++
++#include "../../kfenetre/calculator.h"
++
++QalculateEngine::QalculateEngine(QObject *parent)
++    : QObject(parent)
++{
++}
++
++QalculateEngine::~QalculateEngine() = default;
++
++QString QalculateEngine::evaluate(const QString &expression, bool *isApproximate, int base, const QString &customBase)
++{
++    Q_UNUSED(customBase)
++    const kfenetre::calculator::Result result = kfenetre::calculator::evaluate(expression.toStdString(), static_cast<unsigned>(base));
++    if (isApproximate) {
++        *isApproximate = result.approximate;
++    }
++    m_lastResult = QString::fromStdString(result.text);
++    return m_lastResult;
++}
++
++bool QalculateEngine::findPrefix(QString basePrefix, int *base, QString *customBase)
++{
++    Q_UNUSED(customBase)
++    basePrefix = basePrefix.toLower();
++    if (basePrefix.startsWith(QLatin1String("base"))) {
++        bool isNumber = false;
++        const int number = basePrefix.mid(4).toInt(&isNumber);
++        if (isNumber && number >= 2 && number <= 36) {
++            *base = number;
++            return true;
++        }
++        return false;
++    }
++    static constexpr struct {
++        QLatin1StringView name;
++        int base;
++    } known[] = {{QLatin1StringView(""), 10},
++                 {QLatin1StringView("bin"), 2},
++                 {QLatin1StringView("oct"), 8},
++                 {QLatin1StringView("dec"), 10},
++                 {QLatin1StringView("duo"), 12},
++                 {QLatin1StringView("hex"), 16}};
++    for (const auto &entry : known) {
++        if (basePrefix == entry.name) {
++            *base = entry.base;
++            return true;
++        }
++    }
++    return false;
++}
++
++bool QalculateEngine::isKnownFunction(const QString &str)
++{
++    return kfenetre::calculator::Parser::isFunction(str.toLower().toStdString());
++}
++
++#include "moc_qalculate_engine.cpp"
