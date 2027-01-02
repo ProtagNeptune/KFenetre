@@ -36,8 +36,9 @@ State as of 1 January 2027.
 
 - The Windows taskbar may show for a moment after signing in.
 - KFenetre does not start with administrator rights (Run as administrator): every program opened from Plasma would have them too. If User Account Control is off, Windows gives every program those rights and KFenetre starts anyway.
-- The shortcut helper and the two tray helpers are started again if they fail, up to three times until Plasma starts again.
-- The message bus (`dbus-daemon`) and the helper for the system monitor widgets are not started again if they are ended from outside. Start Plasma again to get them back.
+- The helpers (shortcuts, tray, media, system monitor, window manager) are started again if they fail, up to three times until Plasma starts again.
+- If the message bus (`dbus-daemon`) ends, Plasma starts again. Programs of KDE that are open then keep running, but without the parts that need the bus.
+- If `kfenetre-session` itself crashes or is ended in the Task Manager, it starts again after a few seconds, with Plasma. Use the recovery hotkey or the Start Menu entry to end KFenetre.
 - The window in front loses the keyboard when Plasma has started. Click it to go on typing.
 - Hidden Mode frees the space of the Windows taskbar with its auto-hide setting. Windows offers auto-hide only for a taskbar at the bottom, so KFenetre frees the space itself if yours is at the top or at a side. All four edges work in the virtual machine, also when the position is changed while Plasma runs.
 - In Hidden Mode, Windows Terminal keeps two pixels free around a maximized window. It does so whenever the Windows taskbar hides itself.

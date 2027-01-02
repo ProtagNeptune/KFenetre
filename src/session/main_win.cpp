@@ -705,6 +705,13 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     const StartGuard guard(failures);
     if (opts.autostart && !guard.mayStartAtSignIn()) {
         logf("the last %u starts failed: not starting at sign-in", failures);
+        unsigned taskbarState = 0;
+        const std::wstring taskbarFile = state + L"\\taskbar-state.txt";
+        if (readTaskbarState(taskbarFile, &taskbarState)) { // the last one was killed while the taskbar was hidden
+            kfenetre::explorer::TaskbarHider::applyAppBarState(taskbarState);
+            kfenetre::explorer::TaskbarHider::showAll();
+            DeleteFileW(taskbarFile.c_str());
+        }
         CloseHandle(single); // the message must not block a start from the Start Menu
         MessageBoxW(nullptr,
                     kfI18nc("session/failed-starts: Message box when Windows signs in and KFenetre does not start, because its last three starts failed. "
@@ -734,6 +741,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 
     const bool hide = opts.mode == SessionOptions::Mode::Hidden;
     SetEnvironmentVariableW(L"KFENETRE_MODE", hide ? L"hidden" : L"hybrid");
+    SetEnvironmentVariableW(L"KFENETRE_SESSION_ID", std::to_wstring(GetCurrentProcessId()).c_str()); // for the launcher, see SessionWatch
     const std::wstring stopFlag = state + L"\\stop-session.flag";
     kfenetre::RecoveryFile::remove(state);
     DeleteFileW(stopFlag.c_str());

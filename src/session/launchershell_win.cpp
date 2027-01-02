@@ -6,9 +6,12 @@
 #include "sessionconfig_win.h"
 #include "sessionmutex_win.h"
 
+#include <userenv.h>
+
 #include <chrono>
 #include <cstdio>
 #include <iterator>
+#include <cwchar>
 #include <string>
 
 namespace kfenetre
@@ -68,6 +71,92 @@ HANDLE startProgram(const std::wstring &bin, const wchar_t *name, const wchar_t 
     CloseHandle(process.hThread);
     return process.hProcess;
 }
+
+/// The program that started us, kfenetre-session. It ends us before it ends itself. If it is gone and we are still there, it
+/// crashed or was killed. Then nobody would give the Windows taskbar back or answer to the recovery hotkey, so a new one starts.
+/// That one restores what the old one changed, ends Plasma with us, and starts it again.
+class SessionWatch
+{
+public:
+    SessionWatch()
+    {
+        wchar_t id[16] = {};
+        if (GetEnvironmentVariableW(L"KFENETRE_SESSION_ID", id, 16) > 0) {
+            m_session = OpenProcess(SYNCHRONIZE, FALSE, wcstoul(id, nullptr, 10));
+        }
+    }
+    ~SessionWatch()
+    {
+        if (m_session) {
+            CloseHandle(m_session);
+        }
+    }
+    SessionWatch(const SessionWatch &) = delete;
+    SessionWatch &operator=(const SessionWatch &) = delete;
+
+    /// False if there is no session and a new one does not help.
+    bool tick(const std::wstring &bin, Clock::time_point now)
+    {
+        if (!m_session || WaitForSingleObject(m_session, 0) != WAIT_OBJECT_0) {
+            m_goneSince = {};
+            return true;
+        }
+        if (m_restarted) {
+            return false; // it refused to start, because the last starts failed
+        }
+        if (m_goneSince == Clock::time_point{}) {
+            m_goneSince = now;
+        }
+        // An installer that ends all our programs gets the time to do so.
+        if (now - m_goneSince >= 3s) {
+            CloseHandle(m_session);
+            m_session = start(bin);
+            m_restarted = true;
+            return m_session != nullptr;
+        }
+        return true;
+    }
+
+private:
+    static HANDLE start(const std::wstring &bin)
+    {
+        std::fprintf(stderr, "kfenetre-session has ended without us: starting it again\n");
+        wchar_t mode[16] = {};
+        GetEnvironmentVariableW(L"KFENETRE_MODE", mode, 16);
+        const std::wstring path = bin + L"kfenetre-session.exe";
+        std::wstring command = L"\"" + path + L"\" --autostart --mode " + (wcscmp(mode, L"hidden") == 0 ? L"hidden" : L"hybrid");
+        // Without the variables that launch-plasmashell.cmd has set for Plasma
+        HANDLE token = nullptr;
+        void *environment = nullptr;
+        if (OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY | TOKEN_DUPLICATE, &token)) {
+            if (!CreateEnvironmentBlock(&environment, token, FALSE)) {
+                environment = nullptr;
+            }
+            CloseHandle(token);
+        }
+        STARTUPINFOW startup{};
+        startup.cb = sizeof(startup);
+        PROCESS_INFORMATION process{};
+        const DWORD flags = CREATE_NO_WINDOW | CREATE_UNICODE_ENVIRONMENT;
+        const auto create = [&](DWORD more) {
+            return CreateProcessW(path.c_str(), command.data(), nullptr, nullptr, FALSE, flags | more, environment, nullptr, &startup, &process);
+        };
+        const bool started = create(CREATE_BREAKAWAY_FROM_JOB) || create(0);
+        if (environment) {
+            DestroyEnvironmentBlock(environment);
+        }
+        if (!started) {
+            std::fprintf(stderr, "kfenetre-session.exe: CreateProcess failed (%lu)\n", GetLastError());
+            return nullptr;
+        }
+        CloseHandle(process.hThread);
+        return process.hProcess;
+    }
+
+    HANDLE m_session = nullptr;
+    Clock::time_point m_goneSince{};
+    bool m_restarted = false;
+};
 
 struct Helper {
     const wchar_t *name;
@@ -143,6 +232,7 @@ DWORD runLauncherShell()
     }
     const bool hasWindowManager = windowManager.wanted;
     windowManager.wanted = hasWindowManager && SessionConfig::windowManager();
+    SessionWatch session;
     HANDLE shell = nullptr;
     DWORD exitCode = 1;
     for (;;) {
@@ -157,6 +247,12 @@ DWORD runLauncherShell()
         }
         if (!ending) {
             const auto time = Clock::now();
+            if (!session.tick(bin, time)) {
+                if (shell) {
+                    TerminateProcess(shell, 1);
+                }
+                break;
+            }
             if (optionChanged) {
                 optionChanged = false;
                 windowManager.wanted = hasWindowManager && SessionConfig::windowManager();
