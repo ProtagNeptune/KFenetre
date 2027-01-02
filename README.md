@@ -44,8 +44,7 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | All 105 languages of KDE. Our own texts (304) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
 | Dolphin: Recycle Bin, other drives, junctions, network folders by address | works; Windows shortcuts and OneDrive files not tested |
 | Live window previews | works |
-| Blur and shadows of panels and popups | works |
-| Sliding animations of popups, last picture of minimized windows | not tested |
+| Blur, shadows and sliding animations of panels and popups, last picture of minimized windows | works |
 | KDE app notifications shown by Plasma | not tested |
 | Several screens, sleep and wake, full-screen games | not tested |
 | Start at sign-in | works |

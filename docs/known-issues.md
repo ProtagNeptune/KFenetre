@@ -26,8 +26,8 @@ State as of 1 January 2027.
   - Autostart: entries for all users and of Store apps are only shown.
   - Users: the picture, removing an account, and the name and password of a Microsoft account, which are kept online. New local accounts, administrator or standard, and the name and password of local accounts are on the page (patch 0096). Listing, creating and renaming a local account and making it an administrator work on the page. Changing a password is only tested by the CI.
   - Default applications: Windows lets only its own page change them. "Change" opens it at the right program.
-- Window shadows from Plasma and sliding popup animations: changed (patch 0056). The animations are not tested. The shadows are for the panel and popups of Plasma, and only while there is no blur behind them, because Windows draws one with the blur. Menus of Dolphin have none. `KWINDOWSYSTEM_NO_SLIDE=1` and `KWINDOWSYSTEM_NO_SHADOW=1` turn them off.
-- Previews of minimized windows: changed (patch 0057), not tested. A window has one only if it was used or previewed before it was minimized, otherwise its icon is shown. Protected windows, programs run as administrator and some Store apps always show the icon.
+- Window shadows from Plasma and sliding popup animations (patch 0056) work. The shadows are for the panel and popups of Plasma, and only while there is no blur behind them, because Windows draws one with the blur. Menus of Dolphin have none. `KWINDOWSYSTEM_NO_SLIDE=1` and `KWINDOWSYSTEM_NO_SHADOW=1` turn them off.
+- Previews of minimized windows (patch 0057) work. A window has one only if it was used or previewed before it was minimized, otherwise its icon is shown. Protected windows, programs run as administrator and some Store apps always show the icon.
 - Sounds of notifications: changed (patch 0049), not tested. The volume widget makes no sound. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
 
 ## Limits of the new features (from reading the code, most not tested)

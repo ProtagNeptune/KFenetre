@@ -33,9 +33,9 @@
 | `src/wallpaper` | Wallpaper type `org.kfenetre.windowswallpaper`: shows the wallpaper set in Windows and follows changes. Default for new desktops. Works in the virtual machine |
 | `src/applets-backends` | Tray widgets for volume, battery, network, Bluetooth, brightness. One plugin each; slow Windows calls run on worker threads. Not tested |
 | patch 0019 | KWindowSystem plugin for Windows: blur behind windows |
-| patch 0056 | Sliding popups (not tested), and shadows for windows without blur |
+| patch 0056 | Sliding popups, and shadows for windows without blur |
 | patch 0020 | Live window previews through DWM, opaque fallback without blur. The previews work in the virtual machine |
-| patch 0057 | A small picture of the last windows used, kept in memory only, shown while they are minimized. Not tested |
+| patch 0057 | A small picture of the last windows used, kept in memory only, shown while they are minimized |
 | patch 0026 | Clipboard history without Wayland. Works in the virtual machine |
 | patch 0027 | KDE notifications go to Plasma while it runs, else to Windows. Not tested |
 | patches 0059 to 0061 | Pages of System Settings that change Windows itself: autostart, users, default applications, pointers, sounds, night light. Work in the virtual machine |
