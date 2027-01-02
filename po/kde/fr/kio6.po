@@ -1,0 +1,47 @@
+# French texts that KDE has not translated yet. KDE's own translations always win, see tools/kde_translations.py.
+# SPDX-FileCopyrightText: 2027 KFenetre contributors
+# SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Mounting the network location was interrupted."
+msgstr "Le montage de l'emplacement réseau a été interrompu."
+
+msgid "Accessing %1 through a local path is not supported on this system."
+msgstr "L'accès à %1 par un chemin local n'est pas pris en charge sur ce système."
+
+msgid "Accessing %1 through a local path requires kio-fuse, which is not available."
+msgstr "L'accès à %1 par un chemin local nécessite kio-fuse, qui n'est pas disponible."
+
+msgid "Malformed batch copy request"
+msgstr "Requête de copie par lot mal formée"
+
+msgctxt "@info Error when copy paste from Ark failed"
+msgid "Cannot paste, Ark does not appear to be running."
+msgstr "Impossible de coller, Ark ne semble pas être en cours d'exécution."
+
+msgctxt "@info"
+msgid ""
+"The trash is too full to accept this %1 file. Permanently delete it instead?"
+"<nl/><emphasis strong='true'>This action cannot be undone.</emphasis>"
+msgid_plural ""
+"The trash is too full to accept these %1 files. Permanently delete them "
+"instead?<nl/><nl/><emphasis strong='true'>This action cannot be undone.</"
+"emphasis>"
+msgstr[0] "La corbeille est trop pleine pour accepter ce fichier. Voulez-vous le supprimer définitivement à la place ?<nl/><emphasis strong='true'>Cette action est irréversible.</emphasis>"
+msgstr[1] "La corbeille est trop pleine pour accepter ces %1 fichiers. Voulez-vous les supprimer définitivement à la place ?<nl/><nl/><emphasis strong='true'>Cette action est irréversible.</emphasis>"
+
+msgctxt "@info"
+msgid ""
+"The trash is not available for the location of this %1 item. Permanently "
+"delete it instead?<nl/><emphasis strong='true'>This action cannot be undone."
+"</emphasis>"
+msgid_plural ""
+"The trash is not available for the location of these %1 items. Permanently "
+"delete them instead?<nl/><nl/><emphasis strong='true'>This action cannot be "
+"undone.</emphasis>"
+msgstr[0] "La corbeille n'est pas disponible à l'emplacement de cet élément. Voulez-vous le supprimer définitivement à la place ?<nl/><emphasis strong='true'>Cette action est irréversible.</emphasis>"
+msgstr[1] "La corbeille n'est pas disponible à l'emplacement de ces %1 éléments. Voulez-vous les supprimer définitivement à la place ?<nl/><nl/><emphasis strong='true'>Cette action est irréversible.</emphasis>"

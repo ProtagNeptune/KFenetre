@@ -108,11 +108,18 @@ Copy-Tree "qml"
 # Not the files of Qt's tools, which are not in the package. Not qt_*.qm either: they only name the other files, and KDE then
 # loads neither them nor qtbase_*.qm ("Apply" and "Cancel" in English).
 Copy-Tree "translations" @("qt_*.qm", "assistant_*.qm", "designer_*.qm", "linguist_*.qm")
+# The names of file types. KDE's programs look for their translations in bin\data\locale only.
+Get-ChildItem "$CraftRoot\share\locale\*\LC_MESSAGES\shared-mime-info.mo" | Where-Object Length -gt 1000 | ForEach-Object {
+    $folder = "$rt\bin\data\locale\$($_.Directory.Parent.Name)\LC_MESSAGES"
+    New-Item -ItemType Directory -Force $folder | Out-Null
+    Copy-Item -LiteralPath $_.FullName -Destination $folder
+}
 # Every language of KDE, Qt and our own texts: only warnings, the package is usable without them (those parts are in English)
 try { & "$PSScriptRoot\check-translations.ps1" -Root $rt } catch { Write-Host "::warning::the translations were not checked: $_" }
 # GnuPG helpers (only gpg and gpg-agent start them, and those are not in the package) and Clang analyzer scripts
 Copy-Tree "libexec" @("gpg-*", "keyboxd.exe", "scdaemon.exe", "analyze-c*", "ccc-analyzer*", "c++-analyzer*", "intercept-c*")
-foreach ($s in "fonts", "locale", "qt6", "poppler") { Copy-Tree "share\$s" }
+foreach ($s in "fonts", "qt6", "poppler") { Copy-Tree "share\$s" }
+Copy-Tree "share\locale" @("shared-mime-info.mo")
 foreach ($e in "dbus-1", "xdg", "ssl", "xml") { Copy-Tree "etc\$e" }
 if (Test-Path "$CraftRoot\bin\kconf_update_bin") { Copy-Tree "bin\kconf_update_bin" }
 

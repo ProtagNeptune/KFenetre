@@ -1,0 +1,34 @@
+From: KFenetre
+Subject: [PATCH] Windows: translated names of file types
+
+shared-mime-info is built without its translations for Windows, so Dolphin showed "Plain text document" in every language.
+The package has the catalogs, and KDE's translation system reads them.
+
+diff --git a/src/core/kfileitem.cpp b/src/core/kfileitem.cpp
+--- a/src/core/kfileitem.cpp
++++ b/src/core/kfileitem.cpp
+@@ -1202,7 +1202,12 @@
+     const QString comment = mime.comment();
+     // qDebug() << "finding comment for " << url.url() << " : " << d->m_mimeType->name();
+     if (!comment.isEmpty()) {
++#ifdef Q_OS_WIN
++        // The file with the types has only English names here. A name that is translated already is not found and stays.
++        return i18nd("shared-mime-info", comment.toUtf8().constData());
++#else
+         return comment;
++#endif
+     } else {
+         return mime.name();
+     }
+diff --git a/src/filewidgets/knewfilemenu.cpp b/src/filewidgets/knewfilemenu.cpp
+--- a/src/filewidgets/knewfilemenu.cpp
++++ b/src/filewidgets/knewfilemenu.cpp
+@@ -231,7 +231,7 @@
+         text = sourceFileInfo.baseName();
+     }
+     if (comment.isEmpty()) {
+-        comment = i18nc("@label:textbox Prompt for new file of type", "Enter %1 filename:", mimeType.comment());
++        comment = i18nc("@label:textbox Prompt for new file of type", "Enter %1 filename:", i18nd("shared-mime-info", mimeType.comment().toUtf8().constData()));
+     }
+     if (icon.isNull()) {
+         icon = QIcon::fromTheme(mimeType.iconName());

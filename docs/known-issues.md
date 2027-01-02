@@ -67,7 +67,6 @@ State as of 1 January 2027.
 - No Meta+V shortcut by default. "Clear History" also empties the Windows clipboard.
 
 **Files (Dolphin and the desktop)**
-- The names of file types are in English.
 - A folder with a junction or a link to a folder in it cannot be moved to another drive, or into a folder of the same name. Dolphin shows a message and leaves it where it is, because the files behind the link would be moved too. Copy it, then delete the original.
 - Folders opened from the desktop open in Explorer.
 

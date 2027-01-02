@@ -40,7 +40,7 @@ To save time, a build reuses three things from earlier builds: Craft's downloads
 | `libplasma` | 0002, 0009, 0020, 0028, 0057, 0063, 0074, 0102 |
 | `kwindowsystem` | 0019, 0056, 0069 |
 | `knotifications` | 0027, 0049 |
-| `kio` | 0041, 0088, 0097, 0106, 0108, 0111 |
+| `kio` | 0041, 0088, 0097, 0106, 0108, 0111, 0116 |
 | `krunner` | 0014 |
 | `plasma-activities-stats` | 0004 |
 | `plasma5support` | 0005 |

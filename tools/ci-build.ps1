@@ -119,7 +119,7 @@ $builds = @(
     @{ pkg = "libplasma";               target = $PlasmaTarget;     patches = @("0002", "0009", "0020", "0028", "0057", "0063", "0074", "0102") },
     @{ pkg = "kwindowsystem";           target = $FrameworksTarget; patches = @("0019", "0056", "0069") },
     @{ pkg = "knotifications";          target = $FrameworksTarget; patches = @("0027", "0049") },
-    @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041", "0088", "0097", "0106", "0108", "0111") },
+    @{ pkg = "kio";                     target = $FrameworksTarget; patches = @("0041", "0088", "0097", "0106", "0108", "0111", "0116") },
     @{ pkg = "krunner";                 target = $FrameworksTarget; patches = @("0014") },
     @{ pkg = "plasma-activities-stats"; target = $PlasmaTarget;     patches = @("0004") },
     @{ pkg = "plasma5support";          target = $PlasmaTarget;     patches = @("0005") },
@@ -153,6 +153,8 @@ function Build-Patched($b) {
         New-Item -ItemType Directory -Force "$($work.FullName)\kfenetre" | Out-Null
         foreach ($h in $b.coreHeaders) { Copy-Item "$repo\src\core\$h" "$($work.FullName)\kfenetre\" }
     }
+    python "$repo\tools\kde_translations.py" $work.FullName
+    if ($LASTEXITCODE) { Write-Host "::warning::the gaps in the translations of $($b.pkg) were not filled" }
     foreach ($n in $b.patches) {
         $p = (Get-ChildItem "$repo\patches\upstream" -Filter "$n-*.patch").FullName
         Write-Host "applying $p in $($work.FullName)"
