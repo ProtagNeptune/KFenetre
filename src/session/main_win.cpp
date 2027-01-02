@@ -14,6 +14,7 @@
 //                 auto-hide setting for the next session. Nothing is touched while the shutdown can still be cancelled
 #include "launchershell_win.h"
 #include "launchpolicy.h"
+#include "lostwindows.h"
 #include "panelwait.h"
 #include "recoveryfile_win.h"
 #include "sessionconfig_win.h"
@@ -752,6 +753,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     }
 
     kfenetre::explorer::TaskbarHider hider;
+    kfenetre::explorer::LostWindows lostWindows;
     const std::wstring stateFile = state + L"\\taskbar-state.txt"; // lets kfenetre-ctl restore the right AppBar state
     g_endSession.hider = &hider;
     g_endSession.stateFile = stateFile;
@@ -874,6 +876,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                     }
                 }
                 hider.tick(); // also hides the taskbar of a screen that was added meanwhile
+                if (const int moved = lostWindows.tick()) {
+                    logf("moved %d window(s) from the place of a screen that is gone", moved);
+                }
                 if (hide && !stateSaved && hider.stateKnown()) {
                     stateSaved = writeNumber(stateFile, hider.originalState()); // Explorer started after us
                 }
