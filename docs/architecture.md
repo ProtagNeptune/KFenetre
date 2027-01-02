@@ -87,6 +87,7 @@ A window must never stay hidden, whatever fails:
 - Each hidden window carries the property `KFenetreHiddenWindow`, so any process can find and show it (`src/core/hiddenwindows_win.h`).
 - `kfenetre-ctl --guard-windows` runs while the option is on. It shows the windows when `kfenetre-wm` ends or does not answer for three seconds (`src/core/windowguard_win.h`).
 - `kfenetre-session` shows them at its start and end and whenever a helper ends. `kfenetre-wm` does at its start, `kfenetre-ctl restore` on request.
+- Only Explorer can show them again. All of these go on trying, without waiting for it, while Explorer hangs or restarts.
 
 ## Build
 

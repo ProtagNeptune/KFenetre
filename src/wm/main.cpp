@@ -90,7 +90,7 @@ int main(int argc, char **argv)
     app.setQuitOnLastWindowClosed(false);
     app.setQuitLockEnabled(false);
     app.setApplicationName(QStringLiteral("kfenetre-wm"));
-    HiddenWindow::showAll(); // left behind by a crash
+    HiddenWindow::showAllSoon(); // left behind by a crash
 
     // kfenetre-globalaccel takes the shortcuts back if this name disappears
     QDBusConnection::sessionBus().registerService(QStringLiteral("org.kfenetre.WindowManager"));

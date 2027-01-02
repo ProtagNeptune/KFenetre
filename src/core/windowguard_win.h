@@ -102,9 +102,7 @@ public:
                 }
             }
         }
-        for (int i = 0; i < 120 && !HiddenWindow::showAll(); ++i) { // Explorer may be starting just now
-            Sleep(500);
-        }
+        HiddenWindow::showUntilDone(nullptr);
         return 0;
     }
 

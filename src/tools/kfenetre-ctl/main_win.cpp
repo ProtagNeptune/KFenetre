@@ -242,7 +242,7 @@ int stop()
 
 int restore()
 {
-    kfenetre::HiddenWindow::showAll(); // in case kfenetre-wm has crashed while a window wobbled
+    kfenetre::HiddenWindow::showAllSoon(3000); // in case kfenetre-wm has crashed while a window wobbled
     // 1. ask a running session to wind down (it also kills Plasma and the tray host)
     if (sessionRunning()) {
         touch(kfenetre::RecoveryFile::path(stateDir()));
@@ -276,6 +276,7 @@ int restore()
         DeleteFileW(stateFile.c_str()); // otherwise keep it for the next attempt
     }
     kfenetre::RecoveryFile::remove(stateDir());
+    kfenetre::HiddenWindow::showAllSoon(10'000); // if Explorer did not answer before
     std::printf("Explorer taskbar restored (%s)\n", ok ? "Explorer running" : "Explorer NOT running");
     return ok ? 0 : 1;
 }

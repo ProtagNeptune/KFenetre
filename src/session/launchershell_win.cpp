@@ -85,7 +85,7 @@ struct Helper {
             std::fprintf(stderr, "%ls%ls exited with code 0x%lX\n", name, args, code);
             CloseHandle(process);
             process = nullptr;
-            HiddenWindow::showAll(); // kfenetre-wm may have left one behind
+            HiddenWindow::showAllSoon(); // kfenetre-wm may have left one behind
         }
         if (wanted && retry.mayStart(now, process != nullptr, sessionEnding()) && !sessionInstanceExists(instance)) {
             retry.recordStart(now);
@@ -123,7 +123,7 @@ DWORD runLauncherShell()
         return 1;
     }
 
-    HiddenWindow::showAll(); // in case the last session was ended while a window wobbled
+    HiddenWindow::showAllSoon(); // in case the last session was ended while a window wobbled
     const auto now = Clock::now();
     const auto shellStart = now + 2s; // give the D-Bus watcher time to register before the tray host
     Helper helpers[] = {
@@ -183,7 +183,7 @@ DWORD runLauncherShell()
             CloseHandle(helper.process);
         }
     }
-    HiddenWindow::showAll();
+    HiddenWindow::showAllSoon(3000);
     if (shell) {
         CloseHandle(shell);
     }

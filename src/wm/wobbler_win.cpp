@@ -50,6 +50,7 @@ public:
         : m_mesh(level)
         , m_guard(guardProgram())
     {
+        m_guard.isReady(); // starts it now, so that the first window does not have to wait for it
     }
     ~Effect()
     {

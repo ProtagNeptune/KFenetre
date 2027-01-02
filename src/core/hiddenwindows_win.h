@@ -21,7 +21,7 @@ struct HiddenWindow {
     /// False, and nothing has changed, if it is not possible with this window
     static bool hide(HWND window)
     {
-        if (isHidden(window) || isCloaked(window) || IsHungAppWindow(window)) {
+        if (isHidden(window) || isCloaked(window) || IsHungAppWindow(window) || IsHungAppWindow(GetShellWindow())) {
             return false;
         }
         // The way of the virtual desktops: all of it is gone, also the blurred background and the shadow
@@ -82,6 +82,30 @@ struct HiddenWindow {
             return TRUE;
         }, reinterpret_cast<LPARAM>(&done));
         return done;
+    }
+
+    /// Explorer has to answer for that, and it may hang or be just starting. So a thread of its own goes on until all windows are
+    /// back. Waits `patience` milliseconds for it at most.
+    static void showAllSoon(DWORD patience = 0)
+    {
+        bool found = false;
+        EnumWindows([](HWND window, LPARAM data) -> BOOL {
+            *reinterpret_cast<bool *>(data) = isHidden(window);
+            return !isHidden(window);
+        }, reinterpret_cast<LPARAM>(&found));
+        const HANDLE thread = found ? CreateThread(nullptr, 0, &showUntilDone, nullptr, 0, nullptr) : nullptr;
+        if (thread) {
+            WaitForSingleObject(thread, patience);
+            CloseHandle(thread);
+        }
+    }
+
+    static DWORD WINAPI showUntilDone(void *)
+    {
+        for (int i = 0; !showAll(); ++i) {
+            Sleep(i < 120 ? 500 : 5000);
+        }
+        return 0;
     }
 
 private:
