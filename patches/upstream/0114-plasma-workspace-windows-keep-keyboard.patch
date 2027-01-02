@@ -1,0 +1,40 @@
+From: KFenetre
+Subject: [PATCH] Windows: the desktop and the panels do not take the keyboard when they appear
+
+The window in front lost it when Plasma had started.
+
+diff --git a/shell/windows/layershell/LayerShellQt/window.h b/shell/windows/layershell/LayerShellQt/window.h
+--- a/shell/windows/layershell/LayerShellQt/window.h
++++ b/shell/windows/layershell/LayerShellQt/window.h
+@@ -163,6 +163,7 @@
+     void setLayer(Layer layer)
+     {
+         m_layer = layer;
++        keepKeyboard();
+         applyZOrder();
+         Q_EMIT placementChanged();
+     }
+@@ -174,6 +175,7 @@
+     void setKeyboardInteractivity(KeyboardInteractivity interactivity)
+     {
+         m_keyboardInteractivity = interactivity;
++        keepKeyboard();
+     }
+     KeyboardInteractivity keyboardInteractivity() const
+     {
+@@ -227,6 +229,15 @@
+         keepOnTop->start();
+     }
+ 
++    // When the desktop or a panel appears, for example while Plasma starts, the window in front keeps the keyboard.
++    // The property is the one that Qt's own WA_ShowWithoutActivating sets.
++    void keepKeyboard()
++    {
++        if (m_window) {
++            m_window->setProperty("_q_showWithoutActivating", m_layer == LayerBackground || m_keyboardInteractivity == KeyboardInteractivityNone);
++        }
++    }
++
+     bool eventFilter(QObject *watched, QEvent *event) override
+     {
+         if (watched == m_window && (event->type() == QEvent::Show || event->type() == QEvent::Expose || event->type() == QEvent::WindowActivate)) {

@@ -51,6 +51,7 @@
 | patch 0107 | The panel leaves its floating state when a window is maximized or touches it. Works in the virtual machine |
 | patch 0112 | Name and icon of Explorer windows in the task manager, also while Explorer is busy |
 | patch 0113 | The desktop and the panels follow their screen when its scale factor or size changes |
+| patch 0114 | The window in front keeps the keyboard while Plasma starts |
 | patches 0106 and 0108 to 0111 | Dolphin: refreshes after the bin was emptied, moves folders to another drive, notices changes in the top folder of a drive, keeps its size when it was maximized, and stays usable while the address of a server is typed |
 | patch 0065 | Right-click menus of the desktop and the panel, in the Breeze style. Work in the virtual machine |
 | patch 0066 | No panel buttons for the Start menu and search of Windows. Works in the virtual machine |
