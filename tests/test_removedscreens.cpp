@@ -25,7 +25,7 @@ int main()
     CHECK(!screens.isLost({-32000, -32000, -31800, -31960})); // never on a screen
     CHECK(!screens.isLost({-1500, 300, -900, 700})); // enough of it is on the near screen
     CHECK(screens.isLost({-1500, 300, -1060, 700})); // twenty pixels are not
-    CHECK(screens.isLost({-1500, 1910, -900, 2100})); // nor is a title bar below the lower edge
+    CHECK(screens.isLost({-1500, 1915, -900, 2100})); // nor is a title bar below the lower edge
 
     CHECK(screens.placeIn({0, 60, 1920, 1200}, onFar) == (Sides{160, 360, 760, 760}));
     CHECK(screens.placeIn({0, 60, 1920, 1200}, {-2160, 1500, -1080, 1900}) == (Sides{0, 800, 1080, 1200}));

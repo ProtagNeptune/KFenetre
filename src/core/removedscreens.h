@@ -48,9 +48,9 @@ public:
     {
         return screenOf(window) && std::none_of(m_screens.begin(), m_screens.end(), [&window](const Sides &screen) {
             constexpr long titleBar = 32;
-            const long wide = std::min(window.right, screen.right) - std::max(window.left, screen.left);
-            const long high = std::min(std::min(window.top + titleBar, window.bottom), screen.bottom) - std::max(window.top, screen.top);
-            return high >= titleBar / 4 && wide >= std::min(2 * titleBar, window.right - window.left);
+            const long wide = (std::min)(window.right, screen.right) - (std::max)(window.left, screen.left);
+            const long high = (std::min)((std::min)(window.top + titleBar, window.bottom), screen.bottom) - (std::max)(window.top, screen.top);
+            return high >= titleBar / 4 && wide >= (std::min)(2 * titleBar, window.right - window.left);
         });
     }
 
@@ -58,8 +58,8 @@ public:
     Sides placeIn(const Sides &area, const Sides &window) const
     {
         const Sides *const old = screenOf(window);
-        const long width = std::min(window.right - window.left, area.right - area.left);
-        const long height = std::min(window.bottom - window.top, area.bottom - area.top);
+        const long width = (std::min)(window.right - window.left, area.right - area.left);
+        const long height = (std::min)(window.bottom - window.top, area.bottom - area.top);
         const long left = std::clamp(area.left + (old ? window.left - old->left : 0), area.left, area.right - width);
         const long top = std::clamp(area.top + (old ? window.top - old->top : 0), area.top, area.bottom - height);
         return {left, top, left + width, top + height};
