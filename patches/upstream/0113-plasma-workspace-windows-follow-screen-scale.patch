@@ -1,0 +1,129 @@
+From: KFenetre
+Subject: [PATCH] Windows: keep the desktop and the panels at the scale of their screen
+
+After a change of the scale factor Windows can leave Plasma's windows at the old one until they move, so the wallpaper
+covered only a part of the screen or was much too large.
+
+diff --git a/shell/windows/layershell/LayerShellQt/window.h b/shell/windows/layershell/LayerShellQt/window.h
+--- a/shell/windows/layershell/LayerShellQt/window.h
++++ b/shell/windows/layershell/LayerShellQt/window.h
+@@ -34,11 +34,20 @@
+     quint64 appliedAt = 0;
+ };
+ 
++/// What the regular check found out about the place and the scale factor of a window.
++struct KFenetreScreenFit {
++    long monitor[4] = {0, 0, 0, 0}; ///< left, top, right, bottom of the monitor
++    unsigned int dpi = 0; ///< of the monitor
++    int wrong = 0; ///< how many checks in a row found the window unfit
++    int attempts = 0; ///< since the monitor last changed
++};
++
+ void kfenetreApplyLayerZOrder(quintptr winId, int layer);
+ void kfenetrePlaceDesktop(quintptr winId);
+ void kfenetreCloak(quintptr winId, bool cloak);
+ void kfenetreApplyAppBar(quintptr winId, int edge, int zonePx, int screenX, int screenY, bool force, KFenetreAppBarState *state);
+ void kfenetreKeepOnTop(quintptr winId);
++void kfenetreFitScreen(quintptr winId, bool wholeScreen, int screenX, int screenY, KFenetreScreenFit *fit);
+ int kfenetreTaskbarInset(int screenX, int screenY, int edge);
+ int kfenetrePanelEdge(int screenX, int screenY);
+ 
+@@ -205,6 +214,7 @@
+         auto *keepOnTop = new QTimer(this);
+         keepOnTop->setInterval(500);
+         connect(keepOnTop, &QTimer::timeout, this, [this]() {
++            fitScreen();
+             if (m_window && m_window->isVisible() && m_layer >= LayerTop) {
+                 kfenetreKeepOnTop(static_cast<quintptr>(m_window->winId()));
+                 // A screen was added, removed, resized or rescaled, the panel moved, or its zone changed:
+@@ -239,6 +249,16 @@
+         }
+     }
+ 
++    // Windows does not always tell a window that its screen got another scale factor or size.
++    void fitScreen()
++    {
++        const QScreen *target = m_window ? (m_screen ? m_screen.data() : m_window->screen()) : nullptr;
++        if (target && m_window->isVisible()) {
++            const QPoint origin = target->geometry().topLeft();
++            kfenetreFitScreen(static_cast<quintptr>(m_window->winId()), m_layer == LayerBackground, origin.x(), origin.y(), &m_fit);
++        }
++    }
++
+     void applyAppBar(bool force)
+     {
+         if (!m_window || !m_window->isVisible() || m_layer < LayerTop) {
+@@ -265,6 +285,7 @@
+ 
+     QPointer<QWindow> m_window;
+     KFenetreAppBarState m_appBar;
++    KFenetreScreenFit m_fit;
+ 
+     Anchors m_anchors;
+     int m_exclusiveZone = 0;
+diff --git a/shell/windows/layershell/LayerShellQt/zorder_win.cpp b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+--- a/shell/windows/layershell/LayerShellQt/zorder_win.cpp
++++ b/shell/windows/layershell/LayerShellQt/zorder_win.cpp
+@@ -16,6 +16,9 @@
+ #include <shellapi.h>
+ 
+ #include <dwmapi.h>
++#include <shellscalingapi.h>
++
++#pragma comment(lib, "shcore") // several programs use this file
+ 
+ namespace
+ {
+@@ -309,6 +312,52 @@
+     const HWND below = kfenetreVisibleBelow(hwnd);
+     if (below && !kfenetreIsExplorerDesktop(below)) {
+         SetWindowPos(hwnd, HWND_BOTTOM, 0, 0, 0, 0, flags);
++    }
++}
++
++// After a change of the scale factor Windows can leave a window of Plasma at the old one until the window moves. Everything
++// on it is then too large or too small, and the wallpaper covers only a part of the screen. Moving it by one pixel and back
++// makes Windows look again. A desktop also has to cover its whole screen.
++void kfenetreFitScreen(quintptr winId, bool wholeScreen, int screenX, int screenY, KFenetreScreenFit *fit)
++{
++    const HWND hwnd = reinterpret_cast<HWND>(winId);
++    const HMONITOR monitor = kfenetreMonitorAt(screenX, screenY);
++    MONITORINFO info{};
++    info.cbSize = sizeof(info);
++    UINT dpi = 0;
++    UINT dpiY = 0;
++    RECT rect{};
++    if (!hwnd || !IsWindowVisible(hwnd) || !GetMonitorInfoW(monitor, &info) || FAILED(GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &dpi, &dpiY))
++        || !GetWindowRect(hwnd, &rect)) {
++        return;
++    }
++    const RECT &screen = info.rcMonitor;
++    if (dpi != fit->dpi || !kfenetreSameRect(fit->monitor, screen)) {
++        fit->dpi = dpi;
++        kfenetreStoreRect(fit->monitor, screen);
++        fit->wrong = 0;
++        fit->attempts = 0;
++    }
++    // A window that is on its way to another screen belongs to nobody yet
++    const bool there = wholeScreen || MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST) == monitor;
++    if (!there || (GetDpiForWindow(hwnd) == dpi && (!wholeScreen || EqualRect(&rect, &screen)))) {
++        fit->wrong = 0;
++        return;
++    }
++    // Qt and Plasma get a moment to do it themselves. Should it never help, leave the window alone.
++    if (++fit->wrong < 3 || fit->attempts >= 5) {
++        return;
++    }
++    fit->wrong = 0;
++    ++fit->attempts;
++    const Placing placing;
++    constexpr UINT flags = SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE;
++    if (wholeScreen) {
++        SetWindowPos(hwnd, nullptr, screen.left, screen.top, screen.right - screen.left, screen.bottom - screen.top - 1, flags);
++        SetWindowPos(hwnd, nullptr, screen.left, screen.top, screen.right - screen.left, screen.bottom - screen.top, flags);
++    } else {
++        SetWindowPos(hwnd, nullptr, rect.left + 1, rect.top, 0, 0, flags | SWP_NOSIZE);
++        SetWindowPos(hwnd, nullptr, rect.left, rect.top, 0, 0, flags | SWP_NOSIZE);
+     }
+ }
+ 
