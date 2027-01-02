@@ -11,7 +11,7 @@ param(
     [string]$FrameworksTarget = "6.33.0",
     # "fail" stops the build when a shipped file or component has no known license, "warn" only lists it
     [ValidateSet("off", "warn", "fail")][string]$LicenseCheck = "warn",
-    # A package to publish: collect all license texts, however long the downloads take, and compile everything from scratch
+    # A package to publish: collect all license texts, however long the downloads take
     [switch]$Release,
     # Folder that keeps the built FFmpeg for the next build
     [string]$FFmpegCache = ""
@@ -52,8 +52,8 @@ Set-Alias -Name cls -Value Out-Null -Force -Option AllScope -Scope Global
 $sccache = (Get-Command sccache -ErrorAction SilentlyContinue).Source
 . "$CraftRoot\craft\craftenv.ps1" *> $null
 
-# Test builds only compile the files that changed. A release is always compiled from scratch.
-if (-not $Release -and $sccache) {
+# Only compile the files that changed. sccache compares the code, the options and the compiler of each file.
+if ($sccache) {
     $env:KFENETRE_SCCACHE = $sccache
     $env:SCCACHE_IGNORE_SERVER_IO_ERROR = "1" # then just compile the file
     $env:SCCACHE_IDLE_TIMEOUT = "0"           # the statistics at the end cover the whole build
@@ -207,10 +207,10 @@ function Assert-FFmpegLicense {
 }
 Step "Build FFmpeg without nonfree code"
 Invoke-Craft --install-deps libs/ffmpeg
-# It takes over ten minutes and rarely changes, so test builds use the one from an earlier build (-FFmpegCache). The name of its
+# It takes over ten minutes and rarely changes, so use the one from an earlier build (-FFmpegCache). The name of its
 # folder depends on our edits, on the recipes of FFmpeg and of the libraries it uses, and on the compiler.
 $kept = $null
-if ($FFmpegCache -and -not $Release) {
+if ($FFmpegCache) {
     $recipes = @("libs/ffmpeg") + @([regex]::Matches([IO.File]::ReadAllText("$bp\libs\ffmpeg\ffmpeg.py"), 'Dependencies\["(libs/[^"]+)"\]') | ForEach-Object { $_.Groups[1].Value })
     $parts = @($Abi, (Get-FileHash "$repo\craft\blueprints\blueprint-edits.patch").Hash)
     foreach ($r in $recipes | Sort-Object -Unique) {

@@ -1,7 +1,7 @@
 name: Package (Windows)
 
 # Builds the Plasma runtime from source with KDE Craft and produces KFenetre-<version>.zip and
-# KFenetre-v<version>-Installer.exe. Takes about 35 minutes with full caches, and about 110 minutes for a release.
+# KFenetre-v<version>-Installer.exe. Takes about 40 minutes with full caches, and about 110 minutes without them.
 # release.yml uses it to publish a release.
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
         description: "Package version"
         default: "0.1.0"
       sources:
-        description: "Build it like a release: from scratch, with all license texts and the source archive"
+        description: "Build it like a release: with all license texts and the source archive"
         type: boolean
         default: false
   workflow_call:
@@ -60,9 +60,9 @@ jobs:
         shell: pwsh
         run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+(-\d+)?$') { throw "The version needs to look like 2026.12.31 or 2026.12.31-1" }
 
-      # Three things are kept between runs: Craft's downloads, FFmpeg and the compiled files (the last two not for a release).
+      # Three things are kept between runs: Craft's downloads, FFmpeg and the compiled files.
       # GitHub deletes the oldest ones when all of them together exceed 10 GB, so the first two are only saved when they change.
-      # A release also downloads the source code of everything, so it saves nothing.
+      # Every branch also sees those of main, which the releases save.
       - uses: actions/cache/restore@v6
         id: downloads
         with:
@@ -90,14 +90,12 @@ jobs:
 
       - uses: actions/cache/restore@v6
         id: ffmpeg
-        if: env.RELEASE != 'true'
         with:
           path: C:\kfenetre-ffmpeg
           key: ffmpeg-latest
           restore-keys: ffmpeg-
 
       - name: Set up sccache
-        if: env.RELEASE != 'true'
         uses: hendrikmuhs/ccache-action@v1.2
         with:
           variant: sccache
@@ -136,7 +134,7 @@ jobs:
           if-no-files-found: ignore
 
       - uses: actions/cache/save@v6
-        if: env.RELEASE != 'true' && steps.new-downloads.outputs.key != steps.downloads.outputs.cache-matched-key
+        if: steps.new-downloads.outputs.key != steps.downloads.outputs.cache-matched-key
         with:
           path: C:\CraftRoot\download
           key: ${{ steps.new-downloads.outputs.key }}
