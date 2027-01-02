@@ -12,6 +12,7 @@
 #include <cstring>
 #include <cwchar>
 #include <initializer_list>
+#include <vector>
 
 namespace kfenetre::explorer
 {
@@ -25,18 +26,24 @@ constexpr int kNewTaskbarTicks = 6;
 constexpr int kSettleTicks = 8;
 
 /// Shell_TrayWnd is the taskbar of the main screen, Shell_SecondaryTrayWnd the one of every other screen.
+/// All are found before the first one is changed: showing a taskbar puts it above the others, and with two of
+/// them on other screens the search would find them in turn without end.
 template<typename F>
 void eachExplorerTaskbar(F &&f)
 {
+    std::vector<HWND> taskbars;
     for (const wchar_t *cls : {L"Shell_TrayWnd", L"Shell_SecondaryTrayWnd"}) {
         HWND h = nullptr;
         while ((h = FindWindowExW(nullptr, h, cls, nullptr)) != nullptr) {
             wchar_t title[64] = {};
             GetWindowTextW(h, title, 64);
             if (wcscmp(title, kOwnTrayTitle) != 0) {
-                f(h);
+                taskbars.push_back(h);
             }
         }
+    }
+    for (const HWND taskbar : taskbars) {
+        f(taskbar);
     }
 }
 

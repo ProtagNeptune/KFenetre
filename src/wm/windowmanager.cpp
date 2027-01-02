@@ -236,6 +236,8 @@ void WindowManager::release(HWND window)
         const Rect &a = m_screens[std::size_t(from)].free;
         const Rect &b = m_screens[std::size_t(to)].free;
         back = inside(back.movedTo(back.left - a.left + b.left, back.top - a.top + b.top), b);
+    } else if (to >= 0 && !m_screens[std::size_t(to)].area.contains(back.centerX(), back.centerY())) {
+        back = inside(back, m_screens[std::size_t(to)].free); // the screen it was on is gone
     }
     setOuterRect(window, back);
     forget(window);
