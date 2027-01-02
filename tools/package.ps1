@@ -120,11 +120,15 @@ Copy-Item "$repo\tools\*.cmd", "$repo\tools\*.ps1" "$stage\tools\" -Exclude prob
 Copy-Item "$repo\installer\install.ps1", "$repo\installer\uninstall.ps1" $stage
 Copy-Item "$repo\README.md", "$repo\CREDITS.md", "$repo\LICENSES" $stage -Recurse -ErrorAction SilentlyContinue
 
+# Name and version of KDE's programs for Windows (Properties, Task Manager): only a warning, they work without
+$python = @($env:CRAFT_PYTHON, "$CraftRoot\etc\virtualenv\craft\Scripts\python.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+if (-not $python) { $python = "python" }
+$env:PYTHONUTF8 = "1"
+& $python "$PSScriptRoot\program_versions.py" --craft-root $CraftRoot --stage $stage
+if ($LASTEXITCODE) { Write-Host "::warning::KDE's programs have no version details" }
+
 # License texts and component list: runtime\licenses. The record is what the source archive of a release is made from.
 if ($LicenseCheck -ne "off") {
-    $python = @($env:CRAFT_PYTHON, "$CraftRoot\etc\virtualenv\craft\Scripts\python.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-    if (-not $python) { $python = "python" }
-    $env:PYTHONUTF8 = "1"
     & $python "$PSScriptRoot\third_party.py" collect --craft-root $CraftRoot --stage $stage --build-dir "$repo\build" --version $Version `
         --record "$stage-components.json" --check $LicenseCheck --time-limit $LicenseTimeLimit
     if ($LASTEXITCODE) {

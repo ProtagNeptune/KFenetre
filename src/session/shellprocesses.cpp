@@ -35,11 +35,6 @@ bool isOneOf(const std::string &name, std::initializer_list<const char *> names)
 }
 } // namespace
 
-bool isMessageBus(const std::string &path)
-{
-    return fileName(path) == "dbus-daemon.exe";
-}
-
 bool worksWithoutMessageBus(const std::string &path)
 {
     return fileName(path) == "kioworker.exe";

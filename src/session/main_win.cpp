@@ -391,8 +391,8 @@ struct Shell {
         return true;
     }
 
-    /// Returns an open handle to this job's plasmashell, if it has started.
-    HANDLE plasmaProcess() const
+    /// Returns an open handle to this program of the job, if it has started.
+    HANDLE processNamed(const wchar_t *name) const
     {
         if (!job) {
             return nullptr;
@@ -406,7 +406,7 @@ struct Shell {
             if (IsProcessInJob(h, job, &inJob) && inJob && WaitForSingleObject(h, 0) == WAIT_TIMEOUT) {
                 const std::wstring path = processPath(h);
                 const auto separator = path.find_last_of(L"\\/");
-                if (separator != std::wstring::npos && lstrcmpiW(path.c_str() + separator + 1, L"plasmashell.exe") == 0) {
+                if (separator != std::wstring::npos && lstrcmpiW(path.c_str() + separator + 1, name) == 0) {
                     return h;
                 }
             }
@@ -833,6 +833,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         }
         const auto startedAt = std::chrono::steady_clock::now();
         HANDLE plasma = nullptr;
+        HANDLE messageBus = nullptr;
         auto goodStart = startedAt;
         DWORD code = 0;
         bool shellExited = false;
@@ -855,7 +856,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             }
             const auto now = std::chrono::steady_clock::now();
             if (opts.launcher.empty() && !plasma && !windowsSessionEnding()) {
-                plasma = shell.plasmaProcess();
+                plasma = shell.processNamed(L"plasmashell.exe");
+                messageBus = plasma ? shell.processNamed(L"dbus-daemon.exe") : nullptr;
                 goodStart = now;
             }
             if (!g_endSession.failuresFile.empty() && !windowsSessionEnding()) {
@@ -901,17 +903,20 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
                     break;
                 }
                 checkAfterCancel = false;
-                if (std::any_of(lasting.begin(), lasting.end(), kfenetre::isMessageBus) && std::none_of(running.begin(), running.end(), kfenetre::isMessageBus)) {
-                    logf("the message bus has ended");
-                    messageBusLost = true;
-                    code = ERROR_BROKEN_PIPE;
-                    break;
-                }
                 lasting = std::move(running);
             }
+            // The next program that needs a message bus starts a new one, but Plasma stays connected to the one that is gone.
+            if (messageBus && !windowsSessionEnding() && !endingSeen && !checkAfterCancel && WaitForSingleObject(messageBus, 0) == WAIT_OBJECT_0) {
+                logf("the message bus has ended");
+                messageBusLost = true;
+                code = ERROR_BROKEN_PIPE;
+                break;
+            }
         }
-        if (plasma) {
-            CloseHandle(plasma);
+        for (const HANDLE process : {plasma, messageBus}) {
+            if (process) {
+                CloseHandle(process);
+            }
         }
         // Windows may end the launcher before it tells us that the session ends: wait a moment before calling it a crash.
         const auto graceEnd = std::chrono::steady_clock::now() + std::chrono::seconds(2);
