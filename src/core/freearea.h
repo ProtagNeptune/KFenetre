@@ -14,9 +14,12 @@ namespace kfenetre
 ///   taskbar   thickness of the hidden taskbar
 ///   panel     thickness of Plasma's own panel at this edge, 0 = none
 /// Returns the distance that should be kept free. It is `reserved` when the strip is not the taskbar's: the bar of
-/// another program is there too, or Windows has already released it.
+/// another program is there too, or Windows has already released it. It is never less than the panel needs.
 inline int freeAreaInset(int reserved, int taskbar, int panel)
 {
+    if (reserved < panel - 1) {
+        return panel; // Windows forgets the strip of the panel at times when a screen comes or goes
+    }
     constexpr int minimum = 4; // a taskbar that hides itself leaves a line of a pixel or two
     if (taskbar < minimum || reserved < taskbar || panel >= reserved) {
         return reserved;

@@ -24,6 +24,9 @@ int main()
     CHECK(freeAreaInset(118, 48, 40) == 118); // the same, with a panel
     CHECK(freeAreaInset(2, 2, 0) == 2); // a taskbar that hides itself
     CHECK(freeAreaInset(0, 0, 0) == 0);
+    CHECK(freeAreaInset(0, 48, 40) == 40); // Windows lost the strip of the panel
+    CHECK(freeAreaInset(2, 2, 40) == 40); // the same, next to a taskbar that hides itself
+    CHECK(freeAreaInset(39, 48, 40) == 39); // rounding with a scale factor
 
     // A panel of 50 pixels at the right, windows with a frame of 9 pixels
     const Sides area{0, 0, 1230, 800};
