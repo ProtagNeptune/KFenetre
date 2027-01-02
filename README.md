@@ -17,11 +17,11 @@ KFenetre always runs on top of Windows. It does not replace Explorer as the Wind
 
 **To get Explorer back:** press **Ctrl+Alt+Shift+E** in a KFenetre session, or use "KFenetre (Restore Taskbar)" in the Windows Start menu, or create an empty text file named `restore-explorer.txt` in the folder `%LOCALAPPDATA%\kfenetre`.
 
-## Status (1 January 2027)
+## Status (2 January 2027)
 
 Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 
-"Works" means that it worked in a Windows 11 26H2 virtual machine between 30 December 2026 and 1 January 2027: one screen, no graphics card, no sound, French Windows. Nothing has been tested on a real PC.
+"Works" means that it worked in a Windows 11 26H2 virtual machine between 30 December 2026 and 2 January 2027: one screen, no sound, French Windows. Effects such as blur and wobbly windows were tested in a second virtual machine that uses a real graphics card. Nothing has been tested on a real PC.
 
 | Piece | State |
 | --- | --- |
@@ -40,13 +40,14 @@ Built from Plasma 6.8.4, KDE Frameworks 6.33.0 and Qt 6.12.1.
 | System monitor widgets | processor, memory, disks and network work; no temperatures or graphics card |
 | Shortcuts that leave Windows its own keys | works |
 | Window tiling with the keyboard, a tile editor and Shift + drag, as in KWin (off by default) | works; several screens not tested |
-| Wobbly windows, as in KWin, for KDE and Windows programs (off by default) | not tested |
+| Wobbly windows, as in KWin, for KDE and Windows programs (off by default) | works; several screens not tested |
 | All 105 languages of KDE. Our own texts (304) are translated in 54 of them and partly in 45 more; the rest is in English | French works; the others not tested |
 | Dolphin: Recycle Bin, other drives, junctions, network folders by address | works; Windows shortcuts and OneDrive files not tested |
 | Live window previews | works |
-| Blur, shadows and sliding animations of panels and popups, last picture of minimized windows | not tested |
+| Blur and shadows of panels and popups | works |
+| Sliding animations of popups, last picture of minimized windows | not tested |
 | KDE app notifications shown by Plasma | not tested |
-| Several screens, real graphics cards, sleep and wake, full-screen games | not tested |
+| Several screens, sleep and wake, full-screen games | not tested |
 | Start at sign-in | works |
 | Updating, also while Plasma runs | works |
 | Uninstalling, also while Plasma runs: the Windows taskbar comes back, the settings files stay | works |

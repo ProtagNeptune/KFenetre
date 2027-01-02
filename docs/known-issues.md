@@ -9,7 +9,7 @@ State as of 1 January 2027.
 | In Hybrid Mode, Plasma's panel covers Explorer's taskbar and both show through | fixed (patches 0032 and 0086): the panel is at the opposite edge |
 | System Settings had one page and no icons | fixed (patches 0018, 0021) |
 | Few widgets; "show desktop", spacer and pager failed to load | fixed (0017, 0024, 0026, tray widgets) |
-| No blur, so text behind the launcher showed through | changed (0019, 0020); not tested |
+| No blur, so text behind the launcher showed through | fixed (0019, 0020) |
 | Window previews were empty | fixed (0020, 0022) |
 | A Store app opened behind other windows and had no panel icon | fixed (0023) |
 | A tray popup opened at the top left, partly off screen | fixed (tray host) |
@@ -26,7 +26,7 @@ State as of 1 January 2027.
   - Autostart: entries for all users and of Store apps are only shown.
   - Users: the picture, removing an account, and the name and password of a Microsoft account, which are kept online. New local accounts, administrator or standard, and the name and password of local accounts are on the page (patch 0096). Listing, creating and renaming a local account and making it an administrator work on the page. Changing a password is only tested by the CI.
   - Default applications: Windows lets only its own page change them. "Change" opens it at the right program.
-- Window shadows from Plasma and sliding popup animations: changed (patch 0056), not tested. The shadows are for the panel and popups of Plasma, and only while there is no blur behind them, because Windows draws one with the blur. Menus of Dolphin have none. `KWINDOWSYSTEM_NO_SLIDE=1` and `KWINDOWSYSTEM_NO_SHADOW=1` turn them off.
+- Window shadows from Plasma and sliding popup animations: changed (patch 0056). The animations are not tested. The shadows are for the panel and popups of Plasma, and only while there is no blur behind them, because Windows draws one with the blur. Menus of Dolphin have none. `KWINDOWSYSTEM_NO_SLIDE=1` and `KWINDOWSYSTEM_NO_SHADOW=1` turn them off.
 - Previews of minimized windows: changed (patch 0057), not tested. A window has one only if it was used or previewed before it was minimized, otherwise its icon is shown. Protected windows, programs run as administrator and some Store apps always show the icon.
 - Sounds of notifications: changed (patch 0049), not tested. The volume widget makes no sound. Notifications from other Windows apps stay Windows notifications unless `kfenetre-ctl notifications on` is used (not tested).
 
@@ -88,6 +88,7 @@ State as of 1 January 2027.
 
 **Wobbly windows**
 - Off by default. Switch them on in "KFenetre (Options)", under window tiling. They need the window tiling.
+- Tested in a virtual machine with a real graphics card and one screen, with KDE and Windows programs. Moving windows to another screen is not tested.
 - While you move a window, a live picture of it bends and the window itself is hidden. It comes back when it has settled.
 - If `kfenetre-wm` crashes or hangs, a second small process shows the window again. "KFenetre (Restore Taskbar)" does it too.
 - Only moving a window makes it wobble. Resizing, maximizing and the keyboard do not.
